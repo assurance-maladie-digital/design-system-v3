@@ -84,17 +84,14 @@
 		}, 300)
 	}
 
+	const baseId = useId()
+
 	// Generate unique IDs for components using the useId composable
-	const columnsMenuId = useId() + '-organize-columns-menu'
-	const columnsTitleId = useId() + '-organize-columns-title'
+	const columnsMenuId = baseId + '-organize-columns-menu'
+	const columnsTitleId = baseId + '-organize-columns-title'
 
 	// Track menu open state
 	const isMenuOpen = ref(false)
-
-	// Generate unique IDs for header items
-	const getHeaderId = (title: string) => {
-		return useId() + `-header-${title}`
-	}
 
 </script>
 
@@ -142,7 +139,7 @@
 					<VListItem
 						v-for="(header, index) in orderedHeaders"
 						ref="items"
-						:key="`${header!.key!}${index}`"
+						:key="`${getColumnId(header)}${index}`"
 						:data-id="getColumnId(header)"
 						:class="{
 							'fade-in': appearItemId === getColumnId(header),
@@ -150,7 +147,7 @@
 					>
 						<div class="d-flex ga-8 justify-space-between align-center w-100">
 							<div class="d-flex align-center flex-row-reverse">
-								<div :id="getHeaderId(header!.title as string)">
+								<div>
 									{{ header!.title }}
 								</div>
 								<VBtn
