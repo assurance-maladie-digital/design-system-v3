@@ -584,8 +584,7 @@ export const HtmlValue: Story = {
 	>
 		<template #item="{ item, itemValue }">
 			<span v-if="item.key === 'Adresse'">
-				<b>{{ itemValue }}</b><br>
-				75020 Paris
+				<b>{{ itemValue }}</b>
 			</span>
 
 			<span v-else>
@@ -607,7 +606,7 @@ export const HtmlValue: Story = {
 			title: 'Informations patient',
 			items: [
 				{ key: 'Date de naissance', value: '24/09/1970' },
-				{ key: 'Adresse', value: '50 Avenue du Professeur André Lemierre' },
+				{ key: 'Adresse', value: '50 Avenue du Professeur André Lemierre, 75020 Paris' },
 			],
 		},
 		{
@@ -637,7 +636,7 @@ export const HtmlValue: Story = {
 					title: 'Informations patient',
 					items: [
 						{ key: 'Date de naissance', value: '24/09/1970' },
-						{ key: 'Adresse', value: '50 Avenue du Professeur André Lemierre' },
+						{ key: 'Adresse', value: '50 Avenue du Professeur André Lemierre, 75020 Paris' },
 					],
 				},
 				{
@@ -667,8 +666,7 @@ export const HtmlValue: Story = {
 			>
 				<template #item="{ item, itemValue }">
 					<span v-if="item.key === 'Adresse'">
-						<b>{{ itemValue }}</b><br>
-						75020 Paris
+						<b>{{ itemValue }}</b>
 					</span>
 
 					<span v-else>
