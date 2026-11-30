@@ -16,7 +16,7 @@ describe('CopyBtn – executable RGAA contracts', () => {
 
 	it('1.2 – exposes the copy icon as decorative', () => {
 		const wrapper = mount(CopyBtn, { props: { hideTooltip: true } })
-		expect(wrapper.get('button [aria-hidden="true"]').exists()).toBe(true)
+		expect(wrapper.find('button [aria-hidden="true"]').exists()).toBe(true)
 	})
 
 	it('8.2 – generates a unique owner id for multiple instances', () => {

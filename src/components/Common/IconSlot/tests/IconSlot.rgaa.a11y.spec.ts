@@ -15,6 +15,6 @@ describe('IconSlot – executable RGAA contracts', () => {
 
 	it('1.2 – marks a non-actionable icon as presentation', () => {
 		const wrapper = mount(IconSlot, { props: { ...props, icon: 'save', disableClickButton: true }, global: { stubs: { SyIcon: { template: '<span role="presentation"></span>' } } } })
-		expect(wrapper.get('[role="presentation"]').exists()).toBe(true)
+		expect(wrapper.find('[role="presentation"]').exists()).toBe(true)
 	})
 })

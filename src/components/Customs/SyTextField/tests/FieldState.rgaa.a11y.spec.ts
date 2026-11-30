@@ -11,7 +11,7 @@ describe('FieldState – executable RGAA contracts', () => {
 			props: { state: 'error' },
 			global: { stubs: { SyIcon: { template: '<svg aria-hidden="true" class="field-state-icon" />' } } },
 		})
-		expect(wrapper.get('[aria-hidden="true"]').exists()).toBe(true)
+		expect(wrapper.find('[aria-hidden="true"]').exists()).toBe(true)
 	})
 
 	it('1.2 – renders no icon for the default state', () => {

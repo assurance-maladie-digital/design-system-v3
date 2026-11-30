@@ -17,6 +17,6 @@ describe('SyIconButton – executable RGAA contracts', () => {
 			},
 		})
 		expect(wrapper.get('button').attributes('aria-label')).toBe('Fermer')
-		expect(wrapper.get('button span[aria-hidden="true"]').exists()).toBe(true)
+		expect(wrapper.find('button span[aria-hidden="true"]').exists()).toBe(true)
 	})
 })

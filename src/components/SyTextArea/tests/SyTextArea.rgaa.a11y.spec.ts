@@ -15,6 +15,6 @@ describe('SyTextArea – executable RGAA contracts', () => {
 
 	it('7.1 and 11.10 – exposes a named clear action when the field is clearable and filled', () => {
 		const wrapper = mount(SyTextArea, { props: { modelValue: 'Texte', label: 'Description', clearable: true } })
-		expect(wrapper.get('button[aria-label]').exists()).toBe(true)
+		expect(wrapper.find('button[aria-label]').exists()).toBe(true)
 	})
 })

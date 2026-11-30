@@ -23,7 +23,7 @@ describe('SyCheckBoxGroup – executable RGAA contracts', () => {
 		expect(wrapper.get('fieldset').attributes('id')).toBe('preferences')
 		expect(wrapper.get('legend').attributes('id')).toBe('preferences-label')
 		expect(wrapper.findAll('input[type="checkbox"]').every(input => input.attributes('tabindex') !== '-1')).toBe(true)
-		expect(wrapper.get('fieldset').exists()).toBe(true)
+		expect(wrapper.find('fieldset').exists()).toBe(true)
 	})
 
 	it('7.5 – renders validation or help text in the group details region', () => {

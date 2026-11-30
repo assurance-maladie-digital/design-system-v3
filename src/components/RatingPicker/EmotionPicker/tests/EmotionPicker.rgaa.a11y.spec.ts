@@ -9,7 +9,7 @@ describe('EmotionPicker – executable RGAA contracts', () => {
 	it('7.1, 8.2 and 11.1 – exposes a labelled radio group with keyboard targets', () => {
 		const wrapper = mount(EmotionPicker, { props: { label: 'Votre satisfaction' } })
 		expect(wrapper.get('legend').text()).toBe('Votre satisfaction')
-		expect(wrapper.get('[role="radiogroup"]').exists()).toBe(true)
+		expect(wrapper.find('[role="radiogroup"]').exists()).toBe(true)
 		expect(wrapper.findAll('[role="radio"]')).toHaveLength(3)
 	})
 })

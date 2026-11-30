@@ -78,7 +78,7 @@ declare global {
 			rgaaAssertAccessibleName(selector: string): Chainable<JQuery<HTMLElement>>
 			rgaaAssertNoHorizontalOverflow(selector?: string): Chainable<JQuery<HTMLElement>>
 			rgaaAssertHiddenNotFocusable(selector: string): Chainable<JQuery<HTMLElement>>
-			rgaaSetAuditViewport(width: number, height: number): Chainable<undefined>
+			rgaaSetAuditViewport(width: number, height: number): Chainable<null>
 		}
 	}
 }
@@ -87,7 +87,7 @@ declare global {
  * Commande de comparaison de snapshots visuels
  * Reproduit la logique de addMatchImageSnapshotCommand sans import CJS top-level
  */
-Cypress.Commands.add('matchImageSnapshot', (name?: string, elem?: Cypress.Chainable<JQuery<HTMLElement>> = cy.get('body')) => {
+Cypress.Commands.add('matchImageSnapshot', (name?: string, elem?: Cypress.Chainable<JQuery<HTMLElement>>) => {
 	const screenshotName = name || Cypress.currentTest.titlePath.join(' -- ')
 	const specRelative = Cypress.spec.relative
 	const snapshotPaths = getVisualSnapshotPaths(specRelative)
@@ -120,7 +120,8 @@ Cypress.Commands.add('matchImageSnapshot', (name?: string, elem?: Cypress.Chaina
 		ensureVisualStability()
 
 		// 2. Prendre le screenshot (le hook after:screenshot dans le plugin fait le diff)
-		elem.screenshot(screenshotName, {
+		const target: Cypress.Chainable<JQuery<HTMLElement>> = elem ?? cy.get<HTMLElement>('body')
+		target.screenshot(screenshotName, {
 			capture: 'viewport',
 			overwrite: true,
 			disableTimersAndAnimations: true,
@@ -216,8 +217,13 @@ Cypress.Commands.add('rgaaAssertAccessibleName', (selector: string) => {
 			const referencedText = labelledBy?.split(/\s+/)
 				.map(id => element.ownerDocument?.getElementById(id)?.textContent?.trim() ?? '')
 				.join(' ').trim()
-			const associatedLabel = element.id
-				? element.ownerDocument?.querySelector(`label[for="${CSS.escape(element.id)}"]`)?.textContent?.trim()
+			const associatedLabel = Array.from((element as HTMLInputElement).labels ?? [])
+				.map(label => label.textContent?.trim() ?? '').join(' ').trim()
+			const legend = element.tagName === 'FIELDSET'
+				? element.querySelector(':scope > legend')?.textContent?.trim()
+				: undefined
+			const inputValue = element instanceof HTMLInputElement && ['button', 'submit', 'reset'].includes(element.type)
+				? element.value.trim()
 				: undefined
 			const title = element.getAttribute('title')?.trim()
 			const alternative = element.getAttribute('alt')?.trim()
@@ -225,13 +231,13 @@ Cypress.Commands.add('rgaaAssertAccessibleName', (selector: string) => {
 			const canUseVisibleText = ['BUTTON', 'A', 'SUMMARY', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6'].includes(element.tagName)
 				|| ['button', 'link', 'heading', 'tab', 'option', 'menuitem'].includes(role ?? '')
 			const content = canUseVisibleText ? element.textContent?.trim() : undefined
-			if (!(explicit || referencedText || associatedLabel || title || alternative || content)) throw new Error(`Nom accessible absent pour ${element.outerHTML}`)
+			if (!(explicit || referencedText || associatedLabel || legend || inputValue || title || alternative || content)) throw new Error(`Nom accessible absent pour ${element.outerHTML}`)
 		})
 	})
 })
 
 Cypress.Commands.add('rgaaAssertNoHorizontalOverflow', (selector = 'body') => {
-	return cy.get(selector).should(($element) => {
+	return cy.get<HTMLElement>(selector).should(($element) => {
 		const element = $element[0]
 		if (element.scrollWidth > element.clientWidth) throw new Error(`Débordement horizontal : ${element.scrollWidth}px > ${element.clientWidth}px`)
 	})
@@ -241,7 +247,9 @@ Cypress.Commands.add('rgaaAssertHiddenNotFocusable', (selector: string) => {
 	return cy.get(selector).should(($element) => {
 		const focusables = $element[0].querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]')
 		focusables.forEach((element) => {
-			if (element.getAttribute('tabindex') !== '-1' && !element.hasAttribute('disabled')) throw new Error(`Contrôle focusable dans un contenu masqué : ${element.outerHTML}`)
+			const isRendered = element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden'
+			const isInert = element.closest('[inert]') !== null
+			if (isRendered && !isInert && element.tabIndex >= 0 && !element.hasAttribute('disabled')) throw new Error(`Contrôle focusable dans un contenu masqué : ${element.outerHTML}`)
 		})
 	})
 })

@@ -8,7 +8,7 @@ export const skipLinkRgaaCriteria = ['7.1', '7.3', '8.2', '12.8'] as const
 describe('SkipLink – executable RGAA contracts', () => {
 	it('7.1 and 12.8 – renders a named navigation landmark and an in-page target', () => {
 		const wrapper = mount(SkipLink, { props: { target: '#main', label: 'Aller au contenu' } })
-		expect(wrapper.get('nav').attributes('aria-label')).toBeTruthy()
+		expect(wrapper.get('nav').attributes('aria-label')).toBe('Liens d\'évitement')
 		expect(wrapper.get('a').attributes('href')).toBe('#main')
 		expect(wrapper.get('a').text()).toContain('Aller au contenu')
 	})

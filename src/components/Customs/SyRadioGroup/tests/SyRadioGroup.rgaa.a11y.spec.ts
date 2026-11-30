@@ -10,7 +10,7 @@ describe('SyRadioGroup – executable RGAA contracts', () => {
 		const wrapper = mount(SyRadioGroup, {
 			props: { id: 'choice', label: 'Choix', options: [{ label: 'Oui', value: 'yes' }, { label: 'Non', value: 'no' }] },
 		})
-		expect(wrapper.get('[role="radiogroup"]').exists()).toBe(true)
+		expect(wrapper.find('[role="radiogroup"]').exists()).toBe(true)
 		expect(wrapper.findAll('input[type="radio"]')).toHaveLength(2)
 		expect(wrapper.text()).toContain('Choix')
 	})

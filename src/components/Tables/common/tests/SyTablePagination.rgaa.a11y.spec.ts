@@ -19,7 +19,7 @@ describe('SyTablePagination – executable RGAA contracts', () => {
 
 	it('7.1 – constrains direct page entry to the available page range', async () => {
 		const wrapper = mount(SyTablePagination, { props: { page: 2, pageCount: 4, itemsPerPage: 10, itemsLength: 40, pageInput: true } })
-		const input = wrapper.get('input.page-input__field')
+		const input = wrapper.get<HTMLInputElement>('input.page-input__field')
 		await input.setValue(99)
 		await input.trigger('blur')
 		expect(input.element.value).toBe('4')

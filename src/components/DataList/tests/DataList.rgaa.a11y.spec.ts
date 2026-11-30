@@ -15,7 +15,7 @@ describe('DataList – executable RGAA contracts', () => {
 		const titleId = section.attributes('aria-labelledby')
 		expect(titleId).toBeTruthy()
 		expect(wrapper.get(`#${titleId}`).text()).toBe('Informations')
-		expect(wrapper.get('dl').exists()).toBe(true)
+		expect(wrapper.find('dl').exists()).toBe(true)
 		expect(wrapper.findAll('dt')).toHaveLength(items.length)
 	})
 })
