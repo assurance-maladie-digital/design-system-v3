@@ -6,6 +6,7 @@ const meta = {
 	title: 'Composants/Boutons/UserMenuBtn',
 	component: UserMenuBtn,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=29001-21963' },
 		controls: { exclude: ['logout'] },
 	},
 	argTypes: {
