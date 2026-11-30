@@ -1,8 +1,8 @@
 import { addons } from 'storybook/manager-api'
 import type { API } from 'storybook/manager-api'
 import './addons/conformite/register'
-// Après Conformité : les panneaux s'affichent dans l'ordre d'enregistrement, Design en dernier
-import '@storybook/addon-designs/register-panel'
+// Après Conformité : les panneaux s'affichent dans l'ordre d'enregistrement, Figma en dernier
+import './addons/designs/register'
 import cnamTheme from './CnamTheme'
 import paTheme from './PaTheme'
 import apTheme from './ApTheme'

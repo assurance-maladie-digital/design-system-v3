@@ -136,7 +136,6 @@ const preview: Preview = {
 		// Maquette par défaut : le fichier Figma Synapse. Chaque composant peut
 		// pointer vers sa frame via `parameters.design` dans son `meta`.
 		design: {
-			name: 'Figma', // titre du panneau : « Figma (1) »
 			type: 'figma',
 			url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse',
 		},

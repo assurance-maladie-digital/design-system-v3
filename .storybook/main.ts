@@ -57,7 +57,7 @@ const config: StorybookConfig = {
 			},
 		},
 		'@storybook/addon-mcp',
-		// '@storybook/addon-designs' est enregistré dans manager.ts pour que son panneau soit le dernier
+		// '@storybook/addon-designs' est enregistré via manager.ts (addons/designs) pour que son panneau soit le dernier
 	],
 	framework: {
 		name: '@storybook/vue3-vite',
