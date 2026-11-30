@@ -8,6 +8,7 @@ const meta: Meta<typeof SyRadioGroup> = {
 	title: 'Composants/Formulaires/SyRadioGroup/Validation',
 	component: SyRadioGroup,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-56588' },
 		docs: {
 			description: {
 				component: 'Stories démontrant les différents cas de validation avec SyRadioGroup.',
