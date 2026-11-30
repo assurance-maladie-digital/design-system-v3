@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import SyRadioGroup from '@/components/Customs/SyRadioGroup/SyRadioGroup.vue'
 import SyForm from '../SyForm/SyForm.vue'
 import { VBtn } from 'vuetify/components'
@@ -709,7 +709,7 @@ Contrôle l'affichage de la zone de messages sous le champ.
 | \`false\` | Zone toujours affichée (espace réservé même sans message) |
 | \`true\` | Zone toujours masquée |
 
-La validation est déclenchée au chargement pour rendre les trois états visibles : \`auto\` affiche l'erreur dans une zone qui apparaît, \`false\` l'affiche dans l'espace déjà réservé, \`true\` n'affiche jamais le message.
+La zone de messages est vide au chargement : cliquez sur **Déclencher l'erreur** pour valider le formulaire et comparer les trois états — \`auto\` affiche l'erreur dans une zone qui apparaît, \`false\` l'affiche dans l'espace déjà réservé, \`true\` n'affiche jamais le message. Le bouton **Effacer les messages** réinitialise l'état de validation.
 
 > Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
@@ -721,7 +721,7 @@ La validation est déclenchée au chargement pour rendre les trois états visibl
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="formRef" @submit="onSubmit">
+	<SyForm ref="formRef">
 		<p>hide-details="auto" (défaut)</p>
 		<SyRadioGroup v-model="selected" label="Option" :options="options" required hide-details="auto" />
 
@@ -731,14 +731,15 @@ La validation est déclenchée au chargement pour rendre les trois états visibl
 		<p>:hide-details="true" (messages jamais affichés)</p>
 		<SyRadioGroup v-model="selected" label="Option" :options="options" required :hide-details="true" />
 
-		<VBtn type="submit" color="primary" class="mt-4">Valider</VBtn>
+		<VBtn color="primary" class="mt-4 mr-2" @click="formRef?.validate()">Déclencher l'erreur</VBtn>
+		<VBtn color="primary" variant="outlined" class="mt-4" @click="formRef?.clearValidation()">Effacer les messages</VBtn>
 	</SyForm>
 </template>`,
 			},
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
 
@@ -748,15 +749,6 @@ const options = [
 	{ label: 'Option A', value: 'a' },
 	{ label: 'Option B', value: 'b' },
 ]
-const onSubmit = (event: { isValid: boolean }) => {
-	if (event.isValid) alert('Formulaire valide !')
-}
-
-// Shows the three hideDetails states on load: 'auto' reveals the message zone,
-// false already reserved it, true never displays the message.
-onMounted(() => {
-	formRef.value?.validate()
-})
 </script>`,
 			},
 		],
@@ -771,20 +763,11 @@ onMounted(() => {
 				{ label: 'Option A', value: 'a' },
 				{ label: 'Option B', value: 'b' },
 			]
-			const onSubmit = (event: { isValid: boolean }) => {
-				if (event.isValid) alert('Formulaire valide !')
-			}
 
-			// Shows the three hideDetails states on load: 'auto' reveals the message zone,
-			// false already reserved it, true never displays the message.
-			onMounted(() => {
-				formRef.value?.validate()
-			})
-
-			return { selected, formRef, options, onSubmit }
+			return { selected, formRef, options }
 		},
 		template: `
-			<SyForm ref="formRef" @submit="onSubmit">
+			<SyForm ref="formRef">
 				<p class="mb-1 text-body-2">hide-details="auto" (défaut)</p>
 				<SyRadioGroup v-model="selected" label="Choisissez une option" :options="options" required hide-details="auto" />
 
@@ -794,7 +777,8 @@ onMounted(() => {
 				<p class="mt-4 mb-1 text-body-2">:hide-details="true" (messages jamais affichés)</p>
 				<SyRadioGroup v-model="selected" label="Choisissez une option" :options="options" required :hide-details="true" />
 
-				<VBtn type="submit" class="mt-6" color="primary">Valider</VBtn>
+				<VBtn color="primary" class="mt-6 mr-2" @click="formRef?.validate()">Déclencher l'erreur</VBtn>
+				<VBtn color="primary" variant="outlined" class="mt-6" @click="formRef?.clearValidation()">Effacer les messages</VBtn>
 			</SyForm>
 		`,
 	}),
