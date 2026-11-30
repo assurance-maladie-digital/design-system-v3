@@ -526,7 +526,7 @@ export const WithSlots: Story = {
 			{
 				name: 'Template',
 				code: `<template>
-	<HeaderNavigationBar>
+	<HeaderNavigationBar :items="[{ label: 'Accueil', href: '/' }]">
 		<template #logo-brand-content>
 			<svg
 				width="22"
@@ -540,12 +540,7 @@ export const WithSlots: Story = {
 			>
 				<path d="M14.3 49.3c-.2 0-.4-.2-.4-.4V14.2c0-.2.2-.4.4-.4.3 0 .5.2.5.4v34.7c0 .2-.2.4-.5.4Z" />
 			</svg>
-			<img
-				src="/logo-msa.svg"
-				alt="MSA : Santé, Famille, Retraite, Services"
-				width="115px"
-				height="52px"
-			/>
+			<span>MSA</span>
 		</template>
 		<template #navigation-bar-prepend>
 			<BackBtn
@@ -578,7 +573,8 @@ export const WithSlots: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { HeaderNavigationBar } from '@cnamts/synapse'
+					import { BackBtn, HeaderNavigationBar } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 				</script>
 				`,
 			},
@@ -743,7 +739,7 @@ export const WithNavigationBarAppendSlot: Story = {
 				name: 'Template',
 				code: `
 <template>
-	<HeaderNavigationBar>
+	<HeaderNavigationBar :items="[{ label: 'Accueil', href: '/' }]">
 		<template #navigation-bar-append>
 			<VBtn
 				variant="tonal"
@@ -761,6 +757,7 @@ export const WithNavigationBarAppendSlot: Story = {
 				code: `
 				<script setup lang="ts">
 					import { HeaderNavigationBar } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 				</script>
 				`,
 			},
@@ -810,7 +807,7 @@ export const WithNavigationMenuAppendSlot: Story = {
 				code: `
 <template>
 	<HeaderNavigationBar
-		maxHorizontalMenuItems="0"
+		:max-horizontal-menu-items="0"
 		:items="[
 			{ label: 'Acceuil', href: '' },
 			{ label: 'À propos', href: '' },
@@ -834,6 +831,7 @@ export const WithNavigationMenuAppendSlot: Story = {
 				code: `
 				<script setup lang="ts">
 					import { HeaderNavigationBar } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 				</script>
 				`,
 			},
