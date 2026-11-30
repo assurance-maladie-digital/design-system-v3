@@ -316,7 +316,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.find('.vd-home-link').element.tagName).toBe('DIV')
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	it('renders a single container when there is no secondary logo', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -330,7 +330,9 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.findAll('.vd-home-link').length).toBe(1)
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	// Le logo secondaire lié (ameli, ameli-pro) est fusionné dans le lien d'accueil :
+	// un seul `.vd-home-link`, et l'image devient décorative à l'intérieur du lien nommé.
+	it('renders a single home link containing the decorative secondary logo (ameli-pro)', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -341,10 +343,30 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.findAll('.vd-home-link').length).toBe(2)
+		const links = wrapper.findAll('.vd-home-link')
+		expect(links.length).toBe(1)
+		expect(links[0]?.element.tagName).toBe('A')
+		expect(links[0]?.find('img').attributes('alt')).toBe('')
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	// WCAG 2.5.3 (Label in Name) : les textes visibles du lien (« l'Assurance Maladie »
+	// du logo principal, « AmeliPro » de l'image secondaire) sont contenus dans son
+	// nom accessible, dans l'ordre du DOM.
+	it('includes the visible brand texts in the link accessible name', () => {
+		const wrapper = mount(LogoBrandSection, {
+			global: {
+				stubs: ['RouterLink', 'Logo'] },
+			props: {
+				headingLevelTitle: 1,
+				headingLevelSubtitle: 2,
+				theme: 'ameli-pro',
+			},
+		})
+
+		expect(wrapper.find('.vd-home-link').attributes('aria-label')).toBe('Sécurité sociale, l’Assurance Maladie : Agir ensemble, protéger chacun AmeliPro Retour vers accueil du site')
+	})
+
+	it('renders a single non-interactive container keeping the secondary logo alt when there is no link', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -359,10 +381,34 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.findAll('.vd-home-link')[1]?.element.tagName).toBe('DIV')
+		const containers = wrapper.findAll('.vd-home-link')
+		expect(containers.length).toBe(1)
+		expect(containers[0]?.element.tagName).toBe('DIV')
+		expect(containers[0]?.attributes('aria-label')).toBeUndefined()
+		expect(containers[0]?.find('img').attributes('alt')).toBe('ameli.fr')
 	})
 
-	it('uses only the generic label when ariaLabel is not provided', () => {
+	// Comme avant : un slot par défaut fourni remplace le séparateur et le logo secondaire.
+	it('does not render the secondary logo inside the link when a default slot is provided', () => {
+		const wrapper = mount(LogoBrandSection, {
+			global: {
+				stubs: ['RouterLink', 'Logo'] },
+			props: {
+				theme: 'ameli-pro',
+			},
+			slots: {
+				default: '<p>custom content</p>',
+			},
+		})
+
+		expect(wrapper.text()).toContain('custom content')
+		const link = wrapper.find('.vd-home-link')
+		expect(link.find('img').exists()).toBe(false)
+		expect(wrapper.findAll('img').length).toBe(0)
+		expect(link.attributes('aria-label')).toBe('Sécurité sociale, l’Assurance Maladie : Agir ensemble, protéger chacun Retour vers accueil du site')
+	})
+
+	it('puts the logo text and the generic label on the link when ariaLabel is not provided', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'],
@@ -372,10 +418,26 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.find('logo-stub').attributes('arialabel')).toBe('Retour vers accueil du site')
+		expect(wrapper.find('.vd-home-link').attributes('aria-label')).toBe('Sécurité sociale, l’Assurance Maladie : Agir ensemble, protéger chacun Retour vers accueil du site')
 	})
 
-	it('concatenates ariaLabel with the generic label when provided', () => {
+	// avatar : le logo n'a plus de texte, il n'ajoute rien au nom du lien.
+	it('does not include the logo text when the logo is an avatar', () => {
+		const wrapper = mount(LogoBrandSection, {
+			global: {
+				stubs: ['RouterLink', 'Logo'],
+			},
+			props: {
+				reduceLogo: true,
+				theme: 'ameli',
+				homeLink: { href: '/' },
+			},
+		})
+
+		expect(wrapper.find('.vd-home-link').attributes('aria-label')).toBe('ameli.fr Retour vers accueil du site')
+	})
+
+	it('concatenates ariaLabel with the generic label on the link when provided', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'],
@@ -385,6 +447,6 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.find('logo-stub').attributes('arialabel')).toBe('Accueil CNAM Retour vers accueil du site')
+		expect(wrapper.find('.vd-home-link').attributes('aria-label')).toBe('Sécurité sociale, l’Assurance Maladie : Agir ensemble, protéger chacun Accueil CNAM Retour vers accueil du site')
 	})
 })

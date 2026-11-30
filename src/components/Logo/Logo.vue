@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { type PropType, ref, computed } from 'vue'
 
-	import { locales } from './locales'
+	import { computeLogoLabel } from './logoLabel'
 
 	import { LogoSize, LOGO_SIZE_VALUES } from './LogoSize'
 
@@ -75,30 +75,12 @@
 			return props.ariaLabel
 		}
 
-		if (props.avatar) {
-			// Return an empty string since there is no text,
-			// this is an illustration image
-			return ''
-		}
-
-		const COLON_SEPARATOR = ' : '
-		const COMMA_SEPARATOR = ', '
-
-		let label = `${locales.assuranceMaladie}`
-
-		if (!props.hideOrganism) {
-			label = locales.organism.concat(COMMA_SEPARATOR, label)
-		}
-
-		if (!props.hideSignature) {
-			label = label.concat(COLON_SEPARATOR, locales.signature)
-		}
-
-		if (props.risquePro) {
-			label = locales.assuranceMaladie + ': ' + locales.risquePro
-		}
-
-		return label
+		return computeLogoLabel({
+			avatar: props.avatar,
+			hideOrganism: props.hideOrganism,
+			hideSignature: props.hideSignature,
+			risquePro: props.risquePro,
+		})
 	})
 </script>
 

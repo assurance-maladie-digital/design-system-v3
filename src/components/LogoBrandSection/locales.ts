@@ -1,4 +1,5 @@
 export const locales = {
+	/** @deprecated sans effet depuis la 1.2.3 — le nom accessible du lien d'accueil inclut désormais l'alt du logo secondaire. Sera supprimée à la prochaine version majeure. */
 	homeLinkPrefix: 'Accueil,',
 	logoCnam: 'Caisse nationale',
 	logoAmeli: 'ameli.fr',

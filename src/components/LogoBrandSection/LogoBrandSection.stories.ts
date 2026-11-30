@@ -10,7 +10,6 @@ const meta = {
 			control: 'object',
 			table: {
 				type: { summary: 'object', detail: `{
-	homeLinkPrefix: string,
 	logoCnam: string,
 	logoAmeli: string,
 	logoAmeliPro: string,
