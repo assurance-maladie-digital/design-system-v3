@@ -6,6 +6,7 @@ const meta = {
 	title: 'Composants/Filtres/SearchListField',
 	component: SearchListField,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=11491-59166' },
 		layout: 'fullscreen',
 		controls: { exclude: ['filteredItems', 'search', 'emitChangeEvent', 'onUpdate:modelValue'] },
 	},
