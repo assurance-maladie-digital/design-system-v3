@@ -1,10 +1,11 @@
 <script setup lang="ts">
 	import { mdiEye, mdiEyeOff, mdiChevronUp, mdiChevronDown, mdiTableEdit } from '@mdi/js'
-	import { computed, ref, useId } from 'vue'
+	import { computed, ref, useId, type ComponentPublicInstance } from 'vue'
 	import { locales } from '../locales'
 	import type { DataTableHeaders } from '../types'
 	import { sortHeaders } from './sortHeaders'
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
+	import type { VListItem } from 'vuetify/components/VList'
 
 	const headers = defineModel<DataTableHeaders[]>(
 		'headers',
@@ -13,7 +14,7 @@
 		},
 	)
 
-	const items = ref<HTMLElement[] | null>(null)
+	const items = ref<ComponentPublicInstance<VListItem>[] | null>(null)
 
 	const visibleColumnsCount = computed(() => {
 		return headers.value.reduce(
