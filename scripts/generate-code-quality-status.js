@@ -220,8 +220,11 @@ function getStorybookTitle(content, fallback = '') {
 const defaultFigmaUrl
 	= 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?m=auto&node-id=1109-4028&t=xjggswqIQwBbmkTk-1'
 
-// Source unique : `parameters.design.url` du meta des stories (panneau Figma de Storybook)
+// Source unique : `parameters.design.url` du meta des stories (panneau Figma de Storybook).
+// `design: null` signale un composant sans maquette Figma.
 function getFigmaUrl(content) {
+	if (/design\s*:\s*null\b/.test(content)) return ''
+
 	const match = content.match(
 		/design\s*:\s*\{[^}]*?url\s*:\s*['"`](https:\/\/www\.figma\.com\/[^'"`]+)['"`]/,
 	)
