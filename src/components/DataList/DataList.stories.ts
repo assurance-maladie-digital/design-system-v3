@@ -7,6 +7,7 @@ const meta: Meta<typeof DataList> = {
 	title: 'Composants/Données/DataList',
 	component: DataList,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=317-1397' },
 		layout: 'fullscreen',
 		controls: { exclude: ['width', 'minWidth', 'maxWidth'] },
 	},
