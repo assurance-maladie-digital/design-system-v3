@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import SyRadioGroup from '@/components/Customs/SyRadioGroup/SyRadioGroup.vue'
 import SyForm from '../SyForm/SyForm.vue'
 import { VBtn } from 'vuetify/components'
@@ -153,11 +153,16 @@ export const Required: Story = {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref(null)
-			return { args, selected }
+			const onSubmit = (event: { isValid: boolean }) => {
+				if (event.isValid) {
+					alert('Formulaire valide !')
+				}
+			}
+			return { args, selected, onSubmit }
 		},
 		template: `
 		<SyForm ref="form" @submit="onSubmit">
-          <SyRadioGroup v-model="selected" required v-bind="args" />
+          <SyRadioGroup v-model="selected" v-bind="args" />
           <VBtn type="submit" class="mt-2 mr-2" color="primary">Valider</VBtn>
           </SyForm>
         `,
@@ -332,11 +337,14 @@ const value5 = ref('a')
 				story: `
 ### Couleurs personnalisées
 Le composant SyRadioGroup peut être personnalisé avec différentes couleurs pour s'adapter à votre thème.
+
+> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},
+		controls: { disable: true },
 	},
-	render: args => ({
+	render: () => ({
 		components: { SyRadioGroup },
 		setup() {
 			const value1 = ref('a')
@@ -344,7 +352,7 @@ Le composant SyRadioGroup peut être personnalisé avec différentes couleurs po
 			const value3 = ref('a')
 			const value4 = ref('a')
 			const value5 = ref('a')
-			return { args, value1, value2, value3, value4, value5 }
+			return { value1, value2, value3, value4, value5 }
 		},
 		template: `
 			<div>
@@ -435,9 +443,12 @@ const val3 = ref<string | null>(null)
 				story: `
 ### Différentes densités
 Le composant SyRadioGroup prend en charge différentes densités pour s'adapter à différents contextes d'interface utilisateur.
+
+> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},
+		controls: { disable: true },
 	},
 	render: () => ({
 		components: { SyRadioGroup },
@@ -587,17 +598,20 @@ const onChange = (value: string | null) => {
 		],
 	},
 
+	args: {
+		label: 'Sélectionnez une option',
+		options: [
+			{ label: 'Option A', value: 'a' },
+			{ label: 'Option B', value: 'b' },
+			{ label: 'Option C', value: 'c' },
+		],
+	},
+
 	render: args => ({
 		components: { SyRadioGroup },
 		setup() {
 			const selected = ref<string | null>(null)
 			const lastEvent = ref('Aucun événement')
-
-			const options = [
-				{ label: 'Option A', value: 'a' },
-				{ label: 'Option B', value: 'b' },
-				{ label: 'Option C', value: 'c' },
-			]
 
 			const onUpdate = (value: string | null) => {
 				lastEvent.value = `update:modelValue: ${value}`
@@ -607,14 +621,13 @@ const onChange = (value: string | null) => {
 				lastEvent.value = `change: ${value}`
 			}
 
-			return { args, selected, options, lastEvent, onUpdate, onChange }
+			return { args, selected, lastEvent, onUpdate, onChange }
 		},
 		template: `
 			<div>
 				<SyRadioGroup
 					v-model="selected"
-					label="Sélectionnez une option"
-					:options="options"
+					v-bind="args"
 					@update:model-value="onUpdate"
 					@change="onChange"
 				/>
@@ -629,6 +642,7 @@ const onChange = (value: string | null) => {
 
 export const Readonly: Story = {
 	args: {
+		label: 'Radio en lecture seule',
 		readonly: true,
 		options: [
 			{ label: 'Option A', value: 'a' },
@@ -640,7 +654,7 @@ export const Readonly: Story = {
 			const selected = ref('a')
 			return { args, selected }
 		},
-		template: `<SyRadioGroup v-model="selected" v-bind="args" label="Radio en lecture seule" />`,
+		template: `<SyRadioGroup v-model="selected" v-bind="args" />`,
 	}),
 	parameters: {
 		sourceCode: [
@@ -694,15 +708,20 @@ Contrôle l'affichage de la zone de messages sous le champ.
 | \`'auto'\` (défaut) | Zone affichée uniquement si un message est présent |
 | \`false\` | Zone toujours affichée (espace réservé même sans message) |
 | \`true\` | Zone toujours masquée |
+
+La validation est déclenchée au chargement pour rendre les trois états visibles : \`auto\` affiche l'erreur dans une zone qui apparaît, \`false\` l'affiche dans l'espace déjà réservé, \`true\` n'affiche jamais le message.
+
+> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},
+		controls: { disable: true },
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
-	<SyForm @submit="onSubmit">
+	<SyForm ref="formRef" @submit="onSubmit">
 		<p>hide-details="auto" (défaut)</p>
 		<SyRadioGroup v-model="selected" label="Option" :options="options" required hide-details="auto" />
 
@@ -719,11 +738,12 @@ Contrôle l'affichage de la zone de messages sous le champ.
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
 
 const selected = ref<string | null>(null)
+const formRef = ref<InstanceType<typeof SyForm> | null>(null)
 const options = [
 	{ label: 'Option A', value: 'a' },
 	{ label: 'Option B', value: 'b' },
@@ -731,6 +751,12 @@ const options = [
 const onSubmit = (event: { isValid: boolean }) => {
 	if (event.isValid) alert('Formulaire valide !')
 }
+
+// Shows the three hideDetails states on load: 'auto' reveals the message zone,
+// false already reserved it, true never displays the message.
+onMounted(() => {
+	formRef.value?.validate()
+})
 </script>`,
 			},
 		],
@@ -740,6 +766,7 @@ const onSubmit = (event: { isValid: boolean }) => {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref<string | null>(null)
+			const formRef = ref<InstanceType<typeof SyForm> | null>(null)
 			const options = [
 				{ label: 'Option A', value: 'a' },
 				{ label: 'Option B', value: 'b' },
@@ -747,10 +774,17 @@ const onSubmit = (event: { isValid: boolean }) => {
 			const onSubmit = (event: { isValid: boolean }) => {
 				if (event.isValid) alert('Formulaire valide !')
 			}
-			return { selected, options, onSubmit }
+
+			// Shows the three hideDetails states on load: 'auto' reveals the message zone,
+			// false already reserved it, true never displays the message.
+			onMounted(() => {
+				formRef.value?.validate()
+			})
+
+			return { selected, formRef, options, onSubmit }
 		},
 		template: `
-			<SyForm @submit="onSubmit">
+			<SyForm ref="formRef" @submit="onSubmit">
 				<p class="mb-1 text-body-2">hide-details="auto" (défaut)</p>
 				<SyRadioGroup v-model="selected" label="Choisissez une option" :options="options" required hide-details="auto" />
 
@@ -777,9 +811,12 @@ Texte d'aide contextuel affiché sous le champ.
 **Comportement :**
 - Sans message de validation → affiché **à la place du message**
 - Avec message (erreur/warning/succès) → affiché **en dessous** du message
+
+> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},
+		controls: { disable: true },
 		sourceCode: [
 			{
 				name: 'Template',

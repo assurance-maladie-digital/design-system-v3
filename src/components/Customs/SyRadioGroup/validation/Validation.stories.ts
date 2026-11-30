@@ -22,6 +22,10 @@ const meta: Meta<typeof SyRadioGroup> = {
 		readonly: { control: 'boolean', description: 'Lecture seule' },
 		useVuetifyValidation: { control: 'boolean', description: 'Validation Vuetify native' },
 		showSuccessMessages: { control: 'boolean', description: 'Afficher les messages de succès' },
+		customRules: { control: false },
+		customWarningRules: { control: false },
+		customSuccessRules: { control: false },
+		rules: { control: false },
 	},
 	args: {
 		label: 'Choisissez une option',
@@ -190,6 +194,7 @@ Utilise les **customWarningRules** pour afficher un avertissement non bloquant.
 			v-model="selected"
 			label="Choisissez une option"
 			:options="options"
+			required
 			:custom-warning-rules="customWarningRules"
 		/>
 		<VBtn type="submit" color="primary">Valider</VBtn>
@@ -281,6 +286,9 @@ onMounted(() => {
  * Affiche un message de succès quand une option valide est sélectionnée
  */
 export const WithSuccess: Story = {
+	args: {
+		showSuccessMessages: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -298,6 +306,7 @@ export const WithSuccess: Story = {
 			v-model="selected"
 			label="Choisissez une option"
 			:options="options"
+			required
 			show-success-messages
 			:custom-success-rules="customSuccessRules"
 		/>
@@ -379,7 +388,6 @@ onMounted(() => {
 					ref="radioGroupRef"
 					v-model="selected"
 					v-bind="args"
-					show-success-messages
 					:custom-success-rules="customSuccessRules"
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
@@ -392,6 +400,9 @@ onMounted(() => {
  * disableErrorHandling: true — la validation est complètement désactivée
  */
 export const DisableErrorHandling: Story = {
+	args: {
+		disableErrorHandling: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -452,7 +463,6 @@ const options = [
 				<SyRadioGroup
 					v-model="selected"
 					v-bind="args"
-					disable-error-handling
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider (aucune erreur)</VBtn>
 			</SyForm>
@@ -649,6 +659,9 @@ async function onSubmit() {
  * Utilise la validation native de Vuetify
  */
 export const VFormVuetifyValidation: Story = {
+	args: {
+		useVuetifyValidation: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -739,7 +752,6 @@ const submit = async () => {
 					v-model="selected"
 					v-bind="args"
 					:rules="rules"
-					use-vuetify-validation
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
 			</VForm>
@@ -752,6 +764,9 @@ const submit = async () => {
  * Combine le SyForm avec la validation Vuetify native
  */
 export const SyFormVuetifyValidation: Story = {
+	args: {
+		useVuetifyValidation: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -835,7 +850,6 @@ const onSubmit = (event: { isValid: boolean }) => {
 					v-model="selected"
 					v-bind="args"
 					:rules="rules"
-					use-vuetify-validation
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
 			</SyForm>
