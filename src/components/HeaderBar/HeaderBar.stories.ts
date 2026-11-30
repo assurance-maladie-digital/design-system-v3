@@ -15,7 +15,7 @@ const meta = {
 	title: 'Composants/Structure/HeaderBar',
 	component: HeaderBar,
 	parameters: {
-		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=17419-17330' },
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4034-3697' },
 		layout: 'fullscreen',
 	},
 	argTypes: {
