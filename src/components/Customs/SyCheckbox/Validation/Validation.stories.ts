@@ -15,7 +15,7 @@ const meta: Meta<typeof SyCheckbox> = {
 		() => ({ template: '<div class="pa-5"><story/></div>' }),
 	],
 	parameters: {
-		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-56125' },
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-56353' },
 		layout: 'fullscreen',
 		docs: {
 			description: {
