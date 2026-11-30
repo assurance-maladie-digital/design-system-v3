@@ -7,6 +7,7 @@ const meta = {
 	title: 'Composants/Navigation/ExternalLinks',
 	component: ExternalLinks,
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 	},
 	argTypes: {
