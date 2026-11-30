@@ -21,9 +21,6 @@ const getMainTargetUrl = (): string => {
 const meta = {
 	title: 'Composants/Navigation/SkipLink',
 	component: SkipLink,
-	parameters: {
-		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4230-12234' },
-	},
 	argTypes: {
 		label: {
 			description: 'Le libellé du lien d\'évitement. Prioritaire sur `locales.label`.',
@@ -85,6 +82,7 @@ const meta = {
 		},
 	},
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4230-12234' },
 		layout: 'fullscreen',
 	},
 } as Meta<typeof SkipLink>
