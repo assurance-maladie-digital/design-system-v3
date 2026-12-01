@@ -198,6 +198,11 @@ export const Default: Story = {
 		`,
 	}),
 	parameters: {
+		docs: {
+			description: {
+				story: 'Les libellés des champs sont fixés dans les slots. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme controls.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -254,7 +259,7 @@ export const Default: Story = {
 			{
 				name: 'Script',
 				code: `
-				<script lang='ts setup>
+				<script setup lang="ts">
 import { ref } from 'vue'
 import { FilterInline, PeriodField, SearchListField } from '@cnamts/synapse'
 import { VTextField, VSelect } from 'vuetify/components'
@@ -586,6 +591,11 @@ export const FilterCombination: Story = {
 		`,
 	}),
 	parameters: {
+		docs: {
+			description: {
+				story: 'Les libellés des champs sont fixés dans les slots utilisés par FilterInline et FilterSideBar. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme controls.',
+			},
+		},
 		layout: 'fullscreen',
 		sourceCode: [
 			{
@@ -819,6 +829,11 @@ export const Boolean: Story = {
 		`,
 	}),
 	parameters: {
+		docs: {
+			description: {
+				story: 'Le libellé « Eligible RQTH » est fixé dans le slot. Il ne constitue pas une prop de FilterInline et n’est donc pas exposé comme control.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -969,6 +984,11 @@ export const ManyFields: Story = {
 		`,
 	}),
 	parameters: {
+		docs: {
+			description: {
+				story: 'Les libellés des cases à cocher sont fixés dans le composant de slot. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme controls.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
