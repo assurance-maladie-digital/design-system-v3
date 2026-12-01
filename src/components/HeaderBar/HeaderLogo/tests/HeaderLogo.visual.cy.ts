@@ -8,7 +8,6 @@ const focusVisible = (selector: string) =>
 
 describe('HeaderLogo - Focus visual regression tests', () => {
 	// Le lien logo n'est pas bord-à-bord (padding du .header-logo) : ring outset DS.
-	// Viewport réduit : le lien prend toute la largeur du viewport.
 	// Desktop viewport: the logo switches to its mobile variant below
 	// $header-breakpoint (990px), so stay above it.
 	it('shows the focus ring on the logo link', () => {
