@@ -4,6 +4,7 @@
 - **Périmètre** : 31 composants Synapse qui encapsulent un composant Vuetify, ou en reprennent l'usage.
 - **Critère de sélection** : un exemple Vuetify est retenu s'il n'est couvert par aucune story Synapse **et** s'il est réalisable avec les props, slots et événements disponibles sur le composant Synapse.
 - **Résultat** : environ **75 stories** à ajouter.
+- **État du code** : `dev` au 1er décembre 2026.
 
 ## Sommaire
 
@@ -34,7 +35,7 @@ Ces composants sont faits maison. La plupart des exemples Vuetify ne s'y appliqu
 | SyAutocomplete | `v-autocomplete` | `VMenu` + `VList` maison |
 | SyInputSelect | `v-select` | `VInput` + `VList` |
 | SelectBtnField | `v-btn-toggle` / `v-chip-group` | entièrement maison |
-| SyPagination | `v-pagination` | `<nav>`, `<ul>`, `<a>` natifs |
+| SyPagination | `v-pagination` | `<nav>`, `<ul>`, `<a>` natifs (`<button>` avec `buttonMode`) |
 | SyTabs | `v-tabs` | `VSheet` + balisage natif |
 | NotificationBar | `v-snackbar` | `TransitionGroup` + `Notification` maison |
 | Accordion | `v-expansion-panels` | `div role="button"` / `role="region"` |
@@ -66,7 +67,7 @@ Ces composants sont faits maison. La plupart des exemples Vuetify ne s'y appliqu
 
 | Composant | Story à ajouter | Exemple Vuetify | Props / slots Synapse |
 |---|---|---|---|
-| SyTextField | Désactivé et lecture seule | `prop-disabled-and-readonly` | `disabled`, `readonly`, `allowIconButtonWhenReadonly` |
+| SyTextField | Désactivé et lecture seule (PR « SyTextField : stories Disabled et Readonly ») | `prop-disabled-and-readonly` | `disabled`, `readonly`, `allowIconButtonWhenReadonly` |
 | SyTextField | Compteur de caractères | `prop-counter` | `counter`, `maxlength`, `counterValue`, `displayPersistentCounter` |
 | SyTextField | Icônes cliquables et événements | `event-icons` | `disableClickButton=false`, `@prepend-icon-click`, `@append-icon-click`, `@clear` |
 | SyTextArea | Compteur | `prop-counter` | `counter`, `customRules` |
@@ -97,7 +98,7 @@ Ces composants sont faits maison. La plupart des exemples Vuetify ne s'y appliqu
 | SyIconButton | Activateur de menu avec `aria-expanded` | `v-icon-btn/prop-active` | `icon`, `label` (le reste en passthrough) |
 | DatePicker | Lecture seule et désactivé | `prop-readonly` | `readonly`, `disabled` |
 | MonthPicker | Lecture seule, désactivé, effaçable | `prop-readonly` | `readonly`, `disabled`, `clearable` |
-| FileUpload | Formats et taille autorisés, avec erreurs | `v-file-input/prop-validation`, `prop-accept` | `allowedExtensions`, `fileSizeMax`, `@error` |
+| FileUpload | Formats et taille autorisés | `v-file-input/prop-validation`, `prop-accept` | `allowedExtensions`, `fileSizeMax` |
 | FileUpload | Désactivé | `v-file-upload/usage` | `disabled` |
 | HeaderLoading | Bascule chargement / contenu | `prop-loading` | `standalone`, `ariaLabel` |
 
@@ -112,8 +113,8 @@ Ces composants sont faits maison. La plupart des exemples Vuetify ne s'y appliqu
 - **Passthrough** : oui. `inheritAttrs: false`, puis les attributs sont transmis à `VTextField`, sauf `display-asterisk`, `direction` et `aria-controls`. Pas de prop `vuetifyOptions`.
 - **Slots exposés** : `prepend`, `append`, `default`, `prepend-inner`, `append-inner`, `details`. Les slots `loader` et `label` ne sont pas exposés.
 - **Stories existantes** :
-  - `SyTextField.stories.ts` : Default, HelpText, Required, RequiredWithAsterisk, SlotPrepend, SlotAppend, SlotPrependInner, SlotPrependInnerDivider, SlotAppendInner, SlotCustomIcon, PatternValidation, WithTooltips, WithPrefixAndSuffix.
-  - `Validation.stories.ts` : WithError, WithWarning, WithSuccess, WithCustomRules, DisableErrorHandling, ValidateOnInput, ExternalMessages, EmailValidation, et les quatre combinaisons SyForm / VForm.
+  - `SyTextField.stories.ts` : Default, HelpText, Required, RequiredWithAsterisk, SlotPrepend, SlotAppend, SlotPrependInner, SlotPrependInnerDivider, SlotAppendInner, SlotCustomIcon, PatternValidation, WithTooltips, WithPrefixAndSuffix, MobileAccessibilityGuideline.
+  - `Validation.stories.ts` : WithError, WithWarning, WithSuccess, WithCustomRules, DisableErrorHandling, ValidateOnInput, ExternalMessages, les quatre combinaisons SyForm / VForm, EmailValidation, SyFormVuetifyValidationSubmit.
   - `Usages.stories.ts` : UsagePage.
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
@@ -144,7 +145,7 @@ Ces composants sont faits maison. La plupart des exemples Vuetify ne s'y appliqu
 - **Passthrough** : indirect. Les attributs retombent sur le `SyTextField` racine, qui les transmet à `VTextField`. La prop `vuetifyOptions` ne s'applique réellement qu'aux boutons (clé `btn`).
 - **Imposé par Synapse** : `type` (bascule afficher / masquer), slot `append-inner`, `disableErrorHandling=true` sur le champ interne.
 - **Stories existantes** :
-  - `PasswordField.stories.ts` : Default, Required, RequiredWithAsterisk, Disabled, ReadOnly, HelpText, HideDetails.
+  - `PasswordField.stories.ts` : Default, Required, RequiredWithAsterisk, Disabled, ReadOnly, MobileAccessibilityGuideline, HelpText, HideDetails.
   - `Validation.stories.ts` : 12 stories de validation.
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
@@ -190,7 +191,7 @@ Ces composants sont faits maison. La plupart des exemples Vuetify ne s'y appliqu
 - **Passthrough** : partiel, vers le `VTextField` interne seulement. Le menu et la liste ne sont pas personnalisables. Pas de `vuetifyOptions`.
 - **Slots** : `prepend`, `append`. **Événements** : `update:modelValue`, `prepend-icon-click`, `append-icon-click`.
 - **Stories existantes** :
-  - `SySelect.stories.ts` : Default, HelpText, Required, RequiredWithAsterisk, SlotPrepend, SlotAppend, WithTooltips, MultipleSelection, ChipsDisplay, WithCustomKey, Info, StringArray.
+  - `SySelect.stories.ts` : Default, MobileAccessibilityGuideline, HelpText, Required, RequiredWithAsterisk, SlotPrepend, SlotAppend, WithTooltips, MultipleSelection, ChipsDisplay, WithCustomKey, Info, StringArray.
   - `Validation.stories.ts` : 9 stories de validation.
   - `Usages.stories.ts` : UsagePage.
 
@@ -212,9 +213,9 @@ Ces composants sont faits maison. La plupart des exemples Vuetify ne s'y appliqu
 #### SyAutocomplete ↔ v-autocomplete (+ v-combobox)
 
 - **Passthrough** : vers le `div` racine seulement. Pas de `vuetifyOptions`.
-- **Slot** : `prepend-item`. **Événements** : `update:modelValue`, `search` (temporisé selon `debounce`).
+- **Slot** : `prepend-item`. **Événements** : `update:modelValue`, `search` (temporisé selon `debounce` ; émis immédiatement avec `''` quand une recherche est abandonnée au blur ou, en sélection multiple, à la fermeture du menu).
 - **Stories existantes** :
-  - `SyAutocomplete.stories.ts` : Default, HelpText, Required, RequiredWithAsterisk, ReturnObjectWithCustomKeys, MultipleSelection, ChipsDisplay, ChipsWithCustomSelectionText, LoadingState, HideDetails, ReadonlyField, DisabledField, PrependItem, StringArray, WithCustomKeys.
+  - `SyAutocomplete.stories.ts` : Default, MobileAccessibilityGuideline, HelpText, Required, RequiredWithAsterisk, ReturnObjectWithCustomKeys, MultipleSelection, ChipsDisplay, ChipsWithCustomSelectionText, LoadingState, HideDetails, ReadonlyField, DisabledField, PrependItem, StringArray, WithCustomKeys.
   - `Validation.stories.ts` : 9 stories de validation.
   - `Accessibilite.stories.ts` : ComboboxKeyboardNavigation, LoadingAccessibility.
 
@@ -360,7 +361,7 @@ Stories réalisables mais **déconseillées** vu la dépréciation : `prop-disab
 #### SyTable ↔ v-data-table
 
 - **Passthrough** : oui, via `useTableProps` vers `VDataTable`. `inheritAttrs` n'est pas désactivé, donc les attributs arrivent aussi sur le `div` racine.
-- **Imposé par Synapse** : `item-value`, `item-selectable`, `select-strategy`, `row-props`, `page`, `items-per-page`, `items`. Les slots `headers`, `colgroup`, `bottom` et `item.data-table-select` sont redéfinis.
+- **Imposé par Synapse** : `id`, `color`, `item-value`, `item-selectable`, `select-strategy`, `row-props`, `page`, `items-per-page`, `items`. Les slots `headers`, `colgroup`, `bottom` et `item.data-table-select` sont redéfinis.
 - **Stories existantes** :
   - Default, ManyTables.
   - Colonnes (4), Filtres (9), FilterRules (4).
@@ -370,7 +371,7 @@ Stories réalisables mais **déconseillées** vu la dépréciation : `prop-disab
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
 |---|---|---|---|
-| `slot-main` (partie `no-data`) | **État vide** | `items` vide, slot `#no-data` relayé, `caption` | haute |
+| `slot-main` (partie `no-data`) | **État vide** (pagination masquée, `locales.noData` annoncé quand le nombre de lignes change) | `items` vide, slot `#no-data` relayé, `caption` | haute |
 | `misc-crud` | Ajout, modification, suppression via une boîte de dialogue | `#item.actions` (`edit`, `remove`), `@edit`, `@delete`, `#top` avec `TableToolbar` (`@add`) | moyenne |
 | `slot-simple-checkbox` | Colonne booléenne avec case accessible | `#item.<key>` avec `SyCheckbox` | moyenne |
 | `prop-dense` | Densité `compact` / `comfortable` | `density` | moyenne |
@@ -390,7 +391,8 @@ Stories réalisables mais **déconseillées** vu la dépréciation : `prop-disab
 
 #### SyServerTable ↔ v-data-table (exemples server)
 
-- **Passthrough** : oui, vers `VDataTableServer`. `loading` et `search` passent bien. La barre de chargement est nommée (`locales.loading`).
+- **Passthrough** : oui, vers `VDataTableServer`. `loading` et `search` passent bien. La barre de chargement est nommée (`locales.loading`) et `aria-busy` est posé sur le `<table>` selon `loading`.
+- **Imposé par Synapse** : `id`.
 - **Stories existantes** : mêmes catégories que SyTable, en version serveur.
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
@@ -554,9 +556,9 @@ Aucune story à ajouter : le composant est remplacé par SyTable / SyServerTable
 
 #### SyPagination ↔ v-pagination
 
-- **Passthrough** : non (balisage natif).
+- **Passthrough** : non (balisage natif). La prop `buttonMode` remplace les liens par des `<button type="button">` portant `aria-controls`.
 - **Slots** : `prepend`, `append`, `first-page`, `previous`, `next`, `last-page`, `page-number`.
-- **Stories existantes** : Default, ManyPages, CustomButtons (emojis), Slots.
+- **Stories existantes** : Default, ManyPages, CustomButtons (emojis), Slots, Buttons.
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
 |---|---|---|---|
@@ -570,9 +572,9 @@ Aucune story à ajouter : le composant est remplacé par SyTable / SyServerTable
 
 #### SyTabs ↔ v-tabs
 
-- **Passthrough** : vers `VSheet`. `vuetifyOptions` n'agit que sur les couleurs et la hauteur ; `tabs.showArrows` est typée mais inutilisée.
+- **Passthrough** : vers `VSheet`. `vuetifyOptions` n'agit que sur les couleurs, la hauteur et la casse des libellés (`tab['text-transform']`) ; `tabs.showArrows` est typée mais inutilisée.
 - **Slots** : `default`, `tabs-prepend`, `tabs-append`, `tab-prepend`, `tab-append`, `panel-N`.
-- **Stories existantes** : Default, Disabled, WithVModel, WithTabsPrependSlot, WithTabsAppendSlot, WithTabPrependSlot, WithTabAppendSlot, WithCustomContent, ManyTabs, CustomTheme, NavigationMode, WithTabConfirmation.
+- **Stories existantes** : Default, Disabled, WithVModel, WithTabsPrependSlot, WithTabsAppendSlot, WithTabPrependSlot, WithTabAppendSlot, WithCustomContent, ManyTabs, CustomTheme, CustomTabStyles, NavigationMode, WithTabConfirmation.
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
 |---|---|---|---|
@@ -640,14 +642,14 @@ Aucune story à ajouter : le composant est remplacé par SyTable / SyServerTable
 
 - **Passthrough** : non vers Vuetify. `VDatePicker` reçoit des valeurs fixées par Synapse (`color="primary"`, `show-adjacent-months`, `first-day-of-week=1`).
 - **Slots publics** : aucun (tous remplis en interne).
-- **Stories existantes** : environ 60 stories réparties en CalendarMode, CombinedMode, DateInput (noCalendar), DateRange, GestionDesFormats, Validation, Accessibilité, Usages.
+- **Stories existantes** : 74 stories (13 fichiers) réparties en CalendarMode, CombinedMode, DateInput (noCalendar), DateRange, GestionDesFormats, Validation, Accessibility, datePickers (Century, ValidationModes), Usages.
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
 |---|---|---|---|
 | `v-date-picker/prop-readonly` + `v-date-input/usage` (désactivé) | Lecture seule et désactivé (aucune story CalendarMode ; `disabled` montré nulle part) | `readonly`, `disabled`, `modelValue`, `label` | haute |
 | `v-date-picker/prop-events` | Marqueurs sur certains jours : fériés et week-ends | `displayHolidayDays`, `displayWeekendDays` | moyenne |
 | `v-date-picker/usage` (actions) | Bouton « Aujourd'hui » | `displayTodayButton` | basse |
-| `v-date-input/misc-passenger` | Date de naissance dans un vrai formulaire | `isBirthDate`, `required`, `displayAsterisk`, `hint`, `persistentHint` + SyForm | basse |
+| `v-date-input/misc-passenger` | Date de naissance dans un vrai formulaire. En partie couvert : `isBirthDate`, `required`, `displayAsterisk` dans `Accessibility/BonnesPratiquesLabels`, `hint`, `persistentHint` + SyForm dans `Validation/SyFormLiveValidity` ; reste à les réunir | `isBirthDate`, `required`, `displayAsterisk`, `hint`, `persistentHint` + SyForm | basse |
 
 **Non retenus** :
 - `usage`, `prop-model`, `misc-dialog-and-menu`, `prop-range`, `misc-birthday`, `misc-formatting*`, `prop-input-format`, `prop-prepend-icon`, `event-button-events` : déjà couverts.
@@ -661,15 +663,15 @@ Aucune story à ajouter : le composant est remplacé par SyTable / SyServerTable
 
 #### MonthPicker ↔ v-date-picker-month
 
-- **Passthrough** : vers le champ texte seulement (c'est ainsi que passe `width`). Sélecteur maison.
+- **Passthrough** : les attributs vont à la fois sur la `div` racine (tous sauf `width`) et sur le champ texte (tous, dont `width`). Sélecteur maison.
 - **Stories existantes** :
-  - `MonthPicker.stories.ts` : Default, Required, CustomDisplayedYears.
+  - `MonthPicker.stories.ts` : Default, MobileAccessibilityGuideline, Required, CustomDisplayedYears.
   - Validation : 11 stories.
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
 |---|---|---|---|
-| `prop-readonly` (+ effaçable et désactivé) | Champ non modifiable, désactivé, effaçable (il existe un snapshot Cypress « disabled » mais aucune story) | `readonly`, `disabled`, `clearable` | haute |
-| `usage` / `misc-birthday` | Ouverture sur la vue des années, ordre décroissant | `initialView="years"`, `yearsOrder="desc"`, `minYear`, `maxYear` | moyenne |
+| `prop-readonly` (+ effaçable et désactivé) | Champ non modifiable, désactivé, effaçable (il existe des snapshots Cypress « disabled » et « readonly » mais aucune story) | `readonly`, `disabled`, `clearable` | haute |
+| `usage` / `misc-birthday` | Ouverture sur la vue des années, ordre décroissant | `initialView="years"`, `yearsOrder="desc"` (`minYear`, `maxYear` déjà illustrés par CustomDisplayedYears) | moyenne |
 | `misc-internationalization` | Libellés et noms accessibles personnalisés | `locales` | basse |
 
 **Non retenus** :
@@ -685,7 +687,7 @@ Aucune story à ajouter : le composant est remplacé par SyTable / SyServerTable
 
 | Exemple Vuetify | Ce que ça montre | Props / slots Synapse | Priorité |
 |---|---|---|---|
-| `v-file-input/prop-validation` + `prop-accept` | Formats et taille autorisés, erreurs affichées | `allowedExtensions`, `fileSizeMax`, `@error` (ex. dans une SyAlert) | haute |
+| `v-file-input/prop-validation` + `prop-accept` | Formats et taille personnalisés (l'affichage de `@error` est déjà montré dans MultipleFiles, via NotificationBar) | `allowedExtensions`, `fileSizeMax`, `@error` | haute |
 | `v-file-upload/usage` (désactivé) | État désactivé, `aria-disabled` | `disabled` | haute |
 | `v-file-upload/prop-content` + `v-file-input/prop-prepend-icon` | Textes et icône personnalisés sans tout remplacer | slots `icon`, `action-text`, `or`, `button-text`, `info-text` ; `locales` | moyenne |
 | `v-file-input/prop-show-size` | Taille maximale avec d'autres unités | `fileSizeUnits`, `fileSizeMax`, slot `info-text` | basse |
@@ -717,10 +719,11 @@ Ces props, slots ou modes sont déclarés mais n'apparaissent dans aucune story.
 
 | Composant | Props / slots non illustrés |
 |---|---|
-| FilterSideBar | `modale` (focus bloqué, `aria-modal` : prioritaire RGAA), `locales`, `chipOverflowLimit` |
+| FilterSideBar | `modale` (focus bloqué, `aria-modal` : prioritaire RGAA), `locales`, option `chipOverflowLimit` des filtres |
 | ChipList | `listAriaLabel`, `listAriaLabelledby` |
-| SyTabs | `lazy`, `modelValue` de type string |
+| SyTabs | `lazy` |
 | SyPagination | slot `page-number`, slot `append`, `ariaControls`, cas d'une seule page (le `<nav>` n'est pas rendu) |
+| SyTable | `hideCaption` |
 | SyTextField | `type="number"` (boutons +/−, `areSpinButtonsHidden`), `type="tel"` |
 | DatePicker | `showWeekNumber`, `textFieldActivator`, `headingLevel`, `title`, `density` |
 | DialogBox | `headingLevel`, `autofocusValidateBtn` |
@@ -743,19 +746,23 @@ Ces props, slots ou modes sont déclarés mais n'apparaissent dans aucune story.
 | SyCheckbox | `ariaDescribedby` est déclarée mais ignorée : l'`aria-describedby` réel est calculé à partir de `ariaLabelledby` et `helpText`. |
 | SyBtnMenu | L'événement `logout` est déclaré mais jamais émis. |
 | SyAlert | Aucune story pour le type `error`. |
+| SyTable | La barre de chargement n'a pas de nom accessible, contrairement à SyServerTable. |
+| SyTable | Les attributs non déclarés arrivent à la fois sur le `div` racine et sur le `VDataTable` : un écouteur `@keydown` se déclencherait deux fois. |
+| SyTable | Une recherche passée via `search` fausse le pied de page et l'annonce du nombre de lignes. |
+| FileUpload | Les attributs sont appliqués deux fois, sur le conteneur et sur la zone de dépôt. |
+| CollapsibleList | Le `aria-label` vaut `item.text` en mobile et `item.ariaLabel` en desktop. |
+| SyCheckBoxGroup | Le groupe écoute `focus` / `blur` sur des cases qui n'émettent pas ces événements. |
+| SyBtnMenu | `hasListContent` ne tient pas compte de `menuItems` : avec `hideLogoutBtn` et sans slot, le menu est désactivé même s'il contient des éléments (si aucune identité n'est affichée dans la liste). |
+| SyTabs | `vuetifyOptions.tabs.showArrows` est typée mais inutilisée. |
+| NotificationBar | La clé `snackBar` de `config.ts` n'est utilisée nulle part. |
+| RatingPicker | `freeTextLabel` est déclarée mais pas utilisée par le composant. |
+| FooterBar | La prop `items` est déclarée mais jamais utilisée. |
+| FooterBar | L'argType `a11yCompliance` annonce `fully-compliant` par défaut, alors que le composant vaut `non-compliant` par défaut. |
 
 ### Signalées pendant l'analyse, à confirmer
 
 | Composant | Anomalie |
 |---|---|
-| SyTable | La barre de chargement n'a pas de nom accessible, contrairement à SyServerTable. |
-| SyTable | Les attributs non déclarés arrivent à la fois sur le `div` racine et sur le tableau : un écouteur `@keydown` se déclencherait deux fois. |
-| SyTable | Une recherche passée via `search` fausse le pied de page et l'annonce du nombre de lignes. |
-| FileUpload | Les attributs sont appliqués deux fois, sur le conteneur et sur la zone de dépôt. |
-| CollapsibleList | Le `aria-label` vaut `item.text` en mobile et `item.ariaLabel` en desktop. |
-| SyCheckBoxGroup | Le groupe écoute `focus` / `blur` sur des cases qui n'émettent pas ces événements. |
-| SyBtnMenu | `hasListContent` ne tient pas compte de `menuItems` : avec `hideLogoutBtn` et sans slot, le menu est désactivé même s'il contient des éléments. |
-| SyTabs | `vuetifyOptions.tabs.showArrows` est typée mais inutilisée. |
-| NotificationBar | La clé `snackBar` de `config.ts` n'est utilisée nulle part. |
-| RatingPicker | `freeTextLabel` est déclarée mais pas utilisée par le composant. |
-| FooterBar | La prop `items` est déclarée mais jamais utilisée. |
+| MonthPicker | Les attributs sont appliqués deux fois, sur la `div` racine et sur le champ texte. |
+| HeaderLoading | En mode `standalone`, les attributs sont appliqués à la `div` racine et au `VSkeletonLoader` (pas de `inheritAttrs: false`). |
+| SyBtnMenu | Avec un `modelValue` de type chaîne, `aria-current` n'est jamais posé (comparaison chaîne / objet). |
