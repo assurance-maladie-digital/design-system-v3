@@ -1,4 +1,4 @@
-# UserMenuBtn — slots du menu utilisateur
+# UserMenuBtn — slot par défaut limité à l’option de déconnexion, changement cassant (#2804)
 
 Le slot `menu-header` ajoute du contenu au-dessus des options du menu, hors de la liste accessible. Le slot `header-list-item` personnalise le bloc d’identité du menu mobile. Le slot par défaut remplace désormais uniquement l’option de déconnexion, au lieu de remplacer tout le contenu du menu; l’identité mobile reste donc affichée.
 
