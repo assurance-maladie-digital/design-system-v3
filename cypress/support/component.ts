@@ -207,8 +207,11 @@ const mountComponent = mount as MountWithVuetifyCommand
 // never start. Vuetify in particular skips its WAAPI label float, which is
 // scheduled from a rAF and could otherwise still be running during the
 // screenshot (CI observed a field label frozen at its centered pre-animation
-// position instead of floated). Rendered end states are unchanged, so existing
-// baselines stay valid.
+// position instead of floated). JS-driven end states are unchanged, but CSS
+// keyed on the media query does alter rendering: components that style
+// `@media (prefers-reduced-motion: reduce)` (e.g. HeaderLoading switches to
+// `animation: none; position: static`) capture that variant in their
+// baselines, which is the intended reduced-motion rendering.
 //
 // The protocol call REPLACES the whole feature list, so every active feature
 // must be sent together: tests emulate additional features (e.g. forced-colors)
