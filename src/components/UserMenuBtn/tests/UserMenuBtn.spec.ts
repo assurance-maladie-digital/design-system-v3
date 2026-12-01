@@ -247,6 +247,25 @@ describe('UserMenuBtn - responsive identity', () => {
 		wrapper.unmount()
 	})
 
+	it('does not announce a menu popup when the popin only contains menu-header', () => {
+		const wrapper = mount(UserMenuBtn, {
+			props: { menuItems: [], hideLogoutBtn: true },
+			slots: {
+				'menu-header': '<div>Informations professionnelles</div>',
+			},
+		})
+
+		expect(wrapper.get('.sy-user-menu-btn').attributes('aria-haspopup')).toBeUndefined()
+	})
+
+	it('announces a menu popup when the popin contains menu items', () => {
+		const wrapper = mount(UserMenuBtn, {
+			props: { menuItems: [{ text: 'Mon compte', value: 'account' }], hideLogoutBtn: true },
+		})
+
+		expect(wrapper.get('.sy-user-menu-btn').attributes('aria-haspopup')).toBe('menu')
+	})
+
 	it('renders the default slot as a menu item while retaining the logout option setting', async () => {
 		const wrapper = mount(UserMenuBtn, {
 			props: { menuItems: [], hideLogoutBtn: true },

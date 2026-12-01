@@ -209,6 +209,9 @@
 						// On ne les expose donc que lorsque la cible existe réellement.
 						'aria-controls': isOpen ? menuProps['aria-controls'] : undefined,
 						'aria-owns': isOpen ? menuProps['aria-owns'] : undefined,
+						// Sans liste de rôle menu dans le popin (seul `menu-header`), ce n'est pas un menu :
+						// le bouton s'annonce alors comme un simple bouton qui ouvre ou ferme un panneau.
+						'aria-haspopup': hasMenuListContent ? 'menu' : undefined,
 						...props.options['btn'],
 					}"
 				>
