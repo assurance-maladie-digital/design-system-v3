@@ -281,7 +281,7 @@ export const Default: Story = {
 		headingLevelTitle: 1,
 		items: [
 			{
-				label: 'Acceuil',
+				label: 'Accueil',
 				href: '',
 			},
 			{
@@ -298,7 +298,7 @@ export const Default: Story = {
 <template>
 	<HeaderNavigationBar
 		:items="[
-			{ label: 'Acceuil', href: '' },
+			{ label: 'Accueil', href: '' },
 			{ label: 'À propos', href: '' },
 		]"
 	/>
@@ -322,7 +322,7 @@ export const WithScroll: Story = {
 		headingLevelTitle: 1,
 		items: [
 			{
-				label: 'Acceuil',
+				label: 'Accueil',
 				href: '',
 			},
 			{
@@ -349,7 +349,7 @@ export const WithScroll: Story = {
 				code: `<template>
 <HeaderNavigationBar
 	:items="[
-		{ label: 'Acceuil', href: '' },
+		{ label: 'Accueil', href: '' },
 		{ label: 'À propos', href: '' },
 	]"
 />
@@ -376,7 +376,7 @@ export const WithManyItems: Story = {
 		headingLevelTitle: 1,
 		items: [
 			{
-				label: 'Acceuil',
+				label: 'Accueil',
 				href: '',
 			},
 			{
@@ -418,7 +418,7 @@ export const WithManyItems: Story = {
 	<HeaderNavigationBar
 		:items="[
 			{
-				label: 'Acceuil',
+				label: 'Accueil',
 					href: '',
 				},
 				{
@@ -859,7 +859,7 @@ export const WithVuetifyOptions: Story = {
 <template>
 	<HeaderNavigationBar
 		:items="[
-			{ label: 'Acceuil', href: '/acceuil/a-propos' },
+			{ label: 'Accueil', href: '/accueil/a-propos' },
 			{ label: 'À propos', href: '/a-propos' },
 		]"
 		:vuetifyOptions="{
@@ -887,7 +887,7 @@ export const WithTabConfirmation: Story = {
 	args: {
 		headingLevelTitle: 1,
 		items: [
-			{ label: 'Acceuil', href: '/acceuil' },
+			{ label: 'Accueil', href: '/accueil' },
 			{ label: 'Test avec href', href: '/test-avec-href' },
 			{ label: 'Test sans href', href: '' },
 		],
@@ -930,7 +930,7 @@ export const WithTabConfirmation: Story = {
 <template>
 	<HeaderNavigationBar
 		:items="[
-			{ label: 'Acceuil', href: '/acceuil' },
+			{ label: 'Accueil', href: '/accueil' },
 			{ label: 'À propos', href: '/a-propos' },
 		]"
 		:confirm-tab-change="true"
