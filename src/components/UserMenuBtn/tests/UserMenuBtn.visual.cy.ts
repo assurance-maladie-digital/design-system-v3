@@ -139,8 +139,9 @@ describe('UserMenuBtn - Mobile visual regression tests', () => {
 
 		// Le focus part sur le premier item à l'ouverture (assertion avant le blur :
 		// l'autofocus est one-shot, aucun vol de focus tardif possible ensuite) ; on le
-		// retire pour que la capture ne dépende pas du ring, déjà couvert par les tests
-		// de focus.
+		// retire pour que la capture ne dépende pas du ring de l'item, déjà couvert par
+		// les tests de focus. La capture garde ensuite le ring de l'activateur visible
+		// (focusVisible ci-dessous) pour éviter une régression du focus.
 		cy.get('.v-list-item').should('be.focused')
 		cy.document().then((doc) => {
 			if (doc.activeElement instanceof HTMLElement) {

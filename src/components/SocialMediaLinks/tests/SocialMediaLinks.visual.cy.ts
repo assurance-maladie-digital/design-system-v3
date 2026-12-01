@@ -17,7 +17,10 @@ describe('SocialMediaLinks - Visual regression tests', () => {
 
 	it('displays the social media links by default', () => {
 		cy.mountWithVuetify(
-			h('div', { style: 'background-color: #fff; padding: 16px;' }, [
+			// `width: fit-content` : la capture épouse le contenu au lieu d'exposer
+			// une large zone blanche (le composant est pleine largeur, contenu
+			// aligné à droite en mode clair desktop).
+			h('div', { style: 'background-color: #fff; padding: 16px; width: fit-content;' }, [
 				h(SocialMediaLinks, { links: defaultLinks }),
 			]),
 		)
@@ -28,7 +31,7 @@ describe('SocialMediaLinks - Visual regression tests', () => {
 
 	it('displays the social media links without native heading', () => {
 		cy.mountWithVuetify(
-			h('div', { style: 'background-color: #fff; padding: 16px;' }, [
+			h('div', { style: 'background-color: #fff; padding: 16px; width: fit-content;' }, [
 				h(SocialMediaLinks, { links: defaultLinks, useNativeHeading: false }),
 			]),
 		)
