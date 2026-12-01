@@ -783,6 +783,16 @@ describe('SyTextField - focus (clear button)', () => {
 	})
 })
 
+describe('SyTextField - readonly with isClearable', () => {
+	it('does not render the clear button, so the value cannot be erased', () => {
+		const wrapper = mount(SyTextField, { props: { label: 'Nom', isClearable: true, readonly: true, modelValue: 'Texte' } })
+
+		expect(wrapper.find('.sy-text-field__clear').exists()).toBe(false)
+		expect(wrapper.find('input').element.value).toBe('Texte')
+		wrapper.unmount()
+	})
+})
+
 describe('SyTextField with a Vuetify rule returning false', () => {
 	it('displays the generic message instead of an empty error', async () => {
 		const wrapper = mount({
