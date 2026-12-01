@@ -371,4 +371,9 @@
 	// automatiquement si l'arrondi du menu change.
 	border-radius: inherit;
 }
+
+// La marge basse de l'encart sépare déjà la liste : son padding haut doublerait l'espace.
+.sy-user-menu-identity + .v-list {
+	padding-top: 0;
+}
 </style>
