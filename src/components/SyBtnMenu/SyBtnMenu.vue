@@ -338,6 +338,9 @@
 }
 
 .sy-user-menu-content {
+	// Contient la marge haute de l'encart d'identité : sans cela, elle fusionne avec celle
+	// du conteneur et décale tout le popin vers le bas au lieu d'espacer l'encart.
+	display: flow-root;
 	background-color: rgb(var(--v-theme-surface));
 	border-radius: inherit;
 }
