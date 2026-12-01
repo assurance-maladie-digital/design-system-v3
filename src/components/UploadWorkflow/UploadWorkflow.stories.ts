@@ -80,6 +80,15 @@ const meta: Meta<typeof UploadWorkflow> = {
 				},
 			},
 		},
+		'readonlyPreview': {
+			description: 'Affiche les aperçus PDF en lecture seule, avant validation et depuis le bouton « Voir ». Le lecteur PDF natif et ses outils d’annotation, de téléchargement et d’impression sont remplacés par le rendu pdf.js.',
+			control: 'boolean',
+			table: {
+				category: 'props',
+				type: { summary: 'boolean' },
+				defaultValue: { summary: 'false' },
+			},
+		},
 		'sectionTitle': {
 			description: 'Le titre de la section.',
 			control: 'text',
@@ -405,10 +414,12 @@ export const WithPreviewStep: Story = {
 		'uploadList': [
 			{
 				id: 'ID',
+				showPreviewBtn: true,
 				title: 'Carte d\'identité',
 			},
 			{
 				id: 'Bill',
+				showPreviewBtn: true,
 				title: 'Facture de soin',
 			},
 		],
@@ -416,6 +427,7 @@ export const WithPreviewStep: Story = {
 		'onError': fn(),
 		'onPreview': fn(),
 		'showFilePreview': true,
+		'readonlyPreview': true,
 	},
 	parameters: {
 		sourceCode: [
@@ -425,8 +437,8 @@ export const WithPreviewStep: Story = {
 	<UploadWorkflow
 		v-model="files"
 		:upload-list="uploadList"
-		:showFilePreview="true"
-		@preview="onPreview"
+		show-file-preview
+		readonly-preview
 	/>
 </template>`,
 
@@ -437,21 +449,19 @@ export const WithPreviewStep: Story = {
 	import { ref } from 'vue'
 	import { UploadWorkflow } from '@cnamts/synapse'
 
-	const files = ref([])
+	const files = ref<NonNullable<InstanceType<typeof UploadWorkflow>['$props']['modelValue']>>([])
 	const uploadList = [
 		{
 			id: 'ID',
+			showPreviewBtn: true,
 			title: 'Carte d\\'identité',
 		},
 		{
 			id: 'Bill',
+			showPreviewBtn: true,
 			title: 'Facture de soin',
 		},
 	]
-
-	function onPreview(fileItem: unknown) {
-		// Prévisualisation du fichier
-	}
 </script>`,
 			},
 		],

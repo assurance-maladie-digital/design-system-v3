@@ -26,6 +26,7 @@
 				uploadList?: UploadItem[]
 				sectionTitle?: string
 				showFilePreview?: boolean
+				readonlyPreview?: boolean
 				infoText?: string
 				headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
 				locales?: DeepPartial<typeof defaultLocales>
@@ -35,6 +36,7 @@
 			uploadList: () => [],
 			sectionTitle: undefined,
 			showFilePreview: false,
+			readonlyPreview: false,
 			infoText: '',
 			headingLevel: 4,
 			locales: () => ({}),
@@ -227,6 +229,7 @@
 			<FilePreview
 				v-if="showFilePreview"
 				:options="options.filePreview"
+				:readonly="readonlyPreview"
 				:file="uploadedFile"
 			/>
 		</DialogBox>
@@ -241,6 +244,7 @@
 
 			<FilePreview
 				:options="options.filePreview"
+				:readonly="readonlyPreview"
 				:file="fileToPreview"
 			/>
 		</DialogBox>

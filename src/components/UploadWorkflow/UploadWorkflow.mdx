@@ -43,7 +43,14 @@ Vous pouvez spécifier des fichiers optionnels en utilisant la propriété `opti
 
 ## Prévisualisation des fichiers
 
-Vous pouvez permettre à l’utilisateur de prévisualiser le fichier qu’il vient de sélectionner avant de valider en utilisant la prop `show-file-preview`.
+- **Avant validation**, activez `show-file-preview` pour afficher le fichier sélectionné dans la boîte de dialogue de confirmation.
+- **Après validation**, définissez `showPreviewBtn: true` sur les éléments de `uploadList` concernés. Une fois le fichier ajouté, le bouton « Voir » ouvre son aperçu et déclenche l’événement `preview`.
+
+La prop `readonly-preview` active la lecture seule pour les PDF dans les deux boîtes de dialogue. Elle utilise pdf.js et retire les outils natifs d’annotation, de téléchargement et d’impression de l’aperçu. Elle vaut `false` par défaut et s’utilise indépendamment de `show-file-preview` et de `showPreviewBtn`.
+
+Le lecteur en lecture seule affiche les pages dans des canvas. Si le contenu du PDF doit être consultable avec un lecteur d’écran, fournissez un équivalent accessible via les slots `modal-description` et `preview-description`.
+
+Dans l’exemple ci-dessous, sélectionnez un PDF, confirmez son ajout, puis cliquez sur « Voir » pour retrouver l’aperçu.
 
 <Canvas of={UploadWorkflowStories.WithPreviewStep} />
 
