@@ -11,7 +11,7 @@ const defaultLinks = [
 describe('SocialMediaLinks - Visual regression tests', () => {
 	it('displays the social media links by default', () => {
 		cy.mountWithVuetify(
-			h('div', { style: 'background-color: #1e1e2e; padding: 16px;' }, [
+			h('div', { style: 'background-color: #fff; padding: 16px;' }, [
 				h(SocialMediaLinks, { links: defaultLinks }),
 			]),
 		)
@@ -22,7 +22,7 @@ describe('SocialMediaLinks - Visual regression tests', () => {
 
 	it('displays the social media links without native heading', () => {
 		cy.mountWithVuetify(
-			h('div', { style: 'background-color: #1e1e2e; padding: 16px;' }, [
+			h('div', { style: 'background-color: #fff; padding: 16px;' }, [
 				h(SocialMediaLinks, { links: defaultLinks, useNativeHeading: false }),
 			]),
 		)

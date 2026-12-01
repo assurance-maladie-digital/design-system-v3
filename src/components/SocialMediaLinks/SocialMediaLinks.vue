@@ -95,8 +95,10 @@ li {
 	letter-spacing: normal;
 }
 
+// on-surface : on-surface-variant (#EEEEEE) rendait les icônes quasi invisibles
+// sur fond clair (contraste RGAA insuffisant).
 .vd-social-media-links-icon {
-	color: rgb(var(--v-theme-on-surface-variant)) !important;
+	color: rgb(var(--v-theme-on-surface)) !important;
 }
 
 .vd-social-media-links-icon--x {
