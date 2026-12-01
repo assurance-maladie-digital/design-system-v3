@@ -203,12 +203,14 @@
 					class="sy-user-menu-btn"
 					v-bind="{
 						...menuProps,
-						// VMenu pose `aria-controls` et `aria-owns` en permanence,
-						// alors que l'overlay n'est monté qu'à la première ouverture : tant que le menu
-						// est fermé, ces attributs pointent vers un identifiant absent du document.
-						// On ne les expose donc que lorsque la cible existe réellement.
+						// VMenu pose `aria-controls` en permanence, alors que l'overlay n'est monté qu'à
+						// la première ouverture : tant que le menu est fermé, l'attribut pointe vers un
+						// identifiant absent du document. On ne l'expose donc que lorsque la cible existe.
 						'aria-controls': isOpen ? menuProps['aria-controls'] : undefined,
-						'aria-owns': isOpen ? menuProps['aria-owns'] : undefined,
+						// `aria-owns` rattacherait le popin au bouton dans l'arbre d'accessibilité : le nom
+						// du bouton, calculé depuis son contenu, absorberait alors tout le menu ouvert.
+						// `aria-controls` et `aria-expanded` suffisent à relier le bouton au popin (#2863).
+						'aria-owns': undefined,
 						// Sans liste de rôle menu dans le popin (seul `menu-header`), ce n'est pas un menu :
 						// le bouton s'annonce alors comme un simple bouton qui ouvre ou ferme un panneau.
 						'aria-haspopup': hasMenuListContent ? 'menu' : undefined,
