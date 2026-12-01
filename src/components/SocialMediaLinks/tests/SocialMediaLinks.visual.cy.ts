@@ -9,9 +9,10 @@ const defaultLinks = [
 ]
 
 describe('SocialMediaLinks - Visual regression tests', () => {
-	// Viewport réduit : le bloc prend toute la largeur (aucun breakpoint).
+	// Desktop viewport: the component switches to a left-aligned mobile
+	// layout at $down-mobile (<= 767px), so stay above that breakpoint.
 	beforeEach(() => {
-		cy.viewport(400, 150)
+		cy.viewport(800, 150)
 	})
 
 	it('displays the social media links by default', () => {

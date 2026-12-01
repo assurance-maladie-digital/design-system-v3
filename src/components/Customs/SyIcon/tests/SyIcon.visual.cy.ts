@@ -102,6 +102,6 @@ describe('SyIcon - Visual regression tests', () => {
 
 		cy.get('.v-icon').should('have.attr', 'tabindex', '0')
 		focusVisible('.v-icon[role="button"]')
-		cy.matchImageSnapshot('sy-icon-button-focus', cy.get('.v-icon'))
+		cy.matchImageSnapshot('sy-icon-button-focus', cy.get('.v-icon'), { padding: 10 })
 	})
 })

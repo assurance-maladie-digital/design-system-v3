@@ -217,7 +217,25 @@ const emulatedMediaFeatures = new Map<string, string>([
 	['prefers-reduced-motion', 'reduce'],
 ])
 
+// `remote:debugger:protocol` is a Chromium-only automation channel: it works
+// under Electron and Chrome, and rejects under Firefox. Since official visual
+// baselines are always captured on Electron, Firefox (inspection via
+// `test:visual:open` only) simply skips emulation. Animations there are then
+// stubbed by the transition stubs below and the snapshot delays, not by the
+// media emulation — inspection-only mode, so this is acceptable.
+const supportsDebuggerProtocol = ['electron', 'chromium'].includes(Cypress.browser.family)
+
+if (!supportsDebuggerProtocol) {
+	Cypress.log({
+		name: 'emulatedMedia',
+		message: `Skipped: remote:debugger:protocol is unavailable in ${Cypress.browser.displayName}. Visual captures under this browser are inspection-only.`,
+	})
+}
+
 function applyEmulatedMediaFeatures(): Promise<unknown> {
+	if (!supportsDebuggerProtocol) {
+		return Promise.resolve()
+	}
 	return Cypress.automation('remote:debugger:protocol', {
 		command: 'Emulation.setEmulatedMedia',
 		params: { features: Array.from(emulatedMediaFeatures, ([name, value]) => ({ name, value })) },
