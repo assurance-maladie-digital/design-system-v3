@@ -49,7 +49,7 @@ Le fichier `version.json` est écrit par le workflow, il fonctionne donc aussi p
 
 Avec une release par mois environ, cela représente de l'ordre de 0,7 Go par an non compressé.
 
-### Point bloquant : les chemins absolus vers `.storybook/public`
+### Les chemins absolus vers `.storybook/public`
 
 La doc référence ses images en chemin absolu (`/home-line.svg`, `/captcha/captcha.png`, `/logos/…`) :
 **282 références dans 83 fichiers** (60 `.mdx`, 23 `.ts`), que l'on retrouve dans 79 fichiers du build.
@@ -57,6 +57,8 @@ La doc référence ses images en chemin absolu (`/home-line.svg`, `/captcha/capt
 Test : le build servi sous `/v0.0.0/` fonctionne (Storybook, navigation, docs), mais **les 9 images de la page d'accueil ne s'affichent pas** : elles sont demandées à la racine (`/home-line.svg`) et non dans `/v0.0.0/`.
 
 Conséquence : toute solution qui sert les archives **dans un sous-dossier** doit traiter ces chemins. Une solution qui sert chaque archive **à la racine d'un sous-domaine** n'est pas concernée.
+
+Une réécriture de ces chemins dans le build (`/x` en `./x`) a été testée avec succès : voir [archive-documentation-site-unique](./archive-documentation-site-unique.md).
 
 ## Options
 
@@ -67,10 +69,9 @@ Conséquence : toute solution qui sert les archives **dans un sous-dossier** doi
 - **Conservation** : un seul déploiement contient toutes les versions. Le déploiement publié n'est jamais supprimé automatiquement, et les fichiers sont aussi dans git et dans les Releases.
 - **Statut maintenu / archivé** : déduit de l'adresse (`/vX.Y.Z/` = archive), sans dépendre de l'index.
 - **Dépôt dédié plutôt qu'une branche du dépôt principal**, pour ne pas alourdir les clones (environ 60 Mo par version).
-- **Chemins absolus** : à traiter, deux pistes complémentaires :
-  - *versions à venir* : rendre les chemins indépendants de la racine dans les sources (83 fichiers). À tester : Vite réécrit les chemins relatifs des templates Vue, la forme exacte (`./x`, `import.meta.env.BASE_URL`) doit être validée sur le build ;
-  - *versions déjà publiées* : copier à la racine du site d'archives le dossier `public` de la version la plus récente, en repli. Les images inchangées s'affichent ; une image modifiée ou supprimée entre deux versions peut être inexacte dans une ancienne archive.
-- **Coût** : un dépôt et un site à créer, une correction des chemins à faire.
+- **Chemins absolus** : réécrits dans le build après sa construction (`/x` en `./x`). Testé sur l'accueil, le Captcha et les Selects ; fonctionne aussi pour les anciennes versions.
+- **Coût** : un dépôt, un site et une clé de déploiement à créer, un script de post-traitement à écrire.
+- **Détail** : [archive-documentation-site-unique](./archive-documentation-site-unique.md).
 
 ### Option B : un déploiement Netlify par version, depuis le build figé
 
@@ -96,19 +97,19 @@ L'archive est servie à la racine de `https://v1-2-0--<site>.netlify.app/`.
 |---|---|---|---|
 | Reconstruction tardive | oui | non | non |
 | Copie de référence (zip) | non | oui | oui |
-| Conservation dépendante de Netlify | oui | non (si GitHub Pages) / faible (si Netlify) | oui, atténuée par le zip |
+| Conservation dépendante de Netlify | oui | faible (le déploiement publié n'est jamais supprimé) | oui, atténuée par le zip |
 | Vérification du bon tag | HTTP 200 | `version.json` | `version.json` |
 | Suppression sur échec | oui | non | non |
 | Branche Git par version | oui | non | non |
-| Chemins absolus | sans problème | à corriger | sans problème |
+| Chemins absolus | sans problème | réécrits dans le build (testé) | sans problème |
 | Statut maintenu / archivé fiable | non | oui (adresse) | oui (adresse ou variable de build) |
-| Effort | fait | élevé | faible |
+| Effort | fait | moyen | faible |
 
 ## Recommandation
 
 1. **Court terme : option B.** Elle règle les points 2, 4 et 5 pour un effort faible, et le zip de la Release couvre le risque de conservation du point 1.
 2. **Dans tous les cas, corriger le point 3** : déduire le statut archivé de l'adresse servie (sous-domaine `vX-Y-Z--` ou sous-dossier `/vX.Y.Z/`), et non de l'index.
-3. **Si la dépendance à Netlify doit disparaître : option A**, une fois les chemins des sources corrigés, en réutilisant les zips des Releases déjà archivées.
+3. **Pour ne plus dépendre des règles de conservation de Netlify : option A**, détaillée dans [archive-documentation-site-unique](./archive-documentation-site-unique.md). Elle peut reprendre les zips des Releases déjà archivées.
 
 ## Questions ouvertes
 
