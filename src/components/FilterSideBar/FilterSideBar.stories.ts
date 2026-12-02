@@ -167,7 +167,8 @@ const localFiltersArgType = {
 
 export const Default: Story = {
 	argTypes: {
-		modelValue: localFiltersArgType,
+		// Default alimente le tableau des props de la doc : on conserve la description publique.
+		modelValue: { ...meta.argTypes.modelValue, control: false },
 	},
 	args: {
 		'onUpdate:modelValue': fn(),
