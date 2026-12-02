@@ -21,7 +21,17 @@ Un client a demandé à consulter la documentation d'une version précédente. L
 | Approche | Raison de l'abandon |
 |---|---|
 | Lier les previews Netlify des PR de release | Artefacts de relecture, supprimés par Netlify (30 à 90 jours selon l'offre) : liens morts dans la doc officielle |
-| GitHub Pages en sous-dossier (`…github.io/design-system-v3/v1.2.2/`) | Testé sur un build : 174 chemins d'images absolus (43 fichiers) et 155 liens internes `/?path=` (41 fichiers) cassés, non corrigeables pour les anciennes versions sans toucher au build |
+| GitHub Pages en sous-dossier (`…github.io/design-system-v3/v1.2.2/`) | Testé sur un build : chemins d'images absolus et liens internes `/?path=` cassés. Pour les anciennes versions, corrigeables seulement en post-traitant le build (voir les chiffres ci-dessous) |
+
+Chiffres des chemins absolus, selon la source :
+
+| Source | Chemins d'images absolus | Liens internes `/?path=` |
+|---|---|---|
+| Description de la PR #2851 (27/11/2026) | 174 dans 43 fichiers | 155 dans 41 fichiers |
+| [archive-documentation-versions](./archive-documentation-versions.md) (02/12/2026, recherche de toutes les entrées de `.storybook/public` dans `src` et `.storybook`) | 282 dans 83 fichiers | non mesuré |
+
+L'écart vient de la méthode de comptage ou de l'évolution du code entre les deux dates ; l'ordre de grandeur est le même.
+Une réécriture des chemins d'images dans le build a été testée le 02/12 (images affichées dans une archive servie en sous-dossier) ; les liens `/?path=` n'ont pas été testés.
 
 ## Solution de la PR : une branche Netlify par version
 
@@ -91,7 +101,7 @@ Aucun secret : le workflow utilise le `GITHUB_TOKEN` (`contents: write`). Les br
 | Point | Correction |
 |---|---|
 | 3 | Déduire le statut archivé de l'adresse servie (hôte `archive-v*--`), plus de l'index |
-| 4 | Vérifier le déploiement par l'API Netlify (état `ready` et `commit_ref` égal au SHA du tag) ; ne supprimer la branche que si ce run l'a créée |
+| 4 | Vérifier le déploiement par l'API Netlify : `https://api.netlify.com/api/v1/sites/cnam-design-system.netlify.app/deploys?branch=archive-vX-Y-Z`, état `ready` et `commit_ref` égal au SHA du tag. Appel vérifié le 02/12/2026 : il répond sans jeton (interrogé par le domaine, pas par le nom du site) et renvoie `state`, `branch`, `commit_ref`. Ne supprimer la branche que si ce run l'a créée |
 | 2 | Documenter le risque du rattrapage d'anciens tags ; vérifier chaque archive rattrapée à l'œil |
 | 1 | Joindre le build en zip à la GitHub Release, pour pouvoir republier sans reconstruire si Netlify supprime une archive |
 
