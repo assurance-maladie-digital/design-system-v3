@@ -791,6 +791,13 @@ describe('SyTextField - readonly with isClearable', () => {
 		expect(wrapper.find('input').element.value).toBe('Texte')
 		wrapper.unmount()
 	})
+
+	it('renders the clear button when allowIconButtonWhenReadonly is set', () => {
+		const wrapper = mount(SyTextField, { props: { label: 'Nom', isClearable: true, readonly: true, allowIconButtonWhenReadonly: true, modelValue: 'Texte' } })
+
+		expect(wrapper.find('.sy-text-field__clear').exists()).toBe(true)
+		wrapper.unmount()
+	})
 })
 
 describe('SyTextField with a Vuetify rule returning false', () => {

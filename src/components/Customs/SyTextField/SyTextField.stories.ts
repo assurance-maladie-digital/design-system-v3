@@ -183,7 +183,7 @@ const meta = {
 			},
 		},
 		'allowIconButtonWhenReadonly': {
-			description: 'Garde les boutons d\'icônes prepend et append actifs lorsque le champ est en lecture seule',
+			description: 'Garde les boutons d\'icônes prepend et append actifs, ainsi que le bouton de vidage, lorsque le champ est en lecture seule',
 			control: 'boolean',
 			default: false,
 			table: {
@@ -794,6 +794,7 @@ export const Readonly: Story = {
 		label: 'Adresse e-mail',
 		modelValue: 'jean.dupont@example.com',
 		readonly: true,
+		isClearable: false,
 		appendIcon: 'info',
 		disableClickButton: false,
 		allowIconButtonWhenReadonly: true,
@@ -822,9 +823,9 @@ export const Readonly: Story = {
 				story: `
 ### Champ en lecture seule
 
-La prop \`readonly\` empêche la modification de la valeur tout en laissant le champ focusable : la valeur reste lisible par les lecteurs d'écran et peut être copiée. Le bouton de vidage (\`isClearable\`) n'est pas affiché.
+La prop \`readonly\` empêche la modification de la valeur tout en laissant le champ focusable : la valeur reste lisible par les lecteurs d'écran et peut être copiée. Le bouton de vidage (\`isClearable\`) n'est pas affiché, sauf avec \`allowIconButtonWhenReadonly\`.
 
-Par défaut, les boutons d'icônes \`prependIcon\` / \`appendIcon\` (actifs avec \`disableClickButton\` à \`false\`) sont désactivés en lecture seule. La prop \`allowIconButtonWhenReadonly\` les garde actifs, par exemple pour afficher une information complémentaire.`,
+Par défaut, les boutons d'icônes \`prependIcon\` / \`appendIcon\` (actifs avec \`disableClickButton\` à \`false\`) sont désactivés en lecture seule. La prop \`allowIconButtonWhenReadonly\` les garde actifs, ainsi que le bouton de vidage, par exemple pour afficher une information complémentaire.`,
 			},
 		},
 		sourceCode: [
@@ -836,7 +837,6 @@ Par défaut, les boutons d'icônes \`prependIcon\` / \`appendIcon\` (actifs avec
 		v-model="value"
 		label="Adresse e-mail"
 		readonly
-		is-clearable
 		append-icon="info"
 		:disable-click-button="false"
 		allow-icon-button-when-readonly
