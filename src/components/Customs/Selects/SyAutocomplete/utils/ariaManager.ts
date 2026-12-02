@@ -154,7 +154,7 @@ export const ariaManager = {
 					inputEl.removeAttribute('aria-label')
 				}
 				else {
-					// No visible label element (e.g. chips mode with label="") — use aria-label as fallback
+					// No visible label element — use aria-label as fallback
 					const labelToApply = inputLabel || inputEl.getAttribute('aria-label') || inputEl.getAttribute('placeholder') || ''
 					if (labelToApply) {
 						inputEl.setAttribute('aria-label', labelToApply)

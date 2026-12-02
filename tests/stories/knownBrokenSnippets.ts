@@ -33,7 +33,6 @@ export const knownBrokenSnippets: readonly string[] = [
 	'components/FilterInline/FilterInline.stories.ts:ManyFields',
 	'components/HeaderBar/HeaderBar.stories.ts:WithRightMenu',
 	'components/HeaderBar/HeaderBurgerMenu/HeaderMenuSection/HeaderMenuSection.stories.ts:Default',
-	'components/HeaderNavigationBar/HeaderNavigationBar.stories.ts:WithTabConfirmation',
 	'components/HeaderToolbar/HeaderToolbar.stories.ts:CustomLinks',
 	'components/LogoBrandSection/LogoBrandSection.stories.ts:Default',
 	'components/NirField/NirField.stories.ts:ComplexNirType',
