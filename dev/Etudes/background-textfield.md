@@ -21,7 +21,7 @@ Les valeurs sont utilisées avec `rgb(var(--v-theme-…))`. Le fond est opaque e
 
 Un fond personnalisé via `bgColor` reste conservé. La bordure et le libellé utilisent néanmoins les couleurs de lecture seule. Les champs désactivés conservent leur présentation habituelle. Le texte reste sélectionnable, le champ peut recevoir le focus et sa valeur ne peut pas être modifiée.
 
-Le fond est calculé réactivement dans `SyTextField`. La classe `sy-textfield-readonly` applique les couleurs de bordure et de libellé, avec une opacité pleine pour ces éléments. En état d’erreur, la bordure et le libellé conservent les couleurs de validation. Au focus, la bordure retrouve sa couleur habituelle (`primary` hors erreur), pour maintenir un repère visible au clavier.
+Le fond est calculé réactivement dans `SyTextField`. La classe `sy-textfield-readonly` applique les couleurs de bordure et de libellé, avec une opacité pleine pour ces éléments. Dans les états d’erreur, d’avertissement et de succès, la bordure et le libellé conservent les couleurs de validation. Au focus, la bordure retrouve sa couleur habituelle (`primary` hors erreur), pour maintenir un repère visible au clavier.
 
 ## DatePicker en mode calendrier
 
