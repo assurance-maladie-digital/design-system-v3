@@ -142,6 +142,21 @@ describe('OrganizeColumns – column moves with gapped or missing orders (regres
 		await expectEmittedOrders(wrapper, { a: 1, d: 2 })
 	})
 
+	it('exchanges unique negative orders without rewriting them', async () => {
+		// Negative orders are not degenerate: only missing or duplicate values
+		// trigger the positional repair, so unique negatives must survive a move.
+		const headers: DataTableHeaders[] = [
+			{ title: 'Col A', key: 'a', order: -2 },
+			{ title: 'Col B', key: 'b', order: 5 },
+		]
+
+		wrapper = await mountAndOpenDialog(headers)
+
+		findButtonByTitle(locales.moveColumnRight('Col A')).click()
+
+		await expectEmittedOrders(wrapper, { b: -2, a: 5 })
+	})
+
 	it('moves columns identified by value when key is not provided', async () => {
 		// `key` is optional in DataTableHeaders: legacy consumers only set `value`.
 		const headers: DataTableHeaders[] = [
