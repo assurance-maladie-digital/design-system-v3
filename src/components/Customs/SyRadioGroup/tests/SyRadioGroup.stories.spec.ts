@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { composeStories } from '@storybook/vue3-vite'
 import * as stories from '../SyRadioGroup.stories'
@@ -8,16 +8,6 @@ const { Required, Readonly } = composeStories(stories)
 const { WithSuccess, DisableErrorHandling, VFormVuetifyValidation, SyFormVuetifyValidation } = composeStories(validationStories)
 
 enableAutoUnmount(afterEach)
-
-// Les stories VForm appellent alert() quand le formulaire est valide :
-// la fonction n'existe pas dans l'environnement de test.
-beforeEach(() => {
-	vi.stubGlobal('alert', vi.fn())
-})
-
-afterEach(() => {
-	vi.unstubAllGlobals()
-})
 
 // Régression commune : ces valeurs étaient écrites en dur après v-bind="args",
 // le contrôle Storybook correspondant n'avait donc aucun effet. Chaque test

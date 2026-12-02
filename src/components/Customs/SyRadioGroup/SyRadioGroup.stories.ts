@@ -826,6 +826,7 @@ Texte d'aide contextuel affiché sous le champ.
 		/>
 
 		<VBtn type="submit" color="primary" class="mt-6">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</SyForm>
 </template>`,
 			},
@@ -837,13 +838,14 @@ import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
 
 const selected = ref<string | null>(null)
+const submitMessage = ref('')
 const selectedWithError = ref<string | null>(null)
 const options = [
 	{ label: 'Option A', value: 'a' },
 	{ label: 'Option B', value: 'b' },
 ]
 const onSubmit = (event: { isValid: boolean }) => {
-	if (event.isValid) alert('Formulaire valide !')
+	submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 }
 </script>`,
 			},
@@ -854,15 +856,16 @@ const onSubmit = (event: { isValid: boolean }) => {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref<string | null>(null)
+			const submitMessage = ref('')
 			const selectedWithError = ref<string | null>(null)
 			const options = [
 				{ label: 'Option A', value: 'a' },
 				{ label: 'Option B', value: 'b' },
 			]
 			const onSubmit = (event: { isValid: boolean }) => {
-				if (event.isValid) alert('Formulaire valide !')
+				submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 			}
-			return { selected, selectedWithError, options, onSubmit }
+			return { selected, selectedWithError, options, onSubmit, submitMessage }
 		},
 		template: `
 			<SyForm @submit="onSubmit">
@@ -884,6 +887,7 @@ const onSubmit = (event: { isValid: boolean }) => {
 				/>
 
 				<VBtn type="submit" class="mt-6" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
 			</SyForm>
 		`,
 	}),
