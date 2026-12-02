@@ -6,6 +6,8 @@ const isDev = process.env.NODE_ENV === 'development'
 // Outil de travail local : aucun Storybook déployé ne doit le porter, et
 // Netlify lance `build-storybook` pour tous ses environnements.
 const showConformitePanel = isDev
+// Même règle pour le panneau Figma : maquettes de travail, non publiées.
+const showFigmaPanel = isDev
 
 // Outils réservés au Storybook local, non publiés.
 const devOnlyComponents = ['ComponentStatusTable']
@@ -40,7 +42,7 @@ const config: StorybookConfig = {
 		experimentalDocgenServer: true,
 	},
 	// Le manager est bundlé à part : la décision lui passe par le <head>.
-	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}">`,
+	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}">`,
 	addons: [
 		'@storybook/addon-links',
 		'@jls-digital/storybook-addon-code',
