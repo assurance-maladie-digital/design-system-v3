@@ -77,6 +77,7 @@ const meta = {
 		},
 	},
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=7952-18678' },
 		controls: {
 			exclude: ['update:modelValue', '`${formatFilterName(filter.name)}`'],
 		},

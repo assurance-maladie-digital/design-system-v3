@@ -7,6 +7,7 @@ const meta = {
 	title: 'Composants/Boutons/BackToTopBtn',
 	component: BackToTopBtn,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4181-7606' },
 		layout: 'fullscreen',
 	},
 	argTypes: {

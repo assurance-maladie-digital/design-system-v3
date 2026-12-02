@@ -18,6 +18,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=7648-23881' },
 		layout: 'fullscreen',
 		controls: {
 			exclude: /^on*/,

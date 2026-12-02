@@ -10,6 +10,7 @@ const meta: Meta<typeof SelectBtnField> = {
 	title: 'Composants/Formulaires/Selects/SelectBtnField/Validation',
 	component: SelectBtnField,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-63660' },
 		layout: 'fullscreen',
 		docs: {
 			description: {

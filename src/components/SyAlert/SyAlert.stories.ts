@@ -6,6 +6,7 @@ const meta = {
 	title: 'Composants/Feedback/SyAlert',
 	component: SyAlert,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-23130' },
 		layout: 'fullscreen',
 		controls: { exclude: ['prependIcon', 'dismissAlert'] },
 	},

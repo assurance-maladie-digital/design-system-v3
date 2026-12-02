@@ -6,6 +6,9 @@ import { mdiHome, mdiAlert, mdiStar, mdiDelete, mdiClose, mdiInformation } from 
 const meta = {
 	title: 'Composants/Données/SyIcon',
 	component: SyIcon,
+	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=16560-4595' },
+	},
 	decorators: [
 		() => ({
 			template: '<div style="padding: 20px;"><story/></div>',

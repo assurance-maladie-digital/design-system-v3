@@ -9,6 +9,7 @@ const meta: Meta<typeof SyTextArea> = {
 	title: 'Composants/Formulaires/SyTextArea/Validation',
 	component: SyTextArea,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=3830-8990' },
 		layout: 'fullscreen',
 	},
 	argTypes: {

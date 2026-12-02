@@ -133,6 +133,12 @@ const preview: Preview = {
 	],
 	parameters: {
 		htmlLang: 'fr-FR',
+		// Maquette par défaut : le fichier Figma Synapse. Chaque composant peut
+		// pointer vers sa frame via `parameters.design` dans son `meta`.
+		design: {
+			type: 'figma',
+			url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse',
+		},
 		interactions: {
 			disable: true,
 		},

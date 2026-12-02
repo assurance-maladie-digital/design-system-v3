@@ -17,6 +17,7 @@ const meta: Meta<typeof SyTextField> = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=3830-8990' },
 		layout: 'fullscreen',
 		docs: {
 			description: {

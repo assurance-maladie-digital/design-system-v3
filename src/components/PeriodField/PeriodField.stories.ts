@@ -22,6 +22,7 @@ const meta: Meta<typeof PeriodField> = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=6498-16187' },
 		layout: 'fullscreen',
 		controls: { exclude: ['modelValue'] },
 	},
