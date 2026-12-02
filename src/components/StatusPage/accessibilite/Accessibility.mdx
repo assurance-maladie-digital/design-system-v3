@@ -62,7 +62,8 @@ import {
             <ul>
                 <li><strong>Prop <code>role</code></strong> : deux valeurs acceptées: <code>main</code> ou <code>region</code> — propagé au <code>PageContainer</code></li>
                 <li><strong>Prop <code>uniqueId</code></strong> : identifiant unique du conteneur, généré automatiquement via <code>useId()</code> si non fourni — utilisé pour lier le <code>h1</code> au conteneur via <code>aria-labelledby</code> lorsque <code>role</code> est défini</li>
-                <li><strong>Liaison automatique</strong> : quand <code>role</code> est défini, <code>aria-labelledby</code> est automatiquement appliqué sur le <code>PageContainer</code> et l'<code>id</code> correspondant sur le <code>h1</code></li>
+                <li><strong>Liaison automatique</strong> : quand <code>role</code> est défini <strong>et qu'un titre est rendu</strong> (<code>page-title</code> renseigné), <code>aria-labelledby</code> est automatiquement appliqué sur le <code>PageContainer</code> et l'<code>id</code> correspondant sur le <code>h1</code></li>
+                <li><strong>Région sans titre</strong> : un repère <code>region</code> doit porter un nom accessible. Sans <code>page-title</code>, <code>aria-labelledby</code> n'est pas émis (sa cible serait absente du DOM) : fournir alors un nom explicite via <code>aria-label</code>, transmis au conteneur par héritage d'attributs. Le rôle <code>main</code> n'exige pas de nom accessible</li>
             </ul>
         </CriteriaCard>
     </CriteriaSection>
@@ -84,6 +85,7 @@ import {
             <li>Les illustrations doivent toujours être décoratives (<code>aria-hidden="true"</code>) — ne jamais y placer d'information essentielle</li>
             <li>Le contenu dans <code>additional-content</code> doit être lisible par les lecteurs d'écran : éviter le contenu purement visuel</li>
             <li>Utiliser la prop <code>role</code> pour définir le rôle ARIA approprié au contexte</li>
+            <li>Avec <code>role="region"</code>, garantir un nom accessible : renseigner <code>page-title</code>, ou fournir un <code>aria-label</code> explicite si la page n'a pas de titre</li>
             <li>Fournir un <code>uniqueId</code> explicite si nécessaire pour garantir une liaison correcte entre le conteneur et le titre</li>
         </ul>
     </BestPracticesSection>
