@@ -700,7 +700,7 @@ export const FilterCombination: Story = {
 				code: `
 <script setup lang="ts">
 import { ref } from 'vue'
-import { FilterSideBar, filterInline, SearchListField, PeriodField } from '@cnamts/synapse'
+import { FilterInline, FilterSideBar, SearchListField, PeriodField } from '@cnamts/synapse'
 import { VDivider, VSelect, VTextField } from 'vuetify/components'
 
 const filters = ref([
