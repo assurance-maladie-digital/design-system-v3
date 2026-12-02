@@ -37,14 +37,12 @@ Constats rapportés par l’audit :
 | `src/components/FilterInline/FilterInline.stories.ts` | Descriptions de `Default` et `FilterCombination`, extraits `Default` et `FilterCombination` corrigés. |
 | `src/components/FilterInline/FilterInline.mdx` | Blocs `<Description>` pour `Default` et `FilterCombination`, extraits du MDX corrigés. |
 | `tests/stories/knownBrokenSnippets.ts` | Retrait de l’exception `Default`. |
-| `src/components/FilterInline/tests/FilterInline.stories.spec.ts` | Vérifie que chaque story décrite affiche sa description dans `FilterInline.mdx` (`<Description of={…} />`). |
 
 Aucun changement dans le composant `FilterInline.vue`.
 
 ## Vérifications
 
 - `pnpm vitest run tests/stories/storySnippets.snippets.spec.ts` : l’extrait `Default` passe sans exception.
-- `pnpm vitest run src/components/FilterInline/tests/FilterInline.stories.spec.ts` : échoue si un bloc `<Description>` est retiré du MDX.
 - Storybook : les deux descriptions s’affichent sous les exemples correspondants de la page de documentation FilterInline.
 
 ## Impact
