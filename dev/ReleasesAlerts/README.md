@@ -1,6 +1,9 @@
 # Release alerts
 
-Chaque changement de contrat **majeur** (breaking ou visible pour le consommateur : props, événements, slots, exports, comportement observable) est décrit pour les consommateurs **avant la fin de la PR** qui l'introduit. Les ajustements mineurs non cassants ne nécessitent pas de release alert.
+Chaque changement de contrat **cassant** — qui oblige le projet consommateur à modifier son code ou son usage (props, événements, slots, exports, comportement observable) — est décrit pour les consommateurs **avant la fin de la PR** qui l'introduit.
+
+À documenter : prop, événement ou slot renommé ou supprimé ; type ou export modifié ; comportement qui invalide un usage existant.
+Sans fichier : changement visible mais non cassant (ex. ordre d'affichage des colonnes), ajout rétro-compatible (nouvelle prop optionnelle), correctif qui rétablit le comportement documenté.
 
 ## Organisation
 
@@ -33,10 +36,10 @@ Ce qui change, et ce qui se passait avant.
 
 ## Conduite à tenir
 
-- Ce que le consommateur doit faire, ou « Aucune ».
+- Ce que le consommateur doit faire pour s'adapter.
 ```
 
-Le titre de niveau 1 nomme les composants concernés et la nature du changement (« changement de contrat », « nouvelle prop », « changement visuel », « non cassant »…).
+Le titre de niveau 1 nomme les composants concernés et la nature du changement cassant (« prop supprimée », « événement renommé », « comportement modifié »…). Les fichiers rédigés avant cette règle — y compris ceux marqués « non cassant » ou « changement visuel » — restent valables et n'ont pas à être repris.
 
 ## Rassembler les notes d'une version
 
