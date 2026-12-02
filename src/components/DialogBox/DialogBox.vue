@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import useCustomizableOptions from '@/composables/useCustomizableOptions'
 	import { mdiClose } from '@mdi/js'
-	import { nextTick, ref, toRef, useId, watch } from 'vue'
+	import { computed, nextTick, ref, toRef, useAttrs, useId, watch } from 'vue'
 	import type { VBtn, VDialog } from 'vuetify/components'
 	import { useDisplay } from 'vuetify/lib/framework.mjs'
 	import { config } from './config'
@@ -10,6 +10,10 @@
 	import { useDraggable } from './useDraggable'
 	import SyHeading from '@/components/SyHeading/SyHeading.vue'
 	import SyIconButton from '@/components/Customs/SyIconButton/SyIconButton.vue'
+
+	// Fallthrough attrs are bound explicitly on the VDialog, so the automatic root fallthrough
+	// must be disabled to avoid double application.
+	defineOptions({ inheritAttrs: false })
 
 	const props = withDefaults(defineProps<DialogBoxOwnProps>(), {
 		title: undefined,
@@ -21,6 +25,7 @@
 		autofocusValidateBtn: false,
 		headingLevel: 2,
 		scrollable: false,
+		scrim: undefined,
 	})
 
 	defineEmits(['cancel', 'confirm', 'update:modelValue'])
@@ -100,6 +105,24 @@
 		}
 	}
 
+	// Consumer-provided scrim takes precedence; otherwise the component decides: transparent
+	// scrim when draggable (floating window over visible content), opaque scrim otherwise.
+	const effectiveScrim = computed(() => props.scrim ?? (props.draggable ? 'transparent' : true))
+
+	// retainFocus is locked by DialogBox (it manages the Tab cycle and focus restoration itself):
+	// strip any consumer value (camelCase or kebab-case) from the fallthrough attrs so it never
+	// reaches the VDialog.
+	const attrs = useAttrs()
+	const filteredAttrs = computed(() => {
+		const rest: Record<string, unknown> = {}
+		for (const key in attrs) {
+			if (key !== 'retainFocus' && key !== 'retain-focus') {
+				rest[key] = attrs[key]
+			}
+		}
+		return rest
+	})
+
 	const display = useDisplay()
 
 	const {
@@ -115,8 +138,8 @@
 <template>
 	<VDialog
 		v-model="dialog"
-		:scrim="props.draggable ? 'transparent' : true"
-		v-bind="$attrs"
+		:scrim="effectiveScrim"
+		v-bind="filteredAttrs"
 		:width="props.width"
 		:persistent="props.persistent"
 		:retain-focus="false"

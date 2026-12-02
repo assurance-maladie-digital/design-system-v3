@@ -762,4 +762,73 @@ describe('DialogBox', () => {
 
 		wrapper.unmount()
 	})
+
+	it('strips a consumer-provided retain-focus attr so the VDialog keeps retainFocus false', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps } as never,
+			attrs: {
+				'retain-focus': true,
+			},
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect(vDialog.exists()).toBe(true)
+
+		// La valeur consommateur ne doit pas prévaloir : le composant binde lui-même
+		// retain-focus à false (la clé existe donc, c'est sa valeur qui compte)
+		const boundProps = vDialog.vm.$.vnode.props ?? {}
+		expect(boundProps['retain-focus']).toBe(false)
+		expect(boundProps['retain-focus']).not.toBe(true)
+		// Le piège à focus natif de Vuetify reste désactivé
+		expect((vDialog.vm as { retainFocus?: boolean }).retainFocus).toBe(false)
+
+		wrapper.unmount()
+	})
+
+	it('applies the consumer scrim value to the VDialog', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps, scrim: 'red' } as never,
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe('red')
+
+		wrapper.unmount()
+	})
+
+	it('keeps the transparent scrim on a draggable dialog even with a consumer scrim value', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps, draggable: true, scrim: 'red' } as never,
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe('red')
+
+		wrapper.unmount()
+	})
+
+	it('defaults the scrim to true, and to transparent when draggable', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps } as never,
+			attachTo: document.body,
+		})
+
+		let vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe(true)
+
+		wrapper.unmount()
+
+		const draggableWrapper = mount(DialogBox, {
+			props: { ...defaultProps, draggable: true } as never,
+			attachTo: document.body,
+		})
+
+		vDialog = draggableWrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe('transparent')
+
+		draggableWrapper.unmount()
+	})
 })

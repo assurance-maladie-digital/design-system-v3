@@ -226,6 +226,18 @@ const meta: Meta<typeof DialogBox> = {
 				},
 			},
 		},
+		'scrim': {
+			control: 'text',
+			description: 'Scrim du dialogue : true (défaut), false, ou une couleur CSS. Propre à DialogBox : la valeur fournie est prioritaire, sinon transparent si draggable, sinon true.',
+			table: {
+				type: {
+					summary: 'string | boolean',
+				},
+				defaultValue: {
+					summary: 'true — transparent si draggable',
+				},
+			},
+		},
 	},
 } satisfies Meta<typeof DialogBox>
 
@@ -1016,6 +1028,85 @@ export const Draggable: Story = {
 						v-model="dialogOpen"
 						title="DialogBox title"
 						draggable
+						@confirm="dialogOpen = false"
+						@cancel="dialogOpen = false"
+					>
+						DialogBox content
+					</DialogBox>
+				</template>
+				`,
+			},
+			{
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
+					import { ref } from 'vue'
+
+					const dialogOpen = ref(false)
+				</script>
+				`,
+			},
+		],
+	},
+}
+
+export const Scrim: Story = {
+	argTypes: {
+		scrim: { control: { type: 'color' } },
+	},
+	args: {
+		'headingLevel': 2,
+		'modelValue': false,
+		'title': 'DialogBox avec scrim personnalisé',
+		'scrim': 'rgba(0, 0, 96, 0.5)',
+		'onCancel': fn(),
+		'onConfirm': fn(),
+		'onUpdate:modelValue': fn(),
+	},
+	render: args => ({
+		components: { DialogBox, VBtn },
+		setup() {
+			return { args }
+		},
+		template: `
+			<div class="pa-4">
+				<VBtn
+					color="primary"
+					@click="args.modelValue = !args.modelValue"
+				>
+					Ouvrir la DialogBox avec un scrim personnalisé
+				</VBtn>
+
+				<DialogBox
+					v-bind="args"
+					@update:modelValue="args.modelValue = $event"
+					@confirm="args.modelValue = false"
+					@cancel="args.modelValue = false"
+				>
+					DialogBox content
+				</DialogBox>
+			</div>
+		`,
+	}),
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<VBtn
+						color="primary"
+						@click="dialogOpen = !dialogOpen"
+					>
+						Ouvrir la DialogBox avec un scrim personnalisé
+					</VBtn>
+
+					<DialogBox
+						v-model="dialogOpen"
+						title="DialogBox avec scrim personnalisé"
+						scrim="rgba(0, 0, 96, 0.5)"
 						@confirm="dialogOpen = false"
 						@cancel="dialogOpen = false"
 					>
