@@ -30,7 +30,7 @@
 			// pour les valeurs string/number.
 			modelValue?: string | number | symbol | boolean | null
 			name?: string
-			options?: Array<{ label: string, value: PropertyKey | boolean }>
+			options?: Array<{ label: string, value: string | number | symbol | boolean }>
 			title?: string
 			locales?: DeepPartial<typeof defaultLocales>
 		} & FieldValidationProps>(),
@@ -94,7 +94,7 @@
 	const showHelpTextAsMessage = computed(() => !!props.helpText && !hasMessages.value)
 	const showHelpTextBelow = computed(() => !!props.helpText && hasMessages.value && props.hideDetails !== true)
 
-	const getAriaChecked = (value: PropertyKey | boolean) => {
+	const getAriaChecked = (value: string | number | symbol | boolean) => {
 		return model.value === value ? 'true' : 'false'
 	}
 
