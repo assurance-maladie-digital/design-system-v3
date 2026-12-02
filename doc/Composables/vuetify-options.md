@@ -129,4 +129,4 @@ export default function useCustomizableOptions<T extends ComponentsProps>(
 
 ## Voir aussi
 
-- [Passthrough & typage des wrappers — stratégie sans breaking change](./passthrough-typage-wrappers.md) : comment typer `vuetifyOptions` et harmoniser le passage des props sans casser les consommateurs.
+- [Passthrough & typage des wrappers — stratégie sans breaking change](../../dev/Etudes/A-review/passthrough-typage-wrappers.md) : comment typer `vuetifyOptions` et harmoniser le passage des props sans casser les consommateurs.
