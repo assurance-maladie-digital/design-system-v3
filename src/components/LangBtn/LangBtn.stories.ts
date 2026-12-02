@@ -6,6 +6,7 @@ const meta: Meta<typeof LangBtn> = {
 	title: 'Composants/Boutons/LangBtn',
 	component: LangBtn,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4166-7182' },
 		layout: 'fullscreen',
 		controls: { exclude: ['currentLangData', 'updateLang', 'selectedLanguage'] },
 	},

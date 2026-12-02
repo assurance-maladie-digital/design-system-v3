@@ -8,6 +8,7 @@ const meta: Meta<typeof UploadWorkflow> = {
 	title: 'Composants/Formulaires/UploadWorkflow',
 	component: UploadWorkflow,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-64239' },
 		controls: { exclude: ['update:modelValue', 'error', 'preview'] },
 	},
 	argTypes: {

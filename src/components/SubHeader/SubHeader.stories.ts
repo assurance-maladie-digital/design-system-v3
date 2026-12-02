@@ -8,6 +8,7 @@ const meta = {
 	title: 'Composants/Structure/SubHeader',
 	component: SubHeader,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=5318-14273' },
 		layout: 'fullscreen',
 	},
 	argTypes: {

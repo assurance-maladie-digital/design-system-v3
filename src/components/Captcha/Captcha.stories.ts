@@ -9,6 +9,7 @@ export default {
 	title: 'Composants/Formulaires/Captcha',
 	component: Captcha,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-62069' },
 		layout: 'centered',
 		controls: { exclude: ['onUpdate:modelValue', 'onUpdate:type', 'onImageError', 'onAudioError', 'onCreationError'] },
 	},
@@ -448,5 +449,18 @@ export const WarningDocProps: Story = {
 			`,
 		}
 	},
+	tags: ['!dev', '!manifest'],
+}
+
+export const DeprecationNotice: Story = {
+	render: () => ({
+		components: { SyAlert },
+		template: `
+			<SyAlert type="warning" variant="tonal" class="mb-4" :closable="false">
+				<b>Ce composant est déprécié</b>, il ne sera plus maintenu ou mis à jour.<br/>
+				Une solution alternative est à l'étude par la sécurité. Veuillez contacter la DDST pour plus d'informations via une ClearQuest.
+			</SyAlert>
+		`,
+	}),
 	tags: ['!dev', '!manifest'],
 }

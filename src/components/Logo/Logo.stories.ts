@@ -6,6 +6,7 @@ const meta = {
 	title: 'Composants/Données/Logo',
 	component: Logo,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=350-7580' },
 		layout: 'fullscreen',
 	},
 	argTypes: {

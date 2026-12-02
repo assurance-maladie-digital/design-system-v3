@@ -10,6 +10,7 @@ const meta = {
 	title: 'Composants/Formulaires/PhoneField',
 	component: PhoneField,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4003-10442' },
 		layout: 'fullscreen',
 		actions: { argTypesRegex: '^on.*' },
 		controls: { exclude: /^on*|undefined/ },

@@ -8,6 +8,9 @@ import { ref } from 'vue'
 const meta = {
 	title: 'Composants/Layout/ToolbarContainer',
 	component: ToolbarContainer,
+	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
+	},
 	argTypes: {
 		default: {
 			control: false,

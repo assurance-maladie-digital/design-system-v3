@@ -3,11 +3,12 @@ packages: []
 overrides:
   esbuild: ">=0.28.1"
   undici: ">=7.30.1 <8"
-  glob: ">=10.5.0"
+  cross-spawn: ">=7.1.0 <8"
+  glob: ">=14.0.6 <15"
   js-yaml: ">=5.2.2"
   parse5: "7.3.0"
   npm: "^11.8.1"
-  minimatch: ">=11.0.1"
+  minimatch: ">=11.0.7 <12"
   immutable: ">=5.1.5"
   flatted: ">=3.4.2"
   handlebars: ">=4.7.10"
@@ -23,6 +24,8 @@ overrides:
   rollup: "^4.59.0"
   nanoid: ">=3.3.18"
   "@vitest/mocker": ">=4.1.12"
+  "ws@>=7.0.0 <7.5.14": ">=7.5.14 <8"
+  "ws@>=8.0.0 <8.23.0": ">=8.23.0 <9"
 
 patchedDependencies:
   vuetify@3.12.2: patches/vuetify@3.12.2.patch

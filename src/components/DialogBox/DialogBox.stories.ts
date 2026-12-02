@@ -8,6 +8,7 @@ const meta: Meta<typeof DialogBox> = {
 	title: 'Composants/Feedback/DialogBox',
 	component: DialogBox,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-22055' },
 		layout: 'fullscreen',
 		docs: {
 			controls: {
