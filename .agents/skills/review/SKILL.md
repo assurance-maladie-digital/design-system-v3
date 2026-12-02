@@ -62,7 +62,7 @@ Before concluding that all review remarks are fixed, re-check the exact source S
 ### API and security
 
 - Public props, emits, slots, exports, and types remain backward-compatible, or the breaking change is explicit and documented.
-- Any contract change (props, emits, slots, exports, observable behavior) is documented in its own file under `dev/ReleasesAlerts/vX.X.X/<Component>/` before the PR is completed (see `dev/ReleasesAlerts/README.md`); its absence on a contract-changing PR is a finding.
+- A major contract change (breaking or consumer-visible changes to props, emits, slots, exports, or observable behavior) is documented in its own file under `dev/ReleasesAlerts/vX.X.X/<Component>/` before the PR is completed (see `dev/ReleasesAlerts/README.md`). Flag a missing release alert only when the change is major; do not report one for minor or non-breaking adjustments.
 - New public props are typed, documented, and represented in stories.
 - New code does not introduce `any`; type assertions are limited to justified interoperability cases.
 - User-controlled content is not rendered with `v-html` unless it is static or demonstrably sanitized, and inputs are validated before entering component state.

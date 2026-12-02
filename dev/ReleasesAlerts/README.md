@@ -1,6 +1,6 @@
 # Release alerts
 
-Chaque changement de contrat (props, événements, slots, exports, comportement observable) est décrit pour les consommateurs **avant la fin de la PR** qui l'introduit.
+Chaque changement de contrat **majeur** (breaking ou visible pour le consommateur : props, événements, slots, exports, comportement observable) est décrit pour les consommateurs **avant la fin de la PR** qui l'introduit. Les ajustements mineurs non cassants ne nécessitent pas de release alert.
 
 ## Organisation
 
