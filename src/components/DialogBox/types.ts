@@ -15,4 +15,14 @@ export type DialogBoxOwnProps = {
 } & CustomizableOptions
 
 export type DialogBoxVuetifyProps = VDialog['$props']
-export type DialogBoxPublicProps = Omit<DialogBoxVuetifyProps, keyof DialogBoxOwnProps> & DialogBoxOwnProps
+
+/**
+ * VDialog props kept out of DialogBox's public contract: DialogBox owns focus management
+ * (`retainFocus`) and scrim rendering (`scrim`). Runtime pass-through is unsupported.
+ */
+export type DialogBoxOverriddenVuetifyProps = 'retainFocus' | 'scrim'
+
+export type DialogBoxPublicProps = Omit<
+	DialogBoxVuetifyProps,
+	keyof DialogBoxOwnProps | DialogBoxOverriddenVuetifyProps
+> & DialogBoxOwnProps
