@@ -153,17 +153,17 @@ export const Required: Story = {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref(null)
+			const submitMessage = ref('')
 			const onSubmit = (event: { isValid: boolean }) => {
-				if (event.isValid) {
-					alert('Formulaire valide !')
-				}
+				submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 			}
-			return { args, selected, onSubmit }
+			return { args, selected, submitMessage, onSubmit }
 		},
 		template: `
 		<SyForm @submit="onSubmit">
           <SyRadioGroup v-model="selected" v-bind="args" />
           <VBtn type="submit" class="mt-2 mr-2" color="primary">Valider</VBtn>
+          <p role="status" class="mt-2">{{ submitMessage }}</p>
           </SyForm>
         `,
 	}),
@@ -180,6 +180,7 @@ export const Required: Story = {
       			    required
       			  />
       			  <VBtn type="submit" class="mt-2 mr-2" color="primary">Valider</VBtn>
+      			  <p role="status" class="mt-2">{{ submitMessage }}</p>
       			</SyForm>`,
 			},
 			{
@@ -197,10 +198,10 @@ export const Required: Story = {
                     { label: 'Option B', value: 'b' },
                 ]
 
+                const submitMessage = ref('')
+
                 const onSubmit = (event: { isValid: boolean }) => {
-                    if (event.isValid) {
-                        alert('Formulaire valide !')
-                    }
+                    submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
                 }
              </script>
             `,
@@ -338,7 +339,7 @@ const value5 = ref('a')
 ### Couleurs personnalisées
 Le composant SyRadioGroup peut être personnalisé avec différentes couleurs pour s'adapter à votre thème.
 
-> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
+> Contrôles désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},
@@ -444,7 +445,7 @@ const val3 = ref<string | null>(null)
 ### Différentes densités
 Le composant SyRadioGroup prend en charge différentes densités pour s'adapter à différents contextes d'interface utilisateur.
 
-> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
+> Contrôles désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},
@@ -711,7 +712,7 @@ Contrôle l'affichage de la zone de messages sous le champ.
 
 La zone de messages est vide au chargement : cliquez sur **Déclencher l'erreur** pour valider le formulaire et comparer les trois états — \`auto\` affiche l'erreur dans une zone qui apparaît, \`false\` l'affiche dans l'espace déjà réservé, \`true\` n'affiche jamais le message. Le bouton **Effacer les messages** réinitialise l'état de validation.
 
-> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
+> Contrôles désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},
@@ -796,7 +797,7 @@ Texte d'aide contextuel affiché sous le champ.
 - Sans message de validation → affiché **à la place du message**
 - Avec message (erreur/warning/succès) → affiché **en dessous** du message
 
-> Controls désactivés : les valeurs de cette démonstration sont volontairement figées.
+> Contrôles désactivés : les valeurs de cette démonstration sont volontairement figées.
 				`,
 			},
 		},

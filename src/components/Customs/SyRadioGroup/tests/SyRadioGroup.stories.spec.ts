@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { composeStories } from '@storybook/vue3-vite'
 import * as stories from '../SyRadioGroup.stories'
@@ -9,70 +9,70 @@ const { WithSuccess, DisableErrorHandling, VFormVuetifyValidation, SyFormVuetify
 
 enableAutoUnmount(afterEach)
 
-afterEach(() => {
-	vi.unstubAllGlobals()
-	vi.restoreAllMocks()
-})
-
+// Régression commune : ces valeurs étaient écrites en dur après v-bind="args",
+// le contrôle Storybook correspondant n'avait donc aucun effet. Chaque test
+// fait varier l'arg et vérifie que le rendu suit.
 describe('SyRadioGroup stories', () => {
-	it('Required pilote required via args et soumet avec un gestionnaire défini', async () => {
-		// Regression: the static `required` attribute was redundant with args and the
-		// onSubmit handler was referenced in the template without being declared.
-		expect(Required.args.required).toBe(true)
-
-		const alertSpy = vi.fn()
-		vi.stubGlobal('alert', alertSpy)
-		const wrapper = mount(Required())
+	it.each([
+		[true, false],
+		[false, true],
+	])('Required : required=%s → formulaire vide valide=%s', async (required, valid) => {
+		const wrapper = mount(Required({ required }), { attachTo: document.body })
+		await wrapper.find('form').trigger('submit')
 		await flushPromises()
 
+		expect(wrapper.find('[role="status"]').text()).toBe(valid ? 'Formulaire valide !' : '')
+	})
+
+	it('Required : affiche le résultat dans la page après une sélection', async () => {
+		const wrapper = mount(Required(), { attachTo: document.body })
 		await wrapper.find('input[type="radio"]').setValue(true)
 		await wrapper.find('form').trigger('submit')
 		await flushPromises()
 
-		expect(alertSpy).toHaveBeenCalledWith('Formulaire valide !')
+		expect(wrapper.find('[role="status"]').text()).toBe('Formulaire valide !')
 	})
 
-	it('Readonly affiche le label piloté par les args', async () => {
-		// Regression: the label was hardcoded after v-bind="args", so the label control had no effect.
-		expect(Readonly.args.label).toBe('Radio en lecture seule')
-
-		const wrapper = mount(Readonly())
+	it.each(['Radio en lecture seule', 'Autre libellé'])('Readonly : affiche le label « %s » fourni par les args', async (label) => {
+		const wrapper = mount(Readonly({ label }))
 		await flushPromises()
-		expect(wrapper.text()).toContain('Radio en lecture seule')
+
+		expect(wrapper.text()).toContain(label)
 	})
 
-	it('WithSuccess pilote show-success-messages via args et affiche le message de succès', async () => {
-		// Regression: show-success-messages was hardcoded after v-bind="args", so the control had no effect.
-		expect(WithSuccess.args.showSuccessMessages).toBe(true)
-
-		const wrapper = mount(WithSuccess())
+	it.each([
+		[true, true],
+		[false, false],
+	])('WithSuccess : showSuccessMessages=%s → message de succès affiché=%s', async (showSuccessMessages, shown) => {
+		const wrapper = mount(WithSuccess({ showSuccessMessages }))
 		await flushPromises()
-		expect(wrapper.text()).toContain('Sélection confirmée.')
+
+		expect(wrapper.text().includes('Sélection confirmée.')).toBe(shown)
 	})
 
-	it('DisableErrorHandling pilote disable-error-handling via args et n\'affiche aucune erreur à la soumission', async () => {
-		// Regression: disable-error-handling was hardcoded after v-bind="args", so the control had no effect.
-		expect(DisableErrorHandling.args.disableErrorHandling).toBe(true)
-
-		const wrapper = mount(DisableErrorHandling(), { attachTo: document.body })
+	it.each([
+		[true, false],
+		[false, true],
+	])('DisableErrorHandling : disableErrorHandling=%s → erreur affichée=%s', async (disableErrorHandling, shown) => {
+		const wrapper = mount(DisableErrorHandling({ disableErrorHandling }), { attachTo: document.body })
 		await wrapper.find('form').trigger('submit')
 		await flushPromises()
 
-		expect(wrapper.find('.v-messages__message').exists()).toBe(false)
-		expect(wrapper.find('.error-field').exists()).toBe(false)
+		expect(wrapper.find('.v-messages__message').exists()).toBe(shown)
 	})
 
 	it.each([
 		['VFormVuetifyValidation', VFormVuetifyValidation],
 		['SyFormVuetifyValidation', SyFormVuetifyValidation],
-	])('%s pilote use-vuetify-validation via args et affiche l\'erreur Vuetify à la soumission', async (_name, story) => {
-		// Regression: use-vuetify-validation was hardcoded after v-bind="args", so the control had no effect.
-		expect(story.args.useVuetifyValidation).toBe(true)
-
-		const wrapper = mount(story(), { attachTo: document.body })
-		await wrapper.find('form').trigger('submit')
+	])('%s : la règle Vuetify ne s\'applique qu\'avec useVuetifyValidation', async (_name, story) => {
+		const withVuetify = mount(story(), { attachTo: document.body })
+		await withVuetify.find('form').trigger('submit')
 		await flushPromises()
+		expect(withVuetify.text()).toContain('Une sélection est requise')
 
-		expect(wrapper.text()).toContain('Une sélection est requise')
+		const withoutVuetify = mount(story({ useVuetifyValidation: false }), { attachTo: document.body })
+		await withoutVuetify.find('form').trigger('submit')
+		await flushPromises()
+		expect(withoutVuetify.text()).not.toContain('Une sélection est requise')
 	})
 })

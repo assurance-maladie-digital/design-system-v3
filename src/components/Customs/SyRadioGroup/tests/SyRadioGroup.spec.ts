@@ -1,6 +1,6 @@
 import SyRadioGroup from '../SyRadioGroup.vue'
 import { mount } from '@vue/test-utils'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
 import type { ValidationRule } from '@/composables/unifyValidation/useValidation'
 
@@ -291,5 +291,34 @@ describe('SyRadioGroup', () => {
 		expect(await wrapper.vm.validateOnSubmit()).toBe(true)
 		await nextTick()
 		expect(wrapper.text()).not.toContain('requis')
+	})
+
+	it('accepte des valeurs texte et numériques sans avertissement de type Vue', () => {
+		// Régression : l'alias PropertyKey n'était pas résolu par le compilateur SFC,
+		// le type runtime de modelValue se réduisait à Boolean | Null.
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+		mount(SyRadioGroup, {
+			props: {
+				modelValue: 'a',
+				options: [
+					{ label: 'A', value: 'a' },
+					{ label: 'Un', value: 1 },
+				],
+			},
+		})
+		mount(SyRadioGroup, {
+			props: {
+				modelValue: 1,
+				options: [{ label: 'Un', value: 1 }],
+			},
+		})
+
+		const typeWarnings = warn.mock.calls
+			.map(([message]) => String(message))
+			.filter(message => message.includes('Invalid prop'))
+		warn.mockRestore()
+
+		expect(typeWarnings).toEqual([])
 	})
 })
