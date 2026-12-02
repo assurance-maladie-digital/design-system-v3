@@ -50,10 +50,29 @@ describe('SyRadioGroup stories', () => {
 		expect(wrapper.text()).toContain('Sélection confirmée.')
 	})
 
-	it('les props de démonstration des autres stories de validation vivent dans args', () => {
-		// Regression: these props were hardcoded after v-bind="args", making their controls no-ops.
+	it('DisableErrorHandling pilote disable-error-handling via args et n\'affiche aucune erreur à la soumission', async () => {
+		// Regression: disable-error-handling was hardcoded after v-bind="args", so the control had no effect.
 		expect(DisableErrorHandling.args.disableErrorHandling).toBe(true)
-		expect(VFormVuetifyValidation.args.useVuetifyValidation).toBe(true)
-		expect(SyFormVuetifyValidation.args.useVuetifyValidation).toBe(true)
+
+		const wrapper = mount(DisableErrorHandling(), { attachTo: document.body })
+		await wrapper.find('form').trigger('submit')
+		await flushPromises()
+
+		expect(wrapper.find('.v-messages__message').exists()).toBe(false)
+		expect(wrapper.find('.error-field').exists()).toBe(false)
+	})
+
+	it.each([
+		['VFormVuetifyValidation', VFormVuetifyValidation],
+		['SyFormVuetifyValidation', SyFormVuetifyValidation],
+	])('%s pilote use-vuetify-validation via args et affiche l\'erreur Vuetify à la soumission', async (_name, story) => {
+		// Regression: use-vuetify-validation was hardcoded after v-bind="args", so the control had no effect.
+		expect(story.args.useVuetifyValidation).toBe(true)
+
+		const wrapper = mount(story(), { attachTo: document.body })
+		await wrapper.find('form').trigger('submit')
+		await flushPromises()
+
+		expect(wrapper.text()).toContain('Une sélection est requise')
 	})
 })

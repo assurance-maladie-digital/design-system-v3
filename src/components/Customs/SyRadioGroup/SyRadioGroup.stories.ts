@@ -161,7 +161,7 @@ export const Required: Story = {
 			return { args, selected, onSubmit }
 		},
 		template: `
-		<SyForm ref="form" @submit="onSubmit">
+		<SyForm @submit="onSubmit">
           <SyRadioGroup v-model="selected" v-bind="args" />
           <VBtn type="submit" class="mt-2 mr-2" color="primary">Valider</VBtn>
           </SyForm>
@@ -172,7 +172,7 @@ export const Required: Story = {
 			{
 				name: 'Template',
 				code: `
-                <SyForm ref="form" @submit="onSubmit">
+                <SyForm @submit="onSubmit">
       			  <SyRadioGroup
       			    v-model="selected"
       			    label="Choisissez une option (obligatoire)"

@@ -25,7 +25,10 @@
 			hideDetails?: boolean | 'auto'
 			id?: string
 			label?: string
-			modelValue?: PropertyKey | boolean | null
+			// Ne pas utiliser l'alias PropertyKey : le compilateur SFC ne le résout pas,
+			// ce qui réduit le type runtime à boolean | null et déclenche un warning Vue
+			// pour les valeurs string/number.
+			modelValue?: string | number | symbol | boolean | null
 			name?: string
 			options?: Array<{ label: string, value: PropertyKey | boolean }>
 			title?: string

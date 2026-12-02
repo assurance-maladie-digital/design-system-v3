@@ -22,6 +22,7 @@ const meta: Meta<typeof SyRadioGroup> = {
 		readonly: { control: 'boolean', description: 'Lecture seule' },
 		useVuetifyValidation: { control: 'boolean', description: 'Validation Vuetify native' },
 		showSuccessMessages: { control: 'boolean', description: 'Afficher les messages de succès' },
+		disableErrorHandling: { control: 'boolean', description: 'Désactiver toute la validation (erreurs, warnings, succès)' },
 		customRules: { control: false },
 		customWarningRules: { control: false },
 		customSuccessRules: { control: false },
@@ -68,7 +69,7 @@ L'option B, invalide, est présélectionnée et la validation est déclenchée a
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
 			ref="radioGroupRef"
 			v-model="selected"
@@ -151,7 +152,7 @@ onMounted(() => {
 			return { args, selected, radioGroupRef, customRules, onSubmit }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
 					ref="radioGroupRef"
 					v-model="selected"
@@ -188,7 +189,7 @@ Utilise les **customWarningRules** pour afficher un avertissement non bloquant.
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
 			ref="radioGroupRef"
 			v-model="selected"
@@ -268,7 +269,7 @@ onMounted(() => {
 			return { args, selected, radioGroupRef, customWarningRules, onSubmit }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
 					ref="radioGroupRef"
 					v-model="selected"
@@ -300,7 +301,7 @@ export const WithSuccess: Story = {
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
 			ref="radioGroupRef"
 			v-model="selected"
@@ -383,7 +384,7 @@ onMounted(() => {
 			return { args, selected, radioGroupRef, customSuccessRules, onSubmit }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
 					ref="radioGroupRef"
 					v-model="selected"
@@ -495,7 +496,7 @@ Utilise le composant **SyForm** du design system qui intègre le système de val
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
 			v-model="selected"
 			label="Choisissez une option"
@@ -544,7 +545,7 @@ const onSubmit = (event: { isValid: boolean }) => {
 			return { args, selected, onSubmit }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
 					v-model="selected"
 					v-bind="args"
@@ -786,7 +787,7 @@ Combine **SyForm** avec la prop **useVuetifyValidation** pour utiliser les règl
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
 			v-model="selected"
 			label="Choisissez une option"
@@ -845,7 +846,7 @@ const onSubmit = (event: { isValid: boolean }) => {
 			return { args, selected, rules, onSubmit }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
 					v-model="selected"
 					v-bind="args"
