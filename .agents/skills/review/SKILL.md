@@ -9,10 +9,37 @@ Review changes from a factual, user-impact perspective. Report findings first, o
 
 ## Review Workflow
 
+### 0. Lock the review target before reviewing code
+
+Do not start from `HEAD` and assume it is the pull request under review. Establish and record:
+
+- the source ref and exact source commit;
+- the base ref and exact merge-base;
+- whether the source is ahead/behind the base and whether it contains the base tip (i.e. is up to date with it);
+- the working-tree status, including staged and untracked files.
+
+When a pull-request URL or number is available, use the `gh` CLI or a GitHub MCP server — whichever is available — to read the PR metadata, description, review comments, requested changes, commits, and CI status. The local checkout does not contain the PR description or review comments. If GitHub metadata cannot be accessed, say so explicitly and do not claim to have verified PR-description fixes.
+
+Prefer the PR's exact head SHA and base SHA over a local branch name. If the local checkout does not match the identified head SHA, stop the review conclusion, report the mismatch, and either inspect the correct ref or clearly scope the result to the local checkout.
+
+For a local-only review, state that the result covers the local source ref and compare it against the requested base. Never silently substitute `origin/dev`, the tracking branch, or another nearby branch.
+
+### 1. Inspect and verify
+
 1. Understand the intended change and inspect the relevant diff, implementation, and focused tests.
-2. Verify the behavior rather than relying on the author’s description.
+2. Turn every claim from the author, checker, or previous review into a concrete verification command or test. Verify generated artifacts from the exact reviewed commit, not from an unrelated or stale build directory.
 3. Check existing components, composables, directives, and utilities before recommending new duplicated logic.
-4. Report only actionable regressions, risks, or missing coverage. Do not request unrelated refactors.
+4. Check contract/documentation obligations, including release notes, package exports, generated DTS files, and published package contents when applicable.
+5. Distinguish clearly between:
+   - verified fixed;
+   - verified still broken;
+   - not verifiable from the available checkout or tools;
+   - blocked by the environment or an external service.
+6. Report only actionable regressions, risks, or missing coverage. Do not request unrelated refactors.
+
+### 2. Final consistency gate
+
+Before concluding that all review remarks are fixed, re-check the exact source SHA, the base relationship, every requested file/line, and every claimed command result. A clean local build or generated `dist/` directory does not prove that the PR description, review comments, or CI state are up to date.
 
 ## Review Criteria
 
@@ -55,5 +82,6 @@ For every finding, state:
 - Exact file and line.
 - The observable consequence.
 - The smallest practical correction.
+- Verification status: `verified` from the reviewed commit, `not verifiable` from the available checkout or tools, or `blocked` by the environment or an external service.
 
 When invoking framework, Vuetify, RGAA, or Vue guidance, cite the relevant official documentation, issue, or project documentation. If no issues are found, say so and mention any remaining test gaps or residual risk.
