@@ -1,14 +1,9 @@
-# Archive de la documentation par version : la PR #2851 (en brouillon)
+# Archive de la documentation par version : une branche Netlify par version
 
-État de la PR #2851 « Documentation : archive par version (branches Netlify) », passée en brouillon le 02/12/2026
-le temps de trancher entre cette solution et ses alternatives ([archive-documentation-versions](./archive-documentation-versions.md)).
+Solution proposée par la PR #2851 (branche `feat/releases-docs-versions`), passée en brouillon le 02/12/2026
+en attendant de choisir entre elle et les alternatives étudiées dans [archive-documentation-versions](./archive-documentation-versions.md).
 
-| | |
-|---|---|
-| Branche | `feat/releases-docs-versions` |
-| Dernier rebase sur `dev` | 02/12/2026, tête `a21601399` |
-| État | brouillon, fusionnable, 4 commentaires de revue sans réponse |
-| Impact sur la librairie publiée | aucun (Storybook, scripts et workflow uniquement) |
+La PR ne touche pas à la librairie publiée : elle n'ajoute que le menu Storybook, des scripts et un workflow.
 
 ---
 
