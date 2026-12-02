@@ -216,7 +216,7 @@ const meta: Meta<typeof DialogBox> = {
 		},
 		'scrollable': {
 			control: 'boolean',
-			description: 'Rendre le contenu de la boîte de dialogue scrollable',
+			description: 'Rendre le contenu de la boîte de dialogue scrollable (prop propre à DialogBox, non transmise au VDialog sous-jacent)',
 			table: {
 				type: {
 					summary: 'boolean',

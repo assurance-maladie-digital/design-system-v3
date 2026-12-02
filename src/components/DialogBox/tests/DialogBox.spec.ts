@@ -736,4 +736,30 @@ describe('DialogBox', () => {
 
 		wrapper.unmount()
 	})
+
+	it('does not transmit the scrollable prop to the underlying VDialog', () => {
+		const wrapper = mount(DialogBox, {
+			props: {
+				...defaultProps,
+				scrollable: true,
+			},
+			attachTo: document.body,
+		})
+
+		// `scrollable` est une prop propre à DialogBox : elle ne doit jamais atteindre le VDialog
+		// (ni comme attr transmis, ni comme prop bindée) — le composant rend sa propre région
+		// scrollable à la place.
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect(vDialog.exists()).toBe(true)
+
+		const boundProps = Object.keys(vDialog.vm.$.vnode.props ?? {})
+		expect(boundProps).not.toContain('scrollable')
+
+		expect(Object.keys(wrapper.vm.$.attrs)).not.toContain('scrollable')
+
+		// Le rendu propre du composant reste en place
+		expect(wrapper.getComponent(VCard).classes()).toContain('sy-dialog-box--scrollable')
+
+		wrapper.unmount()
+	})
 })
