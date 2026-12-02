@@ -200,7 +200,7 @@ export const Default: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: 'Les libellés des champs sont fixés dans les slots. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme controls.',
+				story: 'Les libellés des champs sont fixés dans les slots. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme contrôles.',
 			},
 		},
 		sourceCode: [
@@ -593,7 +593,7 @@ export const FilterCombination: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: 'Les libellés des champs sont fixés dans les slots utilisés par FilterInline et FilterSideBar. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme controls.',
+				story: 'Les libellés des champs sont fixés dans les slots utilisés par FilterInline et FilterSideBar. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme contrôles.',
 			},
 		},
 		layout: 'fullscreen',
@@ -829,11 +829,6 @@ export const Boolean: Story = {
 		`,
 	}),
 	parameters: {
-		docs: {
-			description: {
-				story: 'Le libellé « Eligible RQTH » est fixé dans le slot. Il ne constitue pas une prop de FilterInline et n’est donc pas exposé comme control.',
-			},
-		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -984,11 +979,6 @@ export const ManyFields: Story = {
 		`,
 	}),
 	parameters: {
-		docs: {
-			description: {
-				story: 'Les libellés des cases à cocher sont fixés dans le composant de slot. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme controls.',
-			},
-		},
 		sourceCode: [
 			{
 				name: 'Template',
