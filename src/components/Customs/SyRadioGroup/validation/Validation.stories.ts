@@ -587,9 +587,8 @@ Intégration avec **VForm** natif Vuetify en conservant la validation Synapse. L
 			label="Choisissez une option"
 			:options="options"
 			required
-			class="mb-4"
 		/>
-		<VBtn type="submit" color="primary">Valider</VBtn>
+		<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
 	</VForm>
 </template>`,
 			},
@@ -640,17 +639,14 @@ async function onSubmit() {
 			return { args, selected, radioRef, onSubmit }
 		},
 		template: `
-			<div class="pa-4">
-				<VForm @submit.prevent="onSubmit">
-					<SyRadioGroup
-						ref="radioRef"
-						v-model="selected"
-						v-bind="args"
-						class="mb-4"
-					/>
-					<VBtn type="submit" color="primary">Valider</VBtn>
-				</VForm>
-			</div>
+			<VForm @submit.prevent="onSubmit">
+				<SyRadioGroup
+					ref="radioRef"
+					v-model="selected"
+					v-bind="args"
+				/>
+				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+			</VForm>
 		`,
 	}),
 }
