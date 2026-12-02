@@ -30,7 +30,6 @@ export const knownBrokenSnippets: readonly string[] = [
 	'components/DataList/DataList.stories.ts:SlotTitle',
 	'components/DownloadBtn/DownloadBtn.stories.ts:Loading',
 	'components/FilterInline/FilterInline.stories.ts:Boolean',
-	'components/FilterInline/FilterInline.stories.ts:Default',
 	'components/FilterInline/FilterInline.stories.ts:ManyFields',
 	'components/HeaderBar/HeaderBar.stories.ts:WithRightMenu',
 	'components/HeaderBar/HeaderBurgerMenu/HeaderMenuSection/HeaderMenuSection.stories.ts:Default',
