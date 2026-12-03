@@ -61,7 +61,7 @@ import {
         <CriteriaCard title="Rôle et identifiant ARIA">
             <ul>
                 <li><strong>Prop <code>role</code></strong> : deux valeurs acceptées: <code>main</code> ou <code>region</code> — propagé au <code>PageContainer</code></li>
-                <li><strong>Prop <code>uniqueId</code></strong> : identifiant unique du conteneur, généré automatiquement via <code>useId()</code> si non fourni — utilisé pour lier le <code>h1</code> au conteneur via <code>aria-labelledby</code> lorsque <code>role</code> est défini</li>
+                <li><strong>Prop <code>uniqueId</code></strong> : identifiant unique du conteneur, généré automatiquement via <code>useId()</code> si non fourni — utilisé pour lier le <code>h1</code> au conteneur via <code>aria-labelledby</code> lorsque <code>role</code> est défini et qu'un titre est rendu (<code>page-title</code> renseigné)</li>
                 <li><strong>Liaison automatique</strong> : quand <code>role</code> est défini <strong>et qu'un titre est rendu</strong> (<code>page-title</code> renseigné), <code>aria-labelledby</code> est automatiquement appliqué sur le <code>PageContainer</code> et l'<code>id</code> correspondant sur le <code>h1</code></li>
                 <li><strong>Région sans titre</strong> : un repère <code>region</code> doit porter un nom accessible. Sans <code>page-title</code>, <code>aria-labelledby</code> n'est pas émis (sa cible serait absente du DOM) : fournir alors un nom explicite via <code>aria-label</code>, transmis au conteneur par héritage d'attributs. Le rôle <code>main</code> n'exige pas de nom accessible</li>
             </ul>
