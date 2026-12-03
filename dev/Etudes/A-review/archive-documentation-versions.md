@@ -45,7 +45,7 @@ Le fichier `version.json` est écrit par le workflow, il fonctionne donc aussi p
 | Taille du build Storybook | 60 Mo, 1 984 fichiers |
 | Taille compressée (`tar.gz`) | 18 Mo |
 | Plus gros dossiers | `assets/` 21 Mo, `services/` 11 Mo, `sb-manager/` 6 Mo, `manifests/` 4 Mo |
-| Mémoire | le build échoue en mémoire avec les réglages par défaut ; il passe avec `NODE_OPTIONS=--max-old-space-size=8192` (Netlify utilise 4096) |
+| Mémoire | lancé directement (`storybook build`), le build manque de mémoire ; il passe avec `NODE_OPTIONS=--max-old-space-size=8192`, valeur déjà fixée par le script `build-storybook` que Netlify utilise |
 
 Avec une release par mois environ, cela représente de l'ordre de 0,7 Go par an non compressé.
 
