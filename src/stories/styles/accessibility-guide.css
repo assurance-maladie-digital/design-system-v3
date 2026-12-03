@@ -40,12 +40,6 @@ html.theme-ap2026 .accessibility-guide {
 	border-radius: 12px;
 }
 
-.accessibility-icon {
-	width: 80px;
-	height: 80px;
-	object-fit: contain;
-}
-
 .intro-text {
 	font-size: 1.1rem;
 	margin: 0;
@@ -111,7 +105,7 @@ html.theme-ap2026 .accessibility-guide {
 	padding: 0.2rem 0.4rem;
 	border-radius: 4px;
 	font-size: 0.9rem;
-	color: #e91e63;
+	color: #c2185b;
 }
 
 .best-practices {
@@ -141,7 +135,7 @@ html.theme-ap2026 .accessibility-guide {
 }
 
 .resources-section a:hover {
-	color: rgb(var(--v-theme-secondary));
+	color: rgb(var(--v-theme-secondary, var(--a11y-primary)));
 }
 
 .audit-section,
@@ -192,48 +186,8 @@ html.theme-ap2026 .accessibility-guide {
 	color: #243746;
 }
 
-/* Ordre éditorial commun : clavier, critères, pratiques, vigilance, audit, ressources. */
-.accessibility-page > .header {
-	order: 0;
-}
-
-.accessibility-page > .intro-section {
-	order: 1;
-}
-
-.accessibility-page > :not(.header, .intro-section) {
-	order: 2;
-}
-
-.accessibility-page > .accessibility-keyboard {
-	order: 3;
-}
-
-.accessibility-page > .criteria-section {
-	order: 4;
-}
-
-.accessibility-page > .api-section,
-.accessibility-page > .implementation-section {
-	order: 4;
-}
-
-.accessibility-page > .best-practices {
-	order: 5;
-}
-
-.accessibility-page > .notice-section {
-	order: 6;
-}
-
-.accessibility-page > .audit-section {
-	order: 7;
-}
-
-.accessibility-page > .resources-section {
-	order: 8;
-}
-
+/* L'ordre des sections est fixé par le tri du layout (getSectionOrder) ;
+   pas de `order` CSS ici : l'ordre visuel doit rester identique à l'ordre du DOM. */
 .accessibility-page .header {
 	display: flex;
 	align-items: flex-end;
@@ -283,10 +237,6 @@ html.theme-ap2026 .accessibility-guide {
 	font-size: 1.05rem;
 	line-height: 1.65;
 	color: #405465;
-}
-
-.accessibility-page .accessibility-icon {
-	display: none;
 }
 
 .guide-meta {
@@ -522,16 +472,5 @@ html.theme-ap2026 .accessibility-guide {
 
 	.accessibility-guide-content .criteria-section--grid h2 {
 		grid-column: auto;
-	}
-}
-
-@media (width <= 768px) {
-	.intro-section {
-		flex-direction: column;
-		text-align: center;
-	}
-
-	.accessibility-icon {
-		margin-bottom: 1rem;
 	}
 }
