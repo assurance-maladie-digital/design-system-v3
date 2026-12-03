@@ -24,7 +24,8 @@ export const sectionOrder = {
 export const getSectionOrder = (node) => {
   if (!isValidElement(node)) return 10;
 
-  const mappedOrder = sectionComponentOrder.get(node.type);
+  // Les sections composées portent leur ordre en propriété statique (ex. CriteriaSection.sectionOrder).
+  const mappedOrder = typeof node.type === 'function' ? node.type.sectionOrder : undefined;
   if (mappedOrder !== undefined) return mappedOrder;
 
   const className = typeof node.props.className === 'string' ? node.props.className : '';
@@ -70,11 +71,14 @@ export const AccessibilityGuideLayout = ({ componentName, title = `Guide d'Acces
   );
 };
 
-export const CriteriaSection = ({ title = "Critères d’accessibilité", className = '', children }) => (
-  <div className={`criteria-section ${className}`}>
-    <h2>{title}</h2>
-    {children}
-  </div>
+export const CriteriaSection = Object.assign(
+  ({ title = "Critères d’accessibilité", className = '', children }) => (
+    <div className={`criteria-section ${className}`}>
+      <h2>{title}</h2>
+      {children}
+    </div>
+  ),
+  { sectionOrder: sectionOrder['criteria-section'] },
 );
 
 export const CriteriaCard = ({ icon, title, children }) => (
@@ -87,41 +91,42 @@ export const CriteriaCard = ({ icon, title, children }) => (
   </div>
 );
 
-export const BestPracticesSection = ({ title = "Bonnes pratiques", children }) => (
-  <div className="best-practices">
-    <h2>{title}</h2>
-    {children}
-  </div>
+export const BestPracticesSection = Object.assign(
+  ({ title = "Bonnes pratiques", children }) => (
+    <div className="best-practices">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  ),
+  { sectionOrder: sectionOrder['best-practices'] },
 );
 
-export const ResourcesSection = ({ title = 'Ressources', children }) => (
-  <div className="resources-section">
-    <h2>{title}</h2>
-    {children}
-  </div>
+export const ResourcesSection = Object.assign(
+  ({ title = 'Ressources', children }) => (
+    <div className="resources-section">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  ),
+  { sectionOrder: sectionOrder['resources-section'] },
 );
 
-export const AuditSection = ({ title = 'Audit et suivi', children }) => (
-  <div className="audit-section">
-    <h2>{title}</h2>
-    {children}
-  </div>
+export const AuditSection = Object.assign(
+  ({ title = 'Audit et suivi', children }) => (
+    <div className="audit-section">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  ),
+  { sectionOrder: sectionOrder['audit-section'] },
 );
 
-export const NoticeSection = ({ title = 'Points de vigilance', children }) => (
-  <aside className="notice-section" aria-label={title}>
-    <h2>{title}</h2>
-    {children}
-  </aside>
+export const NoticeSection = Object.assign(
+  ({ title = 'Points de vigilance', children }) => (
+    <aside className="notice-section" aria-label={title}>
+      <h2>{title}</h2>
+      {children}
+    </aside>
+  ),
+  { sectionOrder: sectionOrder['notice-section'] },
 );
-
-// Ordre canonique des sections composées : doit refléter `sectionOrder` (clavier avant critères,
-// pratiques avant vigilance/audit, ressources en dernier). Défini après les composants car les
-// références doivent exister à l'évaluation du module.
-export const sectionComponentOrder = new Map([
-  [CriteriaSection, 40],
-  [BestPracticesSection, 50],
-  [NoticeSection, 60],
-  [AuditSection, 70],
-  [ResourcesSection, 80],
-]);
