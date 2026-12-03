@@ -1,7 +1,6 @@
 [build]
   command = "pnpm run build-storybook"
   publish = "storybook-static"
-  
-[build.environment]
-  # Version de Node lue depuis .nvmrc
-  NODE_OPTIONS = "--max-old-space-size=4096"
+  # Version de Node lue depuis .nvmrc.
+  # NODE_OPTIONS (mémoire du build) est fixé par le script "build-storybook" de package.json :
+  # son cross-env écraserait toute valeur déclarée dans [build.environment].
