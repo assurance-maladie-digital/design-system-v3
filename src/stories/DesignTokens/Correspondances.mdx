@@ -10,14 +10,14 @@ import '../styles/shared.css';
 
 Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (cnam, pa, amelipro)&nbsp;: seules sont listées celles dont la **valeur est préservée à l'identique** dans chaque thème (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
 
-> **Version de référence**&nbsp;: ces correspondances sont valables pour la **version courante** du DS. Les tokens unifiés sont arrivés en v1.0.27 ([#2164](https://github.com/assurance-maladie-digital/design-system-v3/pull/2164)), puis ont encore changé&nbsp;:
+> **Version de référence**&nbsp;: ces correspondances sont valables pour la **version courante** du DS. Les tokens unifiés sont arrivés en v1.0.27, puis ont encore changé&nbsp;:
 >
-> - **v1.1.2** ([#2346](https://github.com/assurance-maladie-digital/design-system-v3/pull/2346))&nbsp;:
+> - **v1.1.2**&nbsp;:
 >   - renommage des tokens `*-variant-90` en `*-variant-lighten` (`info`, `success`, `warning`, `error` selon les thèmes)&nbsp;;
 >   - `warning-variant-lighten` est publié avec une coquille, `warning-variant-ligthen`, corrigée en v1.1.4&nbsp;;
 >   - valeurs modifiées en AmeliPro (`primary`, `primary-variant`, `secondary`, `secondary-variant`, `border`, `surface-dim`) et en PA (`on-success-variant`)&nbsp;;
-> - **v1.1.4** ([#2435](https://github.com/assurance-maladie-digital/design-system-v3/pull/2435))&nbsp;: refonte des tokens d'interaction&nbsp;: les tokens `interaction*Enabled` / `Hover` / `Pressed` / `Selected` sont remplacés par `interaction-dark`, `interaction-darken` et `interaction-lighten`&nbsp;;
-> - **v1.1.5** ([#2471](https://github.com/assurance-maladie-digital/design-system-v3/pull/2471))&nbsp;: valeurs modifiées dans les trois thèmes pour `border-variant`, `on-surface-variant` et `on-background-variant`.
+> - **v1.1.4**&nbsp;: refonte des tokens d'interaction&nbsp;: les tokens `interaction*Enabled` / `Hover` / `Pressed` / `Selected` sont remplacés par `interaction-dark`, `interaction-darken` et `interaction-lighten`&nbsp;;
+> - **v1.1.5**&nbsp;: valeurs modifiées dans les trois thèmes pour `border-variant`, `on-surface-variant` et `on-background-variant`.
 >
 > Si vous avez migré sur une version antérieure à la v1.1.5, revérifiez lors de la montée de version les **noms exacts** des tokens utilisés&nbsp;: un `var(--v-theme-…)` qui pointe vers un token renommé ne produit pas d'erreur, la couleur retombe silencieusement sur la valeur héritée.
 
