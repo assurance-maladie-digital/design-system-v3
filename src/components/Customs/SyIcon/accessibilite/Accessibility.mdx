@@ -1,10 +1,9 @@
-import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { Meta } from '@storybook/addon-docs/blocks'
 import * as SyIconStoriesAccessibility from './Accessibilite.stories'
 import {
   AccessibilityGuideLayout,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
   BestPracticesSection,
   ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx'
@@ -16,9 +15,6 @@ import '@/stories/styles/shared.css'
   componentName="SyIcon"
   title="Accessibilité des icônes"
 >
-  <DemoSection componentName="SyIcon">
-    <Canvas of={SyIconStoriesAccessibility.AccessibilityDemo} withToolbar={false} />
-  </DemoSection>
 
   <section className="accessibility-keyboard">
     <h2>Navigation au clavier</h2>

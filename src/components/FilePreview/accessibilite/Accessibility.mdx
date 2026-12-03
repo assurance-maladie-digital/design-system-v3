@@ -1,11 +1,10 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as FilePreviewStories from '../FilePreview.stories.ts';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
   AccessibilityGuideLayout,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
   BestPracticesSection,
   ResourcesSection,
   AuditSection,
@@ -76,10 +75,6 @@ import {
     </CriteriaCard>
 
   </CriteriaSection>
-
-  <DemoSection componentName="FilePreview">
-    <Story of={FilePreviewStories.Default} />
-  </DemoSection>
 
   <BestPracticesSection>
     <ul>

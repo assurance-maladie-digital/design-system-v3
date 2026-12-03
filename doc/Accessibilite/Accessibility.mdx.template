@@ -7,7 +7,7 @@
   qu'elles ne contiennent aucune donnée à préserver.
 -->
 
-import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../NomComposant.stories.ts';
 import {
   AccessibilityGuideLayout,
@@ -28,22 +28,7 @@ import {
   apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/..."
   apgLabel="Modèle WAI-ARIA ..."
 >
-  {/* 1. Démonstration : montrer un scénario réel avant les détails techniques. */}
-  <section id="accessibility-demo">
-    <div className="accessibility-demo-section">
-      <h2>Démonstration interactive</h2>
-      <p className="accessibility-demo-intro">
-        Décrire ici ce que l'utilisateur doit tester, avec la souris et au clavier,
-        ainsi que les états importants à vérifier.
-      </p>
-      <div className="accessibility-demo-canvas">
-        {/* Adapter le nom de la story si elle ne s'appelle pas Default. */}
-        <Canvas of={Stories.Default} withToolbar={false} />
-      </div>
-    </div>
-  </section>
-
-  {/* 2. Clavier : utiliser cette section si le composant est interactif. */}
+  {/* 1. Clavier : utiliser cette section si le composant est interactif. */}
   <section id="accessibility-keyboard" className="accessibility-keyboard">
     <h2>Navigation au clavier</h2>
     <p>Décrire le protocole de test et comparer le comportement observé avec le comportement attendu.</p>
@@ -61,7 +46,7 @@ import {
     </table>
   </section>
 
-  {/* 3. Critères : une carte = une idée vérifiable. */}
+  {/* 2. Critères : une carte = une idée vérifiable. */}
   {/* Ajouter criteria-section--grid uniquement si les cartes restent courtes. */}
   <CriteriaSection>
     <CriteriaCard title="Structure sémantique">
@@ -99,7 +84,7 @@ import {
     </CriteriaCard>
   </CriteriaSection>
 
-  {/* 4. Conseils destinés à l'intégrateur. */}
+  {/* 3. Conseils destinés à l'intégrateur. */}
   <BestPracticesSection>
     <ul>
       <li>À faire : ...</li>
@@ -108,7 +93,7 @@ import {
     </ul>
   </BestPracticesSection>
 
-  {/* 5. Faux positifs, limites ou écarts : conserver les preuves et la décision prise. */}
+  {/* 4. Faux positifs, limites ou écarts : conserver les preuves et la décision prise. */}
   <NoticeSection>
     <ul>
       <li><strong>Point observé :</strong> ...</li>
@@ -118,7 +103,7 @@ import {
     </ul>
   </NoticeSection>
 
-  {/* 6. Preuves et suivi : rapports, dates, tickets et statut. */}
+  {/* 5. Preuves et suivi : rapports, dates, tickets et statut. */}
   <AuditSection>
     <ul>
       <li><strong>Rapport :</strong> <a href="/audits/NomComposant.xlsx">Voir le rapport manuel</a></li>
@@ -127,7 +112,7 @@ import {
     </ul>
   </AuditSection>
 
-  {/* 7. Sources officielles d'abord, documentation interne ensuite. */}
+  {/* 6. Sources officielles d'abord, documentation interne ensuite. */}
   <ResourcesSection>
     <ul>
       <li><a href="https://www.w3.org/WAI/ARIA/apg/">WAI-ARIA Authoring Practices</a></li>

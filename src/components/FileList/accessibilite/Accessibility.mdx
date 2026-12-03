@@ -1,11 +1,10 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../FileList.stories.ts';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -27,7 +26,6 @@ import {
       </ul>
     </CriteriaCard>
 
-
     <CriteriaCard title="Navigation au clavier">
       <ul>
         <li><strong>Navigation entre les éléments</strong> : Utilisation des touches Tab et Shift+Tab pour naviguer entre les fichiers et les actions associées.</li>
@@ -43,10 +41,6 @@ import {
     </CriteriaCard>
 
   </CriteriaSection>
-
-  <DemoSection componentName="FileList">
-    <Primary />
-  </DemoSection>
 
   <BestPracticesSection>
     <ul>

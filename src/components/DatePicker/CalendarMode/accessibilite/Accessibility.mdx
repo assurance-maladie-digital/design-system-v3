@@ -1,4 +1,4 @@
-import { Canvas, Meta, Story } from '@storybook/addon-docs/blocks'
+import { Meta, Story } from '@storybook/addon-docs/blocks'
 import * as Stories from '../DatePicker.stories.ts'
 import '@/stories/styles/shared.css'
 import {
@@ -23,22 +23,9 @@ import {
 			<Story of={Stories.AccessibilityNotice} />
 		</section>
 
-		<section id="calendar-demo">
-			<div className="accessibility-demo-section">
-				<h2>Démonstration interactive</h2>
-				<p className="accessibility-demo-intro">
-					Ouvrez le calendrier avec le clavier, parcourez les jours, changez de mois et fermez le dialogue.
-					Vérifiez le retour du focus vers le champ après la fermeture.
-				</p>
-				<div className="accessibility-demo-canvas">
-					<Canvas of={Stories.Default} withToolbar={false} />
-				</div>
-			</div>
-		</section>
-
 		<section id="calendar-keyboard" className="accessibility-keyboard">
 			<h2>Navigation au clavier</h2>
-			<p>Utilisez uniquement le clavier sur la démonstration et comparez le résultat avec le comportement attendu.</p>
+			<p>Utilisez uniquement le clavier sur le composant et comparez le résultat avec le comportement attendu.</p>
 			<table>
 				<caption>Touches et résultats attendus</caption>
 				<thead>

@@ -1,4 +1,4 @@
-import { Meta, Title, Subtitle, Description, Primary, Controls, Stories, Canvas, Source, Story } from '@storybook/addon-docs/blocks';
+import { Meta, Source } from '@storybook/addon-docs/blocks';
 import * as HeaderLoadingStories from '../HeaderLoading.stories.ts';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '../../../stories/styles/shared.css';
@@ -255,18 +255,6 @@ import { AccessibilityGuideLayout } from '@/stories/accessibility/AccessibilityG
       <li><a href="https://github.com/vuetifyjs/vuetify/issues/10999" target="_blank" rel="noopener noreferrer">Issue Vuetify #10999</a> - Concernant l'accessibilité des skeleton loaders</li>
       <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/live-region-alert/" target="_blank" rel="noopener noreferrer">Guide WAI-ARIA pour les régions live et alertes</a></li>
     </ul>
-  </div>
-
-  <div className="demo-section">
-    <h2>Démonstration interactive</h2>
-    <p>
-      Explorez ci-dessous un exemple de HeaderLoading entièrement accessible.
-      Essayez de modifier les propriétés pour voir comment le composant s'adapte.
-    </p>
-    <div className="demo-container">
-      <Canvas of={HeaderLoadingStories.Default} withToolbar={false} />
-      <Controls of={HeaderLoadingStories.Default} exclude={['heading', 'itemsNumber', 'row']} />  
-    </div>
   </div>
 
   <div className="audit-section">

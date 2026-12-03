@@ -7,8 +7,6 @@ import '../styles/accessibility-guide.css';
 <Meta isTemplate />
 
 export const sectionOrder = {
-  'accessibility-demo-section': 20,
-  'demo-section': 20,
   'accessibility-keyboard': 30,
   'criteria-section': 40,
   'api-section': 40,
@@ -86,17 +84,6 @@ export const CriteriaCard = ({ icon, title, children }) => (
       {icon && <span className="criteria-icon">{icon}</span>}
       <h3>{title}</h3>
     </div>
-    {children}
-  </div>
-);
-
-export const DemoSection = ({ componentName, children }) => (
-  <div className="demo-section">
-    <h2>Démonstration interactive</h2>
-    <p>
-      Explorez ci-dessous un exemple de {componentName} entièrement accessible. Essayez de naviguer en utilisant
-      uniquement votre clavier pour tester l'accessibilité.
-    </p>
     {children}
   </div>
 );

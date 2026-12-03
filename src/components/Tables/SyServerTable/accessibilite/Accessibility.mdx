@@ -1,4 +1,4 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../SyServerTable.stories';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
@@ -6,7 +6,6 @@ import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
     AuditSection,
@@ -89,10 +88,6 @@ import {
             </ul>
         </CriteriaCard>
     </CriteriaSection>
-
-    <DemoSection componentName="SyServerTable">
-        <Story of={Stories.Default}/>
-    </DemoSection>
 
     <BestPracticesSection>
         <ul>

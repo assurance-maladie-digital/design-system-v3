@@ -1,15 +1,14 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as SyBtnMenuStories from '../SyBtnMenu.stories.ts';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
   AccessibilityGuideLayout,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
   BestPracticesSection,
   ResourcesSection,
-	NoticeSection,
-	AuditSection,
+  NoticeSection,
+  AuditSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
 <Meta of={SyBtnMenuStories} />
@@ -53,10 +52,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="SyBtnMenu">
-		<Primary />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Utilisez un libellé explicite pour le bouton d'ouverture du menu</li>
@@ -75,14 +70,12 @@ import {
 </ul>
 </NoticeSection>
 
-
 	<ResourcesSection>
 		<ul>
 			<li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/" target="_blank" rel="noopener noreferrer">WAI-ARIA Authoring Practices: Menu Button</a></li>
 			<li><a href="https://inclusive-components.design/menus-menu-buttons/" target="_blank" rel="noopener noreferrer">Inclusive Components: Menus & Menu Buttons</a></li>
 		</ul>
 	</ResourcesSection>
-
 
 	<AuditSection>
 		<p>Rapport d’audit manuel : <a href="/audits/SyBtnMenu.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>

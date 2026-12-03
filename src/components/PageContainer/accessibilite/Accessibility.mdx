@@ -1,11 +1,10 @@
-import { Meta, Primary, Story} from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as PageContainerStories from '../PageContainer.stories.ts';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 	AuditSection,
@@ -40,10 +39,6 @@ import {
 			</ul>
 		</CriteriaCard>
 	</CriteriaSection>
-
-	<DemoSection title="Avec rôle et liaison ARIA" componentName="PageContainer">
-		<Story of={PageContainerStories.WithAriaRole} />
-	</DemoSection>
 
 	<BestPracticesSection>
 		<ul>
