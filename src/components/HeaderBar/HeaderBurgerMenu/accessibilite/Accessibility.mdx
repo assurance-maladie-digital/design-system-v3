@@ -1,13 +1,12 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks'
+import { Meta } from '@storybook/addon-docs/blocks'
 import * as Stories from '../HeaderBurgerMenu.stories'
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg'
 import '@/stories/styles/shared.css'
 import {
   AccessibilityGuideLayout,
   AuditSection,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
+  BestPracticesSection,
   ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx'
 
@@ -15,7 +14,6 @@ import {
 
 <AccessibilityGuideLayout
   componentName="HeaderBurgerMenu"
-  iconSrc={AccessibilityIcon}
 >
   <CriteriaSection>
     <CriteriaCard title="Structure et sémantique">
@@ -179,16 +177,20 @@ import {
     </CriteriaCard>
   </CriteriaSection>
 
-  <DemoSection componentName="HeaderBurgerMenu">
-    <Story of={Stories.WithAnItem} />
-  </DemoSection>
-
   <ResourcesSection>
     <ul>
       <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" target="_blank" rel="noopener noreferrer">Modèle de boîte de dialogue modale — WAI-ARIA Authoring Practices</a></li>
       <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/link/" target="_blank" rel="noopener noreferrer">Modèle de lien — WAI-ARIA Authoring Practices</a></li>
     </ul>
   </ResourcesSection>
+
+  <BestPracticesSection>
+    <ul>
+      <li>Utiliser des libellés explicites pour le bouton d’ouverture et les liens du menu.</li>
+      <li>Vérifier le retour du focus au bouton déclencheur après la fermeture.</li>
+      <li>Tester les sous-menus et les contenus injectés dans les slots au clavier et avec un lecteur d’écran.</li>
+    </ul>
+  </BestPracticesSection>
 
   <AuditSection>
     <p>Rapport d’audit manuel : <a href="/audits/HeaderBurgerMenu.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></p>

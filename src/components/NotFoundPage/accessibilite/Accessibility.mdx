@@ -1,12 +1,10 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../NotFoundPage.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -15,10 +13,9 @@ import {
 
 <AccessibilityGuideLayout
     componentName="NotFoundPage"
-    iconSrc={AccessibilityIcon}
 >
 
-<div class="mt-2">
+<div className="audit-section">
     <p>Rapport d'audit manuel : <a href="/audits/NotFoundPage.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
     <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/654" target="_blank" style={{color:'#0C41BD'}}>issue #654</a>)</p>
 </div>
@@ -59,13 +56,6 @@ import {
             </ul>
         </CriteriaCard>
     </CriteriaSection>
-
-    <DemoSection title="État par défaut" componentName="NotFoundPage">
-        <Story
-            of={Stories.Default}
-            parameters={{ docs: { inlineStories: true } }}
-        />
-    </DemoSection>
 
     <BestPracticesSection>
         <ul>

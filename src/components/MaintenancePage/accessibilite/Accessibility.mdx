@@ -1,13 +1,12 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../MaintenancePage.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
+    AuditSection,
     ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
@@ -15,13 +14,7 @@ import {
 
 <AccessibilityGuideLayout
     componentName="MaintenancePage"
-    iconSrc={AccessibilityIcon}
 >
-
-<div class="mt-2">
-    <p>Rapport d'audit manuel : <a href="/audits/MaintenancePage.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/653" target="_blank" style={{color:'#0C41BD'}}>issue #653</a>)</p>
-</div>
 
     <CriteriaSection>
         <CriteriaCard title="Structure sémantique">
@@ -59,6 +52,11 @@ import {
             <li>Le slot <code>#illustration</code> personnalisé doit respecter les mêmes règles : <code>alt=""</code> et <code>aria-hidden="true"</code> si l'image est décorative</li>
         </ul>
     </BestPracticesSection>
+
+    <AuditSection>
+        <p>Rapport d’audit manuel : <a href="/audits/MaintenancePage.xlsx">Consulter le rapport</a></p>
+        <p>Correctifs associés : <a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/653" target="_blank" rel="noopener noreferrer">issue #653</a></p>
+    </AuditSection>
 
     <ResourcesSection>
         <ul>

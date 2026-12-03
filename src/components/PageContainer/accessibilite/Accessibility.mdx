@@ -1,26 +1,19 @@
-import { Meta, Primary, Story} from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as PageContainerStories from '../PageContainer.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
+	AuditSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
 <Meta of={PageContainerStories} />
 
 <AccessibilityGuideLayout
 	componentName="PageContainer"
-	iconSrc={AccessibilityIcon}
 >
-
-<div class="mt-2">
-<p>Rapport d’audit manuel : <a href="/audits/PageContainer.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4011" target="_blank" style={{color:'#0C41BD'}}>issue #4011</a>)</p>
-	</div>
 
 	<CriteriaSection>
 		<CriteriaCard title="Structure sémantique">
@@ -45,10 +38,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection title="Avec rôle et liaison ARIA" componentName="PageContainer">
-		<Story of={PageContainerStories.WithAriaRole} />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Toujours privilégier les balises HTML sémantiques natives avant ARIA :</li>
@@ -64,4 +53,16 @@ import {
 			<li>Fournir un <code>uniqueId</code> explicite et descriptif pour garantir l'unicité des identifiants générés</li>
 		</ul>
 	</BestPracticesSection>
+
+	<AuditSection>
+		<p>Rapport d’audit manuel : <a href="/audits/PageContainer.xlsx">Consulter le rapport</a></p>
+		<p>Correctifs associés : <a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4011" target="_blank" rel="noopener noreferrer">issue #4011</a></p>
+	</AuditSection>
+
+	<ResourcesSection>
+		<ul>
+			<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/appropriately-named-group.html" target="_blank" rel="noopener noreferrer">WCAG — Regroupements nommés</a></li>
+			<li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener noreferrer">RGAA — Critères et tests</a></li>
+		</ul>
+	</ResourcesSection>
 </AccessibilityGuideLayout>

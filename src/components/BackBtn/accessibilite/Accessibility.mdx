@@ -1,11 +1,9 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../BackBtn.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -14,10 +12,9 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="BackBtn"
-	iconSrc={AccessibilityIcon}
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/button/"
 >
-	<div class="mt-8">
+	<div className="audit-section">
 		<p>Rapport d’audit manuel : <a href="/audits/BackBtn.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
 		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4006" target="_blank" style={{color:'#0C41BD'}}>issue #4006</a>)</p>
 	</div>
@@ -45,10 +42,6 @@ import {
 			</ul>
 		</CriteriaCard>
 	</CriteriaSection>
-
-	<DemoSection componentName="BackBtn">
-		<Primary />
-	</DemoSection>
 
 	<BestPracticesSection>
 		<ul>

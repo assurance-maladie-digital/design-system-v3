@@ -1,19 +1,17 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks'
+import { Meta } from '@storybook/addon-docs/blocks'
 import * as DownloadBtnStories from '../DownloadBtn.stories'
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg'
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
-    AuditSection
+    AuditSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx'
 
 <Meta of={DownloadBtnStories}/>
 
-<AccessibilityGuideLayout componentName="DownloadBtn" iconSrc={AccessibilityIcon}>
+<AccessibilityGuideLayout componentName="DownloadBtn">
 
     <AuditSection>
         <p>Rapport d’audit manuel : <a href="/audits/DownloadBtn.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></p>
@@ -51,10 +49,6 @@ import {
         </CriteriaCard>
 
     </CriteriaSection>
-
-    <DemoSection componentName="DownloadBtn">
-        <Primary/>
-    </DemoSection>
 
     <BestPracticesSection>
         <ul>
