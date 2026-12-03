@@ -1,11 +1,10 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../SelectBtnField.stories.ts';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -44,48 +43,6 @@ import {
 </CriteriaCard>
 
 </CriteriaSection>
-
-<DemoSection>
-
-```vue
-<template>
-  <!-- Sélection simple avec label -->
-  <SelectBtnField
-    v-model="selectedOption"
-    :items="options"
-    label="Choisissez une option"
-  />
-
-  <!-- Sélection multiple -->
-  <SelectBtnField
-    v-model="selectedOptions"
-    :items="options"
-    :multiple="true"
-    label="Sélectionnez plusieurs options"
-  />
-
-  <!-- Mode inline avec gestion d'erreur -->
-  <SelectBtnField
-    v-model="selectedOption"
-    :items="options"
-    :inline="true"
-    label="Options disponibles"
-    :error="hasError"
-    :error-messages="errorMessages"
-  />
-
-  <!-- Mode lecture seule -->
-  <SelectBtnField
-    v-model="selectedOption"
-    :items="options"
-    label="Options en lecture seule"
-    :readonly="true"
-  />
-</template>
-```
-
-</DemoSection>
-
 
 <BestPracticesSection>
 

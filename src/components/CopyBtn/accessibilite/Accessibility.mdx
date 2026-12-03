@@ -1,14 +1,13 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as CopyBtnStories from '../CopyBtn.stories';
 import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
-    AuditSection
+    AuditSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
 <Meta of={CopyBtnStories}/>
@@ -51,10 +50,6 @@ import {
             </ul>
         </CriteriaCard>
     </CriteriaSection>
-
-    <DemoSection componentName="CopyBtn">
-        <Primary/>
-    </DemoSection>
 
     <BestPracticesSection>
         <ul>

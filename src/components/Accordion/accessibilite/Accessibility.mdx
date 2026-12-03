@@ -1,4 +1,4 @@
-import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as AccordionStories from '../Accordion.stories.ts';
 import {
 	AccessibilityGuideLayout,
@@ -18,23 +18,10 @@ import {
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/accordion/examples/accordion/"
 >
 	<div className="accessibility-guide-content">
-		<section id="accordion-demo">
-			<div className="accessibility-demo-section">
-				<h2>Démonstration interactive</h2>
-				<p className="accessibility-demo-intro">
-					Testez l’ouverture et la fermeture des panneaux au clavier avec les touches Espace et Entrée,
-					puis parcourez les contrôles avec les flèches et les touches Home/End. Vérifiez que le focus reste visible
-					et que l’état ouvert ou fermé est annoncé par la technologie d’assistance.
-				</p>
-				<div className="accessibility-demo-canvas">
-					<Canvas of={AccordionStories.Default} withToolbar={false} />
-				</div>
-			</div>
-		</section>
 
 		<section id="accordion-clavier" className="accessibility-keyboard">
 			<h2>Navigation au clavier</h2>
-			<p>Utilisez uniquement le clavier sur la démo ci-dessus, puis comparez le résultat avec les comportements attendus :</p>
+			<p>Utilisez uniquement le clavier sur le composant, puis comparez le résultat avec les comportements attendus :</p>
 			<table>
 				<caption>Touches prises en charge par l’accordéon</caption>
 				<thead>
@@ -133,6 +120,5 @@ import {
 			</ul>
 		</ResourcesSection>
 	</div>
-
 
 </AccessibilityGuideLayout>
