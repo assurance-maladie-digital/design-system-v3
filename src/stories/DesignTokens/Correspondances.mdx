@@ -10,6 +10,8 @@ import '../styles/shared.css';
 
 Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (cnam, pa, amelipro)&nbsp;: seules sont listées celles dont la **valeur est préservée à l'identique** dans chaque thème (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
 
+> **Versions concernées**&nbsp;: les tokens unifiés sont disponibles depuis la **v1.0.27** ([PR #2164](https://github.com/assurance-maladie-digital/design-system-v3/pull/2164)). Jusqu'à la v1.0.26, seuls les anciens tokens `colors.*` existent. Les anciens tokens restent exportés dans les versions actuelles.
+
 > **Success (`text` / `border` / `icon`)** — ces tokens correspondent à `on-success-variant`.
 
 > **Premier plan feedback** — `on-info-variant`, `on-success-variant`, `on-warning-variant`, `on-error-variant` sont les couleurs de **texte / icône / bordure** à poser sur les fonds `info-variant` / `success-variant` / `warning-variant` / `error-variant`.
