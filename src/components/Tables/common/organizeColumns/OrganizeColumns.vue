@@ -1,11 +1,11 @@
 <script setup lang="ts">
 	import { mdiEye, mdiEyeOff, mdiChevronUp, mdiChevronDown, mdiTableEdit } from '@mdi/js'
-	import { computed, ref, useId } from 'vue'
+	import { computed, ref, useId, type ComponentPublicInstance } from 'vue'
 	import { locales } from '../locales'
-	import { watch } from 'vue'
 	import type { DataTableHeaders } from '../types'
 	import { sortHeaders } from './sortHeaders'
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
+	import type { VListItem } from 'vuetify/components/VList'
 
 	const headers = defineModel<DataTableHeaders[]>(
 		'headers',
@@ -14,22 +14,7 @@
 		},
 	)
 
-	const items = ref<HTMLElement[] | null>(null)
-
-	// Ensure that all headers have an order defined
-	watch(
-		headers,
-		() => {
-			if (headers.value.find(header => header.order === undefined)) {
-				headers.value.forEach((header, index) => {
-					if (header.order === undefined) {
-						header.order = index + 1
-					}
-				})
-			}
-		},
-		{ immediate: true, deep: true },
-	)
+	const items = ref<ComponentPublicInstance<VListItem>[] | null>(null)
 
 	const visibleColumnsCount = computed(() => {
 		return headers.value.reduce(
@@ -39,31 +24,59 @@
 	})
 
 	let waitTransition = false
-	let appearItemId = ref<number>()
-	function right(header: DataTableHeaders) {
+	const appearItemId = ref<string>()
+
+	// Display order is derived at render time from the optional `order` prop.
+	// Neighbors are resolved by position in this list, never by `order ± 1`:
+	// `order` values may be missing or non-contiguous (persisted headers merge,
+	// consumer props), so no contiguity invariant is required.
+	const orderedHeaders = computed(() => sortHeaders(headers.value))
+
+	// Column identifier, same convention as useTableHeaders: `key` is optional
+	// in DataTableHeaders, `value` is the fallback.
+	function getColumnId(header: DataTableHeaders): string | undefined {
+		return header.key ?? header.value
+	}
+
+	function findItemElement(id: string): HTMLElement | undefined {
+		return items.value?.find(el => el['$attrs']['data-id'] === id)?.['$el']
+	}
+
+	function move(header: DataTableHeaders, direction: 1 | -1) {
 		if (waitTransition) {
 			return
 		}
 		waitTransition = true
-		const newHeaders = JSON.parse(JSON.stringify(headers.value)) as DataTableHeaders[]
-		const nextHeader = newHeaders.find(h => h.order === header.order! + 1)
-		const currentHeader = newHeaders.find(h => h.order === header.order!)
+		const list = sortHeaders(headers.value)
+		// Repair degenerate order values before the swap: missing orders (order is
+		// optional) or duplicates make value exchange ambiguous, e.g. two headers
+		// sharing the same order would swap identical values and the move would
+		// be a no-op. Provided unique orders are left untouched.
+		const uniqueOrders = new Set(list.map(item => item.order))
+		const hasDegenerateOrders = list.some(item => item.order === undefined)
+			|| uniqueOrders.size !== list.length
+		if (hasDegenerateOrders) {
+			list.forEach((item, index) => {
+				item.order = index + 1
+			})
+		}
+		const currentIndex = list.indexOf(header)
+		const neighbor = list[currentIndex + direction]
+		if (!neighbor || getColumnId(neighbor) === undefined) {
+			// Buttons are disabled at both ends: safety net only
+			waitTransition = false
+			return
+		}
 
-		const nextHeaderElement = items.value?.find(el => el['$attrs']['data-id'] === nextHeader!.key)
-		nextHeaderElement!['$el'].classList.add('fade-out')
-
-		const currentHeaderElement = items.value?.find(el => el['$attrs']['data-id'] === currentHeader!.key)
-		currentHeaderElement!['$el'].classList.add('to-bottom')
+		findItemElement(getColumnId(neighbor)!)!.classList.add('fade-out')
+		findItemElement(getColumnId(header)!)!.classList.add(direction === 1 ? 'to-bottom' : 'to-top')
 
 		setTimeout(() => {
-			if (nextHeader) {
-				nextHeader.order = header.order
-			}
-			if (currentHeader) {
-				currentHeader.order = header.order! + 1
-			}
-			appearItemId.value = nextHeader!.order
-			headers.value = newHeaders
+			// Exchange the two order values instead of computing `order ± 1`:
+			// gaps in consumer-provided orders are preserved
+			[header.order, neighbor.order] = [neighbor.order, header.order]
+			appearItemId.value = getColumnId(neighbor)
+			headers.value = [...list]
 
 			setTimeout(() => {
 				appearItemId.value = undefined
@@ -72,58 +85,14 @@
 		}, 300)
 	}
 
-	function left(header: DataTableHeaders) {
-		if (waitTransition) {
-			return
-		}
-		waitTransition = true
-		const newHeaders = JSON.parse(JSON.stringify(headers.value)) as DataTableHeaders[]
-		const previousHeader = newHeaders.find(h => h.order === header.order! - 1)
-		const currentHeader = newHeaders.find(h => h.order === header.order!)
-
-		const previousHeaderElement = items.value?.find(el => el['$attrs']['data-id'] === previousHeader!.key)
-		previousHeaderElement!['$el'].classList.add('fade-out')
-
-		const currentHeaderElement = items.value?.find(el => el['$attrs']['data-id'] === currentHeader!.key)
-		currentHeaderElement!['$el'].classList.add('to-top')
-
-		// update the order of the previous header
-		setTimeout(() => {
-			if (previousHeader) {
-				previousHeader.order = header.order
-			}
-			if (currentHeader) {
-				currentHeader.order = header.order! - 1
-			}
-			appearItemId.value = previousHeader!.order
-			headers.value = newHeaders
-
-			setTimeout(() => {
-				appearItemId.value = undefined
-				waitTransition = false
-			}, 200)
-		}, 300)
-	}
-	const orderedHeaders = ref<DataTableHeaders[]>([])
-	watch(
-		headers,
-		() => {
-			orderedHeaders.value = sortHeaders(headers.value)
-		},
-		{ immediate: true, deep: true },
-	)
+	const baseId = useId()
 
 	// Generate unique IDs for components using the useId composable
-	const columnsMenuId = useId() + '-organize-columns-menu'
-	const columnsTitleId = useId() + '-organize-columns-title'
+	const columnsMenuId = baseId + '-organize-columns-menu'
+	const columnsTitleId = baseId + '-organize-columns-title'
 
 	// Track menu open state
 	const isMenuOpen = ref(false)
-
-	// Generate unique IDs for header items
-	const getHeaderId = (title: string) => {
-		return useId() + `-header-${title}`
-	}
 
 </script>
 
@@ -171,15 +140,15 @@
 					<VListItem
 						v-for="(header, index) in orderedHeaders"
 						ref="items"
-						:key="`${header!.key!}${index}`"
-						:data-id="header!.key"
+						:key="`${getColumnId(header)}${index}`"
+						:data-id="getColumnId(header)"
 						:class="{
-							'fade-in': appearItemId === header.order,
+							'fade-in': appearItemId === getColumnId(header),
 						}"
 					>
 						<div class="d-flex ga-8 justify-space-between align-center w-100">
 							<div class="d-flex align-center flex-row-reverse">
-								<div :id="getHeaderId(header!.title as string)">
+								<div>
 									{{ header!.title }}
 								</div>
 								<VBtn
@@ -215,7 +184,7 @@
 										width="45"
 										min-width="45"
 										color="primary"
-										@click="left(header)"
+										@click="move(header, -1)"
 									>
 										<SyIcon
 											:icon="mdiChevronUp"
@@ -225,11 +194,11 @@
 									</VBtn>
 									<VBtn
 										:title="locales.moveColumnRight(header.title as string)"
-										:disabled="index === headers!.length - 1"
+										:disabled="index === orderedHeaders.length - 1"
 										width="45"
 										min-width="45"
 										color="primary"
-										@click="right(header)"
+										@click="move(header, 1)"
 									>
 										<SyIcon
 											:icon="mdiChevronDown"

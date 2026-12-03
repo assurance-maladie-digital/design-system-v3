@@ -909,6 +909,56 @@ describe('SyTable', () => {
 		wrapper.unmount()
 	})
 
+	it('renders columns with partial orders without normalizing them when enableColumnControls is on', async () => {
+		// Regression: the component no longer renumbers missing `order` values
+		// on mount, and `sortHeaders` treats a missing order as 0 (sorts first).
+		// With `enableColumnControls`, the rendered order therefore matches a
+		// plain table: B (no order) first, then A (order 1), then C (order 2).
+		const wrapper = mount(SyTable, {
+			props: {
+				options: {} as DataOptions,
+				suffix: 'partial-orders',
+				headers: [
+					{ title: 'A', key: 'a', order: 1 },
+					{ title: 'B', key: 'b' },
+					{ title: 'C', key: 'c', order: 2 },
+				],
+				items: [{ a: 1, b: 2, c: 3 }],
+				enableColumnControls: true,
+			},
+		})
+		await flushPromises()
+
+		const columns = wrapper.findAll('thead th').map(th => th.text().trim())
+		expect(columns).toEqual(['B', 'A', 'C'])
+
+		wrapper.unmount()
+	})
+
+	it('sorts negative orders numerically, before missing orders', async () => {
+		// `sortHeaders` performs a numeric sort where a missing order counts as 0:
+		// negative orders are valid and display before un-ordered columns.
+		const wrapper = mount(SyTable, {
+			props: {
+				options: {} as DataOptions,
+				suffix: 'negative-orders',
+				headers: [
+					{ title: 'A', key: 'a', order: 1 },
+					{ title: 'B', key: 'b', order: -2 },
+					{ title: 'C', key: 'c' },
+				],
+				items: [{ a: 1, b: 2, c: 3 }],
+				enableColumnControls: true,
+			},
+		})
+		await flushPromises()
+
+		const columns = wrapper.findAll('thead th').map(th => th.text().trim())
+		expect(columns).toEqual(['B', 'C', 'A'])
+
+		wrapper.unmount()
+	})
+
 	it('shoulds hide a column when hideColumn is called using the dom', async () => {
 		const wrapper = mount(SyTable, {
 			props: {
