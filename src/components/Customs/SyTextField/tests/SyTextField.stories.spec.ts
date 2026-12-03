@@ -195,6 +195,12 @@ describe('SyTextField stories', () => {
 		expect(input.attributes('readonly')).toBeDefined()
 		expect(input.attributes('disabled')).toBeUndefined()
 		expect(wrapper.find('.v-input').classes()).toContain('v-input--readonly')
+	})
+
+	it('Readonly masque le bouton de vidage sans allowIconButtonWhenReadonly, même avec isClearable', () => {
+		const wrapper = mount(Readonly({ isClearable: true, allowIconButtonWhenReadonly: false }))
+
+		expect(wrapper.find('input').element.value).toBe('jean.dupont@example.com')
 		expect(wrapper.find('.sy-text-field__clear').exists()).toBe(false)
 	})
 

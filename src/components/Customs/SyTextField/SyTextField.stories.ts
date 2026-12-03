@@ -825,7 +825,9 @@ export const Readonly: Story = {
 
 La prop \`readonly\` empêche la modification de la valeur tout en laissant le champ focusable : la valeur reste lisible par les lecteurs d'écran et peut être copiée. Le bouton de vidage (\`isClearable\`) n'est pas affiché, sauf avec \`allowIconButtonWhenReadonly\`.
 
-Par défaut, les boutons d'icônes \`prependIcon\` / \`appendIcon\` (actifs avec \`disableClickButton\` à \`false\`) sont désactivés en lecture seule. La prop \`allowIconButtonWhenReadonly\` les garde actifs, ainsi que le bouton de vidage, par exemple pour afficher une information complémentaire.`,
+Par défaut, les boutons d'icônes \`prependIcon\` / \`appendIcon\` (actifs avec \`disableClickButton\` à \`false\`) sont désactivés en lecture seule. La prop \`allowIconButtonWhenReadonly\` les garde actifs, ainsi que le bouton de vidage, par exemple pour afficher une information complémentaire.
+
+Les deux comportements sont liés : avec \`allowIconButtonWhenReadonly\`, le bouton de vidage reste affiché si \`isClearable\` est actif. Pour garder une icône cliquable sans permettre de vider le champ, comme dans cet exemple, laissez \`isClearable\` à \`false\`.`,
 			},
 		},
 		sourceCode: [
