@@ -10,7 +10,13 @@ import '../styles/shared.css';
 
 Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (cnam, pa, amelipro)&nbsp;: seules sont listées celles dont la **valeur est préservée à l'identique** dans chaque thème (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
 
-> **Versions concernées**&nbsp;: les tokens unifiés sont disponibles depuis la **v1.0.27** ([PR #2164](https://github.com/assurance-maladie-digital/design-system-v3/pull/2164)). Jusqu'à la v1.0.26, seuls les anciens tokens `colors.*` existent. Les anciens tokens restent exportés dans les versions actuelles.
+> **Version de référence**&nbsp;: ces correspondances sont valables pour la **version courante** du DS. Les tokens unifiés sont arrivés en v1.0.27 ([#2164](https://github.com/assurance-maladie-digital/design-system-v3/pull/2164)), puis ont encore changé&nbsp;:
+>
+> - **v1.1.2**&nbsp;: valeurs modifiées en AmeliPro (`primary`, `primary-variant`, `secondary`, `secondary-variant`, `border`, `surface-dim`) et en PA (`on-success-variant`)&nbsp;;
+> - **v1.1.4**&nbsp;: refonte des tokens d'interaction ([#2435](https://github.com/assurance-maladie-digital/design-system-v3/pull/2435))&nbsp;: les tokens `interaction*Enabled` / `Hover` / `Pressed` / `Selected` sont remplacés par `interaction-dark`, `interaction-darken` et `interaction-lighten`&nbsp;;
+> - **v1.1.5**&nbsp;: valeurs modifiées dans les trois thèmes pour `border-variant`, `on-surface-variant` et `on-background-variant` ([#2471](https://github.com/assurance-maladie-digital/design-system-v3/pull/2471)).
+>
+> Si vous avez migré entre la v1.0.27 et la v1.1.4, revérifiez ces tokens lors de la montée de version.
 
 > **Success (`text` / `border` / `icon`)** — ces tokens correspondent à `on-success-variant`.
 
