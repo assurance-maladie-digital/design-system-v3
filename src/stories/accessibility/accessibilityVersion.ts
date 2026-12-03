@@ -11,6 +11,7 @@ const componentAliases: Record<string, string> = {
 const normalizeComponentName = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 export const resolveA11yVersion = (componentName: string): string | undefined => {
+	if (!componentName) return undefined
 	const lookupName = componentAliases[componentName] || componentName
 	const normalizedName = normalizeComponentName(lookupName)
 	const info = componentInfo.results.find(entry => (

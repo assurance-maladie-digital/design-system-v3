@@ -24,52 +24,51 @@ export const sectionOrder = {
 export const getSectionOrder = (node) => {
   if (!isValidElement(node)) return 10;
 
+  const mappedOrder = sectionComponentOrder.get(node.type);
+  if (mappedOrder !== undefined) return mappedOrder;
+
   const className = typeof node.props.className === 'string' ? node.props.className : '';
   const sectionClass = Object.keys(sectionOrder).find((classNamePart) => className.includes(classNamePart));
   if (sectionClass) return sectionOrder[sectionClass];
 
-  const nestedNode = Children.toArray(node.props.children).find((child) => getSectionOrder(child) !== 10);
-  return nestedNode ? getSectionOrder(nestedNode) : 10;
+  const childOrders = Children.toArray(node.props.children)
+    .map(getSectionOrder)
+    .filter((order) => order !== 10);
+  return childOrders.length ? Math.min(...childOrders) : 10;
 };
 
-export const AccessibilityGuideLayout = ({ componentName, title = `Guide d'Accessibilité du Composant ${componentName}`, a11yVersion, iconSrc, apgHref, apgLabel, className = '', children }) => (
-  <div className={`accessibility-guide accessibility-page ${className}`}>
-    <div className="header">
-      <h1>{title}</h1>
-      {(a11yVersion || resolveA11yVersion(componentName)) && (
-        <span className="guide-meta">{a11yVersion || resolveA11yVersion(componentName)}</span>
-      )}
-    </div>
+export const AccessibilityGuideLayout = ({ componentName, title = `Guide d'Accessibilité du Composant ${componentName}`, a11yVersion, apgHref, apgLabel, className = '', children }) => {
+  const resolvedA11yVersion = a11yVersion || resolveA11yVersion(componentName);
+  return (
+    <div className={`accessibility-guide accessibility-page ${className}`}>
+      <div className="header">
+        <h1>{title}</h1>
+        {resolvedA11yVersion && <span className="guide-meta">{resolvedA11yVersion}</span>}
+      </div>
 
-    <div className="intro-section">
-      {iconSrc && (
-        <img
-          src={iconSrc}
-          alt="Icône d'accessibilité"
-          className="accessibility-icon"
-        />
-      )}
-      <p className="intro-text">
-        Le composant {componentName} s'appuie sur les recommandations d'accessibilité du W3C
-        {apgHref && (
-          <>
-            , notamment le modèle{' '}
-            <a href={apgHref} target="_blank" rel="noopener noreferrer">
-              {apgLabel || 'WAI-ARIA Authoring Practices'}
-            </a>
-          </>
-        )}
-        . Ce guide présente les choix d'implémentation, les comportements à vérifier et les bonnes pratiques
-        pour une intégration inclusive.
-      </p>
-    </div>
+      <div className="intro-section">
+        <p className="intro-text">
+          Le composant {componentName} s'appuie sur les recommandations d'accessibilité du W3C
+          {apgHref && (
+            <>
+              , notamment le modèle{' '}
+              <a href={apgHref} target="_blank" rel="noopener noreferrer">
+                {apgLabel || 'WAI-ARIA Authoring Practices'}
+              </a>
+            </>
+          )}
+          . Ce guide présente les choix d'implémentation, les comportements à vérifier et les bonnes pratiques
+          pour une intégration inclusive.
+        </p>
+      </div>
 
-    {Children.toArray(children)
-      .map((child, index) => ({ child, index, order: getSectionOrder(child) }))
-      .sort((first, second) => first.order - second.order || first.index - second.index)
-      .map(({ child }) => child)}
-  </div>
-);
+      {Children.toArray(children)
+        .map((child, index) => ({ child, index, order: getSectionOrder(child) }))
+        .sort((first, second) => first.order - second.order || first.index - second.index)
+        .map(({ child }) => child)}
+    </div>
+  );
+};
 
 export const CriteriaSection = ({ title = "Critères d’accessibilité", className = '', children }) => (
   <div className={`criteria-section ${className}`}>
@@ -115,3 +114,14 @@ export const NoticeSection = ({ title = 'Points de vigilance', children }) => (
     {children}
   </aside>
 );
+
+// Ordre canonique des sections composées : doit refléter `sectionOrder` (clavier avant critères,
+// pratiques avant vigilance/audit, ressources en dernier). Défini après les composants car les
+// références doivent exister à l'évaluation du module.
+export const sectionComponentOrder = new Map([
+  [CriteriaSection, 40],
+  [BestPracticesSection, 50],
+  [NoticeSection, 60],
+  [AuditSection, 70],
+  [ResourcesSection, 80],
+]);
