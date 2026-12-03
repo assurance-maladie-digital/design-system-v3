@@ -302,6 +302,44 @@ import { StatusPage } from '@cnamts/synapse'
 	}),
 }
 
+export const WithRegionRole: Story = {
+	args: {
+		message: 'Le service est temporairement indisponible.',
+	},
+	parameters: {
+		docs: {
+			description: {
+				story: 'Un repère `region` doit porter un nom accessible. Sans `page-title`, `aria-labelledby` n\'est pas émis : fournir un nom explicite via `aria-label`, transmis au conteneur par héritage d\'attributs.',
+			},
+		},
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `<template>
+	<StatusPage
+		role="region"
+		aria-label="Statut du service"
+		message="Le service est temporairement indisponible."
+	/>
+</template>`,
+			},
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+import { StatusPage } from '@cnamts/synapse'
+</script>`,
+			},
+		],
+	},
+	render: args => ({
+		components: { StatusPage },
+		setup() {
+			return { args }
+		},
+		template: '<StatusPage v-bind="args" role="region" aria-label="Statut du service" />',
+	}),
+}
+
 export const WithRole: Story = {
 	args: {
 		pageTitle: 'Une erreur est survenue',

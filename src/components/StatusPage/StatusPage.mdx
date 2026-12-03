@@ -27,9 +27,12 @@ import * as StatusPageStories from './StatusPage.stories'
 
 Les props `role` et `unique-id` permettent de préciser le rôle sémantique du composant et de lier le titre au conteneur via `aria-labelledby`.
 
-Lorsque `role` est défini, l'attribut `aria-labelledby` est automatiquement appliqué sur le `PageContainer` en pointant vers le `h1`.
+Lorsque `role` est défini **et qu'un titre est rendu** (`page-title` renseigné), l'attribut `aria-labelledby` est automatiquement appliqué sur le `PageContainer` en pointant vers le `h1`.
+
+Un repère `region` doit porter un nom accessible : sans `page-title`, `aria-labelledby` n'est pas émis et il faut fournir un nom explicite via `aria-label` (transmis au conteneur par héritage d'attributs). Le rôle `main` n'exige pas de nom accessible.
 
 <Canvas of={StatusPageStories.WithRole} />
+<Canvas of={StatusPageStories.WithRegionRole} />
 
 ## Lien de retour
 
