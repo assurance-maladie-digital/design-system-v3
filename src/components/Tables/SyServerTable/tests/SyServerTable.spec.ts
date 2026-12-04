@@ -207,11 +207,11 @@ describe('SyServerTable', () => {
 		expect(pinnedTh.some(th => (th.attributes('style') || '').includes('right:'))).toBe(true)
 		expect(pinnedTh.every(th => (th.attributes('style') || '').includes('background: var(--sy-table-header-bg-pinned)'))).toBe(true)
 
-		const pinnedTd = wrapper.findAll('tbody td[style*="position: sticky"]')
+		const pinnedTd = wrapper.findAll('tbody td.sy-table__pinned')
 		expect(pinnedTd.length).toBeGreaterThan(0)
-		expect(pinnedTd.some(td => (td.attributes('style') || '').includes('left:'))).toBe(true)
-		expect(pinnedTd.some(td => (td.attributes('style') || '').includes('right:'))).toBe(true)
-		expect(pinnedTd.every(td => (td.attributes('style') || '').includes('background: rgb(var(--v-theme-surface))'))).toBe(true)
+		expect(pinnedTd.every(td => !(td.attributes('style') || '').includes('position: sticky'))).toBe(true)
+		expect(pinnedTd.some(td => td.classes().includes('sy-table__pinned--left'))).toBe(true)
+		expect(pinnedTd.some(td => td.classes().includes('sy-table__pinned--right'))).toBe(true)
 
 		activeWrappers.push(wrapper)
 	})
@@ -1375,7 +1375,7 @@ describe('SyServerTable', () => {
 			await wrapper.vm.$nextTick()
 			await vi.dynamicImportSettled()
 
-			const filterThs = wrapper.findAll('tr.filters th')
+			const filterThs = wrapper.findAll('tr.filters td')
 			const truncatedFilterTh = filterThs.find(th => (th.attributes('style') || '').includes('max-width'))
 
 			expect(truncatedFilterTh).toBeDefined()
@@ -1471,6 +1471,39 @@ describe('SyServerTable hideDefaultFooter', () => {
 
 		const pagination = wrapper.findComponent({ name: 'SyTablePagination' })
 		expect(pagination.exists()).toBe(false)
+	})
+
+	it('renders nothing below the table when hideDefaultFooter is true', async () => {
+		const wrapper = mount(SyServerTable, {
+			props: {
+				options: { itemsPerPage: 5 } as DataOptions,
+				suffix: 'hide-footer-server-test',
+				serverItemsLength: 11,
+				hideDefaultFooter: true,
+			},
+			attrs: { items: manyItems, headers },
+		})
+
+		await wrapper.vm.$nextTick()
+		await vi.dynamicImportSettled()
+
+		expect(wrapper.get('.v-table__wrapper').element.nextElementSibling).toBeNull()
+	})
+
+	it('renders nothing below the table when there are no items', async () => {
+		const wrapper = mount(SyServerTable, {
+			props: {
+				options: { itemsPerPage: 5 } as DataOptions,
+				suffix: 'empty-footer-server-test',
+				serverItemsLength: 0,
+			},
+			attrs: { items: [], headers },
+		})
+
+		await wrapper.vm.$nextTick()
+		await vi.dynamicImportSettled()
+
+		expect(wrapper.get('.v-table__wrapper').element.nextElementSibling).toBeNull()
 	})
 
 	it('still shows OrganizeColumns when hideDefaultFooter is true and enableColumnControls is enabled', async () => {

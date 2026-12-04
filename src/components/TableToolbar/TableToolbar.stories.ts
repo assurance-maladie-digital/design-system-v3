@@ -4,6 +4,7 @@ import SySelect from '@/components/Customs/Selects/SySelect/SySelect.vue'
 import { ref, computed } from 'vue'
 import { fn } from 'storybook/test'
 import SyTable from '@/components/Tables/SyTable/SyTable.vue'
+import { VBtn } from 'vuetify/components'
 
 const meta = {
 	title: 'Composants/Tableaux/TableToolbar',
@@ -22,28 +23,22 @@ const meta = {
 			},
 		},
 		'nbTotal': {
-			description: 'Le nombre total de résultats',
+			description: 'Le nombre total de résultats, calculé depuis les données du tableau dans ces exemples. Control désactivé.',
 			type: 'number',
-			control: {
-				type: 'number',
-			},
+			control: false,
 			table: {
 				category: 'props',
 			},
 		},
 		'nbFiltered': {
-			description: 'Le nombre de résultats filtrés.',
+			description: 'Le nombre de résultats filtrés, calculé depuis la recherche dans ces exemples, sauf dans NbFiltered où il est fixé à 1 pour la démonstration. Control désactivé.',
 			type: 'number',
-			control: {
-				type: 'number',
-			},
+			control: false,
 		},
 		'search': {
-			description: 'La valeur du champ de recherche',
+			description: 'La valeur du champ de recherche, gérée par le champ de recherche dans ces exemples (`v-model:search`). Control désactivé.',
 			type: 'string',
-			control: {
-				type: 'text',
-			},
+			control: false,
 		},
 		'searchLabel': {
 			description: 'Le label du champ de recherche',
@@ -137,6 +132,7 @@ const meta = {
 		},
 	},
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=3601-13431' },
 		controls: {
 			exclude: ['add', 'update:search'],
 		},
@@ -203,7 +199,6 @@ const createFilteredItems = (search: { value: string | undefined }) => computed(
 
 export const Default: Story = {
 	args: {
-		'nbTotal': 2,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'vuetifyOptions': defaultVuetifyOptions,
@@ -312,7 +307,7 @@ export const Default: Story = {
 
 export const AddButton: Story = {
 	args: {
-		'nbTotal': 2,
+		'showAddButton': true,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'vuetifyOptions': defaultVuetifyOptions,
@@ -340,7 +335,6 @@ export const AddButton: Story = {
 						v-model:search="search"
 						:nb-total="items.length"
 						:nb-filtered="filteredItems.length"
-						show-add-button
 					/>
 				</template>
 			</SyTable>
@@ -423,7 +417,6 @@ export const AddButton: Story = {
 
 export const Labels: Story = {
 	args: {
-		'nbTotal': 2,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'showAddButton': true,
@@ -454,9 +447,6 @@ export const Labels: Story = {
 						v-model:search="search"
 						:nb-total="items.length"
 						:nb-filtered="filteredItems.length"
-						show-add-button
-						add-button-label="Ajouter un patient"
-						search-label="Rechercher un patient"
 					/>
 				</template>
 			</SyTable>
@@ -541,7 +531,6 @@ export const Labels: Story = {
 
 export const Loading: Story = {
 	args: {
-		'nbTotal': 2,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'loading': true,
@@ -570,7 +559,6 @@ export const Loading: Story = {
 						v-model:search="search"
 						:nb-total="items.length"
 						:nb-filtered="filteredItems.length"
-						loading
 					/>
 				</template>
 			</SyTable>
@@ -653,8 +641,6 @@ export const Loading: Story = {
 
 export const NbFiltered: Story = {
 	args: {
-		'nbTotal': 2,
-		'nbFiltered': 1,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'vuetifyOptions': defaultVuetifyOptions,
@@ -777,7 +763,6 @@ export const NbFiltered: Story = {
 
 export const SlotFilters: Story = {
 	args: {
-		'nbTotal': 2,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'vuetifyOptions': defaultVuetifyOptions,
@@ -923,13 +908,12 @@ export const SlotFilters: Story = {
 
 export const OtherSlots: Story = {
 	args: {
-		'nbTotal': 2,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'vuetifyOptions': defaultVuetifyOptions,
 	},
 	render: args => ({
-		components: { TableToolbar, SyTable },
+		components: { TableToolbar, SyTable, VBtn },
 		setup() {
 			const search = ref('')
 			const filteredItems = createFilteredItems(search)
@@ -1012,6 +996,7 @@ export const OtherSlots: Story = {
 <script setup lang="ts">
 	import { computed, ref } from 'vue'
 	import { SyTable, TableToolbar } from '@cnamts/synapse'
+	import { VBtn } from 'vuetify/components'
 
 	const headers = [
 		{ title: 'Nom', sortable: true, key: 'lastname' },
@@ -1046,7 +1031,6 @@ export const OtherSlots: Story = {
 
 export const Customization: Story = {
 	args: {
-		'nbTotal': 2,
 		'onAdd': fn(),
 		'onUpdate:search': fn(),
 		'showAddButton': true,

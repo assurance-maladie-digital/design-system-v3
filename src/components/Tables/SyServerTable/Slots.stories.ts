@@ -14,6 +14,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=317-1399' },
 		layout: 'fullscreen',
 		controls: { exclude: commonTableExcludedControls },
 	},
@@ -58,9 +59,8 @@ const projectItems = [
 const serverScript = `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const users = ref([])
 	const totalUsers = ref(0)
@@ -95,15 +95,14 @@ const serverScript = `
  */
 export const SlotItem: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec cellules personnalisées"
+		hide-caption
 		v-model:options="options"
 		:items="users"
 		:headers="headers"
@@ -134,7 +133,8 @@ export const SlotItem: Story = {
 	args: {
 		options: { ...defaultSortOptions },
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs avec cellules personnalisées',
+		hideCaption: true,
 		serverItemsLength: 15,
 		suffix: 'server-slot-item',
 		density: 'default',
@@ -175,15 +175,14 @@ export const SlotItem: Story = {
  */
 export const SlotHeaders: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec en-têtes personnalisés"
+		hide-caption
 		v-model:options="options"
 		:items="users"
 		:headers="headers"
@@ -212,7 +211,8 @@ export const SlotHeaders: Story = {
 	args: {
 		options: { ...defaultSortOptions },
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs avec en-têtes personnalisés',
+		hideCaption: true,
 		serverItemsLength: 15,
 		suffix: 'server-slot-headers',
 		density: 'default',
@@ -251,15 +251,14 @@ export const SlotHeaders: Story = {
  */
 export const SlotHeader: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec en-tête de colonne personnalisé"
+		hide-caption
 		v-model:options="options"
 		:items="users"
 		:headers="headers"
@@ -284,7 +283,8 @@ export const SlotHeader: Story = {
 	args: {
 		options: { ...defaultSortOptions },
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs avec en-tête de colonne personnalisé',
+		hideCaption: true,
 		serverItemsLength: 15,
 		suffix: 'server-slot-header',
 		density: 'default',
@@ -320,15 +320,14 @@ export const SlotHeader: Story = {
  */
 export const ComplexItemsDisplay: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec données complexes"
+		hide-caption
 		v-model:options="options"
 		:items="items"
 		:headers="headers"
@@ -349,9 +348,8 @@ export const ComplexItemsDisplay: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const items = ref([])
 	const totalItems = ref(0)
@@ -390,7 +388,8 @@ export const ComplexItemsDisplay: Story = {
 			page: 1,
 		},
 		headers: projectHeaders,
-		caption: '',
+		caption: 'Utilisateurs avec données complexes',
+		hideCaption: true,
 		serverItemsLength: 6,
 		suffix: 'server-complex-item',
 		density: 'default',

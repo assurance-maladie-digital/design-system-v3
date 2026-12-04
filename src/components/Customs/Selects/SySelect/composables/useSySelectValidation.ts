@@ -19,6 +19,8 @@ export function useSySelectValidation(
 				options: {
 					message: locales.value.requiredField(props.label),
 					fieldIdentifier: props.label,
+					// `false` est un choix valide dans un composant de sélection
+					allowFalse: true,
 				},
 			}]
 		: [],
@@ -29,7 +31,8 @@ export function useSySelectValidation(
 		readonly: computed(() => props.readonly ?? false),
 		disabled: computed(() => props.disabled ?? false),
 		required: computed(() => props.required ?? false),
-		isValidateOnBlur: computed(() => props.isValidateOnBlur ?? false),
+		// Repli aligné sur le défaut effectif de SySelect (validationPropsDefaults : true)
+		isValidateOnBlur: computed(() => props.isValidateOnBlur ?? true),
 		showSuccessMessages: computed(() => props.showSuccessMessages ?? false),
 		disableErrorHandling: computed(() => props.disableErrorHandling ?? false),
 		useVuetifyValidation: computed(() => props.useVuetifyValidation ?? false),
@@ -45,6 +48,7 @@ export function useSySelectValidation(
 		hasWarningProp: computed(() => props.hasWarning ?? false),
 		hasSuccessProp: computed(() => props.hasSuccess ?? false),
 		maxErrors: computed(() => props.maxErrors ?? 1),
+		validateOn: computed(() => props.validateOn),
 		focused,
 	})
 

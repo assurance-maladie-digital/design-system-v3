@@ -98,8 +98,9 @@ export function useLunarCalendarValidation(
 		isValidateOnBlur: computed(() => props.isValidateOnBlur ?? true),
 		showSuccessMessages: computed(() => props.showSuccessMessages ?? false),
 		disableErrorHandling: computed(() => props.disableErrorHandling ?? false),
-		useVuetifyValidation: false,
+		useVuetifyValidation: computed(() => props.useVuetifyValidation ?? false),
 		label: computed(() => props.label),
+		rules: computed(() => props.rules),
 		customRules: computed(() => [...defaultRules.value, ...customRules.value, ...(props.customRules ?? [])]),
 		customWarningRules: computed(() => props.customWarningRules ?? []),
 		customSuccessRules: computed(() => props.customSuccessRules ?? []),
@@ -110,6 +111,7 @@ export function useLunarCalendarValidation(
 		hasWarningProp: computed(() => props.hasWarning ?? false),
 		hasSuccessProp: computed(() => props.hasSuccess ?? false),
 		maxErrors: computed(() => props.maxErrors ?? 1),
+		validateOn: computed(() => props.validateOn),
 		focused,
 	})
 

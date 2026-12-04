@@ -4,15 +4,15 @@ export type SortOptions = {
 }
 
 export type FilterType = 'text' | 'number' | 'date' | 'period' | 'select' | 'autocomplete' | 'custom'
-type FilterValue =
-	| string
-	| number
-	| Date
-	| Array<string | number | Date | Record<string, unknown>>
-	| { from: string | null, to: string | null }
-	| Record<string, unknown>
-	| null
-	| undefined
+type FilterValue
+	= | string
+		| number
+		| Date
+		| Array<string | number | Date | Record<string, unknown>>
+		| { from: string | null, to: string | null }
+		| Record<string, unknown>
+		| null
+		| undefined
 export type TableDensityType = 'default' | 'comfortable' | 'compact'
 
 export type TableFilterInputConfig = Record<string, unknown> & {
@@ -107,6 +107,8 @@ export type SyTableProps = {
 	suffix: string
 	saveState?: boolean
 	caption?: string
+	/** Masque visuellement la légende tout en la conservant pour les lecteurs d’écran. */
+	hideCaption?: boolean
 	showFilters?: boolean
 	filterInputConfig?: Record<string, TableFilterInputConfig>
 	density?: TableDensityType
@@ -140,6 +142,8 @@ export type SyServerTableProps = {
 	suffix: string
 	saveState?: boolean
 	caption?: string
+	/** Masque visuellement la légende tout en la conservant pour les lecteurs d’écran. */
+	hideCaption?: boolean
 	showFilters?: boolean
 	resizableColumns?: boolean
 	filterInputConfig?: Record<string, TableFilterInputConfig>

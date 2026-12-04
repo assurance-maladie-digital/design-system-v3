@@ -17,18 +17,19 @@
 	import { useSySelectKeyboard } from './composables/useSySelectKeyboard'
 	import { useSySelectValidation } from './composables/useSySelectValidation'
 	import { locales as defaultLocales } from './locales'
+	import { sanitizeItemHtml } from './sanitizeItemHtml'
 
 	export type ItemType = {
 		[key: string]: unknown
 	}
 
-	export type SelectItemValueType = Record<string, unknown> | string | number | null | undefined
-	export type SelectItemArrayType = Array<Record<string, unknown> | string | number>
+	export type SelectItemValueType = Record<string, unknown> | string | number | boolean | null | undefined
+	export type SelectItemArrayType = Array<Record<string, unknown> | string | number | boolean>
 
 	const props = withDefaults(
 		defineProps<{
-			modelValue?: Record<string, unknown> | string | number | null | SelectItemArrayType
-			items?: Array<ItemType | string | number>
+			modelValue?: Record<string, unknown> | string | number | boolean | null | SelectItemArrayType
+			items?: Array<ItemType | string | number | boolean>
 			label?: string
 			menuId?: string
 			outlined?: boolean
@@ -205,6 +206,12 @@
 	// Generate unique menu ID for each component instance to avoid conflicts and validation issues
 	const uniqueMenuId = ref(props.menuId === 'sy-select-menu' ? `sy-select-menu-${useId()}` : props.menuId)
 
+	function getLabelledBy() {
+		const externalLabel = attrs['aria-labelledby']
+		if (typeof externalLabel === 'string' && externalLabel.trim()) return externalLabel.trim()
+		return props.label.trim() ? `${inputId.value}-label` : undefined
+	}
+
 	const rawAriaLabel = computed(() => {
 		const ariaLabel = attrs['aria-label']
 		return typeof ariaLabel === 'string' && ariaLabel.trim().length > 0 ? ariaLabel.trim() : ''
@@ -299,7 +306,7 @@
 
 			const selectedArray = selectedItem.value as SelectItemArrayType
 			let valueToCheck: unknown
-			let valueToStore: Record<string, unknown> | string | number
+			let valueToStore: Record<string, unknown> | string | number | boolean
 
 			if (props.returnObject) {
 				valueToCheck = item[props.valueKey]
@@ -307,7 +314,7 @@
 			}
 			else {
 				valueToCheck = item[props.valueKey]
-				valueToStore = item[props.valueKey] as string | number | Record<string, unknown>
+				valueToStore = item[props.valueKey] as string | number | boolean | Record<string, unknown>
 			}
 
 			// Check if item is already selected
@@ -360,15 +367,13 @@
 				return
 			}
 
-			// getItemText already returns the correct HTML string for the item
-			// We assign it to innerHTML to preserve the previous rendering behavior
-			el.innerHTML = String(getItemText(item) ?? '')
+			el.replaceChildren(sanitizeItemHtml(String(getItemText(item) ?? '')))
 		})
 	})
 
 	const getPlainItemText = (item: unknown) => {
-		// Handle primitive types (string/number items)
-		if (typeof item === 'string' || typeof item === 'number') {
+		// Handle primitive types (string/number/boolean items)
+		if (typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean') {
 			return String(item)
 		}
 		const itemObj = item as Record<string, unknown>
@@ -457,7 +462,6 @@
 			|| hasSingleSelection.value
 			|| isOpen.value
 			|| focused.value
-			|| hasMessages.value
 	})
 
 	const labelWithAsterisk = computed(() => {
@@ -466,6 +470,9 @@
 
 	const formattedItems = computed(() => {
 		return props.items.map((item) => {
+			if (typeof item === 'boolean') {
+				return { [props.textKey]: String(item), [props.valueKey]: item }
+			}
 			if (typeof item === 'string' || typeof item === 'number') {
 				return { [props.textKey]: item, [props.valueKey]: item }
 			}
@@ -571,9 +578,9 @@
 	})
 
 	// Function to check if an item is the default option (e.g., "-choisir-")
-	const isDefaultOption = (item: ItemType | string | number) => {
+	const isDefaultOption = (item: ItemType | string | number | boolean) => {
 		// Normalize string/number items to objects for consistent access
-		const itemObj = typeof item === 'string' || typeof item === 'number'
+		const itemObj = typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean'
 			? { [props.textKey]: item, [props.valueKey]: item }
 			: item
 		// Check if this is the first item and has a placeholder-like text
@@ -607,12 +614,12 @@
 	}
 
 	// Function to safely get an item for chip operations
-	const safeChipItem = (item: unknown): Record<string, unknown> | string | number => {
+	const safeChipItem = (item: unknown): Record<string, unknown> | string | number | boolean => {
 		// Handle null/undefined case
 		if (item === null || item === undefined) return ''
 
 		// If it's already a valid type, return it
-		if (typeof item === 'string' || typeof item === 'number') return item
+		if (typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean') return item
 
 		// If it's an object, return it as a Record
 		if (typeof item === 'object') return item as Record<string, unknown>
@@ -991,10 +998,12 @@
 							'success-field': hasSuccess,
 							'basic-field': !hasError && !hasWarning && !hasSuccess,
 							'help-text-as-hint': showHelpTextAsMessage,
+							'has-help-text-below': showHelpTextBelow,
 						}"
 						v-bind="{
 							...Object.fromEntries(Object.entries($attrs).filter(([key]) => key !== 'display-asterisk')),
 							...initializeActivatorProps(activatorProps),
+							'aria-labelledby': getLabelledBy(),
 						}"
 						@click="toggleMenu"
 						@keydown.enter.prevent="handleEnterKey"
@@ -1118,6 +1127,15 @@
 								width="24"
 							/>
 						</template>
+						<!-- Zone de détails de Vuetify : le texte d'aide s'aligne sous le champ, comme les messages. -->
+						<template
+							v-if="showHelpTextBelow"
+							#details
+						>
+							<div class="help-text-below mt-1">
+								{{ props.helpText }}
+							</div>
+						</template>
 					</VTextField>
 				</div>
 			</template>
@@ -1128,7 +1146,8 @@
 				class="v-list sy-select-grid"
 				role="listbox"
 				:aria-multiselectable="props.multiple ? 'true' : undefined"
-				:aria-labelledby="`${inputId}-label`"
+				:aria-labelledby="getLabelledBy()"
+				:aria-label="getLabelledBy() ? undefined : accessibleLabel"
 				:title="accessibleLabel"
 				:style="{
 					minWidth: `${textInput?.$el.offsetWidth}px`
@@ -1215,14 +1234,6 @@
 		>
 			{{ liveRegionMessage }}
 		</div>
-
-		<div
-			v-if="showHelpTextBelow"
-			class="help-text-below px-4 mt-1"
-			:class="{ 'text-disabled': props.disabled }"
-		>
-			{{ props.helpText }}
-		</div>
 	</div>
 </template>
 
@@ -1305,12 +1316,14 @@
 		}
 	}
 
+	// on-surface comme pour l'état succès : on-surface-variant (#EEEEEE) rendait le
+	// chevron quasi invisible sur fond blanc (contraste RGAA insuffisant).
 	:deep(.v-icon.arrow) {
-		color: rgb(var(--v-theme-on-surface-variant)) !important;
+		color: rgb(var(--v-theme-on-surface)) !important;
 	}
 
 	:deep(.v-icon.arrow .v-icon__svg) {
-		fill: rgb(var(--v-theme-on-surface-variant)) !important;
+		fill: rgb(var(--v-theme-on-surface)) !important;
 	}
 }
 
@@ -1360,8 +1373,13 @@
 		opacity: 1 !important;
 
 		.v-messages__message {
-			color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)) !important;
+			color: rgb(var(--v-theme-on-surface)) !important;
+			opacity: var(--v-medium-emphasis-opacity) !important;
 		}
+	}
+
+	&.v-input--disabled :deep(.v-messages .v-messages__message) {
+		opacity: 1 !important;
 	}
 }
 
@@ -1389,24 +1407,22 @@
 	background-color: transparent;
 }
 
-.help-text {
-	color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-	font-size: var(--v-fontSize-liensEtLibelles);
-	line-height: 1.2;
-}
-
-.help-text.text-disabled {
-	color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
-}
-
 .help-text-below {
-	color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+	// Passe à la ligne sous le message, dans la colonne du champ
+	flex-basis: 100%;
+	order: 1;
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-medium-emphasis-opacity);
 	font-size: var(--v-fontSize-liensEtLibelles);
 	line-height: 1.2;
 }
 
-.help-text-below.text-disabled {
-	color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+.has-help-text-below :deep(.v-input__details) {
+	flex-wrap: wrap;
+}
+
+.v-input--disabled .help-text-below {
+	opacity: 1;
 }
 
 /* Focus = anneau seul (pas de fond) ; le fond gris reste réservé au survol (:hover) et à la

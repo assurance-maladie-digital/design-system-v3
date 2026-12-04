@@ -15,6 +15,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=317-1399' },
 		layout: 'fullscreen',
 		controls: { exclude: commonTableExcludedControls },
 	},
@@ -40,15 +41,14 @@ const serverHeaders = [
  */
 export const RowSelection: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec sélection multiple"
+		hide-caption
 		v-model:options="options"
 		v-model="selection"
 		:headers="headers"
@@ -75,9 +75,8 @@ export const RowSelection: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const selection = ref([])
 	const users = ref([])
@@ -110,7 +109,8 @@ export const RowSelection: Story = {
 	args: {
 		options: { itemsPerPage: 5, page: 1 },
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs avec sélection multiple',
+		hideCaption: true,
 		serverItemsLength: 15,
 		suffix: 'selection-server-table',
 		density: 'default',
@@ -156,15 +156,14 @@ export const RowSelection: Story = {
  */
 export const SingleRowSelection: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec sélection unique"
+		hide-caption
 		v-model:options="options"
 		v-model="selection"
 		:headers="headers"
@@ -191,9 +190,8 @@ export const SingleRowSelection: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const selection = ref([])
 	const users = ref([])
@@ -225,7 +223,8 @@ export const SingleRowSelection: Story = {
 	args: {
 		options: { itemsPerPage: 5, page: 1 },
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs avec sélection unique',
+		hideCaption: true,
 		serverItemsLength: 15,
 		suffix: 'selection-server-table',
 		density: 'default',

@@ -9,6 +9,7 @@ export default {
 	title: 'Composants/Formulaires/Captcha',
 	component: Captcha,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-62069' },
 		layout: 'centered',
 		controls: { exclude: ['onUpdate:modelValue', 'onUpdate:type', 'onImageError', 'onAudioError', 'onCreationError'] },
 	},
@@ -189,6 +190,15 @@ export default {
 			},
 		},
 		...getValidationDocumentation(),
+		'required': {
+			...getValidationDocumentation().required,
+			description: 'Indique que le captcha est requis : un captcha vide bloque la soumission. Actif par défaut, passer `:required="false"` pour le désactiver.',
+			table: {
+				type: { summary: 'boolean' },
+				defaultValue: { summary: 'true' },
+				category: 'props',
+			},
+		},
 	},
 }
 
@@ -271,7 +281,7 @@ export const Default: Story = {
         <Captcha
 			url-create="..."
 			url-get-image="..."
-			url-get-audio="/..."
+			url-get-audio="..."
 			:custom-rules="customRules"
 			show-success-messages
 		/>
@@ -282,7 +292,7 @@ export const Default: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { Captcha } from '@cnamts/Captcha'
+import { Captcha } from '@cnamts/synapse'
 import { VCard } from 'vuetify/components'
 
 const verifyCaptcha = () => {
@@ -314,6 +324,48 @@ const customRules = [
 		},
 	},
 ]
+</script>
+                `,
+			},
+		],
+	},
+}
+
+/**
+ * Recommandation RGAA 10.4 (reflow, petits écrans) : affichage du Captcha dans un conteneur de 320px.
+ * Le composant n'expose pas `help-text` : si l'intitulé est personnalisé via `locales`
+ * (`image.textfieldLabel`), il doit rester court et explicite.
+ */
+export const MobileAccessibilityGuideline: Story = {
+	...Default,
+	decorators: [
+		() => ({
+			template: '<div style="max-width: 320px;"><story/></div>',
+		}),
+	],
+	args: {
+		...Default.args,
+	},
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `<template>
+    <VCard class="pa-8" max-width="600">
+        <Captcha
+			url-create="..."
+			url-get-image="..."
+			url-get-audio="..."
+		/>
+    </VCard>
+</template>
+                `,
+			},
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+import { Captcha } from '@cnamts/synapse'
+import { VCard } from 'vuetify/components'
 </script>
                 `,
 			},
@@ -360,12 +412,10 @@ export const Choice: Story = {
 				name: 'Template',
 				code: `<template>
     <VCard class="pa-8" max-width="600">
-        <Captcha 
+        <Captcha
 			url-create="..."
 			url-get-image="..."
-			url-get-audio="/..."
-			@validation:success="(e) => { ... }"
-			@validation:error="(e) => { ... }"
+			url-get-audio="..."
 			type="choice"
 		/>
     </VCard>
@@ -375,7 +425,7 @@ export const Choice: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { Captcha } from '@cnamts/Captcha'
+import { Captcha } from '@cnamts/synapse'
 import { VCard } from 'vuetify/components'
 </script>
                 `,
@@ -399,5 +449,18 @@ export const WarningDocProps: Story = {
 			`,
 		}
 	},
-	tags: ['!dev'],
+	tags: ['!dev', '!manifest'],
+}
+
+export const DeprecationNotice: Story = {
+	render: () => ({
+		components: { SyAlert },
+		template: `
+			<SyAlert type="warning" variant="tonal" class="mb-4" :closable="false">
+				<b>Ce composant est déprécié</b>, il ne sera plus maintenu ou mis à jour.<br/>
+				Une solution alternative est à l'étude par la sécurité. Veuillez contacter la DDST pour plus d'informations via une ClearQuest.
+			</SyAlert>
+		`,
+	}),
+	tags: ['!dev', '!manifest'],
 }

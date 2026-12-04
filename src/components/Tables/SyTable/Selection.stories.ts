@@ -14,6 +14,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=317-1399' },
 		layout: 'fullscreen',
 		controls: { exclude: commonTableExcludedControls },
 	},
@@ -33,9 +34,6 @@ type Story = StoryObj<typeof meta>
  */
 export const RowSelection: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -137,9 +135,6 @@ export const RowSelection: Story = {
  */
 export const SingleRowSelection: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',

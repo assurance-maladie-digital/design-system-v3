@@ -14,6 +14,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=317-1399' },
 		layout: 'fullscreen',
 		controls: { exclude: commonTableExcludedControls },
 	},
@@ -51,15 +52,14 @@ const serverMultiSortDataset: Record<string, string>[] = [
  */
 export const ServerSortBy: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs triés côté serveur"
+		hide-caption
 		v-model:options="options"
 		:headers="headers"
 		:items="users"
@@ -76,9 +76,8 @@ export const ServerSortBy: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const users = ref([])
 	const totalUsers = ref(0)
@@ -118,7 +117,8 @@ export const ServerSortBy: Story = {
 			page: 1,
 		},
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs triés côté serveur',
+		hideCaption: true,
 		serverItemsLength: 15,
 		suffix: 'server-sort',
 		density: 'default',
@@ -150,15 +150,14 @@ export const ServerSortBy: Story = {
  */
 export const ServerMultiSort: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs triés sur plusieurs colonnes"
+		hide-caption
 		v-model:options="options"
 		:headers="headers"
 		:items="users"
@@ -176,9 +175,8 @@ export const ServerMultiSort: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const users = ref([])
 	const totalUsers = ref(0)
@@ -220,7 +218,8 @@ export const ServerMultiSort: Story = {
 			page: 1,
 		},
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs triés sur plusieurs colonnes',
+		hideCaption: true,
 		serverItemsLength: 7,
 		suffix: 'server-multi-sort',
 		density: 'default',

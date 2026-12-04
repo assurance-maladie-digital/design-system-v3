@@ -1,20 +1,57 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { ref, watch, onMounted } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { VBtn, VForm } from 'vuetify/components'
 import { fn } from 'storybook/test'
 import LunarCalendar from '../LunarCalendar.vue'
 import SyForm from '../../Customs/SyForm/SyForm.vue'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
+import { renderValidatedOnMount } from '@/stories/utils/renderValidatedOnMount'
 
-const meta = {
+interface YearBoundsField {
+	value: string
+	label: string
+}
+
+/**
+ * Rendu des stories de bornes d'années : un champ par valeur, validé au montage
+ * pour afficher l'erreur dès le chargement. Les props viennent des args (`minYear`, `maxYear`…).
+ */
+function renderYearBounds(fields: YearBoundsField[]) {
+	return (args: Record<string, unknown>) => ({
+		components: { LunarCalendar },
+		setup() {
+			const values = ref(fields.map(field => field.value))
+			const fieldRefs = ref<Array<{ validateOnSubmit: () => Promise<boolean> }>>([])
+			onMounted(() => {
+				fieldRefs.value.forEach(field => field.validateOnSubmit())
+			})
+			return { args, fields, values, fieldRefs }
+		},
+		template: `
+			<div class="d-flex flex-column ga-4">
+				<LunarCalendar
+					v-for="(field, index) in fields"
+					:key="field.label"
+					ref="fieldRefs"
+					v-bind="args"
+					v-model="values[index]"
+					:label="field.label"
+				/>
+			</div>
+		`,
+	})
+}
+
+const meta: Meta<typeof LunarCalendar> = {
 	title: 'Composants/Formulaires/LunarCalendar/Validation',
 	component: LunarCalendar,
 	decorators: [
 		() => ({
-			template: '<div style="padding: 20px;"><story/></div>',
+			template: '<div class="pa-5"><story/></div>',
 		}),
 	],
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 		docs: {
 			description: {
@@ -26,11 +63,27 @@ const meta = {
 		...getValidationDocumentation('date'),
 		modelValue: {
 			control: 'text',
-			description: 'La valeur du calendrier lunaire au format DD/MM/YYYY',
+			description: 'La valeur du calendrier lunaire au format JJ/MM/AAAA',
 		},
 		label: {
 			control: 'text',
 			description: 'Libellé du champ',
+		},
+		minYear: {
+			control: 'number',
+			description: 'Année minimale autorisée',
+			table: {
+				type: { summary: 'number' },
+				category: 'props',
+			},
+		},
+		maxYear: {
+			control: 'number',
+			description: 'Année maximale autorisée',
+			table: {
+				type: { summary: 'number' },
+				category: 'props',
+			},
 		},
 	},
 	args: {
@@ -48,7 +101,7 @@ const meta = {
 		'isValidateOnBlur': true,
 		'onUpdate:modelValue': fn(),
 	},
-} as Meta<typeof LunarCalendar>
+}
 
 export default meta
 
@@ -56,53 +109,70 @@ type Story = StoryObj<typeof meta>
 
 export const WithError: Story = {
 	parameters: {
-
+		docs: {
+			description: {
+				story: 'Une règle personnalisée (`customRules`) bloque la saisie : un mois lunaire compte 29 ou 30 jours. La validation est déclenchée au montage pour afficher l\'erreur dès le chargement.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `<template>
 	<LunarCalendar
-		label="Date de naissance"
+		ref="fieldRef"
 		v-model="dateValue"
-		:min-year="1400"
-		:max-year="1500"
+		label="Date de naissance"
+		:custom-rules="customRules"
 	/>
 </template>`,
 			},
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
-const dateValue = ref('16/08/1550')
+const dateValue = ref('31/08/1445')
+const fieldRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+
+const customRules = [
+	{
+		type: 'custom',
+		options: {
+			validate: (value: string) => {
+				if (!value) return true
+				const day = Number(value.split('/')[0])
+				return isNaN(day) || day <= 30
+			},
+			message: 'Un mois lunaire compte au plus 30 jours.',
+		},
+	},
+]
+
+onMounted(() => {
+	fieldRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
 	},
 	args: {
-		modelValue: '16/08/1550',
-		minYear: 1400,
-		maxYear: 1500,
+		modelValue: '31/08/1445',
+		customRules: [
+			{
+				type: 'custom',
+				options: {
+					validate: (value: string) => {
+						if (!value) return true
+						const day = Number(value.split('/')[0])
+						return isNaN(day) || day <= 30
+					},
+					message: 'Un mois lunaire compte au plus 30 jours.',
+				},
+			},
+		],
 	},
-	render: args => ({
-		components: { LunarCalendar },
-		setup() {
-			const value = ref(args.modelValue)
-			const fieldRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
-			watch(() => args.modelValue, (newValue) => {
-				value.value = newValue
-			})
-			onMounted(() => {
-				fieldRef.value?.validateOnSubmit()
-			})
-			return { args, value, fieldRef }
-		},
-		template: `
-			<div class="pa-4">
-				<LunarCalendar ref="fieldRef" v-bind="args" v-model="value" />
-			</div>
-		`,
-	}),
+	render: renderValidatedOnMount(LunarCalendar),
 }
 
 export const WithWarning: Story = {
@@ -112,8 +182,9 @@ export const WithWarning: Story = {
 				name: 'Template',
 				code: `<template>
 	<LunarCalendar
-		label="Date de naissance"
+		ref="fieldRef"
 		v-model="dateValue"
+		label="Date de naissance"
 		:custom-warning-rules="customWarningRules"
 	/>
 </template>`,
@@ -121,15 +192,18 @@ export const WithWarning: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('01/01/1900')
+const fieldRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
 
 const customWarningRules = [
 	{
 		type: 'custom',
 		options: {
 			validate: (value: string) => {
+				if (!value) return true
 				const year = Number(value.split('/')[2])
 				return isNaN(year) || year >= 1912
 			},
@@ -137,6 +211,10 @@ const customWarningRules = [
 		},
 	},
 ]
+
+onMounted(() => {
+	fieldRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
@@ -148,6 +226,7 @@ const customWarningRules = [
 				type: 'custom',
 				options: {
 					validate: (value: string) => {
+						if (!value) return true
 						const year = Number(value.split('/')[2])
 						return isNaN(year) || year >= 1912
 					},
@@ -156,25 +235,7 @@ const customWarningRules = [
 			},
 		],
 	},
-	render: args => ({
-		components: { LunarCalendar },
-		setup() {
-			const value = ref(args.modelValue)
-			const fieldRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
-			watch(() => args.modelValue, (newValue) => {
-				value.value = newValue
-			})
-			onMounted(() => {
-				fieldRef.value?.validateOnSubmit()
-			})
-			return { args, value, fieldRef }
-		},
-		template: `
-			<div class="pa-4">
-				<LunarCalendar ref="fieldRef" v-bind="args" v-model="value" />
-			</div>
-		`,
-	}),
+	render: renderValidatedOnMount(LunarCalendar),
 }
 
 export const WithSuccess: Story = {
@@ -184,8 +245,9 @@ export const WithSuccess: Story = {
 				name: 'Template',
 				code: `<template>
 	<LunarCalendar
-		label="Date de naissance"
+		ref="fieldRef"
 		v-model="dateValue"
+		label="Date de naissance"
 		show-success-messages
 		:custom-success-rules="customSuccessRules"
 	/>
@@ -194,9 +256,11 @@ export const WithSuccess: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('15/08/1450')
+const fieldRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
 
 const customSuccessRules = [
 	{
@@ -207,6 +271,10 @@ const customSuccessRules = [
 		},
 	},
 ]
+
+onMounted(() => {
+	fieldRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
@@ -224,25 +292,7 @@ const customSuccessRules = [
 			},
 		],
 	},
-	render: args => ({
-		components: { LunarCalendar },
-		setup() {
-			const value = ref(args.modelValue)
-			const fieldRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
-			watch(() => args.modelValue, (newValue) => {
-				value.value = newValue
-			})
-			onMounted(() => {
-				fieldRef.value?.validateOnSubmit()
-			})
-			return { args, value, fieldRef }
-		},
-		template: `
-			<div class="pa-4">
-				<LunarCalendar ref="fieldRef" v-bind="args" v-model="value" show-success-messages />
-			</div>
-		`,
-	}),
+	render: renderValidatedOnMount(LunarCalendar),
 }
 
 export const ExternalMessages: Story = {
@@ -263,7 +313,7 @@ export const ExternalMessages: Story = {
 		<VBtn color="error" @click="setError">Simuler une erreur</VBtn>
 		<VBtn color="warning" @click="setWarning">Simuler un avertissement</VBtn>
 		<VBtn color="success" @click="setSuccess">Simuler un succès</VBtn>
-		<VBtn color="black" @click="reset">Réinitialiser</VBtn>
+		<VBtn @click="reset">Réinitialiser</VBtn>
 	</div>
 </template>`,
 			},
@@ -271,6 +321,8 @@ export const ExternalMessages: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { VBtn } from 'vuetify/components'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('15/08/1450')
 const errorMessages = ref<string[] | null>(null)
@@ -344,7 +396,6 @@ function reset() {
 				<LunarCalendar
 					v-bind="args"
 					v-model="value"
-					show-success-messages
 					:error-messages="errorMessages"
 					:warning-messages="warningMessages"
 					:success-messages="successMessages"
@@ -353,7 +404,7 @@ function reset() {
 					<VBtn color="error" @click="setError">Simuler une erreur</VBtn>
 					<VBtn color="warning" @click="setWarning">Simuler un avertissement</VBtn>
 					<VBtn color="success" @click="setSuccess">Simuler un succès</VBtn>
-					<VBtn color="black" @click="reset">Réinitialiser</VBtn>
+					<VBtn @click="reset">Réinitialiser</VBtn>
 				</div>
 			</div>
 		`,
@@ -362,13 +413,19 @@ function reset() {
 
 export const WithYearConstraints: Story = {
 	parameters: {
+		docs: {
+			description: {
+				story: 'Les props `minYear` et `maxYear` bornent l\'année saisie. La valeur initiale (1550) dépasse la borne maximale : l\'erreur est affichée dès le chargement.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `<template>
 	<LunarCalendar
-		label="Date de naissance"
+		ref="fieldRef"
 		v-model="dateValue"
+		label="Date de naissance"
 		:min-year="1400"
 		:max-year="1500"
 	/>
@@ -377,9 +434,15 @@ export const WithYearConstraints: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('16/08/1550')
+const fieldRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+
+onMounted(() => {
+	fieldRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
@@ -389,121 +452,145 @@ const dateValue = ref('16/08/1550')
 		minYear: 1400,
 		maxYear: 1500,
 	},
-	render: args => ({
-		components: { LunarCalendar },
-		setup() {
-			const value = ref(args.modelValue)
-			const fieldRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
-			watch(() => args.modelValue, (newValue) => {
-				value.value = newValue
-			})
-			onMounted(() => {
-				fieldRef.value?.validateOnSubmit()
-			})
-			return { args, value, fieldRef }
-		},
-		template: `
-			<div class="pa-4">
-				<LunarCalendar ref="fieldRef" v-bind="args" v-model="value" />
-			</div>
-		`,
-	}),
+	render: renderValidatedOnMount(LunarCalendar),
 }
 
 export const WithMinYearOnly: Story = {
 	parameters: {
+		docs: {
+			description: {
+				story: 'Seule la borne minimale (`minYear`) est définie (1420). Trois valeurs sont montrées : dans les bornes (1425), aux bornes (1420) et hors limite (1410, erreur affichée dès le chargement). Les props `label` et `modelValue` sont figées pour cette démonstration.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `<template>
-	<LunarCalendar
-		label="Date de naissance"
-		v-model="dateValue"
-		:min-year="1420"
-	/>
+	<div class="d-flex flex-column ga-4">
+		<LunarCalendar
+			ref="inRangeRef"
+			v-model="inRange"
+			label="Dans les bornes — 1425"
+			:min-year="1420"
+		/>
+		<LunarCalendar
+			ref="atBoundRef"
+			v-model="atBound"
+			label="Aux bornes — 1420"
+			:min-year="1420"
+		/>
+		<LunarCalendar
+			ref="outOfRangeRef"
+			v-model="outOfRange"
+			label="Hors limite — 1410"
+			:min-year="1420"
+		/>
+	</div>
 </template>`,
 			},
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
-const dateValue = ref('12/12/1445')
+const inRange = ref('12/12/1425')
+const atBound = ref('12/12/1420')
+const outOfRange = ref('12/12/1410')
+const inRangeRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+const atBoundRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+const outOfRangeRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+
+onMounted(() => {
+	inRangeRef.value?.validateOnSubmit()
+	atBoundRef.value?.validateOnSubmit()
+	outOfRangeRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
 	},
+	argTypes: {
+		label: { control: false },
+		modelValue: { control: false },
+	},
 	args: {
-		modelValue: '12/12/1445',
 		minYear: 1420,
 	},
-	render: args => ({
-		components: { LunarCalendar },
-		setup() {
-			const value = ref(args.modelValue)
-			const fieldRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
-			watch(() => args.modelValue, (newValue) => {
-				value.value = newValue
-			})
-			onMounted(() => {
-				fieldRef.value?.validateOnSubmit()
-			})
-			return { args, value, fieldRef }
-		},
-		template: `
-			<div class="pa-4">
-				<LunarCalendar ref="fieldRef" v-bind="args" v-model="value" />
-			</div>
-		`,
-	}),
+	render: renderYearBounds([
+		{ value: '12/12/1425', label: 'Dans les bornes — 1425' },
+		{ value: '12/12/1420', label: 'Aux bornes — 1420' },
+		{ value: '12/12/1410', label: 'Hors limite — 1410' },
+	]),
 }
 
 export const WithMaxYearOnly: Story = {
 	parameters: {
+		docs: {
+			description: {
+				story: 'Seule la borne maximale (`maxYear`) est définie (1450). Trois valeurs sont montrées : dans les bornes (1440), aux bornes (1450) et hors limite (1460, erreur affichée dès le chargement). Les props `label` et `modelValue` sont figées pour cette démonstration.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `<template>
-	<LunarCalendar
-		label="Date de naissance"
-		v-model="dateValue"
-		:max-year="1450"
-	/>
+	<div class="d-flex flex-column ga-4">
+		<LunarCalendar
+			ref="inRangeRef"
+			v-model="inRange"
+			label="Dans les bornes — 1440"
+			:max-year="1450"
+		/>
+		<LunarCalendar
+			ref="atBoundRef"
+			v-model="atBound"
+			label="Aux bornes — 1450"
+			:max-year="1450"
+		/>
+		<LunarCalendar
+			ref="outOfRangeRef"
+			v-model="outOfRange"
+			label="Hors limite — 1460"
+			:max-year="1450"
+		/>
+	</div>
 </template>`,
 			},
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
-const dateValue = ref('12/12/1445')
+const inRange = ref('12/12/1440')
+const atBound = ref('12/12/1450')
+const outOfRange = ref('12/12/1460')
+const inRangeRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+const atBoundRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+const outOfRangeRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+
+onMounted(() => {
+	inRangeRef.value?.validateOnSubmit()
+	atBoundRef.value?.validateOnSubmit()
+	outOfRangeRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
 	},
+	argTypes: {
+		label: { control: false },
+		modelValue: { control: false },
+	},
 	args: {
-		modelValue: '12/12/1445',
 		maxYear: 1450,
 	},
-	render: args => ({
-		components: { LunarCalendar },
-		setup() {
-			const value = ref(args.modelValue)
-			const fieldRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
-			watch(() => args.modelValue, (newValue) => {
-				value.value = newValue
-			})
-			onMounted(() => {
-				fieldRef.value?.validateOnSubmit()
-			})
-			return { args, value, fieldRef }
-		},
-		template: `
-			<div class="pa-4">
-				<LunarCalendar ref="fieldRef" v-bind="args" v-model="value" />
-			</div>
-		`,
-	}),
+	render: renderYearBounds([
+		{ value: '12/12/1440', label: 'Dans les bornes — 1440' },
+		{ value: '12/12/1450', label: 'Aux bornes — 1450' },
+		{ value: '12/12/1460', label: 'Hors limite — 1460' },
+	]),
 }
 
 export const SyFormValidation: Story = {
@@ -529,21 +616,17 @@ export const SyFormValidation: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { VBtn } from 'vuetify/components'
 import { LunarCalendar, SyForm } from '@cnamts/synapse'
 
 const value = ref('')
 
 const customRules = [
 	{
-		type: 'custom',
+		type: 'matchPattern',
 		options: {
-			validate: (value: string) => {
-				if (!value || !/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(value)) {
-					return false
-				}
-				return true
-			},
-			message: 'La date doit être au format JJ/MM/AAAA.',
+			pattern: /^\\d{2}\\/\\d{2}\\/14\\d{2}$/,
+			message: "L'année doit être comprise entre 1400 et 1499.",
 			fieldIdentifier: 'date',
 		},
 	},
@@ -556,6 +639,9 @@ function handleSubmit(e: { isValid: boolean }) {
 </script>`,
 			},
 		],
+	},
+	argTypes: {
+		customRules: { control: false },
 	},
 	args: {
 		modelValue: '',
@@ -571,15 +657,10 @@ function handleSubmit(e: { isValid: boolean }) {
 
 			const customRules = [
 				{
-					type: 'custom',
+					type: 'matchPattern',
 					options: {
-						validate: (value: string) => {
-							if (!value || !/^\d{2}\/\d{2}\/\d{4}$/.test(value)) {
-								return false
-							}
-							return true
-						},
-						message: 'La date doit être au format JJ/MM/AAAA.',
+						pattern: /^\d{2}\/\d{2}\/14\d{2}$/,
+						message: 'L\'année doit être comprise entre 1400 et 1499.',
 						fieldIdentifier: 'date',
 					},
 				},
@@ -598,9 +679,7 @@ function handleSubmit(e: { isValid: boolean }) {
 					<LunarCalendar
 						v-bind="args"
 						v-model="value"
-						label="Date de naissance"
 						:custom-rules="customRules"
-						required
 					/>
 					<div class="mt-4">
 						<VBtn type="submit" color="primary">Valider</VBtn>
@@ -622,16 +701,7 @@ export const VFormValidation: Story = {
 			ref="lunarRef"
 			v-model="value"
 			label="Date de naissance"
-			:custom-rules="[
-				{
-					type: 'custom',
-					options: {
-						validate: (value) => !!value && /^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(value),
-						message: 'La date doit être au format JJ/MM/AAAA.',
-						fieldIdentifier: 'date',
-					},
-				},
-			]"
+			:custom-rules="customRules"
 			required
 		/>
 		<VBtn type="submit" color="primary" class="mt-4">Valider</VBtn>
@@ -646,7 +716,18 @@ import { LunarCalendar } from '@cnamts/synapse'
 import { VBtn, VForm } from 'vuetify/components'
 
 const value = ref('')
-const lunarRef = ref()
+const lunarRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+
+const customRules = [
+	{
+		type: 'matchPattern',
+		options: {
+			pattern: /^\\d{2}\\/\\d{2}\\/14\\d{2}$/,
+			message: "L'année doit être comprise entre 1400 et 1499.",
+			fieldIdentifier: 'date',
+		},
+	},
+]
 
 async function handleSubmit() {
 	if (lunarRef.value) {
@@ -657,6 +738,9 @@ async function handleSubmit() {
 </script>`,
 			},
 		],
+	},
+	argTypes: {
+		customRules: { control: false },
 	},
 	args: {
 		modelValue: '',
@@ -669,7 +753,18 @@ async function handleSubmit() {
 			watch(() => args.modelValue, (newValue) => {
 				value.value = newValue
 			})
-			const lunarRef = ref()
+			const lunarRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
+
+			const customRules = [
+				{
+					type: 'matchPattern',
+					options: {
+						pattern: /^\d{2}\/\d{2}\/14\d{2}$/,
+						message: 'L\'année doit être comprise entre 1400 et 1499.',
+						fieldIdentifier: 'date',
+					},
+				},
+			]
 
 			async function handleSubmit() {
 				if (lunarRef.value) {
@@ -678,7 +773,7 @@ async function handleSubmit() {
 				}
 			}
 
-			return { args, value, lunarRef, handleSubmit }
+			return { args, value, lunarRef, customRules, handleSubmit }
 		},
 		template: `
 			<div>
@@ -688,18 +783,199 @@ async function handleSubmit() {
 						v-bind="args"
 						ref="lunarRef"
 						v-model="value"
-						label="Date de naissance"
-						:custom-rules="[
-							{
-								type: 'custom',
-								options: {
-									validate: (value) => !!value && /^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(value),
-									message: 'La date doit être au format JJ/MM/AAAA.',
-									fieldIdentifier: 'date',
-								},
-							},
-						]"
-						required
+						:custom-rules="customRules"
+					/>
+					<VBtn type="submit" color="primary" class="mt-4">Valider</VBtn>
+				</VForm>
+			</div>
+		`,
+	}),
+}
+
+export const SyFormVuetifyValidation: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story: 'Validation native Vuetify via `useVuetifyValidation`. Les règles sont au format Vuetify (fonctions retournant `true` ou un message d\'erreur), passées via la prop `rules`. En mode Vuetify, `required` n\'ajoute que l\'indication visuelle : la règle d\'obligation doit être fournie dans `rules`. Soumettez le formulaire pour déclencher la validation.',
+			},
+		},
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+<template>
+	<SyForm @submit="onSubmit">
+		<LunarCalendar
+			v-model="value"
+			label="Date de naissance"
+			use-vuetify-validation
+			:rules="[
+				v => !!v || 'La date de naissance est requise.',
+				v => /^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(v) || 'La date doit être au format JJ/MM/AAAA.',
+			]"
+			required
+			class="mb-4"
+		/>
+		<VBtn type="submit" color="primary" class="mt-4">Valider</VBtn>
+	</SyForm>
+</template>`,
+			},
+			{
+				name: 'Script',
+				code: `
+<script setup lang="ts">
+import { ref } from 'vue'
+import { LunarCalendar, SyForm } from '@cnamts/synapse'
+import { VBtn } from 'vuetify/components'
+
+const value = ref('')
+
+const onSubmit = (event: { isValid: boolean }) => {
+	if (event.isValid) {
+		alert('Formulaire valide : ' + value.value)
+	} else {
+		alert('Formulaire invalide.')
+	}
+}
+</script>`,
+			},
+		],
+	},
+	args: {
+		modelValue: '',
+		required: true,
+		useVuetifyValidation: true,
+	},
+	render: args => ({
+		components: { LunarCalendar, SyForm, VBtn },
+		setup() {
+			const value = ref(args.modelValue)
+			watch(() => args.modelValue, (newValue) => {
+				value.value = newValue
+			})
+
+			const rules = [
+				(v: string) => !!v || 'La date de naissance est requise.',
+				(v: string) => /^\d{2}\/\d{2}\/\d{4}$/.test(v) || 'La date doit être au format JJ/MM/AAAA.',
+			]
+
+			const onSubmit = (event: { isValid: boolean }) => {
+				if (event.isValid) {
+					alert(`Formulaire valide : ${value.value}`)
+				}
+				else {
+					alert('Formulaire invalide.')
+				}
+			}
+
+			return { args, value, rules, onSubmit }
+		},
+		template: `
+			<div class="pa-4">
+				<SyForm @submit="onSubmit">
+					<LunarCalendar
+						v-bind="args"
+						v-model="value"
+						:rules="rules"
+						class="mb-4"
+					/>
+					<VBtn type="submit" color="primary" class="mt-4">Valider</VBtn>
+				</SyForm>
+			</div>
+		`,
+	}),
+}
+
+export const VFormAndVuetifyValidation: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story: 'Validation native Vuetify (`useVuetifyValidation`) intégrée dans un `VForm` natif (sans SyForm). La soumission déclenche la validation via `form.validate()`.',
+			},
+		},
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+<template>
+	<VForm ref="formRef" @submit.prevent="onSubmit">
+		<LunarCalendar
+			v-model="value"
+			label="Date de naissance"
+			use-vuetify-validation
+			:rules="[
+				v => !!v || 'La date de naissance est requise.',
+				v => /^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(v) || 'La date doit être au format JJ/MM/AAAA.',
+			]"
+			required
+			class="mb-4"
+		/>
+		<VBtn type="submit" color="primary" class="mt-4">Valider</VBtn>
+	</VForm>
+</template>`,
+			},
+			{
+				name: 'Script',
+				code: `
+<script setup lang="ts">
+import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
+import { VBtn, VForm } from 'vuetify/components'
+
+const value = ref('')
+const formRef = ref<InstanceType<typeof VForm> | null>(null)
+
+async function onSubmit() {
+	const result = await formRef.value?.validate()
+	if (result?.valid) {
+		alert('Formulaire valide : ' + value.value)
+	} else {
+		alert('Formulaire invalide.')
+	}
+}
+</script>`,
+			},
+		],
+	},
+	args: {
+		modelValue: '',
+		required: true,
+		useVuetifyValidation: true,
+	},
+	render: args => ({
+		components: { LunarCalendar, VBtn, VForm },
+		setup() {
+			const value = ref(args.modelValue)
+			watch(() => args.modelValue, (newValue) => {
+				value.value = newValue
+			})
+			const formRef = ref<InstanceType<typeof VForm> | null>(null)
+
+			const rules = [
+				(v: string) => !!v || 'La date de naissance est requise.',
+				(v: string) => /^\d{2}\/\d{2}\/\d{4}$/.test(v) || 'La date doit être au format JJ/MM/AAAA.',
+			]
+
+			async function onSubmit() {
+				const result = await formRef.value?.validate()
+				if (result?.valid) {
+					alert(`Formulaire valide : ${value.value}`)
+				}
+				else {
+					alert('Formulaire invalide.')
+				}
+			}
+
+			return { args, value, formRef, rules, onSubmit }
+		},
+		template: `
+			<div class="pa-4">
+				<VForm ref="formRef" @submit.prevent="onSubmit">
+					<LunarCalendar
+						v-bind="args"
+						v-model="value"
+						:rules="rules"
+						class="mb-4"
 					/>
 					<VBtn type="submit" color="primary" class="mt-4">Valider</VBtn>
 				</VForm>

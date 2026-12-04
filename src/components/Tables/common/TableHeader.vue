@@ -15,11 +15,13 @@
 		table: VDataTable | VDataTableServer | null | undefined
 		resizableColumns?: boolean
 		wrapTitle?: boolean
+		announceWidth?: boolean
 		storageKey?: string
 		headerPropsRaw?: HeaderPropsRaw
 	}>(), {
 		resizableColumns: false,
 		wrapTitle: false,
+		announceWidth: false,
 		storageKey: undefined,
 		headerPropsRaw: undefined,
 	})
@@ -168,7 +170,7 @@
 		await nextTick()
 		updateTableWidth()
 	})
-	window.addEventListener('resize', updateTableWidth)
+	onMounted(() => window.addEventListener('resize', updateTableWidth))
 
 	onUnmounted(() => {
 		window.removeEventListener('resize', updateTableWidth)
@@ -202,6 +204,33 @@
 
 		const index = props.headerParams.sortBy.findIndex(sort => sort.key === props.column.key)
 		return index !== -1 ? index + 1 : null
+	})
+
+	const measuredWidth = ref(0)
+	onMounted(() => {
+		watch(
+			[() => props.announceWidth, () => props.resizableColumns, isLastColumn],
+			([announce, resizable, last], _, onCleanup) => {
+				if (!announce || !resizable || last) return
+				const cell = wrapper.value?.closest('th')
+				if (!cell) return
+				const measure = () => {
+					measuredWidth.value = Math.round(cell.getBoundingClientRect().width)
+				}
+				measure()
+				const observer = new ResizeObserver(measure)
+				observer.observe(cell)
+				onCleanup(() => observer.disconnect())
+			},
+			{ immediate: true, flush: 'post' },
+		)
+	})
+	const accessibleWidth = computed(() => {
+		if (measuredWidth.value > 0) return measuredWidth.value
+		const width = header.value?.width
+		if (typeof width === 'number') return Math.max(50, Math.round(width))
+		if (typeof width === 'string' && /^\d+(\.\d+)?(px)?$/.test(width)) return Math.max(50, Math.round(Number.parseFloat(width)))
+		return 50
 	})
 
 	const titleClasses = computed(() => [
@@ -243,7 +272,7 @@
 		</slot>
 		<div
 			v-if="header!.sortable"
-			class="sort-container align-center"
+			class="sort-container d-flex align-center"
 		>
 			<button
 				type="button"
@@ -260,17 +289,13 @@
 					decorative
 				/>
 			</button>
-			<div
+			<span
 				v-if="sortOrderIndex"
-				class="sort-order-indicator text-primary ml-0 mr-2"
+				class="sort-order-indicator text-primary"
 				:title="locales.sortOrder(sortOrderIndex)"
 			>
 				{{ sortOrderIndex }}
-			</div>
-			<div
-				v-else-if="isColumnSorted"
-				class="mr-2"
-			/>
+			</span>
 		</div>
 		<button
 			v-if="props.resizableColumns && !isLastColumn"
@@ -278,10 +303,12 @@
 			class="resizer"
 			tabindex="0"
 			role="separator"
-			:aria-valuenow="(column.width as number)"
-			:aria-valuemin="0"
-			:aria-valuemax="tableWidth"
-			:aria-label="locales.ResizableColumn"
+			:aria-valuenow="announceWidth ? accessibleWidth : (column.width as number)"
+			:aria-valuetext="announceWidth ? locales.columnWidth(accessibleWidth) : undefined"
+			:aria-orientation="announceWidth ? 'vertical' : undefined"
+			:aria-valuemin="announceWidth ? 50 : 0"
+			:aria-valuemax="announceWidth ? Math.max(tableWidth, accessibleWidth) : tableWidth"
+			:aria-label="announceWidth ? locales.resizeColumn(column.title || '') : locales.ResizableColumn"
 			@mousedown="startResize"
 			@dblclick="resetColumnWidth"
 			@keydown.right.prevent="resizeKeyboardColumn(10)"
@@ -314,6 +341,7 @@
 
 .sort-container {
 	flex: 0 0 auto;
+	position: relative;
 }
 
 // Bouton de tri natif : focusable et actionnable au clavier (Entrée/Espace).
@@ -344,7 +372,15 @@
 	outline-offset: 2px;
 }
 
+// Hors du flux : le chiffre ne modifie pas la largeur de la colonne quand un tri est
+// ajouté ou retiré (sinon toutes les colonnes se décalent, cf. #2595). Il occupe la
+// marge intérieure de la cellule, à droite de la flèche, centré verticalement (#2692).
 .sort-order-indicator {
+	position: absolute;
+	top: 50%;
+	left: 100%;
+	transform: translateY(-50%);
+	margin-left: 2px;
 	font-size: 0.75rem;
 	font-weight: bold;
 	line-height: 1;

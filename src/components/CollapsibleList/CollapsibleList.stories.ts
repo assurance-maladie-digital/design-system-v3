@@ -6,6 +6,7 @@ const meta = {
 	title: 'Composants/Données/CollapsibleList',
 	component: CollapsibleList,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=3715-16892' },
 		layout: 'fullscreen',
 	},
 	argTypes: {

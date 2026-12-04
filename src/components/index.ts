@@ -36,6 +36,8 @@ export { default as HeaderNavigationBar } from './HeaderNavigationBar/HeaderNavi
 export { default as SkipLink } from './SkipLink/SkipLink.vue'
 export { default as SocialMediaLinks } from './SocialMediaLinks/SocialMediaLinks.vue'
 export { default as SyBtnMenu } from './SyBtnMenu/SyBtnMenu.vue'
+export { default as SyNavList } from './SyNavList/SyNavList.vue'
+export type { SyNavListAction, SyNavListActionsVisibility, SyNavListItem, SyNavListLocales } from './SyNavList/types'
 
 // ===========================
 // Boutons
@@ -76,6 +78,7 @@ export { indicatifs } from './PhoneField/indicatifs'
 export { default as PhoneField } from './PhoneField/PhoneField.vue'
 export { default as RangeField } from './RangeField/RangeField.vue'
 export { default as SearchListField } from './SearchListField/SearchListField.vue'
+export type { SearchListItem } from './SearchListField/types'
 export const SyTextArea = SyTextAreaComponent as typeof SyTextAreaComponent & {
 	new (): {
 		$props: SyTextAreaPublicProps
@@ -90,6 +93,9 @@ export { default as PaginatedTable } from './PaginatedTable/PaginatedTable.vue'
 export { default as SyServerTable } from './Tables/SyServerTable/SyServerTable.vue'
 export { default as SyTable } from './Tables/SyTable/SyTable.vue'
 export { default as TableToolbar } from './TableToolbar/TableToolbar.vue'
+export { StateEnum } from './Tables/common/constants/StateEnum'
+export type { DataOptions, FilterOption } from './Tables/common/types'
+export type { DataOptions as PaginatedTableDataOptions } from './PaginatedTable/types'
 
 // ===========================
 // Filtres
@@ -104,6 +110,7 @@ export { default as Accordion } from './Accordion/Accordion.vue'
 export { default as ChipList } from './ChipList/ChipList.vue'
 export * from './ChipList/types'
 export { default as CollapsibleList } from './CollapsibleList/CollapsibleList.vue'
+export type { ListItem as CollapsibleListItem } from './CollapsibleList/types'
 export { default as SyIcon } from './Customs/SyIcon/SyIcon.vue'
 export { default as SyIconButton } from './Customs/SyIconButton/SyIconButton.vue'
 export { default as DataList } from './DataList/DataList.vue'
@@ -201,6 +208,7 @@ export { default as AmeliproTextField } from './Amelipro/AmeliproTextField/Ameli
 export { default as AmeliproTileBtn } from './Amelipro/AmeliproTileBtn/AmeliproTileBtn.vue'
 export { default as AmeliproTooltips } from './Amelipro/AmeliproTooltips/AmeliproTooltips.vue'
 export { default as AmeliproTransmission } from './Amelipro/AmeliproTransmission/AmeliproTransmission.vue'
+export { default as AmeliproUpload } from './Amelipro/AmeliproUpload/AmeliproUpload.vue'
 export { default as ServiceMenu } from './Amelipro/ServiceMenu/ServiceMenu.vue'
 export { default as StructureMenu } from './Amelipro/StructureMenu/StructureMenu.vue'
 export { default as UserInformationSummary } from './Amelipro/UserInformationSummary/UserInformationSummary.vue'
@@ -214,6 +222,7 @@ export { useFieldValidation } from '../composables/rules/useFieldValidation'
 export type { RuleOptions } from '../composables/rules/useFieldValidation'
 export { useValidatable } from '../composables/validation/useValidatable'
 export { useValidation } from '../composables/validation/useValidation'
+export type { ValidationOptions } from '../composables/validation/useValidation'
 export { useNotificationService } from '../services/NotificationService'
 
 // ===========================

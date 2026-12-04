@@ -14,6 +14,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=317-1399' },
 		layout: 'fullscreen',
 		controls: { exclude: commonTableExcludedControls },
 	},
@@ -43,15 +44,14 @@ const elevenUsers = serverUsers.slice(0, 11)
  */
 export const ItemsPerPageOptions: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec choix du nombre de lignes par page"
+		hide-caption
 		v-model:options="options"
 		:items="users"
 		:headers="headers"
@@ -69,9 +69,8 @@ export const ItemsPerPageOptions: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const users = ref([])
 	const totalUsers = ref(0)
@@ -111,7 +110,8 @@ export const ItemsPerPageOptions: Story = {
 		},
 		itemsPerPageOptions: [5, 10, 15],
 		headers: serverHeaders,
-		caption: '',
+		caption: 'Utilisateurs avec choix du nombre de lignes par page',
+		hideCaption: true,
 		serverItemsLength: 15,
 		suffix: 'server-default',
 		density: 'default',
@@ -144,15 +144,14 @@ export const ItemsPerPageOptions: Story = {
  */
 export const HideDefaultFooter: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs sans pagination"
+		hide-caption
 		v-model:options="options"
 		:items="users"
 		:headers="headers"
@@ -170,9 +169,8 @@ export const HideDefaultFooter: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const users = ref([])
 	const totalUsers = ref(0)
@@ -200,6 +198,8 @@ export const HideDefaultFooter: Story = {
 		],
 	},
 	args: {
+		caption: 'Utilisateurs sans pagination',
+		hideCaption: true,
 		options: { itemsPerPage: -1, page: 1 },
 		headers: serverHeaders,
 		serverItemsLength: 6,
@@ -234,15 +234,14 @@ export const HideDefaultFooter: Story = {
  */
 export const PageInput: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
 				code: `
 <template>
 	<SyServerTable
+		caption="Utilisateurs avec saisie du numéro de page"
+		hide-caption
 		v-model:options="options"
 		:items="users"
 		:headers="headers"
@@ -260,9 +259,8 @@ export const PageInput: Story = {
 				code: `
 <script setup lang="ts">
 	import { ref } from 'vue'
-	import { SyServerTable } from '@cnamts/synapse'
-	import { StateEnum } from '@cnamts/synapse/src/components/Tables/common/constants/StateEnum'
-	import type { DataOptions } from '@cnamts/synapse/src/components/Tables/common/types'
+	import { SyServerTable, StateEnum } from '@cnamts/synapse'
+	import type { DataOptions } from '@cnamts/synapse'
 
 	const users = ref([])
 	const totalUsers = ref(0)
@@ -290,6 +288,8 @@ export const PageInput: Story = {
 		],
 	},
 	args: {
+		caption: 'Utilisateurs avec saisie du numéro de page',
+		hideCaption: true,
 		options: { itemsPerPage: 5, page: 1 },
 		headers: serverHeaders,
 		serverItemsLength: 11,

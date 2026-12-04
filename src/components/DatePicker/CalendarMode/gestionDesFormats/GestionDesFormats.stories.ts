@@ -8,6 +8,7 @@ const meta: Meta<typeof DatePicker> = {
 	title: 'Composants/Formulaires/DatePicker/CalendarMode/GestionDesFormats',
 	component: DatePicker,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=6498-16187' },
 		layout: 'fullscreen',
 	},
 	args: {
@@ -36,31 +37,31 @@ export const DifferentFormats: Story = {
     <DatePicker
       v-model="value1"
       placeholder="JJ/MM/AAAA"
-      label="Date (JJ/MM/AAAA)"
+      label="Date de la consultation"
       format="DD/MM/YYYY"
     />
     <DatePicker
       v-model="value2"
       placeholder="MM/JJ/AAAA"
-      label="Date (MM/JJ/AAAA)"
+      label="Date de l'examen"
       format="MM/DD/YYYY"
     />
     <DatePicker
       v-model="value3"
       placeholder="AAAA-MM-JJ"
-      label="Date (AAAA-MM-JJ)"
+      label="Date de la prescription"
       format="YYYY-MM-DD"
     />
     <DatePicker
       v-model="value4"
       placeholder="JJ-MM-AA"
-      label="Date (JJ-MM-AA)"
+      label="Date de délivrance"
       format="DD-MM-YY"
     />
     <DatePicker
       v-model="value5"
       placeholder="JJ.MM.AAAA"
-      label="Date (JJ.MM.AAAA)"
+      label="Date de sortie"
       format="DD.MM.YYYY"
     />
   </div>
@@ -103,7 +104,7 @@ const value5 = ref('24.12.2025')
 					v-bind="args"
 					v-model="value1"
 					placeholder="JJ/MM/AAAA"
-					label="Date (JJ/MM/AAAA)"
+					label="Date de la consultation"
 					format="DD/MM/YYYY"
 					class="py-4"
 				/>
@@ -111,7 +112,7 @@ const value5 = ref('24.12.2025')
 					v-bind="args"
 					v-model="value2"
 					placeholder="MM/JJ/AAAA"
-					label="Date (MM/JJ/AAAA)"
+					label="Date de l'examen"
 					format="MM/DD/YYYY"
 					class="py-4"
 				/>
@@ -119,7 +120,7 @@ const value5 = ref('24.12.2025')
 					v-bind="args"
 					v-model="value3"
 					placeholder="AAAA-MM-JJ"
-					label="Date (AAAA-MM-JJ)"
+					label="Date de la prescription"
 					format="YYYY-MM-DD"
 					class="py-4"
 				/>
@@ -127,7 +128,7 @@ const value5 = ref('24.12.2025')
 					v-bind="args"
 					v-model="value4"
 					placeholder="JJ-MM-AA"
-					label="Date (JJ-MM-AA)"
+					label="Date de délivrance"
 					format="DD-MM-YY"
 					class="py-4"
 				/>
@@ -135,7 +136,7 @@ const value5 = ref('24.12.2025')
 					v-bind="args"
 					v-model="value5"
 					placeholder="JJ.MM.AAAA"
-					label="Date (JJ.MM.AAAA)"
+					label="Date de sortie"
 					format="DD.MM.YYYY"
 					class="py-4"
 				/>
@@ -165,7 +166,7 @@ export const WithDateFormatReturn: Story = {
     <DatePicker
       v-model="value1"
       placeholder="JJ/MM/AAAA"
-      label="Date (JJ/MM/AAAA)"
+      label="Date de la consultation"
       format="DD/MM/YYYY"
     />
 
@@ -173,7 +174,7 @@ export const WithDateFormatReturn: Story = {
     <DatePicker
       v-model="value2"
       placeholder="JJ/MM/AAAA"
-      label="Date (JJ/MM/AAAA)"
+      label="Date de la consultation"
       format="DD/MM/YYYY"
       date-format-return="MM/DD/YYYY"
     />
@@ -182,7 +183,7 @@ export const WithDateFormatReturn: Story = {
     <DatePicker
       v-model="value3"
       placeholder="JJ/MM/AAAA"
-      label="Date (JJ/MM/AAAA)"
+      label="Date de la consultation"
       format="DD/MM/YYYY"
       date-format-return="YYYY-MM-DD"
     />
@@ -223,7 +224,7 @@ const value3 = ref('26/12/2025')
 					v-bind="args"
 					v-model="value1"
 					placeholder="JJ/MM/AAAA"
-					label="Date (JJ/MM/AAAA)"
+					label="Date de la consultation"
 					format="DD/MM/YYYY"
 				/>
 
@@ -232,7 +233,7 @@ const value3 = ref('26/12/2025')
 					v-bind="args"
 					v-model="value2"
 					placeholder="JJ/MM/AAAA"
-					label="Date (JJ/MM/AAAA)"
+					label="Date de la consultation"
 					format="DD/MM/YYYY"
 					date-format-return="MM/DD/YYYY"
 				/>
@@ -242,7 +243,7 @@ const value3 = ref('26/12/2025')
 					v-bind="args"
 					v-model="value3"
 					placeholder="JJ/MM/AAAA"
-					label="Date (JJ/MM/AAAA)"
+					label="Date de la consultation"
 					format="DD/MM/YYYY"
 					date-format-return="YYYY-MM-DD"
 				/>
@@ -268,7 +269,7 @@ export const WithDayjsFormat: Story = {
     <DatePicker
       v-model="date"
       placeholder="JJ/MM/AAAA"
-      label="Date (JJ/MM/AAAA)"
+      label="Date de la consultation"
       format="DD/MM/YYYY"
     />
     <p class="mt-4">Date formatée avec dayjs: {{ formattedDate }}</p>
@@ -340,7 +341,7 @@ watch(date, (newDate) => {
 					v-bind="args"
 					v-model="date"
 					placeholder="JJ/MM/AAAA"
-					label="Date (JJ/MM/AAAA)"
+					label="Date de la consultation"
 					format="DD/MM/YYYY"
 				/>
 				<p class="mt-4">Date formatée avec dayjs: {{ formattedDate }}</p>

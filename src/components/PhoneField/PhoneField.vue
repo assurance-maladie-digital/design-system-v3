@@ -96,6 +96,8 @@
 		warningRules: toRef(props, 'customWarningRules'),
 		successRules: toRef(props, 'customSuccessRules'),
 		rules: toRef(props, 'rules'),
+		useVuetifyValidation: toRef(props, 'useVuetifyValidation'),
+		validateOn: toRef(props, 'validateOn'),
 		errorMessages: toRef(props, 'errorMessages'),
 		warningMessages: toRef(props, 'warningMessages'),
 		successMessages: toRef(props, 'successMessages'),
@@ -363,10 +365,10 @@
 	font-size: var(--v-fontSize-liensEtLibelles);
 	line-height: 1.25rem;
 	color: rgb(var(--v-theme-on-surface));
-	opacity: 0.6;
+	opacity: var(--v-medium-emphasis-opacity);
 
 	&.text-disabled {
-		opacity: 0.38;
+		opacity: var(--v-disabled-opacity);
 	}
 }
 

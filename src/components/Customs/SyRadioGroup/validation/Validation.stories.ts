@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import SyRadioGroup from '../SyRadioGroup.vue'
 import SyForm from '../../SyForm/SyForm.vue'
 import { VBtn, VForm } from 'vuetify/components'
@@ -8,6 +8,7 @@ const meta: Meta<typeof SyRadioGroup> = {
 	title: 'Composants/Formulaires/SyRadioGroup/Validation',
 	component: SyRadioGroup,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-56588' },
 		docs: {
 			description: {
 				component: 'Stories démontrant les différents cas de validation avec SyRadioGroup.',
@@ -22,6 +23,11 @@ const meta: Meta<typeof SyRadioGroup> = {
 		readonly: { control: 'boolean', description: 'Lecture seule' },
 		useVuetifyValidation: { control: 'boolean', description: 'Validation Vuetify native' },
 		showSuccessMessages: { control: 'boolean', description: 'Afficher les messages de succès' },
+		disableErrorHandling: { control: 'boolean', description: 'Désactiver toute la validation (erreurs, warnings, succès)' },
+		customRules: { control: false },
+		customWarningRules: { control: false },
+		customSuccessRules: { control: false },
+		rules: { control: false },
 	},
 	args: {
 		label: 'Choisissez une option',
@@ -41,12 +47,16 @@ type Story = StoryObj<typeof SyRadioGroup>
  * Utilise le système de validation personnalisé du design system
  */
 export const WithError: Story = {
+	args: {
+		label: 'Sélectionnez l\'option A',
+	},
 	parameters: {
 		docs: {
 			description: {
 				story: `
 ### Validation avec customRules
 Utilise les **customRules** pour définir des règles de validation personnalisées.
+L'option B, invalide, est présélectionnée et la validation est déclenchée au chargement pour afficher l'erreur.
 
 **Caractéristiques :**
 - Règles de type ValidationRule (Synapse)
@@ -60,8 +70,9 @@ Utilise les **customRules** pour définir des règles de validation personnalis�
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
+			ref="radioGroupRef"
 			v-model="selected"
 			label="Sélectionnez l'option A"
 			:options="options"
@@ -69,40 +80,44 @@ Utilise les **customRules** pour définir des règles de validation personnalis�
 			required
 		/>
 		<VBtn type="submit" color="primary">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</SyForm>
 </template>`,
 			},
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
-import type { ValidationRule } from '@/composables/unifyValidation/useValidation'
 
-const selected = ref<string | null>(null)
+const selected = ref<string | null>('b')
+const submitMessage = ref('')
+const radioGroupRef = ref<InstanceType<typeof SyRadioGroup> | null>(null)
 
 const options = [
 	{ label: 'Option A', value: 'a' },
 	{ label: 'Option B', value: 'b' },
 ]
 
-const customRules: ValidationRule[] = [
+const customRules = [
 	{
 		type: 'custom',
 		options: {
 			validate: (value: unknown) => value === 'a',
-			message: 'Vous devez sélectionner l'option A',
+			message: "Vous devez sélectionner l'option A",
 			fieldIdentifier: 'Option',
 		},
 	},
 ]
 
 const onSubmit = (event: { isValid: boolean }) => {
-	if (event.isValid) {
-		alert('Formulaire valide !')
-	}
+	submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 }
+
+onMounted(() => {
+	radioGroupRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
@@ -111,7 +126,9 @@ const onSubmit = (event: { isValid: boolean }) => {
 	render: args => ({
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
-			const selected = ref<string | null>('a')
+			const selected = ref<string | null>('b')
+			const submitMessage = ref('')
+			const radioGroupRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
 
 			const customRules = [
 				{
@@ -125,21 +142,25 @@ const onSubmit = (event: { isValid: boolean }) => {
 			]
 
 			const onSubmit = (event: { isValid: boolean }) => {
-				if (event.isValid) {
-					alert('Formulaire valide !')
-				}
+				submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 			}
 
-			return { args, selected, customRules, onSubmit }
+			onMounted(() => {
+				radioGroupRef.value?.validateOnSubmit()
+			})
+
+			return { args, selected, radioGroupRef, customRules, onSubmit, submitMessage }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
+					ref="radioGroupRef"
 					v-model="selected"
 					v-bind="args"
 					:custom-rules="customRules"
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
 			</SyForm>
 		`,
 	}),
@@ -169,46 +190,55 @@ Utilise les **customWarningRules** pour afficher un avertissement non bloquant.
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
+			ref="radioGroupRef"
 			v-model="selected"
 			label="Choisissez une option"
 			:options="options"
+			required
 			:custom-warning-rules="customWarningRules"
 		/>
 		<VBtn type="submit" color="primary">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</SyForm>
 </template>`,
 			},
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
-import type { ValidationRule } from '@/composables/unifyValidation/useValidation'
 
 const selected = ref<string | null>('b')
+const submitMessage = ref('')
+const radioGroupRef = ref<InstanceType<typeof SyRadioGroup> | null>(null)
 
 const options = [
-	{ label: 'Option A (recommandée)', value: 'a' },
+	{ label: 'Option A', value: 'a' },
 	{ label: 'Option B', value: 'b' },
 ]
 
-const customWarningRules: ValidationRule[] = [
+const customWarningRules = [
 	{
 		type: 'custom',
 		options: {
 			validate: (value: unknown) => value === 'a',
-			message: 'L'option A est recommandée',
+			warningMessage: "L'option A est recommandée",
 			fieldIdentifier: 'Option',
 		},
 	},
 ]
 
-const onSubmit = (event: { isValid: boolean }) => {
-	alert('Formulaire soumis (les warnings ne bloquent pas la soumission)')
+const onSubmit = () => {
+	submitMessage.value = 'Formulaire soumis (les warnings ne bloquent pas la soumission)'
 }
+
+// Affiche l'état dès le chargement
+onMounted(() => {
+	radioGroupRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
@@ -218,32 +248,40 @@ const onSubmit = (event: { isValid: boolean }) => {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref<string | null>('b')
+			const submitMessage = ref('')
+			const radioGroupRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
 
 			const customWarningRules = [
 				{
 					type: 'custom',
 					options: {
 						validate: (value: unknown) => value === 'a',
-						message: 'L\'option A est recommandée',
+						warningMessage: 'L\'option A est recommandée',
 						fieldIdentifier: 'Option',
 					},
 				},
 			]
 
 			const onSubmit = () => {
-				alert('Formulaire soumis (les warnings ne bloquent pas la soumission)')
+				submitMessage.value = 'Formulaire soumis (les warnings ne bloquent pas la soumission)'
 			}
 
-			return { args, selected, customWarningRules, onSubmit }
+			onMounted(() => {
+				radioGroupRef.value?.validateOnSubmit()
+			})
+
+			return { args, selected, radioGroupRef, customWarningRules, onSubmit, submitMessage }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
+					ref="radioGroupRef"
 					v-model="selected"
 					v-bind="args"
 					:custom-warning-rules="customWarningRules"
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
 			</SyForm>
 		`,
 	}),
@@ -254,6 +292,9 @@ const onSubmit = (event: { isValid: boolean }) => {
  * Affiche un message de succès quand une option valide est sélectionnée
  */
 export const WithSuccess: Story = {
+	args: {
+		showSuccessMessages: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -265,34 +306,38 @@ export const WithSuccess: Story = {
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
+			ref="radioGroupRef"
 			v-model="selected"
 			label="Choisissez une option"
 			:options="options"
+			required
 			show-success-messages
 			:custom-success-rules="customSuccessRules"
 		/>
 		<VBtn type="submit" color="primary">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</SyForm>
 </template>`,
 			},
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
-import type { ValidationRule } from '@/composables/unifyValidation/useValidation'
 
 const selected = ref<string | null>('a')
+const submitMessage = ref('')
+const radioGroupRef = ref<InstanceType<typeof SyRadioGroup> | null>(null)
 
 const options = [
 	{ label: 'Option A', value: 'a' },
 	{ label: 'Option B', value: 'b' },
 ]
 
-const customSuccessRules: ValidationRule[] = [
+const customSuccessRules = [
 	{
 		type: 'custom',
 		options: {
@@ -303,10 +348,13 @@ const customSuccessRules: ValidationRule[] = [
 ]
 
 const onSubmit = (event: { isValid: boolean }) => {
-	if (event.isValid) {
-		alert('Formulaire valide !')
-	}
+	submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 }
+
+// Affiche l'état dès le chargement
+onMounted(() => {
+	radioGroupRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],
@@ -316,6 +364,8 @@ const onSubmit = (event: { isValid: boolean }) => {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref<string | null>('a')
+			const submitMessage = ref('')
+			const radioGroupRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
 
 			const customSuccessRules = [
 				{
@@ -328,33 +378,37 @@ const onSubmit = (event: { isValid: boolean }) => {
 			]
 
 			const onSubmit = (event: { isValid: boolean }) => {
-				if (event.isValid) {
-					alert('Formulaire valide !')
-				}
+				submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 			}
 
-			return { args, selected, customSuccessRules, onSubmit }
+			onMounted(() => {
+				radioGroupRef.value?.validateOnSubmit()
+			})
+
+			return { args, selected, radioGroupRef, customSuccessRules, onSubmit, submitMessage }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
+					ref="radioGroupRef"
 					v-model="selected"
 					v-bind="args"
-					show-success-messages
 					:custom-success-rules="customSuccessRules"
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
 			</SyForm>
 		`,
 	}),
 }
 
 /**
- * showSuccessMessages: false — les messages de succès sont masqués
-/**
  * disableErrorHandling: true — la validation est complètement désactivée
  */
 export const DisableErrorHandling: Story = {
+	args: {
+		disableErrorHandling: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -415,7 +469,6 @@ const options = [
 				<SyRadioGroup
 					v-model="selected"
 					v-bind="args"
-					disable-error-handling
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider (aucune erreur)</VBtn>
 			</SyForm>
@@ -448,7 +501,7 @@ Utilise le composant **SyForm** du design system qui intègre le système de val
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
 			v-model="selected"
 			label="Choisissez une option"
@@ -456,6 +509,7 @@ Utilise le composant **SyForm** du design system qui intègre le système de val
 			required
 		/>
 		<VBtn type="submit" color="primary">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</SyForm>
 </template>`,
 			},
@@ -467,6 +521,7 @@ import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
 
 const selected = ref<string | null>(null)
+const submitMessage = ref('')
 
 const options = [
 	{ label: 'Option A', value: 'a' },
@@ -474,9 +529,7 @@ const options = [
 ]
 
 const onSubmit = (event: { isValid: boolean }) => {
-	if (event.isValid) {
-		alert('Formulaire valide !')
-	}
+	submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 }
 </script>`,
 			},
@@ -487,22 +540,22 @@ const onSubmit = (event: { isValid: boolean }) => {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref<string | null>(null)
+			const submitMessage = ref('')
 
 			const onSubmit = (event: { isValid: boolean }) => {
-				if (event.isValid) {
-					alert('Formulaire valide !')
-				}
+				submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 			}
 
-			return { args, selected, onSubmit }
+			return { args, selected, onSubmit, submitMessage }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
 					v-model="selected"
 					v-bind="args"
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
 			</SyForm>
 		`,
 	}),
@@ -539,9 +592,9 @@ Intégration avec **VForm** natif Vuetify en conservant la validation Synapse. L
 			label="Choisissez une option"
 			:options="options"
 			required
-			class="mb-4"
 		/>
-		<VBtn type="submit" color="primary">Valider</VBtn>
+		<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</VForm>
 </template>`,
 			},
@@ -553,7 +606,8 @@ import { SyRadioGroup } from '@cnamts/synapse'
 import { VBtn, VForm } from 'vuetify/components'
 
 const selected = ref<string | null>(null)
-const radioRef = ref(null)
+const submitMessage = ref('')
+const radioRef = ref<InstanceType<typeof SyRadioGroup> | null>(null)
 
 const options = [
 	{ label: 'Option A', value: 'a' },
@@ -563,9 +617,9 @@ const options = [
 async function onSubmit() {
 	const isValid = await radioRef.value?.validateOnSubmit()
 	if (isValid) {
-		alert('Formulaire valide : ' + JSON.stringify(selected.value))
+		submitMessage.value = 'Formulaire valide : ' + JSON.stringify(selected.value)
 	} else {
-		alert('Formulaire invalide : veuillez choisir une option.')
+		submitMessage.value = 'Formulaire invalide : veuillez choisir une option.'
 	}
 }
 </script>`,
@@ -577,32 +631,31 @@ async function onSubmit() {
 		components: { SyRadioGroup, VForm, VBtn },
 		setup() {
 			const selected = ref<string | null>(null)
+			const submitMessage = ref('')
 			const radioRef = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
 
 			async function onSubmit() {
 				const isValid = await radioRef.value?.validateOnSubmit()
 				if (isValid) {
-					alert(`Formulaire valide : ${JSON.stringify(selected.value)}`)
+					submitMessage.value = `Formulaire valide : ${JSON.stringify(selected.value)}`
 				}
 				else {
-					alert('Formulaire invalide : veuillez choisir une option.')
+					submitMessage.value = 'Formulaire invalide : veuillez choisir une option.'
 				}
 			}
 
-			return { args, selected, radioRef, onSubmit }
+			return { args, selected, radioRef, onSubmit, submitMessage }
 		},
 		template: `
-			<div class="pa-4">
-				<VForm @submit.prevent="onSubmit">
-					<SyRadioGroup
-						ref="radioRef"
-						v-model="selected"
-						v-bind="args"
-						class="mb-4"
-					/>
-					<VBtn type="submit" color="primary">Valider</VBtn>
-				</VForm>
-			</div>
+			<VForm @submit.prevent="onSubmit">
+				<SyRadioGroup
+					ref="radioRef"
+					v-model="selected"
+					v-bind="args"
+				/>
+				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
+			</VForm>
 		`,
 	}),
 }
@@ -612,6 +665,9 @@ async function onSubmit() {
  * Utilise la validation native de Vuetify
  */
 export const VFormVuetifyValidation: Story = {
+	args: {
+		useVuetifyValidation: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -642,6 +698,7 @@ Utilise le composant natif **VForm** de Vuetify avec la prop **useVuetifyValidat
 			required
 		/>
 		<VBtn type="submit" color="primary">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</VForm>
 </template>`,
 			},
@@ -651,9 +708,9 @@ Utilise le composant natif **VForm** de Vuetify avec la prop **useVuetifyValidat
 import { ref } from 'vue'
 import { SyRadioGroup } from '@cnamts/synapse'
 import { VBtn, VForm } from 'vuetify/components'
-import type { VuetifyValidationRule } from '@/composables/unifyValidation/useValidation'
 
 const selected = ref<string | null>(null)
+const submitMessage = ref('')
 const form = ref<InstanceType<typeof VForm> | null>(null)
 
 const options = [
@@ -661,16 +718,14 @@ const options = [
 	{ label: 'Option B', value: 'b' },
 ]
 
-const rules: VuetifyValidationRule[] = [
+const rules = [
 	(v: string | null) => !!v || 'Une sélection est requise',
-	(v: string | null) => v === 'a' || 'Vous devez sélectionner l'option A',
+	(v: string | null) => v === 'a' || "Vous devez sélectionner l'option A",
 ]
 
 const submit = async () => {
 	const { valid } = await form.value?.validate() || { valid: false }
-	if (valid) {
-		alert('Formulaire valide !')
-	}
+	submitMessage.value = valid ? 'Formulaire valide !' : ''
 }
 </script>`,
 			},
@@ -681,6 +736,7 @@ const submit = async () => {
 		components: { SyRadioGroup, VForm, VBtn },
 		setup() {
 			const selected = ref<string | null>(null)
+			const submitMessage = ref('')
 			const form = ref<InstanceType<typeof VForm> | null>(null)
 
 			const rules = [
@@ -690,12 +746,10 @@ const submit = async () => {
 
 			const submit = async () => {
 				const { valid } = await form.value?.validate() || { valid: false }
-				if (valid) {
-					alert('Formulaire valide !')
-				}
+				submitMessage.value = valid ? 'Formulaire valide !' : ''
 			}
 
-			return { args, selected, form, rules, submit }
+			return { args, selected, form, rules, submit, submitMessage }
 		},
 		template: `
 			<VForm ref="form" @submit.prevent="submit">
@@ -703,9 +757,9 @@ const submit = async () => {
 					v-model="selected"
 					v-bind="args"
 					:rules="rules"
-					use-vuetify-validation
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
 			</VForm>
 		`,
 	}),
@@ -716,6 +770,9 @@ const submit = async () => {
  * Combine le SyForm avec la validation Vuetify native
  */
 export const SyFormVuetifyValidation: Story = {
+	args: {
+		useVuetifyValidation: true,
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -735,7 +792,7 @@ Combine **SyForm** avec la prop **useVuetifyValidation** pour utiliser les règl
 				name: 'Template',
 				code: `
 <template>
-	<SyForm ref="form" @submit="onSubmit">
+	<SyForm @submit="onSubmit">
 		<SyRadioGroup
 			v-model="selected"
 			label="Choisissez une option"
@@ -745,6 +802,7 @@ Combine **SyForm** avec la prop **useVuetifyValidation** pour utiliser les règl
 			required
 		/>
 		<VBtn type="submit" color="primary">Valider</VBtn>
+		<p role="status" class="mt-2">{{ submitMessage }}</p>
 	</SyForm>
 </template>`,
 			},
@@ -754,23 +812,21 @@ Combine **SyForm** avec la prop **useVuetifyValidation** pour utiliser les règl
 import { ref } from 'vue'
 import { SyRadioGroup, SyForm } from '@cnamts/synapse'
 import { VBtn } from 'vuetify/components'
-import type { VuetifyValidationRule } from '@/composables/unifyValidation/useValidation'
 
 const selected = ref<string | null>(null)
+const submitMessage = ref('')
 
 const options = [
 	{ label: 'Option A', value: 'a' },
 	{ label: 'Option B', value: 'b' },
 ]
 
-const rules: VuetifyValidationRule[] = [
+const rules = [
 	(v: string | null) => !!v || 'Une sélection est requise',
 ]
 
 const onSubmit = (event: { isValid: boolean }) => {
-	if (event.isValid) {
-		alert('Formulaire valide !')
-	}
+	submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 }
 </script>`,
 			},
@@ -781,28 +837,27 @@ const onSubmit = (event: { isValid: boolean }) => {
 		components: { SyRadioGroup, SyForm, VBtn },
 		setup() {
 			const selected = ref<string | null>(null)
+			const submitMessage = ref('')
 
 			const rules = [
 				(v: string | null) => !!v || 'Une sélection est requise',
 			]
 
 			const onSubmit = (event: { isValid: boolean }) => {
-				if (event.isValid) {
-					alert('Formulaire valide !')
-				}
+				submitMessage.value = event.isValid ? 'Formulaire valide !' : ''
 			}
 
-			return { args, selected, rules, onSubmit }
+			return { args, selected, rules, onSubmit, submitMessage }
 		},
 		template: `
-			<SyForm ref="form" @submit="onSubmit">
+			<SyForm @submit="onSubmit">
 				<SyRadioGroup
 					v-model="selected"
 					v-bind="args"
 					:rules="rules"
-					use-vuetify-validation
 				/>
 				<VBtn type="submit" class="mt-2" color="primary">Valider</VBtn>
+				<p role="status" class="mt-2">{{ submitMessage }}</p>
 			</SyForm>
 		`,
 	}),

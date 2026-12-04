@@ -22,6 +22,8 @@ export function useSyAutocompleteValidation(
 					options: {
 						message: locales.value.requiredField(props.label),
 						fieldIdentifier: props.label,
+						// `false` est un choix valide dans un composant de sélection
+						allowFalse: true,
 					},
 				}]
 			: [],
@@ -48,6 +50,7 @@ export function useSyAutocompleteValidation(
 		hasWarningProp: toRef(props, 'hasWarning') as Ref<boolean>,
 		hasSuccessProp: toRef(props, 'hasSuccess') as Ref<boolean>,
 		maxErrors: toRef(props, 'maxErrors') as Ref<number>,
+		validateOn: toRef(props, 'validateOn'),
 		focused,
 	})
 

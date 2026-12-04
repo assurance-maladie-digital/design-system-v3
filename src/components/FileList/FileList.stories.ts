@@ -192,6 +192,7 @@ const meta = {
 		},
 	},
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-64343' },
 		controls: {
 			exclude: ['upload', 'preview', 'delete', '`file-icon-${item.id}`'],
 		},
@@ -586,6 +587,7 @@ export const Customization: Story = {
 				code: `
 <script setup lang="ts">
 import { FileList } from '@cnamts/synapse'
+import { VIcon } from 'vuetify/components'
 import { ref } from 'vue'
 import { mdiCertificateOutline, mdiCardAccountDetailsOutline } from '@mdi/js'
 

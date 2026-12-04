@@ -22,7 +22,7 @@
  */
 import { computed, ref, watch, unref, type ComputedRef, type Ref, type MaybeRef } from 'vue'
 import { type ValidationResult, type ValidationRule, type VuetifyValidationRule } from '@/composables/unifyValidation/useValidation'
-import { useCustomValidation } from '@/composables/unifyValidation/useCustomValidation'
+import { useCustomValidation, type UseCustomValidationOptions } from '@/composables/unifyValidation/useCustomValidation'
 import { evaluateVuetifyRules } from '@/composables/unifyValidation/vuetifyRuleEvaluation'
 import {
 	normalizeMessages as normalizeMessagesUtil,
@@ -77,13 +77,15 @@ export type DatePickerValidationOptions = {
 	revalidateOnCustomRulesChange?: boolean
 	deferCustomRulesRevalidation?: MaybeRef<boolean>
 	displayFormat?: MaybeRef<string>
+	/**
+	 * Format de la chaîne transmise au `validate` des règles personnalisées par le flux
+	 * de saisie texte. `undefined` → `displayFormat` (comportement historique).
+	 * Renseigné par les composants uniquement quand `validateWithReturnFormat` est activé.
+	 */
+	returnFormat?: MaybeRef<string | undefined>
 	parseDate?: (dateStr: string, format: string) => Date | null
 	hasInteracted?: Ref<boolean>
-	formRegistration?: {
-		validateOnSubmit?: () => Promise<boolean> | boolean
-		clearValidation?: () => void
-		reset?: () => void
-	}
+	formRegistration?: UseCustomValidationOptions['formRegistration']
 }
 
 /**
@@ -155,6 +157,9 @@ export interface ValidateOptions {
  * Dans les nouveaux développements, utiliser `validate()` directement.
  */
 export interface DatePickerValidationController {
+	validity: ComputedRef<boolean | null>
+	/** true tant qu'aucune validation réelle n'a eu lieu (champ vierge ou validé silencieusement). */
+	isPristine: ComputedRef<boolean>
 	errors: Ref<string[]>
 	warnings: Ref<string[]>
 	successes: Ref<string[]>
@@ -180,7 +185,7 @@ export interface DatePickerValidationController {
 		successRules?: ValidationRule[],
 	) => ValidationResult | Promise<ValidationResult>
 	validateDates: (forceValidation?: boolean) => ValidationResult | Promise<ValidationResult>
-	validateTextInput: (value: string) => Promise<boolean>
+	validateTextInput: (value: string, force?: boolean) => Promise<boolean>
 	validateCalendarModeDates: (forceValidation?: boolean) => ValidationResult | Promise<ValidationResult>
 }
 
@@ -287,7 +292,11 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 	// - options diverses : showSuccessMessages, fieldIdentifier, isValidateOnBlur, etc.
 	// - reactiveValidation: false → on désactive la validation réactive automatique de
 	//   useCustomValidation car le DatePicker gère lui-même ses watchers (section plus bas).
-	const validation = unref(options.useVuetifyValidation)
+	// `useVuetifyValidation` peut basculer quand il est passé en Ref : useCustomValidation est
+	// alors toujours créé (sinon `validation` resterait null après true→false), mais se
+	// désenregistre du SyForm tant que le mode Vuetify est actif.
+	const isCustomMode = computed(() => !unref(options.useVuetifyValidation))
+	const validation = options.useVuetifyValidation === true
 		? null
 		: useCustomValidation(
 				computed(() => options.selectedDates.value),
@@ -308,6 +317,11 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 					registerWithForm: Boolean(options.formRegistration),
 					reactiveValidation: false, // Désactivé : le DatePicker gère ses propres watchers
 					formRegistration: options.formRegistration,
+					// Les erreurs injectées par le parent (ex. erreur serveur) doivent invalider
+					// le champ auprès du SyForm, pas seulement s'afficher (cf. useDisplayMessages).
+					externalErrors: options.errorMessages,
+					forcedError: computed(() => Boolean(unref(options.hasErrorProp))),
+					enabled: isCustomMode,
 				},
 			)
 
@@ -372,7 +386,7 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 		hasErrorProp: () => Boolean(unref(options.hasErrorProp)),
 		hasWarningProp: () => Boolean(unref(options.hasWarningProp)),
 		hasSuccessProp: () => Boolean(unref(options.hasSuccessProp)),
-		internalHasSuccess: computed(() => validation?.hasSuccess.value ?? false),
+		internalHasSuccess: computed(() => isCustomMode.value && (validation?.hasSuccess.value ?? false)),
 		disableErrorHandling: () => Boolean(unref(options.disableErrorHandling)),
 	})
 
@@ -399,6 +413,9 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 		}
 	}, { flush: 'sync' })
 
+	// Les messages calculés dans un mode ne s'appliquent plus après bascule de l'autre.
+	watch(isCustomMode, () => clearValidation())
+
 	// --- Validation bas niveau : wrapper autour de useCustomValidation ---
 	const validateField = (
 		value: unknown,
@@ -411,7 +428,15 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 		}
 
 		if (!unref(options.useVuetifyValidation)) {
-			return validation!.validateValue(value, rules, warningRules, successRules)
+			// Le repli « chaîne formatée » pour les règles custom est appliqué en
+			// amont par les flux qui valident réellement des objets Date
+			// (validateDatesFlow, ComplexDatePicker.validateCalendarSelection).
+			return validation!.validateValue(
+				value,
+				rules,
+				warningRules,
+				successRules,
+			)
 		}
 
 		const token = currentValidationToken.value
@@ -588,7 +613,7 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 			return emptyValidationResult()
 		}
 		if (opts.textValue !== undefined) {
-			return validateTextInput(opts.textValue)
+			return validateTextInput(opts.textValue, opts.force ?? false)
 		}
 		if (opts.calendarMode && options.useCalendarModeRequiredFlow) {
 			return validateCalendarModeDates(opts.force ?? false)
@@ -598,6 +623,8 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 
 	// --- Retour du contrôleur ---
 	return {
+		validity: computed(() => validation?.validity.value ?? null),
+		isPristine: computed(() => validation?.isPristine.value ?? true),
 		errors,
 		warnings,
 		successes,

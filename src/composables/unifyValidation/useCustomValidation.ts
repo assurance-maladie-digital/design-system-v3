@@ -1,12 +1,39 @@
 import { useValidation, type ValidationRule } from '@/composables/validation/useValidation'
 import { useValidatable } from '@/composables/validation/useValidatable'
+import { emptyValidationResult } from './emptyValidationResult'
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 
 export interface UseCustomValidationOptions {
 	registerWithForm?: boolean
 	reactiveValidation?: boolean
+	/**
+	 * Messages d'erreur injectés par le parent (prop `errorMessages`, ex. erreur serveur).
+	 * Ils invalident le champ auprès du SyForm au même titre qu'une règle en échec.
+	 */
+	externalErrors?: Ref<string[] | null | undefined>
+	/**
+	 * Active la validation custom (true par défaut). Désactivée, le champ n'est plus
+	 * enregistré auprès du SyForm : utilisé quand `useVuetifyValidation` bascule à true.
+	 */
+	enabled?: Ref<boolean>
+	/**
+	 * État d'erreur forcé par le parent (prop `has-error`, sans message) : invalide le
+	 * champ au même titre qu'une erreur injectée — y compris sans item VForm enregistré
+	 * (`useVuetifyValidation: false` littéral), où le blocage ne peut pas reposer sur le
+	 * validateur Vuetify.
+	 */
+	forcedError?: Ref<boolean>
 	formRegistration?: {
+		/** Validité d'un champ enfant validé séparément. undefined conserve la validation locale. */
+		getValidity?: () => boolean | null | undefined
+		/**
+		 * État « jamais validé » du champ enfant délégué par getValidity. undefined conserve
+		 * l'état local. À fournir avec getValidity : une validité false silencieuse
+		 * (champ non touché) doit rester pristine pour ne pas faire passer le SyForm de
+		 * null à false sans erreur affichée.
+		 */
+		getIsPristine?: () => boolean | undefined
 		validateOnSubmit?: () => Promise<boolean> | boolean
 		clearValidation?: () => void
 		reset?: () => void
@@ -42,6 +69,8 @@ export function useCustomValidation(
 	// Résultat de la validation silencieuse au montage (n'écrit jamais dans errors/warnings/
 	// successes, donc n'affiche jamais de message) : seule source de vérité pour `valide` tant que isPristine.
 	const silentValide = ref<boolean | null>(null)
+	const hasExternalErrors = computed(() => (options.externalErrors?.value?.length ?? 0) > 0)
+	const hasForcedError = computed(() => options.forcedError?.value ?? false)
 
 	const validatorOptions = reactive({
 		showSuccessMessages: computed(() => showSuccessMessages.value),
@@ -50,17 +79,6 @@ export function useCustomValidation(
 	})
 
 	const validator = useValidation(validatorOptions)
-
-	const emptyValidationResult = () => ({
-		hasError: false,
-		hasWarning: false,
-		hasSuccess: false,
-		state: {
-			errors: [] as string[],
-			warnings: [] as string[],
-			successes: [] as string[],
-		},
-	})
 
 	const applyValidationResult = (result: Awaited<ReturnType<typeof validator.validateField>>) => {
 		isPristine.value = false
@@ -142,10 +160,19 @@ export function useCustomValidation(
 		if (readonly?.value || disabled?.value || disableErrorHandling.value) clearValidation()
 	}, { flush: 'sync' })
 
-	const validateOnSubmit = options.formRegistration?.validateOnSubmit ?? (async () => {
+	const validateOnSubmit = async (): Promise<boolean> => {
+		// Un champ désactivé ou en lecture seule n'est pas validé et ne peut pas être
+		// corrigé : il ne doit pas bloquer le formulaire, comme pour `valide`.
+		if (readonly?.value || disabled?.value) return true
+		// Les erreurs injectées par le parent (ex. erreur serveur) font échouer la
+		// soumission quel que soit le validateOnSubmit — y compris celui fourni via
+		// formRegistration, qui sinon court-circuiterait ce contrôle.
+		if (options.formRegistration?.validateOnSubmit) {
+			return await options.formRegistration.validateOnSubmit() && !hasExternalErrors.value && !hasForcedError.value
+		}
 		const result = await validate()
-		return result.state.errors.length === 0
-	})
+		return result.state.errors.length === 0 && !hasExternalErrors.value && !hasForcedError.value
+	}
 
 	// Le reset (via useValidatable) remet `modelValue` à `undefined`. En validation
 	// live (isValidateOnBlur === false), le watch(modelValue) ci-dessous relancerait
@@ -169,19 +196,36 @@ export function useCustomValidation(
 		})
 	})
 
+	// Nettoyage déclenché par le SyForm : le champ redevient vierge, mais sa validité
+	// silencieuse est recalculée comme au montage, sinon `valide` resterait à null.
+	const clearValidationForForm = () => {
+		clearValidation()
+		if (options.reactiveValidation !== false) {
+			void validateSilently(modelValue.value)
+		}
+	}
+
+	const delegatedValidity = computed(() => options.formRegistration?.getValidity?.())
+	const delegatedIsPristine = computed(() => options.formRegistration?.getIsPristine?.())
+	const validity = computed(() => {
+		// Les champs désactivés ou en lecture seule sont ignorés par la validation Synapse.
+		if (readonly?.value || disabled?.value) return true
+		if (hasExternalErrors.value || hasForcedError.value) return false
+		if (delegatedValidity.value !== undefined) return delegatedValidity.value
+		return isPristine.value ? silentValide.value : errors.value.length === 0
+	})
+
 	if (options.registerWithForm !== false) {
 		useValidatable(
 			validateOnSubmit,
-			options.formRegistration?.clearValidation ?? clearValidation,
+			options.formRegistration?.clearValidation ?? clearValidationForForm,
 			reset,
-			// Un champ désactivé ou en lecture seule n'est pas validé (cf. watch ci-dessus) et
-			// ne peut pas être corrigé : il ne doit pas bloquer le formulaire (comme Vuetify).
-			computed(() => {
-				if (readonly?.value || disabled?.value) return true
-				return isPristine.value ? silentValide.value : errors.value.length < 1
-			}),
-			computed(() => !disableErrorHandling.value || errors.value.length > 0),
-			isPristine,
+			validity,
+			computed(() => (options.enabled?.value ?? true)
+				&& (!disableErrorHandling.value || errors.value.length > 0 || hasExternalErrors.value || hasForcedError.value)),
+			computed(() => !hasExternalErrors.value && !hasForcedError.value
+				&& (delegatedIsPristine.value
+					?? (delegatedValidity.value !== undefined ? delegatedValidity.value === null : isPristine.value))),
 		)
 	}
 
@@ -233,5 +277,5 @@ export function useCustomValidation(
 		}, { flush: 'sync' })
 	}
 
-	return { validate, validateValue, hasSuccess, clearValidation, reset, isPristine }
+	return { validate, validateValue, hasSuccess, clearValidation, reset, isPristine, validity }
 }

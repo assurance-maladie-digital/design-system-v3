@@ -6,6 +6,7 @@ const meta = {
 	title: 'Composants/Feedback/SyAlert',
 	component: SyAlert,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-23130' },
 		layout: 'fullscreen',
 		controls: { exclude: ['prependIcon', 'dismissAlert'] },
 	},
@@ -94,6 +95,7 @@ export const Default: Story = {
 				code: `<script setup lang="ts">
 	import { SyAlert } from '@cnamts/synapse'
 	import { ref } from 'vue'
+	import { VBtn } from 'vuetify/components'
 	
 	const showAlert = ref(true);
 </script>
@@ -152,6 +154,7 @@ export const Outlined: Story = {
 				code: `<script setup lang="ts">
 	import { SyAlert } from '@cnamts/synapse'
 	import { ref } from 'vue'
+	import { VBtn } from 'vuetify/components'
 	
 	const showAlert = ref(true);
 </script>
@@ -206,6 +209,13 @@ export const Density: Story = {
 	</div>
 </template>`,
 			},
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+	import { SyAlert } from '@cnamts/synapse'
+</script>
+				`,
+			},
 		],
 	},
 	render: (args) => {
@@ -249,10 +259,11 @@ export const SlotIcon: Story = {
 				code: `<script setup lang="ts">
 	import { SyAlert } from '@cnamts/synapse'
 	import { ref } from 'vue'
+	import { VBtn } from 'vuetify/components'
 	import { mdiAccountCheck } from '@mdi/js'
 	
 	const showAlert = ref(true);
-    const icon = mdiAccountCheck;
+	const icon = mdiAccountCheck;
 </script>
 				`,
 			},

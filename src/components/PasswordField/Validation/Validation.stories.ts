@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { ref } from 'vue'
-import { VBtn } from 'vuetify/components'
+import { ref, watch } from 'vue'
+import { VBtn, VCol, VRow } from 'vuetify/components'
 import PasswordField from '../PasswordField.vue'
 import type { PasswordFieldProps } from '../types'
 import { fn, userEvent, within } from 'storybook/test'
@@ -18,10 +18,11 @@ const meta = {
 	component: PasswordField,
 	decorators: [
 		() => ({
-			template: '<div style="padding: 20px;"><story/></div>',
+			template: '<div class="pa-5"><story/></div>',
 		}),
 	],
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 		controls: { exclude: 'on*' },
 		docs: {
@@ -82,7 +83,6 @@ const meta = {
 		},
 	},
 	args: {
-		'modelValue': '',
 		'variantStyle': 'outlined',
 		'color': 'primary',
 		'label': 'Mot de passe',
@@ -258,6 +258,7 @@ export const WithSuccess: Story = {
 						v-model="password"
 						label="Mot de passe"
 						:custom-success-rules="customSuccessRules"
+						showSuccessMessages
 					/>
 				</template>
 				`,
@@ -282,11 +283,9 @@ export const WithSuccess: Story = {
 									const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(value)
 									const hasMinLength = value.length >= 8
 									
-									if (hasUpperCase && hasLowerCase && hasNumber && hasSpecialChar && hasMinLength) {
-										return 'Mot de passe fort'
-									}
-									return true
+									return hasUpperCase && hasLowerCase && hasNumber && hasSpecialChar && hasMinLength
 								},
+								successMessage: 'Mot de passe fort',
 								fieldIdentifier: 'password',
 							},
 						},
@@ -370,7 +369,7 @@ export const WithCustomRules: Story = {
 						{
 							type: 'custom',
 							options: {
-								validate: (value) => {
+								validate: (value: string) => {
 									if (!value || !/[A-Z]/.test(value)) {
 										return 'Le mot de passe doit contenir au moins une lettre majuscule'
 									}
@@ -382,7 +381,7 @@ export const WithCustomRules: Story = {
 						{
 							type: 'custom',
 							options: {
-								validate: (value) => {
+								validate: (value: string) => {
 									if (!value || !/[0-9]/.test(value)) {
 										return 'Le mot de passe doit contenir au moins un chiffre'
 									}
@@ -477,11 +476,13 @@ ne sont pas nécessaires dans certains contextes.
 			{
 				name: 'Template',
 				code: `<template>
-  <!-- Champ avec messages de succès (par défaut) -->
+  <!-- Champ avec messages de succès -->
   <PasswordField
     v-model="value1"
     label="Mot de passe avec messages de succès"
     required
+    :custom-success-rules="customSuccessRules"
+    show-success-messages
   />
 
   <!-- Champ sans messages de succès -->
@@ -489,52 +490,82 @@ ne sont pas nécessaires dans certains contextes.
     v-model="value2"
     label="Mot de passe sans messages de succès"
     required
+    :custom-success-rules="customSuccessRules"
     :showSuccessMessages="false"
   />
 </template>`,
 			},
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+import { ref } from 'vue'
+import { PasswordField } from '@cnamts/synapse'
+
+const value1 = ref('P@ssw0rd123')
+const value2 = ref('P@ssw0rd123')
+const customSuccessRules = [{
+  type: 'custom',
+  options: {
+    validate: (value: string) => value.length >= 8,
+    successMessage: 'Mot de passe valide',
+  },
+}]
+</script>`,
+			},
 		],
 	},
-	render: () => ({
-		components: { PasswordField },
+	argTypes: {
+		label: { control: false },
+		required: { control: false },
+		modelValue: { control: false },
+		showSuccessMessages: { control: false },
+		customSuccessRules: { control: false },
+	},
+	render: args => ({
+		components: { PasswordField, VCol, VRow },
 		setup() {
 			const value1 = ref('P@ssw0rd123')
 			const value2 = ref('P@ssw0rd123')
+			const customSuccessRules = [{ type: 'custom', options: { validate: (value: string) => value.length >= 8, successMessage: 'Mot de passe valide' } }]
 
-			return { value1, value2 }
+			return { args, value1, value2, customSuccessRules }
 		},
 		template: `
       <div>
-        <p class="mb-4">Cette démonstration compare un PasswordField avec <code>showSuccessMessages=true</code> (par défaut) et un avec <code>showSuccessMessages=false</code>.</p>
+        <p class="mb-4">Cette démonstration compare un PasswordField avec <code>showSuccessMessages=true</code> et un avec <code>showSuccessMessages=false</code> (valeur par défaut).</p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 16px;">
-          <div>
+        <VRow class="mb-4">
+          <VCol cols="12" md="6">
             <p class="text-subtitle-2 mb-2">Avec messages de succès</p>
             <PasswordField
+              v-bind="args"
               v-model="value1"
               label="Mot de passe avec messages de succès"
               required
+              :custom-success-rules="customSuccessRules"
               showSuccessMessages
             />
-          </div>
+          </VCol>
 
-          <div>
+          <VCol cols="12" md="6">
             <p class="text-subtitle-2 mb-2">Sans messages de succès</p>
             <PasswordField
+              v-bind="args"
               v-model="value2"
               label="Mot de passe sans messages de succès"
               required
+              :custom-success-rules="customSuccessRules"
               :showSuccessMessages="false"
             />
-          </div>
-        </div>
+          </VCol>
+        </VRow>
 
         <div class="mt-4 text-body-2">
           <p>Observations :</p>
           <ul>
             <li class="ml-4">Les deux champs ont la même valeur valide</li>
-            <li class="ml-4">Le champ de gauche affiche un message de succès et un indicateur visuel vert</li>
-            <li class="ml-4">Le champ de droite n'affiche pas de message de succès, mais conserve l'indicateur visuel</li>
+            <li class="ml-4">Après modification puis perte de focus avec une valeur valide, le champ de gauche affiche le succès</li>
+            <li class="ml-4">Après validation, le champ de droite conserve l’indicateur de succès sans afficher son message</li>
             <li class="ml-4">Essayez de modifier les valeurs puis de les rendre à nouveau valides</li>
           </ul>
         </div>
@@ -580,10 +611,42 @@ mais gérer leur affichage différemment, ou utiliser la validation uniquement a
   />
 </template>`,
 			},
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+import { ref } from 'vue'
+import { PasswordField } from '@cnamts/synapse'
+
+const value1 = ref('')
+const value2 = ref('')
+
+const customRules = [
+  {
+    type: 'custom',
+    options: {
+      validate: (value: string) => {
+        if (!value || value.length < 8) {
+          return 'Le mot de passe doit contenir au moins 8 caractères'
+        }
+        return true
+      },
+      fieldIdentifier: 'password',
+    },
+  },
+]
+</script>`,
+			},
 		],
 	},
-	render: () => ({
-		components: { PasswordField },
+	argTypes: {
+		label: { control: false },
+		required: { control: false },
+		modelValue: { control: false },
+		disableErrorHandling: { control: false },
+		customRules: { control: false },
+	},
+	render: args => ({
+		components: { PasswordField, VCol, VRow },
 		setup() {
 			const value1 = ref('')
 			const value2 = ref('')
@@ -603,34 +666,36 @@ mais gérer leur affichage différemment, ou utiliser la validation uniquement a
 				},
 			]
 
-			return { value1, value2, customRules }
+			return { args, value1, value2, customRules }
 		},
 		template: `
 			<div>
-				<p class="mb-4">Cette démonstration compare un PasswordField standard et un avec \`disableErrorHandling=true\`.</p>
+				<p class="mb-4">Cette démonstration compare un PasswordField standard et un avec <code>disableErrorHandling=true</code>.</p>
 
-				<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 16px;">
-					<div>
+				<VRow class="mb-4">
+					<VCol cols="12" md="6">
 						<p class="text-subtitle-2 mb-2">Validation normale</p>
 						<PasswordField
+							v-bind="args"
 							v-model="value1"
 							label="Mot de passe avec validation"
 							required
 							:custom-rules="customRules"
 						/>
-					</div>
+					</VCol>
 
-					<div>
+					<VCol cols="12" md="6">
 						<p class="text-subtitle-2 mb-2">Sans gestion d'erreurs</p>
 						<PasswordField
+							v-bind="args"
 							v-model="value2"
 							label="Mot de passe sans gestion d'erreurs"
 							required
 							disableErrorHandling
 							:custom-rules="customRules"
 						/>
-					</div>
-				</div>
+					</VCol>
+				</VRow>
 
 				<div class="mt-4 text-body-2">
 					<p>Instructions :</p>
@@ -693,31 +758,31 @@ const password = ref('')
 			},
 		],
 	},
+	args: {
+		required: true,
+		isValidateOnBlur: false,
+		showSuccessMessages: true,
+		customRules: [{
+			type: 'custom',
+			options: {
+				message: 'Au moins 8 caractères requis',
+				validate: (value: string) => value.length >= 8,
+			},
+		}],
+	},
 	render: args => ({
 		components: { PasswordField },
 		setup() {
-			const password = ref('')
+			const password = ref(args.modelValue ?? '')
+			watch(() => args.modelValue, (value) => {
+				password.value = value ?? ''
+			})
 			return { args, password }
 		},
 		template: `
 			<div>
 				<p class="mb-4">La validation se déclenche à chaque frappe (<code>isValidateOnBlur="false"</code>).</p>
-				<PasswordField
-					v-model="password"
-					label="Mot de passe"
-					required
-					:is-validate-on-blur="false"
-					:custom-rules="[
-						{
-							type: 'custom',
-							options: {
-								message: 'Au moins 8 caractères requis',
-								validate: (value) => value.length >= 8,
-							},
-						},
-					]"
-					show-success-messages
-				/>
+				<PasswordField v-bind="args" v-model="password" />
 			</div>
 		`,
 	}),
@@ -733,7 +798,7 @@ export const ExternalMessages: Story = {
 				story: `
 ### Messages externes
 
-Les props \`errorMessages\`, \`warningMessages\` et \`successMessages\`
+Les props \`errorMessages\`, \`warningMessages\` et \`successMessages\` permettent au parent d’injecter des messages sans déclencher de règle de validation. Les boutons pilotent ces messages ; leurs Controls sont désactivés. Réinitialiser efface les trois listes.
 `,
 			},
 		},
@@ -762,6 +827,7 @@ Les props \`errorMessages\`, \`warningMessages\` et \`successMessages\`
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
 import { PasswordField } from '@cnamts/synapse'
+import { VBtn } from 'vuetify/components'
 
 const password = ref('')
 const errorMessages = ref<string[] | null>(null)
@@ -792,10 +858,19 @@ function reset() {
 			},
 		],
 	},
+	argTypes: {
+		errorMessages: { control: false },
+		warningMessages: { control: false },
+		successMessages: { control: false },
+	},
+	args: { showSuccessMessages: true },
 	render: args => ({
-		components: { PasswordField },
+		components: { PasswordField, VBtn },
 		setup() {
-			const password = ref('')
+			const password = ref(args.modelValue ?? '')
+			watch(() => args.modelValue, (value) => {
+				password.value = value ?? ''
+			})
 			const errorMessages = ref<string[] | null>(null)
 			const warningMessages = ref<string[] | null>(null)
 			const successMessages = ref<string[] | null>(null)
@@ -829,12 +904,11 @@ function reset() {
 					Les messages ci-dessous sont injectés par le parent sans déclencher de règle de validation.
 				</p>
 				<PasswordField
+					v-bind="args"
 					v-model="password"
-					label="Mot de passe"
 					:error-messages="errorMessages"
 					:warning-messages="warningMessages"
 					:success-messages="successMessages"
-					:showSuccessMessages='true'
 				/>
 				<div class="mt-4 d-flex flex-wrap ga-2">
 					<VBtn color="error" @click="setError">Simuler une erreur</VBtn>
@@ -886,6 +960,7 @@ Cela permet de réutiliser des règles existantes écrites pour Vuetify sans ada
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
 import { PasswordField } from '@cnamts/synapse'
+import { VBtn, VForm } from 'vuetify/components'
 
 const password = ref('')
 
@@ -897,7 +972,7 @@ const rules = [
 	(value: string) => /[!@#$%^&*(),.?":{}|<>]/.test(value) || 'Au moins un caractère spécial requis',
 ]
 
-async function handleSubmit(e) {
+async function handleSubmit(e: PromiseLike<{ valid: boolean }>) {
 	const isValid = (await e).valid
 	alert(isValid ? 'Mot de passe valide !' : 'Veuillez corriger les erreurs.')
 }
@@ -905,10 +980,18 @@ async function handleSubmit(e) {
 			},
 		],
 	},
+	argTypes: {
+		rules: { control: false },
+		useVuetifyValidation: { control: false },
+		isValidateOnBlur: { control: false },
+	},
 	render: args => ({
 		components: { VForm, PasswordField, VBtn },
 		setup() {
-			const password = ref('')
+			const password = ref(args.modelValue ?? '')
+			watch(() => args.modelValue, (value) => {
+				password.value = value ?? ''
+			})
 
 			const rules = [
 				(value: string) => !!value || 'Le mot de passe est requis',
@@ -918,7 +1001,7 @@ async function handleSubmit(e) {
 				(value: string) => /[!@#$%^&*(),.?":{}|<>]/.test(value) || 'Au moins un caractère spécial requis',
 			]
 
-			async function handleSubmit(e) {
+			async function handleSubmit(e: PromiseLike<{ valid: boolean }>) {
 				const isValid = (await e).valid
 				alert(isValid ? 'Mot de passe valide !' : 'Veuillez corriger les erreurs.')
 			}
@@ -935,7 +1018,6 @@ async function handleSubmit(e) {
 					<PasswordField
 						v-bind="args"
 						v-model="password"
-						label="Mot de passe"
 						:use-vuetify-validation="true"
 						:rules="rules"
 						:is-validate-on-blur="true"
@@ -957,7 +1039,6 @@ export const SyFormValidation: Story = {
 				code: `<template>
     <SyForm @submit="handleSubmit">
         <PasswordField
-            ref="fieldRef"
             v-model="password"
             label="Mot de passe"
             :custom-rules="customRules"
@@ -973,7 +1054,8 @@ export const SyFormValidation: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
-import { PasswordField } from '@cnamts/synapse'
+import { PasswordField, SyForm } from '@cnamts/synapse'
+import { VBtn } from 'vuetify/components'
 
 const password = ref('')
 
@@ -1004,7 +1086,7 @@ const customRules = [
     },
 ]
 
-function handleSubmit(e) {
+function handleSubmit(e: { isValid: boolean }) {
     // La validation est gérée par SyForm, on peut juste vérifier le résultat
     const isValid = e.isValid
     alert(isValid ? 'Mot de passe valide !' : 'Veuillez corriger les erreurs.')
@@ -1013,10 +1095,16 @@ function handleSubmit(e) {
 			},
 		],
 	},
+	argTypes: {
+		customRules: { control: false },
+	},
 	render: args => ({
 		components: { PasswordField, VBtn, SyForm },
 		setup() {
-			const password = ref('')
+			const password = ref(args.modelValue ?? '')
+			watch(() => args.modelValue, (value) => {
+				password.value = value ?? ''
+			})
 
 			const customRules = [
 				{
@@ -1045,7 +1133,7 @@ function handleSubmit(e) {
 				},
 			]
 
-			function handleSubmit(e) {
+			function handleSubmit(e: { isValid: boolean }) {
 				// La validation est gérée par SyForm, on peut juste vérifier le résultat
 				const isValid = e.isValid
 				alert(isValid ? 'Mot de passe valide !' : 'Veuillez corriger les erreurs.')
@@ -1057,8 +1145,8 @@ function handleSubmit(e) {
             <div>
                 <SyForm @submit="handleSubmit">
                     <PasswordField
-                        v-model="password"
                         v-bind="args"
+                        v-model="password"
                         :custom-rules="customRules"
                     />
                     <div class="mt-4">
@@ -1096,7 +1184,8 @@ export const SyFormVuetifyValidation: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
-import { PasswordField } from '@cnamts/synapse'
+import { PasswordField, SyForm } from '@cnamts/synapse'
+import { VBtn } from 'vuetify/components'
 
 const password = ref('')
 
@@ -1108,7 +1197,7 @@ const vuetifyRules = [
     (value: string) => /[!@#$%^&*(),.?":{}|<>]/.test(value) || 'Au moins un caractère spécial requis',
 ]
 
-function handleSubmit(e) {
+function handleSubmit(e: { isValid: boolean }) {
     const isValid = e.isValid
     alert(isValid ? 'Mot de passe valide !' : 'Veuillez corriger les erreurs.')
 }
@@ -1116,10 +1205,17 @@ function handleSubmit(e) {
 			},
 		],
 	},
+	argTypes: {
+		rules: { control: false },
+		useVuetifyValidation: { control: false },
+	},
 	render: args => ({
 		components: { PasswordField, VBtn, SyForm },
 		setup() {
-			const password = ref('')
+			const password = ref(args.modelValue ?? '')
+			watch(() => args.modelValue, (value) => {
+				password.value = value ?? ''
+			})
 
 			const vuetifyRules = [
 				(value: string) => !!value || 'Le mot de passe est requis',
@@ -1129,7 +1225,7 @@ function handleSubmit(e) {
 				(value: string) => /[!@#$%^&*(),.?":{}|<>]/.test(value) || 'Au moins un caractère spécial requis',
 			]
 
-			function handleSubmit(e) {
+			function handleSubmit(e: { isValid: boolean }) {
 				const isValid = e.isValid
 				alert(isValid ? 'Mot de passe valide !' : 'Veuillez corriger les erreurs.')
 			}
@@ -1140,8 +1236,8 @@ function handleSubmit(e) {
             <div>
                 <SyForm @submit="handleSubmit">
                     <PasswordField
-                        v-model="password"
                         v-bind="args"
+                        v-model="password"
                         :use-vuetify-validation="true"
                         :rules="vuetifyRules"
                     />
@@ -1179,9 +1275,10 @@ export const VFormValidation: Story = {
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
 import { PasswordField } from '@cnamts/synapse'
+import { VBtn, VForm } from 'vuetify/components'
 
 const password = ref('')
-const fieldRef = ref()
+const fieldRef = ref<InstanceType<typeof PasswordField> | null>(null)
 
 const customRules = [
 	{
@@ -1214,11 +1311,17 @@ async function handleSubmit() {
 			},
 		],
 	},
+	argTypes: {
+		customRules: { control: false },
+	},
 	render: args => ({
-		components: { PasswordField, VBtn },
+		components: { PasswordField, VBtn, VForm },
 		setup() {
-			const password = ref('')
-			const fieldRef = ref()
+			const password = ref(args.modelValue ?? '')
+			watch(() => args.modelValue, (value) => {
+				password.value = value ?? ''
+			})
+			const fieldRef = ref<InstanceType<typeof PasswordField> | null>(null)
 
 			const customRules = [
 				{
@@ -1260,8 +1363,6 @@ async function handleSubmit() {
 						v-bind="args"
 						ref="fieldRef"
 						v-model="password"
-						label="Mot de passe"
-						required
 						:custom-rules="customRules"
 					/>
 					<div class="mt-4">
@@ -1272,6 +1373,7 @@ async function handleSubmit() {
 		`,
 	}),
 	args: {
+		required: true,
 		modelValue: '',
 	},
 }

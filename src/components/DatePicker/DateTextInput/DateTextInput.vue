@@ -77,6 +77,8 @@
 	const props = withDefaults(defineProps<DateTextInputProps>(), {
 		autoClamp: false,
 		bgColor: 'white',
+		calendarActivator: false,
+		clearable: true,
 		customSuccessRules: () => [],
 		customRules: () => [],
 		customWarningRules: () => [],
@@ -97,6 +99,7 @@
 		format: locales.formatDefault,
 		hint: undefined,
 		isOutlined: true,
+		hideDetails: false,
 		isValidateOnBlur: true,
 		maxErrors: 1,
 		modelValue: undefined,
@@ -108,6 +111,7 @@
 		showSuccessMessages: false,
 		successMessages: null,
 		validateOnModelChange: true,
+		validateWithReturnFormat: false,
 		title: false,
 		warningMessages: null,
 	})
@@ -146,6 +150,8 @@
 	// `pushError` est conservé pour failWithDisplayedError() qui a besoin d'un accès direct
 	// pour afficher des erreurs locales (ex: format invalide) sans passer par le flow complet.
 	const {
+		validity: formValidity,
+		isPristine: formIsPristine,
 		hasError: bridgeHasError,
 		hasWarning: bridgeHasWarning,
 		hasSuccess: bridgeHasSuccess,
@@ -182,6 +188,7 @@
 		isValidateOnBlur: computed(() => props.isValidateOnBlur),
 		fieldIdentifier: computed(() => props.label || props.placeholder || 'Date'),
 		displayFormat: computed(() => displayFormat.value),
+		returnFormat: computed(() => props.validateWithReturnFormat ? returnFormat.value : undefined),
 		parseDate,
 		hasInteracted,
 		formRegistration: {
@@ -235,6 +242,8 @@
 	}
 
 	const inputValue = ref('')
+	// Saisie présente, même incomplète (le masque `_` et les séparateurs ne comptent pas).
+	const hasInput = computed(() => /\d/.test(inputValue.value))
 	const inputRef = ref<InstanceType<typeof SyTextField> | null>(null)
 	const isFormatting = ref(false)
 	const pendingSyncedInputValue = ref<string | null>(null)
@@ -242,7 +251,20 @@
 	const fieldKey = ref(0)
 	const isValidating = ref(false)
 	const formatDescriptionId = `date-format-desc-${useId()}`
-	const formatDescription = computed(() => `${locales.formatHint} ${displayFormat.value}`)
+	const calendarHintId = `${formatDescriptionId}-calendar`
+	// Le helpText (affiché et associé au champ par SyTextField) remplace la description de
+	// format masquée, qui l'annoncerait en double : seul l'avertissement du calendrier reste à part.
+	const hasHelpText = computed(() => Boolean(props.helpText?.trim()))
+	const hasSeparateCalendarHint = computed(() => hasHelpText.value && props.calendarActivator)
+	const describedBy = computed(() => {
+		if (!hasHelpText.value) return formatDescriptionId
+		return hasSeparateCalendarHint.value ? calendarHintId : undefined
+	})
+	const formatDescription = computed(() => {
+		const formatHint = isRange.value ? locales.rangeFormatHint : locales.formatHint
+		const description = `${formatHint} ${locales.dateFormatDescription(displayFormat.value)}`
+		return props.calendarActivator ? `${description}. ${locales.activationOpensCalendar}` : description
+	})
 
 	const updateDisplayValue = (dateDisplayText: string) => (inputValue.value = dateDisplayText)
 	const updateAriaLabel = (ariaLabelText: string) => {
@@ -645,6 +667,12 @@
 		emit('update:model-value', val)
 	}
 
+	function emitNullModelIfSet(): void {
+		if (props.modelValue) {
+			emitModel(null)
+		}
+	}
+
 	function syncFromModelValue(modelValue: DateInput | undefined): string {
 		const nextState = resolveDatePickerStateFromModelValue({
 			modelValue,
@@ -824,7 +852,7 @@
 		if (isRange.value) {
 			const [startDate, endDate] = parseRangeInput(clampedValue)
 			if (startDate && endDate) emitRangeModelDates(startDate, endDate)
-			else if (startDate) emitModel(toReturnFormat(startDate))
+			else if (startDate) emitNullModelIfSet()
 		}
 		else {
 			const parsedDate = parseDate(clampedValue, displayFormat.value)
@@ -837,11 +865,13 @@
 	async function emitCompletedSingleInput(formattedValue: string, fallbackDisplayText = formattedValue): Promise<void> {
 		const formatValidationResult = validateDateFormatForSingleOrRange(formattedValue)
 		if (!formatValidationResult.isValid) {
+			emitNullModelIfSet()
 			return
 		}
 
 		const parsedDate = parseDate(formattedValue, displayFormat.value)
 		if (!parsedDate) {
+			emitNullModelIfSet()
 			return
 		}
 
@@ -858,6 +888,7 @@
 			const rangeError = getRangeValidationError(startDate, endDate)
 			if (rangeError) {
 				failWithDisplayedError(rangeError, { replace: true })
+				emitNullModelIfSet()
 			}
 			else {
 				emitRangeModelDates(startDate, endDate)
@@ -867,12 +898,13 @@
 		}
 
 		if (startDate) {
-			emit('date-selected', formatDate(startDate, returnFormat.value))
 			clearValidation()
+			emitNullModelIfSet()
 			return
 		}
 
 		clearValidation()
+		emitNullModelIfSet()
 	}
 
 	async function handleSingleOverwriteInput(): Promise<void> {
@@ -881,6 +913,7 @@
 
 		if (!isComplete) {
 			clearValidation()
+			emitNullModelIfSet()
 			return
 		}
 
@@ -925,21 +958,17 @@
 		const rangeError = getRangeValidationError(dates[0], dates[1])
 		if (rangeError) {
 			failWithDisplayedError(rangeError)
+			emitNullModelIfSet()
 		}
 	}
 
-	function handlePartialRangeSelection(dates: [Date | null, Date | null], justCompletedFirstDate?: boolean): void {
-		if (justCompletedFirstDate && dates[0]) {
-			emit('date-selected', toReturnFormat(dates[0]))
-		}
+	function handlePartialRangeSelection(): void {
+		emitNullModelIfSet()
 	}
 
 	function clearRangeSelection(): void {
 		selectedDates.value = null
-
-		if (props.modelValue !== null) {
-			emitModel(null)
-		}
+		emitNullModelIfSet()
 	}
 
 	function applyRangeInputResult(
@@ -956,7 +985,7 @@
 				handleCompletedRangeSelection(result.dates)
 			}
 			else {
-				handlePartialRangeSelection(result.dates, result.justCompletedFirstDate)
+				handlePartialRangeSelection()
 			}
 		}
 		else {
@@ -1017,8 +1046,9 @@
 			return
 		}
 
-		// For incomplete dates, clear validation but don't emit model value
+		// For incomplete dates, clear validation and reset the emitted model
 		clearValidation()
+		emitNullModelIfSet()
 	}
 
 	async function handleDisabledInputChange(newValue: string, oldValue: string | undefined): Promise<boolean> {
@@ -1167,7 +1197,7 @@
 		if (isRange.value) {
 			const [startDate, endDate] = parseRangeInput(inputValue.value)
 			if (startDate && endDate) emitRangeModelDates(startDate, endDate)
-			else if (startDate) emit('date-selected', toReturnFormat(startDate))
+			else if (startDate) emitNullModelIfSet()
 		}
 		else {
 			const parsedDate = parseDate(inputValue.value, displayFormat.value)
@@ -1296,6 +1326,8 @@
 	}
 
 	const publicApi: DateTextInputPublicApi = {
+		formValidity,
+		formIsPristine,
 		validateOnSubmit,
 		validate: bridgeValidate,
 		reset,
@@ -1303,6 +1335,10 @@
 		errors: readonlyState(errorMessages),
 		warnings: readonlyState(warningMessages),
 		successes: readonlyState(successMessages),
+		hasInput,
+		get displayValue() {
+			return inputValue.value
+		},
 		focus() {
 			const el = getNativeInputElement()
 			el?.focus({ preventScroll: true })
@@ -1355,7 +1391,7 @@
 		<SyTextField
 			ref="inputRef"
 			v-model="inputValue"
-			:aria-describedby="formatDescriptionId"
+			:aria-describedby="describedBy"
 			:class="{
 				'error-field': isOnError,
 				'warning-field': isOnWarning,
@@ -1372,8 +1408,16 @@
 			@append-icon-click="emit('append-icon-click', $event)"
 		/>
 		<DatePickerLiveRegion
+			v-if="!hasHelpText"
 			:id="formatDescriptionId"
 			:text="formatDescription"
+			live="off"
+		/>
+		<DatePickerLiveRegion
+			v-if="hasSeparateCalendarHint"
+			:id="calendarHintId"
+			:text="locales.activationOpensCalendar"
+			live="off"
 		/>
 	</div>
 </template>

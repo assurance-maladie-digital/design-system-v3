@@ -9,6 +9,7 @@ const meta = {
 	title: 'Composants/Layout/PageContainer',
 	component: PageContainer,
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 		controls: { exclude: ['spacingClass', 'containerSize', 'alignCenter'] },
 	},

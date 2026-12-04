@@ -17,6 +17,7 @@ const meta: Meta<typeof Accordion> = {
 	title: 'Composants/Données/Accordion',
 	component: Accordion,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=26123-205' },
 		layout: 'fullscreen',
 	},
 	argTypes: {

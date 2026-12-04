@@ -7,6 +7,7 @@
 	import type { SelectBtnItem, SelectBtnValue } from './types'
 	import { locales as defaultLocales } from './locales'
 	import { useLocales } from '@/composables/useLocales'
+	import { isEmptySelectValue } from '@/utils/functions/isEmptySelectValue'
 	import type { DeepPartial } from '@/utils/locales/mergeLocales'
 
 	const props = withDefaults(defineProps<{
@@ -53,7 +54,10 @@
 		hasError,
 		hasWarning,
 		hasSuccess,
-	} = useSelectBtnFieldValidation(props, locales)
+	} = useSelectBtnFieldValidation(props, locales, (value) => {
+		internalValue.value = (value as SelectBtnValue | undefined) ?? (props.multiple ? [] : null)
+		emits('update:modelValue', internalValue.value)
+	})
 
 	defineExpose({
 		validateOnSubmit: validate,
@@ -99,7 +103,7 @@
 		return item.value !== null && item.value !== undefined
 	}))
 
-	function isSelected(value: number | string): boolean {
+	function isSelected(value: number | string | boolean): boolean {
 		if (props.multiple) {
 			return (
 				Array.isArray(internalValue.value)
@@ -253,7 +257,7 @@
 		focusedIndex.value = index
 		const item = filteredItems.value[index]
 		// Only auto-select on keyboard focus (Tab or arrow keys)
-		if (!props.multiple && !internalValue.value && item) {
+		if (!props.multiple && isEmptySelectValue(internalValue.value) && item) {
 			toggleItem(item)
 		}
 	}
@@ -498,7 +502,8 @@
 }
 
 .select-btn-field__help-text {
-	color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-medium-emphasis-opacity);
 	font-size: var(--v-fontSize-liensEtLibelles);
 	line-height: 1.2;
 }

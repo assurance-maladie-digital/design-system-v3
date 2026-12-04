@@ -1,7 +1,7 @@
 import { computed, nextTick, ref, type Ref } from 'vue'
 import { checkNIR, isNIRKeyValid } from './nirValidation'
 import { locales } from './locales'
-import { useValidation, type ValidationRule as SyValidationRule } from '@/composables/unifyValidation/useValidation'
+import { useValidation, type ValidationRule as SyValidationRule, type ValidateOn } from '@/composables/unifyValidation/useValidation'
 import type { SyTextField } from '@/main'
 import type { ValidationRule as VuetifyValidationRule } from 'vuetify'
 
@@ -29,6 +29,7 @@ export type NirValidationProps = {
 	successMessages?: string[] | null
 	useVuetifyValidation?: boolean
 	warningMessages?: string[] | null
+	validateOn?: ValidateOn | undefined
 }
 
 /**
@@ -68,6 +69,7 @@ export function useNirValidation(
 	hasWarningProp: Ref<boolean>,
 	hasSuccessProp: Ref<boolean>,
 	maxErrors: Ref<number>,
+	validateOn: Ref<ValidateOn | undefined>,
 ) {
 	// Règles de validation
 	const numberRules = computed(() => {
@@ -165,8 +167,6 @@ export function useNirValidation(
 		return rules
 	})
 
-	// État pour suivre si une validation est en cours
-	const isValidating = ref(false)
 	const shouldValidateOnBlur = ref(false)
 	let validationPromise: Promise<boolean> | null = null
 	const numberFieldFocused = ref(false)
@@ -206,13 +206,15 @@ export function useNirValidation(
 		hasWarningProp,
 		hasSuccessProp,
 		maxErrors,
+		validateOn,
 	})
 
 	const keyValidation = useValidation({
 		modelValue: keyValue,
 		readonly,
 		disabled,
-		required,
+		// La clé masquée (displayKey à false) n'est pas requise.
+		required: computed(() => required.value && displayKey.value),
 		isValidateOnBlur,
 		showSuccessMessages,
 		disableErrorHandling,
@@ -222,6 +224,7 @@ export function useNirValidation(
 		customWarningRules: computed(() => (displayKey.value && unmaskedKeyValue.value.length === 2) ? customKeyWarningRules.value : []),
 		rules: vuetifyKeyRules,
 		focused: keyFieldFocused,
+		validateOn,
 	})
 
 	// Validation des champs
@@ -233,8 +236,6 @@ export function useNirValidation(
 		}
 
 		validationPromise = (async () => {
-			isValidating.value = true
-
 			await numberValidation.validate()
 
 			if (displayKey.value) {
@@ -252,7 +253,6 @@ export function useNirValidation(
 				shouldValidateOnBlur.value = false
 			}
 
-			isValidating.value = false
 			validationPromise = null
 			return !numberValidation.hasError.value && (!displayKey.value || !keyValidation.hasError.value)
 		})()

@@ -111,7 +111,8 @@
 		getDisplayedMonthYearState,
 		resolveDatePickerStateFromModelValue,
 	} from '../utils/dateFormattingUtils'
-	import { isModelValueEqual } from '../utils/validationUtils'
+	import { resolveTitle } from '../utils/titleUtils'
+	import { adaptCustomRulesWithStringFallback, isModelValueEqual } from '../utils/validationUtils'
 	import customParseFormat from 'dayjs/plugin/customParseFormat'
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 	import SyHeading from '@/components/SyHeading/SyHeading.vue'
@@ -352,6 +353,7 @@
 		readonly: computed(() => props.readonly),
 		skipValidationWhenReadonly: true,
 		displayFormat: computed(() => props.format),
+		returnFormat: computed(() => props.validateWithReturnFormat ? (props.dateFormatReturn || props.format) : undefined),
 		parseDate,
 		hasInteracted,
 		formRegistration: {
@@ -478,9 +480,26 @@
 		requestDatePickerOpen()
 	}
 
+	// Dernière valeur notifiée au consommateur. `props.modelValue` ne reflète une
+	// émission qu'au tick suivant : sans ce suivi, une même valeur peut être émise
+	// deux fois dans une chaîne synchrone (ex. effacement depuis le champ texte →
+	// updateModel, puis watcher selectedDates → handleClearedSelectedDates → updateModel).
+	// Le shadow est relâché en fin de tâche (après le flush des watchers, comme
+	// isUpdatingFromInternal dans CalendarMode) : entre deux interactions,
+	// props.modelValue redevient la référence de déduplication. Ce relâchement est
+	// nécessaire chez un consommateur « listener only » : la prop reste périmée et,
+	// sans lui, un resync ultérieur dérivé de cette prop réémettrait la valeur
+	// stale — le consommateur réécrirait la prop et le texte partiel serait
+	// reformaté (le bug initial).
+	const lastNotifiedModelValue = ref<DateInput | undefined>(props.modelValue)
+
 	const updateModel = (value: DateModelValue) => {
 		// Prevent redundant emits
-		if (isModelValueEqual(value, props.modelValue)) return
+		if (isModelValueEqual(value, lastNotifiedModelValue.value)) return
+		lastNotifiedModelValue.value = value
+		setTimeout(() => {
+			lastNotifiedModelValue.value = props.modelValue
+		}, 0)
 		withInternalUpdate(() => emit('update:modelValue', value))
 	}
 
@@ -703,11 +722,16 @@
 			return true
 		}
 
+		// Les sélections calendrier passent un objet Date aux règles, alors que la
+		// saisie texte passe une chaîne : envelopper avec le repli chaîne pour
+		// qu'une règle écrite pour une chaîne ne refuse pas une date valide
+		// (repli transitoire non cassant, même format que la saisie texte).
+		const rulesFormat = (props.validateWithReturnFormat ? props.dateFormatReturn : undefined) || props.format || ''
 		const validationResult = await Promise.resolve(validateField(
 			date,
-			props.customRules,
-			props.customWarningRules,
-			props.customSuccessRules,
+			adaptCustomRulesWithStringFallback(props.customRules, rulesFormat),
+			adaptCustomRulesWithStringFallback(props.customWarningRules, rulesFormat),
+			adaptCustomRulesWithStringFallback(props.customSuccessRules ?? [], rulesFormat),
 		))
 
 		if (!validationResult.hasError) {
@@ -850,10 +874,35 @@
 		}
 	}
 
+	// Effacement émis par le champ texte (date partiellement effacée ou clear) :
+	// la saisie visible n'est alors pas réécrite par la boucle de synchronisation
+	// (verrou isFormatting de DateTextInput). Flag borné à la tâche en cours et
+	// consommé par handleClearedSelectedDates pour aligner l'état interne sur le
+	// texte réellement affiché. Variable simple (handoff synchrone, jamais lue en
+	// réactif) ; le setTimeout est un filet pour le cas où selectedDates est déjà
+	// null : le watcher ne se déclenche pas et le flag ne serait jamais consommé.
+	let clearedFromTextInput = false
+
+	const markClearedFromTextInput = (): void => {
+		clearedFromTextInput = true
+		setTimeout(() => {
+			clearedFromTextInput = false
+		}, 0)
+	}
+
 	const handleClearedSelectedDates = (): void => {
+		dateSelectionResult.resetRange()
 		updateModel(null)
-		syncSelectionDisplay()
-		displayFormattedDate.value = ''
+		// En mode noCalendar, le v-model écrit null dans textInputValue quand
+		// l'effacement vient de la saisie ; les syncs internes n'écrivent que des chaînes.
+		const fromTextInput = clearedFromTextInput || textInputValue.value === null
+		clearedFromTextInput = false
+		const activeTextInput = props.noCalendar ? dateTextInputRef : dateCalendarTextInputRef
+		const displayedText = fromTextInput ? activeTextInput.value?.displayValue ?? '' : ''
+		withInternalUpdate(() => {
+			textInputValue.value = displayedText
+			displayFormattedDate.value = displayedText
+		})
 		syncVisibleCalendarState(null)
 	}
 
@@ -1029,17 +1078,11 @@
 		getCurrentDate,
 		setCurrentDate: (date: Date) => {
 			keyboardNavigatedDate.value = date
+			const displayedState = getDisplayedMonthYearState(date)
+			if (currentMonth.value === displayedState.month && currentYear.value === displayedState.year) return
 
-			// S'assurer que le VDatePicker affiche le bon mois après navigation clavier
-			nextTick(() => {
-				if (datePickerRef.value) {
-					const displayedState = getDisplayedMonthYearState(date)
-					if (currentMonth.value !== displayedState.month || currentYear.value !== displayedState.year) {
-						syncDisplayedMonthYearFromDate(date)
-						nextTick(() => refreshVisibleCalendarUi({ focusDay: true }))
-					}
-				}
-			})
+			syncDisplayedMonthYearFromDate(date)
+			return reapplyAccessibility({ restoreFocus: false })?.then(() => refreshVisibleCalendarUi())
 		},
 		onSelectDate: (date: Date) => {
 			void updateSelectedDates(date)
@@ -1218,6 +1261,7 @@
 		)
 
 	const {
+		reapplyAccessibility,
 		handleViewModeUpdateWrapper,
 		syncDisplayedMonthYearFromDate,
 		onUpdateMonth,
@@ -1327,6 +1371,10 @@
 		// Ne pas traiter les mises à jour internes pour éviter les boucles
 		if (isUpdatingFromInternal.value) return
 
+		if (value === null) {
+			markClearedFromTextInput()
+		}
+
 		withInternalUpdate(() => {
 			updateModel(value)
 			applyResolvedTextInputState(value)
@@ -1337,6 +1385,7 @@
 	watch(
 		() => props.modelValue,
 		(newValue) => {
+			lastNotifiedModelValue.value = newValue
 			if (isUpdatingFromInternal.value) return
 			withInternalUpdate(() => syncFromModelValue(newValue))
 		},
@@ -1412,6 +1461,13 @@
 			return await Promise.resolve(dateTextInputRef.value?.validateOnSubmit() ?? false)
 		}
 		const textInputValid = await Promise.resolve(dateCalendarTextInputRef.value?.validateOnSubmit() ?? false)
+		// Saisie présente mais invalide (date incomplète ou mal formée) : l'erreur de format
+		// du champ texte prime. Valider les dates retenues ajouterait « La date est requise. »
+		// (aucune date complète retenue), affichée avant l'erreur de format avec maxErrors à 1.
+		if (!textInputValid && dateCalendarTextInputRef.value?.hasInput) {
+			clearValidation()
+			return false
+		}
 		await Promise.resolve(validate({ force: true }))
 		return textInputValid && errorMessages.value.length === 0
 	}
@@ -1446,7 +1502,7 @@
 			textInputValue.value = ''
 			displayFormattedDate.value = ''
 			// Synchroniser le modèle externe
-			emit('update:modelValue', null)
+			updateModel(null)
 		})
 
 		// 3) Forcer la recréation du champ pour réinitialiser l'état interne de Vuetify
@@ -1523,7 +1579,7 @@
 					<div
 						ref="menuActivatorRef"
 						class="date-text-input-activator"
-						:title="props.placeholder || locales.label"
+						:title="resolveTitle(props.title, props.placeholder, locales.label)"
 						v-bind="{ ...menuProps, onKeydown: undefined, 'aria-expanded': undefined, 'aria-haspopup': undefined, 'aria-owns': undefined, 'aria-controls': isDatePickerVisible ? datePickerDialogId : undefined }"
 						@focus="redirectActivatorFocus"
 					>

@@ -22,9 +22,11 @@
 		helpDesk: '3648',
 		tagTitle: 'h3',
 		isClearable: false,
-		locale: navigator.language,
+		// navigator is unavailable during SSR: fall back to French on the server
+		locale: () => (typeof navigator !== 'undefined' ? navigator.language : 'fr'),
 		locales: () => ({}),
 		...validationPropsDefaults,
+		required: true,
 	})
 
 	const locales = useLocales(defaultLocales, () => props.locales)
@@ -114,6 +116,7 @@
 		hasWarningProp: toRef(props, 'hasWarning'),
 		hasSuccessProp: toRef(props, 'hasSuccess'),
 		maxErrors: toRef(props, 'maxErrors'),
+		validateOn: toRef(props, 'validateOn'),
 		focused,
 		locales,
 	})

@@ -27,6 +27,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 	},
 	argTypes: {
@@ -429,9 +430,8 @@ export const TableServer: Story = {
 				code: `
 				<script setup lang="ts">
 					import { ref } from 'vue'
-					import { PaginatedTable } from '@cnamts/synapse'
-					import { StateEnum } from '@cnamts/synapse/src/components/PaginatedTable/constants/StateEnum'
-					import type { DataOptions } from '@cnamts/synapse/src/components/PaginatedTable/types'
+					import { PaginatedTable, StateEnum } from '@cnamts/synapse'
+					import type { PaginatedTableDataOptions } from '@cnamts/synapse'
 				
 					interface User {
 						[key: string]: string
@@ -471,7 +471,7 @@ export const TableServer: Story = {
 						return new Promise(resolve => setTimeout(resolve, ms))
 					}
 				
-					const getDataFromApi = async ({ sortBy, page, itemsPerPage }: DataOptions): Promise<DataObj> => {
+					const getDataFromApi = async ({ sortBy, page, itemsPerPage }: PaginatedTableDataOptions): Promise<DataObj> => {
 						state.value = StateEnum.PENDING
 						await wait(1000)
 				
@@ -770,5 +770,5 @@ export const DeprecationNotice = {
 	...createDeprecationNotice([
 		{ label: 'SyTable', url: '?path=/docs/composants-tableaux-sytable--docs' },
 	]),
-	tags: ['!dev'],
+	tags: ['!dev', '!manifest'],
 }

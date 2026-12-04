@@ -38,7 +38,7 @@ Les instructions ci-dessous ne précisent que les conventions et contraintes pro
 | Langage | TypeScript strict |
 | Styles | SCSS **scopé** par composant (`<style scoped lang="scss">`), en réutilisant au maximum les **variables CSS générées par Vuetify** (`--v-*`) plutôt que des valeurs en dur |
 | Doc/Dev UI | Storybook |
-| Runtime | Node : version figée dans `.nvmrc` (dev, CI, Netlify) ; `engines` : `>=20 <23` (consommateurs) |
+| Runtime | Node : version figée dans `.nvmrc` ; pnpm : version figée dans `packageManager` (dev, CI, Netlify). Pas de champ `engines` : les versions de Node et pnpm sont fixées par le projet consommateur (starter kit) |
 | Package manager | **pnpm uniquement** |
 
 > `vue` et `vuetify` sont des **peerDependencies / externals** : ils ne doivent **jamais** être inclus dans le bundle.
@@ -57,8 +57,9 @@ pnpm dev                 # Serveur de dev (Vite)
 pnpm build               # Type-check (vue-tsc) + build de la librairie
 pnpm storybook           # Storybook (doc + dev des composants)
 
-pnpm test:unit           # Tests unitaires Vitest (exclut les *.a11y.spec.ts)
+pnpm test:unit           # Tests unitaires Vitest (exclut les *.a11y.spec.ts et *.snippets.spec.ts)
 pnpm test:a11y           # Tests d'accessibilité (vitest-axe)
+pnpm test:snippets       # Extraits de code des stories (analyzeSnippet), job CI dédié
 pnpm test:visual         # Tests visuels Cypress (Electron headless)
 pnpm test:visual:open    # Tests visuels en mode interactif
 pnpm test:visual:update  # Met à jour les baselines visuelles
@@ -208,6 +209,7 @@ Règles :
 |---|---|---|---|
 | Unitaire | Vitest + `happy-dom` | `*.spec.ts` | Sérialiseur `vue3-snapshot-serializer`, coverage `v8` |
 | Accessibilité | `vitest-axe` | `*.a11y.spec.ts` | Exclus du run unitaire standard, lancés via `pnpm test:a11y` |
+| Extraits de stories | Vitest + `analyzeSnippet` | `*.snippets.spec.ts` | Code affiché dans la doc (`parameters.sourceCode`), sans montage. Exclus du run unitaire standard, lancés via `pnpm test:snippets` et par le job CI `test-snippets` (en parallèle, hors du chemin du build). Les tests qui montent une story restent dans `*.stories.spec.ts`. Le test générique `tests/stories/storySnippets.snippets.spec.ts` vérifie tous les extraits (syntaxe, identifiants non déclarés) ; les extraits cassés connus sont listés dans `knownBrokenSnippets.ts`, liste à vider au fil des corrections |
 | Visuel | Cypress image snapshot | `*.cy.ts` | **Electron headless** pour la reproductibilité |
 
 ⚠️ **Tests visuels & WSL** : les snapshots diffèrent entre WSL et Linux natif.
@@ -239,6 +241,7 @@ Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les
 | Theming & Tokens | Point d'entrée SCSS `src/assets/settings.scss`, overrides Vuetify, variables CSS `--v-*` (+ shim legacy). | [Theming](doc/Theming/README.md) |
 | DatePicker | Composant le plus complexe (plusieurs modes, nombreux composables). À lire **impérativement** avant toute modif.|
 | Badges de version | Générés par scripts (a11y / fonctionnel). Ne pas éditer à la main. | [Badges](doc/Badges/release-workflow.md) |
+| Changements de contrat | Tout changement de contrat **cassant** — qui oblige le projet consommateur à modifier son code ou son usage (props/événements/slots, exports, comportement observable) — doit être documenté dans un fichier dédié, `dev/ReleasesAlerts/vX.X.X/<Composant>/<changement>.md`, **avant la fin de la PR**. | [ReleasesAlerts](dev/ReleasesAlerts/README.md) |
 | Directives Vue | Directives a11y à privilégier (cf. §7). | [Directives](doc/Directives/README.md) |
 | Scripts / Utils | Outillage et utilitaires publics. | [Scripts](doc/Scripts/README.md) · [Utils](doc/Utils/README.md) |
 

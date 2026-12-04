@@ -1,6 +1,9 @@
 export const locales = {
 	// Table locales
 	resetFilters: 'Réinitialiser les filtres',
+	filterLabel: 'Filtre',
+	emptyValue: '(vide)',
+	selectDate: 'Sélectionner une date',
 	noData: 'Aucune donnée disponible',
 	columnOrder: (columnTitle: string) => `Ordonner par ${columnTitle}`,
 	ResizableColumn: 'Redimensionner la colonne',
@@ -37,9 +40,14 @@ export const locales = {
 	moveColumnLeft: (columnTitle: string) => `Déplacer la colonne ${columnTitle} vers la gauche`,
 	moveColumnRight: (columnTitle: string) => `Déplacer la colonne ${columnTitle} vers la droite`,
 
+	columnWidth: (width: number) => `${width} pixels`,
+	expandRows: 'Détails des lignes',
+	selectionColumn: 'Sélection des lignes',
+	tablePagination: (name: string) => `Pagination du tableau ${name}`,
+	visibleRows: (start: number, end: number, total: number, page: number) => `Page ${page}. Lignes ${start} à ${end} sur ${total}.`,
+	activeFilters: (count: number) => `${count} filtre${count > 1 ? 's' : ''} actif${count > 1 ? 's' : ''}.`,
 	// Accessibility locales
 	loading: 'Chargement des données en cours',
-	rowCountStatus: (count: number) => count <= 1 ? `${count} ligne trouvée` : `${count} lignes trouvées`,
 	sortAscending: 'Tri croissant',
 	sortDescending: 'Tri décroissant',
 	sortNone: 'Aucun tri',

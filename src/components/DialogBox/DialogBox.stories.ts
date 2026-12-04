@@ -8,6 +8,7 @@ const meta: Meta<typeof DialogBox> = {
 	title: 'Composants/Feedback/DialogBox',
 	component: DialogBox,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-22055' },
 		layout: 'fullscreen',
 		docs: {
 			controls: {
@@ -20,6 +21,11 @@ const meta: Meta<typeof DialogBox> = {
 			control: { type: 'select' },
 			options: [1, 2, 3, 4, 5, 6],
 			description: 'Niveau de titre pour le titre de la boîte de dialogue',
+			table: {
+				defaultValue: {
+					summary: '2',
+				},
+			},
 		},
 		'modelValue': {
 			control: 'boolean',
@@ -62,6 +68,9 @@ const meta: Meta<typeof DialogBox> = {
 				type: {
 					summary: 'string',
 				},
+				defaultValue: {
+					summary: `'800px'`,
+				},
 			},
 		},
 		'cancelBtnText': {
@@ -95,6 +104,9 @@ const meta: Meta<typeof DialogBox> = {
 				type: {
 					summary: 'boolean',
 				},
+				defaultValue: {
+					summary: 'false',
+				},
 			},
 		},
 		'persistent': {
@@ -103,6 +115,9 @@ const meta: Meta<typeof DialogBox> = {
 			table: {
 				type: {
 					summary: 'boolean',
+				},
+				defaultValue: {
+					summary: 'false',
 				},
 			},
 		},
@@ -283,6 +298,7 @@ export const Default: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)
@@ -357,6 +373,7 @@ export const ButtonTexts: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)
@@ -424,6 +441,7 @@ export const HideActions: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)
@@ -496,6 +514,7 @@ export const Persistent: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)
@@ -574,6 +593,7 @@ export const ActionsSlot: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)
@@ -646,6 +666,7 @@ export const TitleSlot: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)
@@ -718,6 +739,7 @@ export const Width: Story = {
 				code: `
 					<script setup lang="ts">
 						import { DialogBox } from '@cnamts/synapse'
+						import { VBtn } from 'vuetify/components'
 						import { ref } from 'vue'
 	
 						const dialogOpen = ref(false)
@@ -813,6 +835,7 @@ export const VuetifyOptions: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)
@@ -889,6 +912,7 @@ export const Scrollable: Story = {
 				code: `
 			<script setup lang="ts">
 				import { DialogBox } from '@cnamts/synapse'
+				import { VBtn } from 'vuetify/components'
 				import { ref } from 'vue'
 
 				const dialogOpen = ref(false)
@@ -1005,6 +1029,7 @@ export const Draggable: Story = {
 				code: `
 				<script setup lang="ts">
 					import { DialogBox } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 					import { ref } from 'vue'
 
 					const dialogOpen = ref(false)

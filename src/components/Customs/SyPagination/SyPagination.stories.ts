@@ -7,6 +7,7 @@ const meta: Meta<typeof SyPagination> = {
 	title: 'Composants/Navigation/SyPagination',
 	component: SyPagination,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-61480' },
 		layout: 'centered',
 	},
 	argTypes: {
@@ -222,4 +223,13 @@ export const Slots: Story = {
 			</div>
 		`,
 	}),
+}
+
+export const Buttons: Story = {
+	args: {
+		modelValue: 1,
+		pages: 5,
+		label: 'Pagination des résultats',
+		buttonMode: true,
+	},
 }

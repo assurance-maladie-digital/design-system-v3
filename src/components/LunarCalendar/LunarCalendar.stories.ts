@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { onMounted, ref, watch } from 'vue'
 import LunarCalendar from './LunarCalendar.vue'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
+import { createInfoNoticeDecorator } from '@/stories/InfoNotice/InfoNotice'
 
 const meta = {
 	title: 'Composants/Formulaires/LunarCalendar',
@@ -12,6 +13,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 	},
 	argTypes: {
@@ -31,7 +33,7 @@ const meta = {
 			},
 		},
 		modelValue: {
-			description: 'La valeur du calendrier lunaire au format DD/MM/YYYY',
+			description: 'La valeur du calendrier lunaire au format JJ/MM/AAAA',
 			control: { type: 'text' },
 			table: {
 				type: { summary: 'string' },
@@ -55,14 +57,13 @@ const meta = {
 			control: { type: 'boolean' },
 		},
 		displayPrependIcon: {
-			description: 'Affiche une icône au début du champ',
+			description: 'Affiche une icône calendrier au début du champ',
 			control: { type: 'boolean' },
 		},
 		displayAppendIcon: {
-			description: 'Affiche une icône à la fin du champ',
+			description: 'Affiche une icône calendrier à la fin du champ',
 			control: { type: 'boolean' },
 		},
-		// Nouvelles props iso SyTextField
 		helpText: {
 			description: 'Texte d\'aide affiché sous le champ',
 			control: { type: 'text' },
@@ -103,8 +104,12 @@ const meta = {
 			control: { type: 'text' },
 		},
 		counter: {
-			description: 'Compteur de caractères',
+			description: 'Compteur de caractères. Accepte un booléen (activer/désactiver), un nombre (longueur maximale) ou une chaîne (texte du compteur). Le control ne permet de tester que le booléen.',
 			control: { type: 'boolean' },
+			table: {
+				type: { summary: 'string | number | boolean' },
+				category: 'props',
+			},
 		},
 	},
 	args: {
@@ -136,6 +141,7 @@ export const Default: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('')
 </script>`,
@@ -181,6 +187,7 @@ export const Required: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('')
 </script>`,
@@ -228,6 +235,7 @@ export const DisplayAsterisk: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('')
 </script>`,
@@ -267,7 +275,7 @@ export const WithClearable: Story = {
 	<LunarCalendar
 		label="Date de naissance"
 		v-model="dateValue"
-		placeholder="21/13/1442"
+		placeholder="21/12/1442"
 		is-clearable
 	/>
 </template>`,
@@ -276,15 +284,16 @@ export const WithClearable: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
-const dateValue = ref('12/13/1564')
+const dateValue = ref('12/12/1564')
 </script>`,
 			},
 		],
 	},
 	args: {
-		modelValue: '12/13/1564',
-		placeholder: '21/13/1442',
+		modelValue: '12/12/1564',
+		placeholder: '21/12/1442',
 		isClearable: true,
 	},
 	render: (args) => {
@@ -306,6 +315,53 @@ const dateValue = ref('12/13/1564')
 	},
 }
 
+/**
+ * Recommandation RGAA 10.4 (reflow, petits écrans) : avec un intitulé long, masquer le bouton d'effacement (`:is-clearable="false"`)
+ * pour libérer de la place et fournir un `help-text` qui complète l'intitulé.
+ */
+export const MobileAccessibilityGuideline: Story = {
+	...Default,
+	decorators: [
+		() => ({
+			template: '<div style="max-width: 320px;"><story/></div>',
+		}),
+		createInfoNoticeDecorator(`
+			<code>help-text</code> est lié au champ via <code>aria-describedby</code> : y répéter l'intitulé
+			le ferait lire deux fois par le lecteur d'écran. Utilisez-le pour compléter l'intitulé
+			(format attendu, précision), pas pour le copier.
+		`),
+	],
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `<template>
+	<LunarCalendar
+		v-model="dateValue"
+		label="Date de naissance figurant sur votre acte de naissance"
+		help-text="Format attendu : JJ/MM/AAAA"
+	/>
+</template>`,
+			},
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
+
+const dateValue = ref('')
+</script>`,
+			},
+		],
+	},
+	args: {
+		modelValue: '',
+		label: 'Date de naissance figurant sur votre acte de naissance',
+		helpText: 'Format attendu : JJ/MM/AAAA',
+		isClearable: false,
+	},
+}
+
 export const HelpText: Story = {
 	parameters: {
 		sourceCode: [
@@ -323,6 +379,7 @@ export const HelpText: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('')
 </script>`,
@@ -369,6 +426,7 @@ export const WithLoading: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('12/12/1445')
 </script>`,
@@ -415,6 +473,7 @@ export const Disabled: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('12/12/1445')
 </script>`,
@@ -461,6 +520,7 @@ export const Readonly: Story = {
 				name: 'Script',
 				code: `<script setup lang="ts">
 import { ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('12/12/1445')
 </script>`,
@@ -497,6 +557,7 @@ export const WithCustomRules: Story = {
 				name: 'Template',
 				code: `<template>
 	<LunarCalendar
+		ref="fieldRef"
 		label="Date de naissance"
 		v-model="dateValue"
 		:custom-rules="customRules"
@@ -506,9 +567,11 @@ export const WithCustomRules: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { LunarCalendar } from '@cnamts/synapse'
 
 const dateValue = ref('12/12/1390')
+const fieldRef = ref<InstanceType<typeof LunarCalendar> | null>(null)
 
 const customRules = [
 	{
@@ -519,6 +582,10 @@ const customRules = [
 		},
 	},
 ]
+
+onMounted(() => {
+	fieldRef.value?.validateOnSubmit()
+})
 </script>`,
 			},
 		],

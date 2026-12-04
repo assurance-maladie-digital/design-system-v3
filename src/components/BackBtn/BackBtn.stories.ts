@@ -10,6 +10,7 @@ const meta = {
 	title: 'Composants/Boutons/BackBtn',
 	component: BackBtn,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4185-7659' },
 		layout: 'fullscreen',
 	},
 	argTypes: {
@@ -252,5 +253,5 @@ export const Info: Story = {
 			`,
 		}
 	},
-	tags: ['!dev'],
+	tags: ['!dev', '!manifest'],
 }

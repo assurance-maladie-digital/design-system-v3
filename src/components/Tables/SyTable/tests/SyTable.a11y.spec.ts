@@ -103,8 +103,13 @@ describe('SyTable - accessibility (axe)', () => {
 				items,
 			},
 			slots: {
-				'item.actions': (params: { edit: () => void }) =>
-					h('button', { class: 'edit-btn', onClick: () => params.edit() }, 'Éditer'),
+				'item.actions': (params: unknown) => {
+					if (!params || typeof params !== 'object' || !('edit' in params) || typeof params.edit !== 'function') {
+						throw new Error('Missing edit callback in item.actions slot')
+					}
+					const edit = params.edit
+					return h('button', { class: 'edit-btn', onClick: () => edit() }, 'Éditer')
+				},
 			},
 			attachTo: document.body,
 		})
@@ -160,6 +165,10 @@ describe('SyTable - accessibility (axe)', () => {
 		await wrapper.vm.$nextTick()
 
 		expect(wrapper.find('table').attributes('aria-label')).toBeUndefined()
+		expect(wrapper.find('caption').exists()).toBe(false)
+
+		await wrapper.setProps({ caption: '   ' })
+		expect(wrapper.find('caption').exists()).toBe(false)
 
 		wrapper.unmount()
 	})
@@ -184,6 +193,29 @@ describe('SyTable - accessibility (axe)', () => {
 		expect(wrapper.find('caption').text()).toBe('Liste des agents')
 		expect(wrapper.find('table').attributes('aria-label')).toBeUndefined()
 
+		wrapper.unmount()
+	})
+	it('conserve la légende accessible lorsqu’elle est masquée visuellement', async () => {
+		const wrapper = mount(SyTable, {
+			props: {
+				suffix: 'hidden-caption',
+				saveState: false,
+				headers,
+				items,
+				caption: 'Liste des contacts',
+				hideCaption: true,
+				options: { itemsPerPage: 1 },
+			},
+			attachTo: document.body,
+		})
+		await wrapper.vm.$nextTick()
+		const caption = wrapper.get('table > caption')
+		expect(caption.text()).toBe('Liste des contacts')
+		expect(caption.classes()).toContain('d-sr-only')
+		expect(caption.attributes('aria-hidden')).toBeUndefined()
+		expect(wrapper.get('nav h2').text()).toBe('Pagination du tableau Liste des contacts')
+		await wrapper.setProps({ hideCaption: false })
+		expect(caption.classes()).not.toContain('d-sr-only')
 		wrapper.unmount()
 	})
 })

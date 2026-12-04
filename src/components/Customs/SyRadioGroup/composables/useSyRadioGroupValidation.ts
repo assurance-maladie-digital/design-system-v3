@@ -1,8 +1,8 @@
-import { computed, ref, toRef, type ComputedRef, type Ref } from 'vue'
+import { computed, toRef, type ComputedRef, type Ref } from 'vue'
 import { useValidation, type FieldValidationProps, type ValidationRule, type VuetifyValidationRule } from '@/composables/unifyValidation/useValidation'
 
 export interface SyRadioGroupValidationProps extends FieldValidationProps {
-	modelValue?: PropertyKey | null
+	modelValue?: string | number | symbol | boolean | null
 	required?: boolean
 	readonly?: boolean
 	disabled?: boolean
@@ -53,15 +53,12 @@ export interface UseSyRadioGroupValidationReturn {
  */
 export function useSyRadioGroupValidation(
 	props: SyRadioGroupValidationProps,
-	model: Ref<PropertyKey | null>,
+	model: Ref<string | number | symbol | boolean | null>,
 	focused: Ref<boolean>,
 	locales: Ref<{
 		requiredField: (label: string | undefined) => string
 	}>,
 ): UseSyRadioGroupValidationReturn {
-	// Utiliser la variable focused passée en paramètre, sinon en créer une locale
-	const focusedRef = focused || ref(false)
-
 	// Construction des règles de validation par défaut (required)
 	const defaultRules = computed<ValidationRule[]>(() =>
 		props.required
@@ -70,6 +67,8 @@ export function useSyRadioGroupValidation(
 					options: {
 						message: locales.value.requiredField(props.fieldIdentifier || props.label),
 						fieldIdentifier: props.label,
+						// `false` est un choix valide dans un composant de sélection
+						allowFalse: true,
 					},
 				}]
 			: [],
@@ -110,7 +109,8 @@ export function useSyRadioGroupValidation(
 		hasWarningProp: toRef(() => props.hasWarning ?? false),
 		hasSuccessProp: toRef(() => props.hasSuccess ?? false),
 		maxErrors: toRef(() => props.maxErrors ?? 1),
-		focused: focusedRef,
+		validateOn: toRef(() => props.validateOn),
+		focused,
 	})
 
 	const validateOnSubmit = async (): Promise<boolean> => {
@@ -127,7 +127,7 @@ export function useSyRadioGroupValidation(
 		hasWarning,
 		hasSuccess,
 		defaultRules,
-		focused: focusedRef,
+		focused,
 		clearValidation,
 	}
 }

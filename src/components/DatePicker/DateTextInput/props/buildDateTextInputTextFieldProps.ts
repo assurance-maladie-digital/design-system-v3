@@ -14,6 +14,7 @@ export const buildDateTextInputTextFieldProps = (
 	'append-icon': props.displayIcon && props.displayAppendIcon ? 'calendar' : undefined,
 	'disabled': props.disabled,
 	'disable-click-button': props.disableClickButton,
+	'disable-error-handling': props.disableErrorHandling,
 	'error-messages': errorMessages.value,
 	'label': props.label,
 	'placeholder': props.placeholder,
@@ -29,11 +30,18 @@ export const buildDateTextInputTextFieldProps = (
 	'has-success': isOnSuccess.value,
 	'show-success-messages': props.showSuccessMessages,
 	'bg-color': props.bgColor,
-	'is-clearable': !props.readonly,
+	'is-clearable': props.clearable && !props.readonly,
 	'aria-label': ariaLabel,
 	'is-validate-on-blur': props.isValidateOnBlur,
 	'density': props.density,
 	'title': props.title,
+	'help-text': props.helpText,
+	'hide-details': props.hideDetails,
 	'hint': props.hint,
-	'persistent-hint': props.persistentHint,
+	'display-persistent-hint': props.persistentHint,
+	// En mode Vuetify, les `rules` sont portées par le champ texte, comme l'activateur du
+	// mode calendrier : il s'enregistre dans le VForm, qui les évalue au submit même si
+	// le champ n'a jamais été touché.
+	'use-vuetify-validation': props.useVuetifyValidation,
+	'rules': props.useVuetifyValidation ? props.rules : undefined,
 })

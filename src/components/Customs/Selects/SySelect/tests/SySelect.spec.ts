@@ -217,9 +217,53 @@ describe('SySelect.vue', () => {
 
 			wrapper.unmount()
 		})
+
+		it('place le helpText sous le message, dans la zone de détails du champ (alignée après une icône à gauche)', () => {
+			const wrapper = mount(SySelect, {
+				props: {
+					helpText: 'Texte d\'aide',
+					errorMessages: ['Erreur de test'],
+					prependIcon: 'info',
+				},
+				attachTo: document.body,
+			})
+
+			const details = wrapper.find('.v-input__details')
+			expect(details.find('.help-text-below').text()).toContain('Texte d\'aide')
+			// Le message reste avant le texte d'aide
+			expect(details.text().indexOf('Erreur de test')).toBeLessThan(details.text().indexOf('Texte d\'aide'))
+
+			wrapper.unmount()
+		})
+
+		// Regression (opacity stacking): the help text of a disabled field used to
+		// carry the text-disabled utility class while Vuetify already dims the
+		// .v-input__details block that contains it (compounding down to ~5 %).
+		// The disabled dimming must come from the parent block only.
+		it('does not stack disabled dimming on the help text of a disabled field', () => {
+			const wrapper = mount(SySelect, {
+				props: {
+					helpText: 'Texte d\'aide',
+					errorMessages: ['Erreur de test'],
+					disabled: true,
+				},
+				attachTo: document.body,
+			})
+
+			const helpText = wrapper.find('.help-text-below')
+			expect(helpText.exists()).toBe(true)
+			expect(helpText.classes()).not.toContain('text-disabled')
+			// The help text stays in the details block of the disabled input:
+			// that block carries the disabled opacity.
+			expect(wrapper.find('.v-input--disabled .v-input__details .help-text-below').exists()).toBe(true)
+
+			wrapper.unmount()
+		})
 	})
 
-	it('keeps the label active when a validation error is displayed', async () => {
+	// Comme les autres champs, un SySelect vide garde son libellé dans le champ quand une
+	// erreur s'affiche : le message suffit, le libellé ne doit pas remonter dans la bordure.
+	it('keeps the label inside an empty field when a validation error is displayed', async () => {
 		const wrapper = mount(SySelect, {
 			props: {
 				items: [{ text: 'Option 1', value: '1' }],
@@ -234,7 +278,8 @@ describe('SySelect.vue', () => {
 		await nextTick()
 
 		expect(isValid).toBe(false)
-		expect(wrapper.find('.v-field').classes()).toContain('v-field--active')
+		expect(wrapper.find('.v-messages__message').exists()).toBe(true)
+		expect(wrapper.find('.v-field').classes()).not.toContain('v-field--active')
 
 		wrapper.unmount()
 	})
@@ -1876,6 +1921,39 @@ describe('SySelect.vue - Number items', () => {
 		expect(wrapper.find('input').element.value).toBe('0')
 		wrapper.unmount()
 	})
+
+	// Régression XSS : avec allowHtml, le libellé des options était injecté via innerHTML sans filtre.
+	describe('allowHtml sanitization', () => {
+		async function openWithItem(text: string) {
+			const wrapper = mount(SySelect, {
+				props: {
+					items: [{ text, value: '1' }],
+					allowHtml: true,
+				},
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+			const label = wrapper.findComponent(VList).get('.item-text')
+			return { wrapper, label }
+		}
+
+		it('does not render an image carrying an event handler', async () => {
+			const { wrapper, label } = await openWithItem('<img src="x" onerror="alert(1)">Option 1')
+
+			expect(label.find('img').exists()).toBe(false)
+			expect(label.text()).toBe('Option 1')
+			wrapper.unmount()
+		})
+
+		it('keeps the allowed formatting', async () => {
+			const { wrapper, label } = await openWithItem('+33 <abbr title="France">FRA</abbr> <b>gras</b>')
+
+			expect(label.get('abbr').attributes('title')).toBe('France')
+			expect(label.get('b').text()).toBe('gras')
+			wrapper.unmount()
+		})
+	})
 })
 
 describe('SySelect.vue — reset via SyForm', () => {
@@ -2079,6 +2157,45 @@ describe('Integration with SyForm', () => {
 		expect(input.element.value).toBe('')
 		// Verify no error messages are displayed
 		expect(wrapper.find('.v-messages__message').exists()).toBe(false)
+
+		wrapper.unmount()
+	})
+
+	it('accepts false as a valid choice when required (issue #2683)', async () => {
+		const wrapper = mount(SySelect, {
+			props: {
+				modelValue: false,
+				items: [{ text: 'Vrai', value: true }, { text: 'Faux', value: false }],
+				label: 'Debug',
+				required: true,
+			},
+			attachTo: document.body,
+		})
+
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- exposed method is not part of the inferred public instance type
+		const isValid = await (wrapper.vm as any).validateOnSubmit()
+		await nextTick()
+
+		expect(isValid).toBe(true)
+		expect(wrapper.find('.v-messages__message').exists()).toBe(false)
+
+		wrapper.unmount()
+	})
+
+	it('displays and emits false for primitive boolean items (issue #2683)', async () => {
+		const wrapper = mount(SySelect, {
+			props: { items: [true, false], label: 'Debug' },
+			attachTo: document.body,
+		})
+
+		await wrapper.find('.v-field').trigger('click')
+		const items = wrapper.findComponent(VList).findAll('.v-list-item')
+		expect(items.map(item => item.text())).toEqual(['true', 'false'])
+
+		await items[1]!.trigger('click')
+
+		expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
+		expect(wrapper.find('input').element.value).toBe('false')
 
 		wrapper.unmount()
 	})

@@ -4,6 +4,7 @@ import DatePicker from '@/components/DatePicker/CalendarMode/DatePicker.vue'
 import SyAlert from '@/components/SyAlert/SyAlert.vue'
 import { ref, onMounted } from 'vue'
 import { fn } from 'storybook/test'
+import { createInfoNoticeDecorator } from '@/stories/InfoNotice/InfoNotice'
 import type { CalendarModeProps } from '../types'
 
 const meta = {
@@ -15,6 +16,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=6498-16187' },
 		layout: 'fullscreen',
 		controls: { exclude: ['modelValue'] },
 		actions: { argTypesRegex: '^on.*' },
@@ -35,6 +37,10 @@ const meta = {
 		},
 	},
 	argTypes: {
+		'headingLevel': {
+			control: { type: 'select' },
+			options: [1, 2, 3, 4, 5, 6],
+		},
 		'onUpdate:modelValue': {
 			description: 'Émis lorsque la valeur du champ est mise à jour',
 			table: {
@@ -153,12 +159,12 @@ const meta = {
 		},
 		'placeholder': {
 			control: 'text',
-			description: 'Texte indicatif affiché lorsque le champ est vide pour guider l\'utilisateur sur le format attendu',
+			description: 'Exemple de saisie affiché lorsque le champ est vide. Il ne remplace jamais le libellé ni le `helpText` (RGAA 11.1, 11.2).',
 			defaultValue: 'Sélectionner une date',
 		},
 		'period': {
 			control: 'object',
-			description: 'Définit la période sélectionnable dans le calendrier avec des dates min et max (au format MM/DD/YYYY). Les dates hors de cette période seront désactivées',
+			description: 'Définit la période sélectionnable dans le calendrier avec des dates min et max (au format d\'affichage, ex: DD/MM/YYYY). Les dates hors de cette période seront désactivées',
 			defaultValue: {
 				min: '',
 				max: '',
@@ -174,7 +180,12 @@ const meta = {
 			control: 'select',
 			options: ['', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'],
 			description: 'Format de la date émise par le v-model. Si vide, utilise le même format que la prop "format"',
-			defaultValue: 'DD/MM/YYYY',
+			defaultValue: '',
+		},
+		'validateWithReturnFormat': {
+			control: 'boolean',
+			description: 'Opt-in : transmet au `validate` des règles personnalisées la saisie au format `dateFormatReturn` (comme le v-model) au lieu du format d\'affichage. Désactivé par défaut.',
+			defaultValue: false,
 		},
 		'isBirthDate': {
 			control: 'boolean',
@@ -226,6 +237,11 @@ const meta = {
 			description: 'Désactive le champ, empêchant toute interaction utilisateur et appliquant un style grisé. ⚠️ Incompatible avec readonly.',
 			defaultValue: false,
 		},
+		'clearable': {
+			control: 'boolean',
+			description: 'Affiche le bouton d\'effacement du champ (jamais affiché en readonly). Mettre à false sur petit écran (RGAA 10.4) : `const { mobile } = useDisplay()` (Vuetify) puis `:clearable="!mobile"`.',
+			defaultValue: true,
+		},
 		'noIcon': {
 			control: 'boolean',
 			description: 'Masque toutes les icônes du composant, remplace les props displayIcon, displayAppendIcon et displayPrependIcon. ⚠️ Incompatible avec displayIcon, displayAppendIcon et displayPrependIcon.',
@@ -236,7 +252,7 @@ const meta = {
 				category: 'props',
 			},
 			control: 'boolean',
-			description: 'Désactive l\'affichage du calendrier, permettant uniquement la saisie manuelle (utile pour les tests automatisés). ⚠️ Incompatible avec useCombinedMode, displayWeekendDays, displayHolidayDays, showWeekNumber et textFieldActivator.',
+			description: 'Désactive l\'affichage du calendrier, permettant uniquement la saisie manuelle (utile pour les tests automatisés, copier-coller et robots). ⚠️ Incompatible avec useCombinedMode, displayWeekendDays, displayHolidayDays, showWeekNumber et textFieldActivator.',
 			defaultValue: false,
 		},
 		'isOutlined': {
@@ -265,7 +281,7 @@ const meta = {
 			defaultValue: false,
 		},
 		'bgColor': {
-			control: 'text',
+			control: 'color',
 			description: 'Couleur de fond du champ de saisie (ex: white, transparent, #f5f5f5)',
 			defaultValue: 'white',
 		},
@@ -301,8 +317,21 @@ const meta = {
 		},
 		'label': {
 			control: 'text',
-			description: 'Libellé du champ affiché au-dessus ou dans le champ de saisie',
+			description: 'Libellé du champ affiché au-dessus ou dans le champ de saisie. RGAA 11.1 et 11.2 : utiliser un intitulé court, explicite et distinct pour chaque champ (ex : « Date de naissance »). Ne pas y répéter le format attendu, à placer dans `helpText`.',
 			defaultValue: 'Sélectionner une date',
+		},
+		'helpText': {
+			control: 'text',
+			description: 'Texte d\'aide affiché sous le champ, y compris en cas d\'erreur (comme `SyTextField`). À privilégier pour indiquer le format attendu (ex : « Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres ») sans le répéter dans le `label` (RGAA 11.1, 11.2).',
+		},
+		'hint': {
+			control: 'text',
+			description: 'Texte d\'aide affiché sous le champ et relié à celui-ci par `aria-describedby`. À utiliser avec `persistentHint`. Il est masqué dès qu\'un message est affiché : préférer `helpText` pour indiquer le format attendu ou une contrainte (RGAA 11.1).',
+		},
+		'persistentHint': {
+			control: 'boolean',
+			description: 'Garde le `hint` visible en permanence (sinon il n\'apparaît qu\'au focus).',
+			defaultValue: false,
 		},
 		'isValidateOnBlur': {
 			control: 'boolean',
@@ -332,21 +361,21 @@ const meta = {
 			description: 'Tableau réactif contenant tous les messages d\'erreur. Combine les erreurs injectées via errorMessages et celles générées par la validation. Les doublons sont supprimés et le tableau est limité selon maxErrors. Accessible via template ref du composant.',
 			table: {
 				type: { summary: 'Readonly<Ref<string[]>>' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		'warnings': {
 			description: 'Tableau réactif contenant tous les messages d\'avertissement. Combine les avertissements injectés via warningMessages et ceux générés par customWarningRules. Les doublons sont supprimés et le tableau est limité selon maxErrors. Accessible via template ref du composant.',
 			table: {
 				type: { summary: 'Readonly<Ref<string[]>>' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		'successes': {
 			description: 'Tableau réactif contenant tous les messages de succès. Combine les succès injectés via successMessages et ceux générés par customSuccessRules. Les doublons sont supprimés et le tableau est limité selon maxErrors. Accessible via template ref du composant.',
 			table: {
 				type: { summary: 'Readonly<Ref<string[]>>' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 	},
@@ -377,8 +406,8 @@ export const Default: Story = {
 				<template>
 					<DatePicker
 						v-model="date"
-						label="Date (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de la consultation"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						useCombinedMode
 						format="DD/MM/YYYY"
 					/>
@@ -399,8 +428,8 @@ export const Default: Story = {
 		],
 	},
 	args: {
-		'label': 'Date (JJ/MM/AAAA)',
-		'placeholder': 'JJ/MM/AAAA',
+		'label': 'Date de la consultation',
+		'helpText': 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
 		'format': 'DD/MM/YYYY',
 		'isBirthDate': false,
 		'showWeekNumber': false,
@@ -440,6 +469,62 @@ export const Default: Story = {
 	},
 }
 
+/**
+ * Recommandation RGAA 10.4 (reflow, petits écrans) : avec un intitulé long, conserver l'intitulé complet et
+ * utiliser `helpText` pour apporter une information complémentaire, et masquer le bouton d'effacement (`:clearable="false"`)
+ * pour libérer de la place dans le champ.
+ */
+export const MobileAccessibilityGuideline: Story = {
+	...Default,
+	decorators: [
+		() => ({
+			template: '<div style="max-width: 320px;"><story/></div>',
+		}),
+		createInfoNoticeDecorator(`
+			<code>helpText</code> complète le champ : y répéter l'intitulé
+			le ferait lire deux fois par le lecteur d'écran. Utilisez-le pour compléter l'intitulé
+			(précision), pas pour le copier.
+		`),
+	],
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<DatePicker
+						v-model="date"
+						label="Date de début de votre arrêt de travail"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres. Cette date figure sur votre prescription médicale"
+						placeholder="JJ/MM/AAAA"
+						useCombinedMode
+						format="DD/MM/YYYY"
+						:clearable="false"
+					/>
+				</template>
+				`,
+			},
+			{
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { DatePicker } from '@cnamts/synapse'
+					import { ref } from 'vue'
+					
+					const date = ref('')
+				</script>
+				`,
+			},
+		],
+	},
+	args: {
+		...Default.args,
+		label: 'Date de début de votre arrêt de travail',
+		helpText: 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres. Cette date figure sur votre prescription médicale',
+		clearable: false,
+	},
+}
+
 export const Required: Story = {
 	parameters: {
 		docs: {
@@ -452,22 +537,24 @@ export const Required: Story = {
 				name: 'Template',
 				code: `
 				<template>
+					<p>Les champs marqués d'un astérisque (*) sont obligatoires.</p>
 					<DatePicker
 						v-model="date1"
-						label="Date (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de la consultation"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						useCombinedMode
 						required
 						format="DD/MM/YYYY"
 					/>	
 					<DatePicker
 						v-model="date2"
-						label="Date (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de l'ordonnance"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						useCombinedMode
 						required
 						displayAsterisk
 						format="DD/MM/YYYY"
+						:is-validate-on-blur="false"
 					/>
 				</template>
 				`,
@@ -487,7 +574,8 @@ export const Required: Story = {
 		],
 	},
 	args: {
-		'label': 'Date (JJ/MM/AAAA)',
+		'label': 'Date de la consultation',
+		'helpText': 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
 		'format': 'DD/MM/YYYY',
 		'isBirthDate': false,
 		'showWeekNumber': false,
@@ -520,10 +608,11 @@ export const Required: Story = {
 			},
 			template: `
               <div class="d-flex flex-wrap align-center pa-4">
+				<p class="mb-4 w-100">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
 				<h4 class="mb-4">Sans astérisque & isValidateOnBlur à true (par defaut):</h4>
                 <DatePicker v-bind="args" v-model="value1"/>
 				<h4 class="mb-4">Avec astérisque & isValidateOnBlur à false:</h4>
-				<DatePicker v-bind="args" displayAsterisk  v-model="value2" :isValidateOnBlur='false'/>
+				<DatePicker v-bind="args" label="Date de l'ordonnance" displayAsterisk  v-model="value2" :is-validate-on-blur="false"/>
 				<div class="mt-4 text-body-2">Valeur 1 : {{ value1 }} | Valeur 2 : {{ value2 }}</div>
               </div>
             `,
@@ -545,8 +634,8 @@ export const DateRange: Story = {
 				<template>
 					<DatePicker
 						v-model="dateRange"
-						label="Période (JJ/MM/AAAA - JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA - JJ/MM/AAAA"
+						label="Période d'hospitalisation"
+						help-text="Format attendu : date de début puis date de fin, chacune avec jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres, séparées par un tiret"
 						format="DD/MM/YYYY"
 						display-range
 						use-combined-mode
@@ -561,15 +650,15 @@ export const DateRange: Story = {
 					import { ref } from 'vue'
 					import { DatePicker } from '@cnamts/synapse'
 					
-					 const dateRange = ref<[string, string] | null>(null)
+					 const dateRange = ref<[string, string] | null>(['15/01/2023', '20/01/2023'])
 				</script>
 				`,
 			},
 		],
 	},
 	args: {
-		'label': 'Période (JJ/MM/AAAA - JJ/MM/AAAA)',
-		'placeholder': 'JJ/MM/AAAA - JJ/MM/AAAA',
+		'label': 'Période d\'hospitalisation',
+		'helpText': 'Format attendu : date de début puis date de fin, chacune avec jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres, séparées par un tiret',
 		'format': 'DD/MM/YYYY',
 		'dateFormatReturn': '',
 		'isBirthDate': false,
@@ -582,7 +671,7 @@ export const DateRange: Story = {
 		'disabled': false,
 		'noIcon': false,
 		'noCalendar': false,
-		'modelValue': ['', ''],
+		'modelValue': ['15/01/2023', '20/01/2023'],
 		'onUpdate:modelValue': fn(),
 		'onFocus': fn(),
 		'onBlur': fn(),
@@ -594,7 +683,7 @@ export const DateRange: Story = {
 		return {
 			components: { DatePicker },
 			setup() {
-				const value = ref(['2023-01-15', '2023-01-20'] as [string, string] | null)
+				const value = ref(['15/01/2023', '20/01/2023'] as [string, string] | null)
 				return { args, value }
 			},
 			template: `
@@ -621,8 +710,8 @@ export const BirthDate: Story = {
 				<template>
 					<DatePicker
 						v-model="date"
-						label="Date de naissance (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de naissance"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						format="DD/MM/YYYY"
 						isBirthDate
 						useCombinedMode
@@ -644,8 +733,8 @@ export const BirthDate: Story = {
 		],
 	},
 	args: {
-		label: 'Date de naissance (JJ/MM/AAAA)',
-		placeholder: 'JJ/MM/AAAA',
+		label: 'Date de naissance',
+		helpText: 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
 		format: 'DD/MM/YYYY',
 		isBirthDate: true,
 		showWeekNumber: false,
@@ -691,8 +780,8 @@ export const DisablePickerInteraction: Story = {
 				<template>
 					<DatePicker
 						v-model="date"
-						label="Date (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de la consultation"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						format="DD/MM/YYYY"
 						useCombinedMode
 						noCalendar
@@ -714,8 +803,8 @@ export const DisablePickerInteraction: Story = {
 		],
 	},
 	args: {
-		label: 'Date (JJ/MM/AAAA)',
-		placeholder: 'JJ/MM/AAAA',
+		label: 'Date de la consultation',
+		helpText: 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
 		format: 'DD/MM/YYYY',
 		displayIcon: true,
 		useCombinedMode: true,
@@ -755,8 +844,8 @@ export const ReadonlyMode: Story = {
 				<template>
 					<DatePicker
 						v-model="date"
-						label="Date en lecture seule (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de la consultation"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						format="DD/MM/YYYY"
 						useCombinedMode
 						readonly
@@ -783,8 +872,8 @@ export const ReadonlyMode: Story = {
 		],
 	},
 	args: {
-		label: 'Date en lecture seule (JJ/MM/AAAA)',
-		placeholder: 'JJ/MM/AAAA',
+		label: 'Date de la consultation',
+		helpText: 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
 		format: 'DD/MM/YYYY',
 		useCombinedMode: true,
 		readonly: true,
@@ -828,8 +917,8 @@ export const AppendIcon: Story = {
 				<template>
 					<DatePicker
 						v-model="date"
-						label="Date avec icône à la fin (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de la consultation"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						format="DD/MM/YYYY"
 						useCombinedMode
 						:displayPrependIcon="false"
@@ -852,8 +941,8 @@ export const AppendIcon: Story = {
 		],
 	},
 	args: {
-		label: 'Date avec icône à la fin (JJ/MM/AAAA)',
-		placeholder: 'JJ/MM/AAAA',
+		label: 'Date de la consultation',
+		helpText: 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
 		format: 'DD/MM/YYYY',
 		useCombinedMode: true,
 		displayPrependIcon: false,
@@ -879,6 +968,62 @@ export const AppendIcon: Story = {
 	},
 }
 
+export const WithoutClearButton: Story = {
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<DatePicker
+						v-model="date"
+						label="Date de la consultation"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
+						placeholder="JJ/MM/AAAA"
+						format="DD/MM/YYYY"
+						useCombinedMode
+						:clearable="false"
+					/>
+				</template>
+				`,
+			},
+			{
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { DatePicker } from '@cnamts/synapse'
+					import { ref } from 'vue'
+
+					const date = ref('01/01/2025')
+				</script>
+				`,
+			},
+		],
+	},
+	args: {
+		label: 'Date de la consultation',
+		helpText: 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
+		placeholder: 'JJ/MM/AAAA',
+		format: 'DD/MM/YYYY',
+		useCombinedMode: true,
+		clearable: false,
+	},
+	render: (args) => {
+		return {
+			components: { DatePicker },
+			setup() {
+				const value = ref('01/01/2025')
+				return { args, value }
+			},
+			template: `
+              <div class="d-flex flex-wrap align-center pa-4">
+                <DatePicker v-bind="args" v-model="value"/>
+              </div>
+            `,
+		}
+	},
+}
+
 export const WithCustomPeriod: Story = {
 	parameters: {
 		docs: {
@@ -893,13 +1038,13 @@ export const WithCustomPeriod: Story = {
 				<template>
 					<DatePicker
 						v-model="date"
-						label="Date (JJ/MM/AAAA)"
-						placeholder="JJ/MM/AAAA"
+						label="Date de la consultation"
+						help-text="Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres"
 						format="DD/MM/YYYY"
 						useCombinedMode
 						:period="{
 							min: '01/01/1995',
-							max: '12/31/2005',
+							max: '31/12/2005',
 						}"
 						:customRules="customRules"
 					/>
@@ -943,13 +1088,13 @@ export const WithCustomPeriod: Story = {
 		],
 	},
 	args: {
-		label: 'Date (JJ/MM/AAAA)',
-		placeholder: 'JJ/MM/AAAA',
+		label: 'Date de la consultation',
+		helpText: 'Format attendu : jour en 2 chiffres / mois en 2 chiffres / année en 4 chiffres',
 		format: 'DD/MM/YYYY',
 		useCombinedMode: true,
 		period: {
 			min: '01/01/1995',
-			max: '12/31/2005',
+			max: '31/12/2005',
 		},
 		customRules: [
 			{

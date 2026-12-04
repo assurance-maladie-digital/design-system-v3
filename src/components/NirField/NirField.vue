@@ -85,6 +85,7 @@
 		hasWarning: false,
 		hasSuccess: false,
 		maxErrors: 1,
+		validateOn: undefined,
 	})
 
 	const emit = defineEmits(['update:modelValue'])
@@ -247,6 +248,7 @@
 		toRef(props, 'hasWarning'),
 		toRef(props, 'hasSuccess'),
 		toRef(props, 'maxErrors'),
+		toRef(props, 'validateOn'),
 	)
 
 	// Synchronisation avec modelValue — placé après useNirValidation pour éviter le TDZ sur clearValidation
@@ -705,7 +707,8 @@
 	letter-spacing: 0.0333em;
 	line-height: 16px;
 	padding-inline: 16px;
-	color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-medium-emphasis-opacity);
 }
 
 .sy-number-errors,

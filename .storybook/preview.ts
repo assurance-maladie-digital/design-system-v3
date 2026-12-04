@@ -7,6 +7,7 @@ import {
 	useComponentStatus,
 	type StatutResult,
 } from '../src/composables/useComponentStatus'
+import { controlMatchers } from './controlMatchers'
 const vuetify = createVuetifyInstance()
 const isDev = process.env.NODE_ENV === 'development'
 
@@ -97,6 +98,12 @@ const preview: Preview = {
 				document.body.classList.add('storybook-docs-mode')
 			}
 
+			// Story rendue dans sa propre iframe d'une page Docs (docs.story.inline: false) :
+			// fond blanc comme les autres exemples de la page (voir storybook.css)
+			if (typeof window !== 'undefined' && window.frameElement?.closest('.docs-story')) {
+				document.documentElement.classList.add('sb-docs-iframe')
+			}
+
 			if (typeof window !== 'undefined') {
 				try {
 					const channel = (
@@ -125,6 +132,13 @@ const preview: Preview = {
 		},
 	],
 	parameters: {
+		htmlLang: 'fr-FR',
+		// Maquette par défaut : le fichier Figma Synapse. Chaque composant peut
+		// pointer vers sa frame via `parameters.design` dans son `meta`.
+		design: {
+			type: 'figma',
+			url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse',
+		},
 		interactions: {
 			disable: true,
 		},
@@ -172,9 +186,10 @@ const preview: Preview = {
 						'Feedback', ['CookieBanner', 'DialogBox', 'NotificationBar', 'RatingPicker', 'SyAlert'],
 						'Composants Vuetify', ['Introduction', 'VBreadcrumbs', 'VBtn', 'VCard', 'VCarousel', 'VNavigationDrawer', 'VOtpInput', 'VSkeletonLoader', 'VSlideGroup', 'VStepper', 'VSwitch', 'VTooltip'],
 					],
+					'Labs', ['Introduction', '*'],
 					'Templates', ['Vue d\'ensemble', 'ErrorPage', 'MaintenancePage', 'NotFoundPage', 'StatusPage'],
 					'Guide Du Dev', [
-						'Démarrage', ['Installation', 'Configuration du thème', 'createVuetifyInstance', 'VuetifyOptions'],
+						'Démarrage', ['Installation', 'Configuration du thème', 'Prop vuetifyOptions'],
 						'Formulaires & Validation', ['Guide des formulaires', 'Guide technique'],
 						'Utilitaires', ['Vue d\'ensemble', 'Stockage', 'Formatage', 'Validation', 'DOM & Navigateur', 'Données', 'Règles de validation'],
 						'Services', ['useNotificationService'],
@@ -186,10 +201,7 @@ const preview: Preview = {
 			},
 		},
 		controls: {
-			matchers: {
-				color: /(background|color)$/i,
-				date: /Date$/i,
-			},
+			matchers: controlMatchers,
 			disableSaveFromUI: true,
 			sort: 'alpha',
 		},

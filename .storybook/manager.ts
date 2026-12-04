@@ -1,13 +1,19 @@
 import { addons } from 'storybook/manager-api'
 import type { API } from 'storybook/manager-api'
-import { registerConformiteAddon } from './addons/conformite'
+import './addons/conformite/register'
+// Après Conformité : les panneaux s'affichent dans l'ordre d'enregistrement, Figma en dernier
+import './addons/designs/register'
 import cnamTheme from './CnamTheme'
 import paTheme from './PaTheme'
 import apTheme from './ApTheme'
 import ap2026Theme from './Ap2026Theme'
+import { renderSidebarLabel } from './sidebarIcons'
 
 const channel = addons.getChannel()
-registerConformiteAddon()
+
+addons.setConfig({
+	sidebar: { renderLabel: renderSidebarLabel },
+})
 
 type Theme = 'cnam' | 'pa' | 'ap' | 'ap2026'
 

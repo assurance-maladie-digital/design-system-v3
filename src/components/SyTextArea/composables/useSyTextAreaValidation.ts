@@ -21,6 +21,7 @@ export function useSyTextAreaValidation(
 
 	const { customRules: defaultCustomRules } = useDefaultValidationRules({
 		required: computed(() => props.required ?? false),
+		label: computed(() => props.label),
 		maxLines: computed(() => props.maxLines),
 		hasInteracted,
 		locales,
@@ -52,6 +53,7 @@ export function useSyTextAreaValidation(
 		hasWarningProp: computed(() => props.hasWarning ?? false),
 		hasSuccessProp: computed(() => props.hasSuccess ?? false),
 		maxErrors: computed(() => props.maxErrors ?? 1),
+		validateOn: computed(() => props.validateOn),
 		focused,
 	})
 

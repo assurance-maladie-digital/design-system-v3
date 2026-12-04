@@ -68,14 +68,14 @@
 		model.value = props.multiple ? [] : null
 	}
 
-	function isOptionChecked(value: string | number): boolean {
+	function isOptionChecked(value: string | number | boolean): boolean {
 		if (isMultiple.value) {
 			return Array.isArray(model.value) && model.value.includes(value)
 		}
 		return model.value === value
 	}
 
-	function toggleOption(value: string | number): void {
+	function toggleOption(value: string | number | boolean): void {
 		if (props.readonly || props.disabled) return
 
 		if (isMultiple.value) {
@@ -172,7 +172,7 @@
 			<SyCheckbox
 				v-for="opt in props.options"
 				:id="opt.id"
-				:key="opt.value"
+				:key="String(opt.value)"
 				:model-value="isOptionChecked(opt.value)"
 				:label="opt.label"
 				:color="checkboxColor"
@@ -237,13 +237,15 @@
 }
 
 .help-text-below {
-	color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-medium-emphasis-opacity);
 	font-size: var(--v-fontSize-liensEtLibelles);
 	line-height: 1.2;
 }
 
 .help-text-below.text-disabled {
-	color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-disabled-opacity);
 }
 
 :deep(.v-messages) {

@@ -21,6 +21,7 @@ export type RuleOptions<T = any> = {
 	length?: number
 	pattern?: RegExp
 	ignoreSpace?: boolean
+	allowFalse?: boolean // Si true, la règle `required` accepte `false` comme une valeur renseignée (composants de sélection)
 	isWarning?: boolean // Si true, la règle génère un warning au lieu d'une erreur
 	validate?: (value: T) => boolean | string | Promise<boolean | string> // Fonction de validation personnalisée pour les règles de type 'custom'
 	date?: string | Date // Date de référence pour les règles notBeforeDate et notAfterDate
@@ -37,9 +38,10 @@ export function useFieldValidation() {
 	const parseDate = (dateStr: string | Date, format: string = 'DD/MM/YYYY'): Date | null => {
 		if (!dateStr) return null
 
-		// If dateStr is already a Date object, return it
+		// Copie : les règles normalisent la date avec setHours(), elles ne doivent pas
+		// modifier l'objet Date du consommateur (valeur du champ ou date de référence).
 		if (dateStr instanceof Date) {
-			return dateStr
+			return Number.isNaN(dateStr.getTime()) ? null : new Date(dateStr.getTime())
 		}
 
 		const parts = dateStr.split(/[-/.]/)
@@ -89,6 +91,10 @@ export function useFieldValidation() {
 		return date
 	}
 
+	// Date de référence telle qu'affichée dans les messages : une Date est formatée en DD/MM/YYYY.
+	const formatReferenceDate = (date: string | Date): string =>
+		typeof date === 'string' ? date : date.toLocaleDateString('fr-FR')
+
 	const isDateInput = (value: unknown): value is string | Date => {
 		return typeof value === 'string' || value instanceof Date
 	}
@@ -125,7 +131,7 @@ export function useFieldValidation() {
 					return createValidationResult(
 						(typeof value === 'string' && value.trim() !== '')
 						|| (typeof value === 'number' && !Number.isNaN(value))
-						|| (typeof value === 'boolean' && value === true)
+						|| (typeof value === 'boolean' && (value || options.allowFalse === true))
 						|| (value instanceof Date)
 						// Un tableau vide (mode multiple : aucune sélection) n'est pas rempli
 						|| (Array.isArray(value)
@@ -176,6 +182,8 @@ export function useFieldValidation() {
 						options.message || options.warningMessage || `Le format de ${identifier} est invalide.`,
 					)
 
+				// 'noWeekend' / 'noBeforeToday' : alias historiques, présents dans les types et la doc.
+				case 'noWeekend':
 				case 'notWeekend': {
 					if (value === null || value === undefined || value === '') {
 						return {}
@@ -196,6 +204,7 @@ export function useFieldValidation() {
 					)
 				}
 
+				case 'noBeforeToday':
 				case 'notBeforeToday': {
 					if (value === null || value === undefined || value === '') {
 						return {}
@@ -275,11 +284,6 @@ export function useFieldValidation() {
 						return { error: 'Date invalide' }
 					}
 
-					// Check if options.date is a string and in DD/MM/YYYY format
-					if (typeof options.date !== 'string') {
-						throw new Error('La date de référence doit être une chaîne au format DD/MM/YYYY')
-					}
-
 					const referenceDate = parseDate(options.date)
 					if (!referenceDate) {
 						return { error: 'Date de référence invalide' }
@@ -291,7 +295,7 @@ export function useFieldValidation() {
 
 					return createValidationResult(
 						dateValue >= referenceDate,
-						options.message || options.warningMessage || `${identifier} ne peut pas être avant le ${options.date}.`,
+						options.message || options.warningMessage || `${identifier} ne peut pas être avant le ${formatReferenceDate(options.date)}.`,
 					)
 				}
 
@@ -320,11 +324,6 @@ export function useFieldValidation() {
 						return { error: 'Date invalide' }
 					}
 
-					// Check if options.date is a string and in DD/MM/YYYY format
-					if (typeof options.date !== 'string') {
-						throw new Error('La date de référence doit être une chaîne au format DD/MM/YYYY')
-					}
-
 					const referenceDate = parseDate(options.date)
 					if (!referenceDate) {
 						return { error: 'Date de référence invalide' }
@@ -336,7 +335,7 @@ export function useFieldValidation() {
 
 					return createValidationResult(
 						dateValue <= referenceDate,
-						options.message || options.warningMessage || `${identifier} ne peut pas être après le ${options.date}.`,
+						options.message || options.warningMessage || `${identifier} ne peut pas être après le ${formatReferenceDate(options.date)}.`,
 					)
 				}
 
@@ -365,10 +364,6 @@ export function useFieldValidation() {
 						return { error: 'Date invalide' }
 					}
 
-					if (typeof options.date !== 'string') {
-						throw new Error('La date de référence doit être une chaîne au format DD/MM/YYYY')
-					}
-
 					const referenceDate = parseDate(options.date)
 					if (!referenceDate) {
 						return { error: 'Date de référence invalide' }
@@ -385,7 +380,7 @@ export function useFieldValidation() {
 
 					return createValidationResult(
 						isSameDate,
-						options.message || options.warningMessage || `${identifier} doit être exactement le ${options.date}.`,
+						options.message || options.warningMessage || `${identifier} doit être exactement le ${formatReferenceDate(options.date)}.`,
 					)
 				}
 

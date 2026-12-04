@@ -15,6 +15,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=317-1399' },
 		layout: 'fullscreen',
 		controls: { exclude: commonTableExcludedControls },
 	},
@@ -48,9 +49,6 @@ const alignmentItems = [
  */
 export const DataAlignment: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -115,9 +113,6 @@ export const DataAlignment: Story = {
  */
 export const ResizableColumns: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -186,9 +181,6 @@ export const ResizableColumns: Story = {
  */
 export const PinnedColumns: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -272,9 +264,6 @@ export const PinnedColumns: Story = {
  */
 export const ColumnControls: Story = {
 	parameters: {
-		a11y: {
-			disable: true,
-		},
 		sourceCode: [
 			{
 				name: 'Template',

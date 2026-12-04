@@ -1,4 +1,4 @@
-import type { Ref } from 'vue'
+import type { ComputedRef, Ref } from 'vue'
 import type { ValidationResult, VuetifyValidationRule } from '@/composables/unifyValidation/useValidation'
 import type { DateInput, DateModelValue } from '@/composables/date/useDateInitializationDayjs'
 
@@ -55,6 +55,12 @@ export interface DatePickerCommonProps {
 	bgColor?: string
 	/** @deprecated Utilisez isBirthDate à la place */
 	birthDate?: boolean
+	/**
+	 * Affiche le bouton d'effacement du champ (jamais affiché en `readonly`).
+	 * Mettre à `false` sur petit écran (RGAA 10.4).
+	 * @default true
+	 */
+	clearable?: boolean
 	customRules?: DatePickerRule[]
 	customSuccessRules?: DatePickerRule[]
 	customWarningRules?: DatePickerRule[]
@@ -76,6 +82,11 @@ export interface DatePickerCommonProps {
 	displayWeekendDays?: boolean
 	format?: string
 	headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
+	/**
+	 * Texte d'aide facultatif affiché sous le champ, y compris en cas d'erreur.
+	 * En saisie de plage, recommandé pour présenter la consigne du formulaire quand le format est imposé.
+	 */
+	helpText?: string
 	hideDetails?: boolean | 'auto'
 	hint?: string
 	isBirthDate?: boolean
@@ -101,6 +112,14 @@ export interface DatePickerCommonProps {
 	textFieldActivator?: boolean
 	title?: string | false
 	useVuetifyValidation?: boolean
+	/**
+	 * Opt-in : quand `true`, la chaîne transmise au `validate` des règles personnalisées
+	 * (`customRules`, `customWarningRules`, `customSuccessRules`) lors de la saisie texte
+	 * est au format `dateFormatReturn || format` (comme le `v-model`) au lieu du format d'affichage.
+	 * Désactivé par défaut pour ne pas modifier les règles existantes.
+	 * @default false
+	 */
+	validateWithReturnFormat?: boolean
 	warningMessages?: string[] | null
 	width?: string
 }
@@ -108,7 +127,9 @@ export interface DatePickerCommonProps {
 /**
  * Props spécifiques à DateTextInput
  */
-export interface DateTextInputProps extends Omit<DatePickerCommonProps, 'displayAsterisk' | 'displayHolidayDays' | 'displayTodayButton' | 'displayWeekendDays' | 'headingLevel' | 'hideDetails' | 'noCalendar' | 'period' | 'showWeekNumber' | 'textFieldActivator' | 'width'> {
+export interface DateTextInputProps extends Omit<DatePickerCommonProps, 'displayAsterisk' | 'displayHolidayDays' | 'displayTodayButton' | 'displayWeekendDays' | 'headingLevel' | 'noCalendar' | 'period' | 'showWeekNumber' | 'textFieldActivator' | 'width'> {
+	/** Annonce aux technologies d'assistance que l'activation du champ ouvre un calendrier. */
+	calendarActivator?: boolean
 	disableClickButton?: boolean
 	externalErrorMessages?: string[]
 	/** Contrôle la validation déclenchée par une synchronisation externe du modèle. */
@@ -144,6 +165,10 @@ export type InitializeSelectedDatesFn = (
 ) => DateObjectValue
 
 export interface DateTextInputPublicApi {
+	/** Validité remontée au SyForm par le DatePicker parent (plomberie interne, cf. formRegistration.getValidity). */
+	formValidity: ComputedRef<boolean | null>
+	/** État « jamais validé » remonté au SyForm par le DatePicker parent (plomberie interne, cf. formRegistration.getIsPristine). */
+	formIsPristine: ComputedRef<boolean>
 	validateOnSubmit: () => Promise<boolean> | boolean
 	validate: (options?: DatePickerPublicValidateOptions) => DatePickerPublicValidateResult
 	reset: () => void
@@ -151,6 +176,10 @@ export interface DateTextInputPublicApi {
 	errors: DatePickerValidationMessagesRef
 	warnings: DatePickerValidationMessagesRef
 	successes: DatePickerValidationMessagesRef
+	/** true dès que le champ contient au moins un chiffre saisi, même incomplet. */
+	hasInput: Readonly<Ref<boolean>>
+	/** Texte actuellement affiché dans le champ, y compris une saisie incomplète. */
+	displayValue: string
 	focus: () => void
 	blur: () => void
 }
@@ -210,6 +239,7 @@ export const DatePickerCommonDefaults = {
 	autoClamp: false,
 	bgColor: 'white',
 	birthDate: false,
+	clearable: true,
 	customRules: () => [],
 	customSuccessRules: () => [],
 	customWarningRules: () => [],
@@ -231,6 +261,7 @@ export const DatePickerCommonDefaults = {
 	displayWeekendDays: true,
 	format: 'DD/MM/YYYY',
 	headingLevel: 3 as const,
+	helpText: undefined,
 	hideDetails: false,
 	hint: undefined,
 	isBirthDate: false,
@@ -253,6 +284,7 @@ export const DatePickerCommonDefaults = {
 	textFieldActivator: false,
 	title: false,
 	useVuetifyValidation: false,
+	validateWithReturnFormat: false,
 	warningMessages: null,
 	width: '100%',
 } as const

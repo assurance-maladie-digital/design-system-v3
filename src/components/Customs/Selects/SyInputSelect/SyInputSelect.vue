@@ -2,8 +2,9 @@
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 	import useCustomizableOptions, { type CustomizableOptions } from '@/composables/useCustomizableOptions'
 	import { useValidation, type ValidationRule } from '@/composables/validation/useValidation'
+	import { useValidatable } from '@/composables/validation/useValidatable'
 	import { mdiChevronDown, mdiCloseCircle, mdiInformation } from '@mdi/js'
-	import { computed, onMounted, readonly as readonlyState, ref, useId, watch } from 'vue'
+	import { computed, nextTick, onMounted, readonly as readonlyState, ref, useId, watch } from 'vue'
 	import defaultOptions from './config'
 	import { locales as defaultLocales } from './locales'
 	import { useLocales } from '@/composables/useLocales'
@@ -21,6 +22,7 @@
 		isHeaderToolbar?: boolean
 		displayAsterisk?: boolean
 		readonly?: boolean
+		disabled?: boolean
 		clearable?: boolean
 		customRules?: ValidationRule[]
 		disableErrorHandling?: boolean
@@ -39,6 +41,7 @@
 		isHeaderToolbar: false,
 		displayAsterisk: false,
 		readonly: false,
+		disabled: false,
 		clearable: false,
 		customRules: () => [],
 		disableErrorHandling: false,
@@ -76,11 +79,12 @@
 	}, { immediate: true })
 
 	const isOpen = ref(false)
+	const menu = ref<HTMLElement | null>(null)
 	const selectedItem = ref<Record<string, unknown> | string | null>(props.modelValue)
 	const hasError = ref(false)
 
 	const toggleMenu = () => {
-		if (props.readonly) return
+		if (props.readonly || props.disabled) return
 		isOpen.value = !isOpen.value
 	}
 
@@ -89,18 +93,41 @@
 	}
 
 	const isRequired = computed(() => {
-		if (props.readonly) return
+		if (props.readonly || props.disabled) return
 		return (props.required || props.errorMessages.length > 0) && !selectedItem.value
 	})
 
 	const inputId = `sy-input-select-${useId()}`
+	const listId = `${inputId}-list`
 
 	const selectItem = async (item: unknown) => {
+		if (props.readonly || props.disabled) return
 		selectedItem.value = item as Record<string, unknown> | string | null
 		emit('update:modelValue', item)
 		isOpen.value = false
 		await validateField(item)
 		emit('update:errorMessages', localErrorMessages.value)
+	}
+
+	const focusTrigger = () => {
+		menu.value?.focus()
+	}
+
+	// La liste (ou le bouton d'effacement) est démontée : le focus revient au déclencheur
+	// au lieu de partir sur le body.
+	const closeListAndFocusTrigger = () => {
+		closeList()
+		focusTrigger()
+	}
+
+	const selectOption = async (item: unknown) => {
+		await selectItem(item)
+		focusTrigger()
+	}
+
+	const clearSelection = async () => {
+		await selectItem(null)
+		focusTrigger()
 	}
 
 	const getItemText = (item: unknown) => {
@@ -114,6 +141,14 @@
 		return labelWithAsterisk.value
 	})
 
+	const isClearVisible = computed(() => props.clearable && Boolean(selectedItem.value))
+
+	// Nom accessible du déclencheur : libellé du champ, suivi du texte de la valeur sélectionnée
+	const triggerLabel = computed(() => locales.value.triggerLabel(
+		labelWithAsterisk.value,
+		selectedItem.value && typeof selectedItem.value === 'object' ? selectedItemText.value : undefined,
+	))
+
 	const isShouldDisplayAsterisk = computed(() => {
 		return props.displayAsterisk && props.required
 	})
@@ -122,18 +157,25 @@
 		return isShouldDisplayAsterisk.value ? `${props.label} *` : props.label
 	})
 
+	// Le reset (SyForm) remet la valeur à null : il ne doit pas déclencher la validation,
+	// sinon un champ requis réapparaîtrait aussitôt en erreur au lieu de revenir à l'état neutre.
+	let skipValidationForReset = false
+
 	watch(() => props.modelValue, (newValue) => {
 		selectedItem.value = newValue
+		if (skipValidationForReset) {
+			skipValidationForReset = false
+			return
+		}
 		validateField(newValue)
 		emit('update:errorMessages', localErrorMessages.value)
 	})
 
-	watch([isOpen, hasError], ([newIsOpen, newHasError]) => {
+	// L'état d'erreur n'est recalculé qu'à la fermeture du menu : suivre aussi hasError
+	// réimposait l'erreur dès que clearValidation (reset du SyForm) la retirait.
+	watch(isOpen, (newIsOpen) => {
 		if (!newIsOpen) {
 			hasError.value = (!selectedItem.value && isRequired.value) || props.errorMessages.length > 0
-		}
-		else {
-			hasError.value = newHasError
 		}
 	})
 
@@ -143,7 +185,6 @@
 		hasError.value = newValue.length > 0
 	})
 
-	const menu = ref<HTMLElement | null>(null)
 	const menuWidth = ref('')
 	onMounted(() => {
 		watch(
@@ -186,7 +227,9 @@
 	)
 
 	const validateField = async (value: unknown) => {
-		if (props.readonly) {
+		// Un champ désactivé ou en lecture seule ne peut pas être corrigé : il ne
+		// doit pas bloquer le formulaire, comme pour `valide` ci-dessous.
+		if (props.readonly || props.disabled) {
 			validation.clearValidation()
 			localErrorMessages.value = []
 			return true
@@ -217,6 +260,40 @@
 		return await validateField(selectedItem.value)
 	}
 
+	const clearValidation = () => {
+		validation.clearValidation()
+		localErrorMessages.value = []
+		hasError.value = false
+	}
+
+	const reset = () => {
+		skipValidationForReset = true
+		selectedItem.value = null
+		emit('update:modelValue', null)
+		clearValidation()
+		// Si la valeur était déjà null, le watch ne se déclenche pas : on lève la garde.
+		nextTick(() => {
+			skipValidationForReset = false
+		})
+	}
+
+	// Enregistrement auprès du SyForm : sans lui, un champ requis jamais touché ne
+	// bloquait pas la soumission (seul le VInput, qui ne connaît que les erreurs déjà
+	// affichées, était vu par le formulaire).
+	useValidatable(
+		validateOnSubmit,
+		clearValidation,
+		reset,
+		computed(() => {
+			if (props.readonly || props.disabled) return true
+			if (localErrorMessages.value.length > 0) return false
+			// Champ requis vide pas encore validé : invalide sans erreur affichée.
+			return !(props.required && !selectedItem.value)
+		}),
+		true,
+		computed(() => localErrorMessages.value.length === 0),
+	)
+
 	defineExpose({
 		isOpen,
 		closeList,
@@ -239,56 +316,75 @@
 		:error-messages="localErrorMessages"
 		:label="labelWithAsterisk"
 		:title="labelWithAsterisk"
-		role="menu"
 		:readonly="props.readonly"
+		:disabled="props.disabled"
 		@click="checkForErrors"
 	>
-		<div
-			ref="menu"
-			v-click-outside="closeList"
-			:class="[
-				'sy-input-select',
-				buttonClass,
-				hasError ? 'text-error' : 'text-'+options.menu.color,
-				hasError ? 'error--text' : '',
-				bgColor ? 'bg-color' : '',
-			]"
-			role="menu"
-			tabindex="0"
-			@click="toggleMenu"
-			@keydown.enter.prevent="toggleMenu"
-			@keydown.space.prevent="toggleMenu"
-		>
-			<span :class="{ 'error--text': hasError }">{{ selectedItemText }}</span>
-			<SyIcon
-				v-if="hasError"
-				class="ml-2"
-				color="error"
-				:icon="mdiInformation"
-				decorative
-			/>
-			<SyIcon
-				:icon="mdiChevronDown"
-				decorative
-			/>
-			<SyIcon
-				v-if="selectedItemText && props.clearable"
-				:icon="mdiCloseCircle"
-				:label="locales.clearLabel"
-				:decorative="false"
+		<div class="sy-input-select__field">
+			<div
+				ref="menu"
+				v-click-outside="closeList"
+				:class="[
+					'sy-input-select',
+					buttonClass,
+					hasError ? 'text-error' : 'text-'+options.menu.color,
+					hasError ? 'error--text' : '',
+					bgColor ? 'bg-color' : '',
+					isClearVisible ? 'sy-input-select--clearable' : '',
+				]"
 				role="button"
-				@click.stop.prevent="selectItem(null)"
-			/>
+				:aria-label="triggerLabel"
+				aria-haspopup="listbox"
+				:aria-expanded="isOpen ? 'true' : 'false'"
+				:aria-controls="isOpen ? listId : undefined"
+				tabindex="0"
+				@click="toggleMenu"
+				@keydown.enter.prevent="toggleMenu"
+				@keydown.space.prevent="toggleMenu"
+				@keydown.esc="closeList"
+			>
+				<span :class="{ 'error--text': hasError }">{{ selectedItemText }}</span>
+				<SyIcon
+					v-if="hasError"
+					class="ml-2"
+					color="error"
+					:icon="mdiInformation"
+					decorative
+				/>
+				<SyIcon
+					:icon="mdiChevronDown"
+					decorative
+				/>
+			</div>
+			<!-- Hors du déclencheur : un bouton ne peut pas contenir d'élément interactif -->
+			<button
+				v-if="isClearVisible"
+				type="button"
+				:class="[
+					'sy-input-select__clear',
+					hasError ? 'text-error' : 'text-'+options.menu.color,
+				]"
+				:aria-label="locales.clearLabel"
+				@click.stop.prevent="clearSelection"
+			>
+				<SyIcon
+					:icon="mdiCloseCircle"
+					decorative
+				/>
+			</button>
 		</div>
 		<VList
 			v-if="isOpen"
+			:id="listId"
+			role="listbox"
 			:aria-label="props.label"
 			:is-header-toolbar="props.isHeaderToolbar"
 			:style="`min-width:${menuWidth}px; ${props.outlined ? 'top: 36px;' : 'top: 30px;'}`"
 			:title="props.label"
 			class="v-list"
 			v-bind="options.list"
-			@keydown.esc.prevent="isOpen = false"
+			tabindex="-1"
+			@keydown.esc.prevent="closeListAndFocusTrigger"
 		>
 			<VListItem
 				v-for="(item, index) in formattedItems"
@@ -296,11 +392,11 @@
 				:ref="'options-' + index"
 				:aria-selected="selectedItem === item"
 				:base-color="options.option.color"
-				:tabindex="index + 1"
+				tabindex="0"
 				class="v-list-item"
 				role="option"
 				v-bind="options.option"
-				@click="selectItem(item)"
+				@click="selectOption(item)"
 			>
 				<VListItemTitle>
 					{{ getItemText(item) }}
@@ -319,6 +415,39 @@
 .v-input {
 	cursor: pointer;
 	position: relative;
+}
+
+.sy-input-select__field {
+	position: relative;
+	display: inline-flex;
+	max-width: 100%;
+}
+
+// Place réservée au bouton d'effacement, superposé à droite du déclencheur
+.sy-input-select--clearable {
+	padding-inline-end: 40px;
+}
+
+.sy-input-select__clear {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 8px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	margin-block: auto;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid rgb(var(--v-theme-primary));
+		outline-offset: 2px;
+	}
 }
 
 .v-list {

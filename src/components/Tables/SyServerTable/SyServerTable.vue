@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import SyCheckbox from '@/components/Customs/SyCheckbox/SyCheckbox.vue'
 	import SyTextField from '@/components/Customs/SyTextField/SyTextField.vue'
-	import { computed, onMounted, provide, ref, toRef, useAttrs, useId, useSlots, watch } from 'vue'
+	import { computed, onMounted, onUpdated, provide, ref, toRef, useAttrs, useId, useSlots, watch } from 'vue'
 	import type { VDataTableServer } from 'vuetify/components/VDataTable'
 	import { VRadio } from 'vuetify/components/VRadio'
 	import SyTableFilter from '../common/SyTableFilter.vue'
@@ -10,7 +10,6 @@
 	import TableHeader, { type HeaderPropsRaw } from '../common/TableHeader.vue'
 	import { locales } from '../common/locales'
 	import OrganizeColumns from '../common/organizeColumns/OrganizeColumns.vue'
-	import { useTableAccessibility } from '../common/tableAccessibilityUtils'
 	import { useTableProps } from '../common/tableProps'
 	import type { DataOptions, Item, Items, SyServerTableProps } from '../common/types'
 	import type { ClickableTableRowPropsInput } from '../common/useClickableTableRow'
@@ -18,6 +17,7 @@
 	import { usePagination } from '../common/usePagination'
 	import { usePinnedColumns } from '../common/usePinnedColumns'
 	import useStoredOptions from '../common/useStoredOptions'
+	import { useTableStatus } from '../common/useTableStatus'
 	import { useTableAria } from '../common/useTableAria'
 	import { useTableBulkActions } from '../common/useTableBulkActions'
 	import { useTableCheckbox } from '../common/useTableCheckbox'
@@ -29,6 +29,7 @@
 
 	const props = withDefaults(defineProps<SyServerTableProps>(), {
 		caption: '',
+		hideCaption: false,
 		saveState: true,
 		showFilters: false,
 		// Do not default items to [] so we can detect undefined during refetch
@@ -109,10 +110,6 @@
 		onRowClick: item => emit('row-click', item),
 	})
 
-	const { setupAccessibility } = useTableAccessibility({
-		tableId: uniqueTableId.value,
-	})
-
 	// Use the table headers composable
 	const { headers, displayHeaders, getEnhancedHeader, getHeaderForColumn } = useTableHeaders({
 		headersProp: toRef(props, 'headers'),
@@ -152,6 +149,9 @@
 		itemsLength: displayedItemsLength,
 		updateOptions,
 	})
+
+	const showColumnControls = computed(() => props.enableColumnControls && !!headers.value)
+	const showPagination = computed(() => displayedItems.value.length > 0 && displayedItemsLength.value > 0 && !props.hideDefaultFooter)
 
 	const { getItemValue, toggleAllRows } = useTableCheckbox({
 		items: displayedItems,
@@ -241,7 +241,6 @@
 	// Use the ARIA accessibility composable
 	const {
 		statusRegionId,
-		statusMessage,
 		setupAria,
 	} = useTableAria({
 		table,
@@ -251,9 +250,21 @@
 		uniqueTableId: uniqueTableId.value,
 	})
 
-	defineExpose({ filterItems })
+	const statusMessage = useTableStatus({
+		page,
+		itemsPerPage: itemsPerPageValue,
+		total: displayedItemsLength,
+		selected: () => model.value.length,
+		options,
+		headers: () => props.headers,
+	})
+	const resultsId = `${uniqueTableId.value}-results`
+	const paginationLabel = computed(() => props.caption
+		? locales.tablePagination(props.caption)
+		: locales.pagination.paginationNavAriaLabel,
+	)
 
-	setupAccessibility()
+	defineExpose({ filterItems })
 
 	const { accessibilityRowCheckboxes } = useTableRowCheckboxAccessibility({
 		uniqueTableId: uniqueTableId.value,
@@ -265,9 +276,17 @@
 	watch(() => page.value, accessibilityRowCheckboxes)
 	watch(() => itemsPerPageValue.value, accessibilityRowCheckboxes)
 
+	// Vuetify forwards attributes to its wrapper, so set busy on the native table.
+	const updateLoadingAria = () => {
+		const loading = componentAttributes.loading
+		table.value?.$el?.querySelector('table')?.setAttribute('aria-busy', String(loading === '' || Boolean(loading)))
+	}
+
 	onMounted(() => {
 		setupAria()
+		updateLoadingAria()
 	})
+	onUpdated(updateLoadingAria)
 
 	// Create a reactive reference to column widths that will be provided to children
 	const reactiveColumnWidths = ref(storedOptions.columnWidths || {})
@@ -275,9 +294,12 @@
 	const {
 		showPinnedLeftShadow,
 		showPinnedRightShadow,
+		showScrollLeftIndicator,
+		showScrollRightIndicator,
 		hasPinnedSelectLeft,
 		pinnedMeta,
 		pinnedEdgeVars,
+		scrollAreaVars,
 		displayHeadersWithPinned,
 	} = usePinnedColumns({
 		displayHeaders,
@@ -325,17 +347,19 @@
 				'sy-server-table--striped': props.striped,
 				'sy-server-table--pinned-left-shadow': showPinnedLeftShadow,
 				'sy-server-table--pinned-right-shadow': showPinnedRightShadow,
+				'sy-server-table--scroll-left-indicator': showScrollLeftIndicator,
+				'sy-server-table--scroll-right-indicator': showScrollRightIndicator,
 				'sy-server-table--pinned-select-left': hasPinnedSelectLeft,
 				'sy-server-table--select-single': props.showSelectSingle,
 			},
 		]"
-		:style="pinnedEdgeVars"
+		:style="[pinnedEdgeVars, scrollAreaVars]"
 	>
-		<!-- ARIA status region for row count announcements -->
+		<!-- ARIA status region for changes to table results -->
 		<div
 			:id="statusRegionId"
 			role="status"
-			aria-live="polite"
+			aria-atomic="true"
 			class="d-sr-only"
 		>
 			{{ statusMessage }}
@@ -357,8 +381,9 @@
 		</TableBulkActions>
 
 		<VDataTableServer
-			ref="table"
 			v-bind="propsFacade"
+			:id="resultsId"
+			ref="table"
 			v-model="model"
 			:headers="displayHeadersWithPinned"
 			:row-props="clickableRowProps"
@@ -383,8 +408,9 @@
 			<!-- `top` plaçait la légende hors du tableau : non associée (RGAA 5.4). -->
 			<template #colgroup>
 				<caption
+					v-if="props.caption.trim()"
 					class="text-subtitle-1 text-center pa-4"
-					:class="{ 'd-sr-only': props.caption === '' }"
+					:class="{ 'd-sr-only': props.hideCaption }"
 				>
 					{{ props.caption }}
 				</caption>
@@ -408,6 +434,7 @@
 							:key="column.key!"
 						>
 							<th
+								scope="col"
 								:class="[
 									{ 'checkbox-column': column.key === 'data-table-select' },
 									{
@@ -437,7 +464,6 @@
 										density="compact"
 										hide-details
 										:is-header="true"
-										:aria-label="locales.selectAllRows"
 										:title="locales.selectAllRows"
 										@click="toggleAllRows"
 									>
@@ -446,8 +472,13 @@
 										</template>
 									</SyCheckbox>
 								</template>
+								<template v-else-if="column.key === 'data-table-select' || column.key === 'data-table-expand'">
+									<span class="d-sr-only">{{ column.key === 'data-table-select' ? locales.selectionColumn : locales.expandRows }}</span>
+								</template>
 								<template v-else>
 									<TableHeader
+										:data-column-key="column.key"
+										:announce-width="props.resizableColumns"
 										:table="table"
 										:header-params="slotProps"
 										:column="column"
@@ -473,12 +504,12 @@
 						v-if="props.showFilters"
 						class="filters"
 					>
-						<th v-if="props.showSelect || props.showSelectSingle" />
+						<td v-if="props.showSelect || props.showSelectSingle" />
 						<template
 							v-for="column in slotProps.columns.filter(c => c.key !== 'data-table-select')"
 							:key="column.key!"
 						>
-							<th
+							<td
 								:style="{
 									...(getHeaderForColumn(column)?.maxWidth && !props.resizableColumns ? { maxWidth: getHeaderForColumn(column)?.maxWidth } : {}),
 									...(getHeaderForColumn(column)?.minWidth ? { minWidth: getHeaderForColumn(column)?.minWidth } : {}),
@@ -487,7 +518,7 @@
 							>
 								<!-- Check if the column is filterable based on the headers prop -->
 								<SyTableFilter
-									v-if="!props.headers?.find(h => (h.key === column.key || h.value === column.key) && h.filterable === false)"
+									v-if="column.key !== 'data-table-expand' && !props.headers?.find(h => (h.key === column.key || h.value === column.key) && h.filterable === false)"
 									:filterable="true"
 									:filters="filters"
 									:header="getEnhancedHeader(column)"
@@ -502,7 +533,7 @@
 										/>
 									</template>
 								</SyTableFilter>
-							</th>
+							</td>
 						</template>
 					</tr>
 					<tr
@@ -530,6 +561,7 @@
 						<th
 							v-for="header in props.headers || []"
 							:key="header.key || header.value || ''"
+							scope="col"
 						>
 							<span class="font-weight-bold">{{ header.title }}</span>
 						</th>
@@ -538,7 +570,7 @@
 						v-if="props.showFilters"
 						class="filters"
 					>
-						<th
+						<td
 							v-for="header in props.headers || []"
 							:key="header.key || header.value || ''"
 						>
@@ -557,7 +589,7 @@
 									/>
 								</template>
 							</SyTableFilter>
-						</th>
+						</td>
 					</tr>
 				</template>
 			</template>
@@ -653,14 +685,20 @@
 			</template>
 
 			<template #bottom>
-				<div class="d-flex align-center pa-2">
+				<div
+					v-if="showColumnControls || showPagination"
+					class="d-flex align-center pa-2"
+				>
 					<OrganizeColumns
-						v-if="props.enableColumnControls && headers"
-						v-model:headers="headers"
+						v-if="showColumnControls"
+						:headers="headers ?? []"
+						@update:headers="headers = $event"
 					/>
 					<SyTablePagination
-						v-if="(displayedItems.length > 0 ? displayedItemsLength : 0) && !props.hideDefaultFooter"
+						v-if="showPagination"
 						:page="page"
+						:controls-id="resultsId"
+						:pagination-label="paginationLabel"
 						:heading-level="props.headingLevel"
 						:items-per-page="itemsPerPageValue"
 						:page-count="pageCount"
@@ -684,12 +722,6 @@
 	@include clickable-row-styles;
 }
 
-@mixin striped-rows {
-	.v-table tbody tr:nth-child(even) {
-		background-color: rgba(var(--v-theme-primary), 0.05);
-	}
-}
-
 .sy-server-table--striped :deep() {
 	@include striped-rows;
 }
@@ -698,59 +730,6 @@
 	max-width: fit-content;
 }
 
-.sy-server-table :deep(.sy-table__pinned) {
-	box-shadow: none;
-	opacity: 1 !important;
-}
-
-.sy-server-table--pinned-left-shadow :deep(.sy-table__pinned--left) {
-	box-shadow: 2px 0 6px -4px rgba(var(--v-theme-on-surface-variant), 0.6);
-}
-
-.sy-server-table--pinned-right-shadow :deep(.sy-table__pinned--right) {
-	box-shadow: -2px 0 6px -4px rgba(var(--v-theme-on-surface-variant), 0.6);
-}
-
-.sy-server-table--pinned-select-left :deep(.v-data-table__th--select),
-.sy-server-table--pinned-select-left :deep(.v-data-table__td--select-row) {
-	opacity: 1 !important;
-}
-
-.sy-server-table--pinned-select-left :deep(.v-data-table__th--select) {
-	position: sticky;
-	left: 0;
-	z-index: 5;
-	background: var(--sy-table-header-bg-pinned);
-}
-
-.sy-server-table--select-single.sy-server-table--pinned-select-left :deep(.v-data-table__th--select) {
-	box-shadow: none !important;
-	background: transparent !important;
-}
-
-/* stylelint-disable @stylistic/max-line-length */
-.sy-server-table--select-single.sy-server-table--pinned-left-shadow.sy-server-table--pinned-select-left :deep(.v-table__wrapper > table > thead > tr > th:first-child) {
-	box-shadow: none !important;
-	background: transparent !important;
-}
-
-.sy-server-table--pinned-select-left :deep(.v-table__wrapper > table > tbody > tr:not(.v-data-table-rows-loading) > td:first-child),
-.sy-server-table--pinned-select-left :deep(.v-table__wrapper > table > tbody > tr:not(.v-data-table-rows-loading) > .v-data-table__td:first-child),
-.sy-server-table--pinned-select-left :deep(.v-data-table__tbody .v-data-table__tr:not(.v-data-table-rows-loading) > .v-data-table__td:first-child),
-.sy-server-table--pinned-select-left :deep(.v-data-table__tbody tr:not(.v-data-table-rows-loading) > td:first-child) {
-	position: sticky !important;
-	left: 0 !important;
-	z-index: 3;
-	background: rgb(var(--v-theme-surface)) !important;
-}
-
-.sy-server-table--pinned-left-shadow.sy-server-table--pinned-select-left:not(.sy-server-table--select-single) :deep(.v-data-table__th--select),
-.sy-server-table--pinned-left-shadow.sy-server-table--pinned-select-left :deep(.v-table__wrapper > table > tbody > tr:not(.v-data-table-rows-loading) > td:first-child),
-.sy-server-table--pinned-left-shadow.sy-server-table--pinned-select-left :deep(.v-table__wrapper > table > tbody > tr:not(.v-data-table-rows-loading) > .v-data-table__td:first-child),
-.sy-server-table--pinned-left-shadow.sy-server-table--pinned-select-left :deep(.v-data-table__tbody .v-data-table__tr:not(.v-data-table-rows-loading) > .v-data-table__td:first-child),
-.sy-server-table--pinned-left-shadow.sy-server-table--pinned-select-left :deep(.v-data-table__tbody tr:not(.v-data-table-rows-loading) > td:first-child) {
-	box-shadow: 2px 0 6px -4px rgba(var(--v-theme-on-surface-variant), 0.6);
-}
-/* stylelint-enable @stylistic/max-line-length */
-
+@include pinned-styles('sy-server-table');
+@include scroll-indicator-styles('sy-server-table');
 </style>

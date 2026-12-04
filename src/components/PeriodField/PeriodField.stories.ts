@@ -22,6 +22,7 @@ const meta: Meta<typeof PeriodField> = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=6498-16187' },
 		layout: 'fullscreen',
 		controls: { exclude: ['modelValue'] },
 	},
@@ -100,11 +101,27 @@ const meta: Meta<typeof PeriodField> = {
 		},
 		customRules: {
 			control: 'object',
-			description: 'Règles de validation',
+			description: 'Règles de validation (appliquées aux deux bornes)',
+		},
+		customFromRules: {
+			control: 'object',
+			description: 'Règles de validation propres à la date de début',
+		},
+		customToRules: {
+			control: 'object',
+			description: 'Règles de validation propres à la date de fin',
 		},
 		customWarningRules: {
 			control: 'object',
-			description: 'Règles d\'avertissement',
+			description: 'Règles d\'avertissement (appliquées aux deux bornes)',
+		},
+		customFromWarningRules: {
+			control: 'object',
+			description: 'Règles d\'avertissement propres à la date de début',
+		},
+		customToWarningRules: {
+			control: 'object',
+			description: 'Règles d\'avertissement propres à la date de fin',
 		},
 		disableErrorHandling: {
 			control: 'boolean',
@@ -222,6 +239,51 @@ export const Default: Story = {
               </div>
             `,
 	}),
+}
+
+/**
+ * Recommandation RGAA 10.4 (zoom texte 200 %, mobile) : les intitulés (`placeholder-from` / `placeholder-to`)
+ * restent courts et explicites, car le composant n'expose ni `clearable` ni `help-text`.
+ */
+export const MobileAccessibilityGuideline: Story = {
+	...Default,
+	decorators: [
+		() => ({
+			template: '<div style="max-width: 320px;"><story/></div>',
+		}),
+	],
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<PeriodField
+						v-model="selectedPeriod"
+						placeholder-from="Début de période"
+						placeholder-to="Fin de période"
+					/>
+				</template>
+				`,
+			},
+			{
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { ref } from 'vue'
+					import { PeriodField } from '@cnamts/synapse'
+					
+					const selectedPeriod = ref({ from: null, to: null })
+				</script>
+				`,
+			},
+		],
+	},
+	args: {
+		...Default.args,
+		placeholderFrom: 'Début de période',
+		placeholderTo: 'Fin de période',
+	},
 }
 
 export const CustomPlaceholders: Story = {
@@ -506,9 +568,7 @@ export const WithError: Story = {
 				<template>
 					<PeriodField 
 						v-model="selectedPeriod"
-						:custom-rules="[
-							{ type: 'notAfterToday', options: { message: 'La date ne peut pas être après aujourd'hui' } }
-						]"
+						:custom-rules="periodRules"
 					/>
 					<p>Période sélectionnée : {{ selectedPeriod }}</p>
 				</template>
@@ -522,6 +582,9 @@ export const WithError: Story = {
 					import { PeriodField } from '@cnamts/synapse'
 					
 					const selectedPeriod = ref({ from: '01/01/2100', to: '05/01/2100' })
+					const periodRules = [
+						{ type: 'notAfterToday', options: { message: "La date ne peut pas être après aujourd'hui" } },
+					]
 				</script>
 				`,
 			},
@@ -557,6 +620,83 @@ export const WithError: Story = {
 	}),
 }
 
+export const WithTargetedErrors: Story = {
+	...WithError,
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+<template>
+	<PeriodField
+		v-model="selectedPeriod"
+		:custom-from-rules="fromRules"
+		:custom-to-rules="toRules"
+		placeholder-from="Début"
+		placeholder-to="Fin"
+		required
+		:display-icon="false"
+		display-append-icon
+	/>
+	<p>Période sélectionnée : {{ selectedPeriod }}</p>
+</template>
+				`,
+			},
+			{
+				name: 'Script',
+				code: `
+<script setup lang="ts">
+	import { ref } from 'vue'
+	import { PeriodField } from '@cnamts/synapse'
+
+	const selectedPeriod = ref({ from: '01/01/2100', to: '05/01/2100' })
+	const fromRules = [
+		{
+			type: 'notAfterDate',
+			options: {
+				date: '31/12/2099',
+				message: 'La date de début ne peut pas être postérieure au 31/12/2099',
+			},
+		},
+	]
+	const toRules = [
+		{
+			type: 'notAfterDate',
+			options: {
+				date: '31/12/2099',
+				message: 'La date de fin ne peut pas être postérieure au 31/12/2099',
+			},
+		},
+	]
+</script>
+				`,
+			},
+		],
+	},
+	args: {
+		...WithError.args,
+		customRules: [],
+		customFromRules: [
+			{
+				type: 'notAfterDate',
+				options: {
+					date: '31/12/2099',
+					message: 'La date de début ne peut pas être postérieure au 31/12/2099',
+				},
+			},
+		],
+		customToRules: [
+			{
+				type: 'notAfterDate',
+				options: {
+					date: '31/12/2099',
+					message: 'La date de fin ne peut pas être postérieure au 31/12/2099',
+				},
+			},
+		],
+	},
+}
+
 export const WithWarning: Story = {
 	parameters: {
 		sourceCode: [
@@ -567,11 +707,10 @@ export const WithWarning: Story = {
 					<PeriodField 
 						v-model="selectedPeriod"
 						:custom-warning-rules="[
-							{ type: 'notBeforeDate', options: { 
+							{ type: 'notBeforeDate', options: {
 								warningMessage: 'Attention : les dates sont antérieures au 02/01/2031',
 								date: '02/01/2031',
 								isWarning: true,
-								fieldIdentifier: 'fromDate'
 							} }
 						]"
 					/>
@@ -586,7 +725,7 @@ export const WithWarning: Story = {
 					import { ref } from 'vue'
 					import { PeriodField } from '@cnamts/synapse'
 					
-					const date = ref('20/12/2031')
+					const selectedPeriod = ref({ from: '20/12/2023', to: '21/12/2023' })
 				</script>
 				`,
 			},
@@ -628,6 +767,83 @@ export const WithWarning: Story = {
 	}),
 }
 
+export const WithTargetedWarnings: Story = {
+	...WithWarning,
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+<template>
+	<PeriodField
+		v-model="selectedPeriod"
+		:custom-from-warning-rules="fromWarningRules"
+		:custom-to-warning-rules="toWarningRules"
+		placeholder-from="Début"
+		placeholder-to="Fin"
+		required
+		:display-icon="false"
+		display-append-icon
+	/>
+	<p>Période sélectionnée : {{ selectedPeriod }}</p>
+</template>
+				`,
+			},
+			{
+				name: 'Script',
+				code: `
+<script setup lang="ts">
+	import { ref } from 'vue'
+	import { PeriodField } from '@cnamts/synapse'
+
+	const selectedPeriod = ref({ from: '20/12/2023', to: '21/12/2023' })
+	const fromWarningRules = [
+		{
+			type: 'notBeforeDate',
+			options: {
+				date: '02/01/2024',
+				warningMessage: 'Attention : la date de début est antérieure au 02/01/2024',
+			},
+		},
+	]
+	const toWarningRules = [
+		{
+			type: 'notBeforeDate',
+			options: {
+				date: '02/01/2024',
+				warningMessage: 'Attention : la date de fin est antérieure au 02/01/2024',
+			},
+		},
+	]
+</script>
+				`,
+			},
+		],
+	},
+	args: {
+		...WithWarning.args,
+		customWarningRules: [],
+		customFromWarningRules: [
+			{
+				type: 'notBeforeDate',
+				options: {
+					date: '02/01/2024',
+					warningMessage: 'Attention : la date de début est antérieure au 02/01/2024',
+				},
+			},
+		],
+		customToWarningRules: [
+			{
+				type: 'notBeforeDate',
+				options: {
+					date: '02/01/2024',
+					warningMessage: 'Attention : la date de fin est antérieure au 02/01/2024',
+				},
+			},
+		],
+	},
+}
+
 export const WithSuccess: Story = {
 	parameters: {
 		sourceCode: [
@@ -653,7 +869,7 @@ export const WithSuccess: Story = {
 					import { ref } from 'vue'
 					import { PeriodField } from '@cnamts/synapse'
 					
-					const selectedPeriod = ref({ from: '22/01/2024', to: '23/01/2024 })
+					const selectedPeriod = ref({ from: '22/01/2024', to: '23/01/2024' })
 				</script>
 				`,
 			},
@@ -917,7 +1133,7 @@ export const ValidationBehaviors: Story = {
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import PeriodField from '../PeriodField.vue'
+import { PeriodField } from '@cnamts/synapse'
 
 const periodDefault = ref({ from: null, to: null })
 const periodNoErrors = ref({ from: null, to: null })
@@ -1033,51 +1249,53 @@ export const FormValidation: Story = {
 				<script setup lang="ts">
 				import { ref } from 'vue'
 				import { PeriodField } from '@cnamts/synapse'
-				
+				import { VAlert, VBtn, VCol, VContainer, VForm, VRow } from 'vuetify/components'
+
 				// Référence au formulaire
-				const formRef = ref(null)
+				const formRef = ref<InstanceType<typeof VForm> | null>(null)
+				const periodFieldRef = ref<InstanceType<typeof PeriodField> | null>(null)
 				const isSubmitting = ref(false)
 				const isFormSubmitted = ref(false)
-				const formData = ref(null)
-				
+				const formData = ref<string | null>(null)
+				const formStatus = ref('')
+
 				// Données du formulaire
-				const form = {
-					name: '',
-					period: { from: null, to: null }
-				}
-				
+				const form = ref<{ period: { from: string | null, to: string | null } }>({
+					period: { from: null, to: null },
+				})
+
 				// Règles de validation pour le champ période
 				const periodRules = [
-					{ 
-						type: 'custom', 
-						options: { 
-							validator: (value) => {
-								if (!value.from || !value.to) return 'Les deux dates sont obligatoires'
+					{
+						type: 'custom',
+						options: {
+							validate: (value: Date | null) => {
+								if (!value) return 'Les deux dates sont obligatoires'
 								return true
 							},
-							successMessage: 'Période valide'
-						}
+							successMessage: 'Période valide',
+						},
 					},
 					{
 						type: 'notAfterToday',
-						options: { message: "La date ne peut pas être après aujourd'hui" }
-					}
+						options: { message: "La date ne peut pas être après aujourd'hui" },
+					},
 				]
-				
+
 				// Soumission du formulaire
 				const submitForm = async (): Promise<void> => {
-				if (periodFieldRef.value) {
-					const isValid = await periodFieldRef.value.validateOnSubmit()
-					if (isValid) {
-						formStatus.value = 'Formulaire soumis avec succès !'
-						isFormSubmitted.value = true
-						formData.value = JSON.stringify(form.value)
-					}
-					else {
-						formStatus.value = 'Erreur de validation, veuillez corriger les champs'
+					if (periodFieldRef.value) {
+						const isValid = await periodFieldRef.value.validateOnSubmit()
+						if (isValid) {
+							formStatus.value = 'Formulaire soumis avec succès !'
+							isFormSubmitted.value = true
+							formData.value = JSON.stringify(form.value)
+						}
+						else {
+							formStatus.value = 'Erreur de validation, veuillez corriger les champs'
+						}
 					}
 				}
-			}
 				</script>
 				`,
 			},

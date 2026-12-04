@@ -13,6 +13,7 @@ import SyTable from '@/components/Tables/SyTable/SyTable.vue'
 export default {
 	components: { SyTable },
 	title: 'Guide Du Dev/Équivalence des composants/Amelipro',
+	tags: ['!manifest'],
 }
 
 export const AmeliproComponents: StoryObj = {
@@ -35,19 +36,19 @@ export const AmeliproComponents: StoryObj = {
 					? 'http://localhost:6006/?path=/docs/'
 					: 'https://cnam-design-system.netlify.app/?path=/docs/'
 
-				type ComponentType =
-					| 'composants vuetify'
-					| 'structure'
-					| 'layout'
-					| 'navigation'
-					| 'boutons'
-					| 'formulaires'
-					| 'formulaires selects'
-					| 'tableaux'
-					| 'données'
-					| 'feedback'
-					| 'filtres'
-					| 'templates'
+				type ComponentType
+					= | 'composants vuetify'
+						| 'structure'
+						| 'layout'
+						| 'navigation'
+						| 'boutons'
+						| 'formulaires'
+						| 'formulaires selects'
+						| 'tableaux'
+						| 'données'
+						| 'feedback'
+						| 'filtres'
+						| 'templates'
 
 				const getComponentUrl = (item: { name: string, type: ComponentType }) => {
 					const normalizedType = item.type.trim().toLowerCase()
@@ -1193,5 +1194,5 @@ export const AmeliproComponents: StoryObj = {
             `,
 		}
 	},
-	tags: ['!dev'],
+	tags: ['!dev', '!manifest'],
 }

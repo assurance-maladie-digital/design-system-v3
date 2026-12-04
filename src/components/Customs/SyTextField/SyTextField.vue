@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-// Prevent display-asterisk from being passed to the DOM
+	// Prevent display-asterisk from being passed to the DOM
 	defineOptions({
 		inheritAttrs: false,
 	})
@@ -13,7 +13,7 @@
 		mdiChevronUp,
 		mdiChevronDown,
 	} from '@mdi/js'
-	import { computed, onMounted, readonly as readonlyState, ref, watch, nextTick, useAttrs, type ComponentPublicInstance, toRef } from 'vue'
+	import { computed, onMounted, readonly as readonlyState, ref, watch, nextTick, useAttrs, useId, type ComponentPublicInstance, toRef } from 'vue'
 	import type { IconType } from '@/types/vuetifyTypes'
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 	import { validationPropsDefaults } from '@/composables/unifyValidation/useValidation'
@@ -46,7 +46,6 @@
 			counter: false,
 			counterValue: undefined,
 			density: 'default',
-			direction: 'horizontal',
 			isDirty: false,
 			isFlat: false,
 			isFocused: false,
@@ -189,13 +188,14 @@
 		hasWarningProp: toRef(props, 'hasWarning'),
 		hasSuccessProp: toRef(props, 'hasSuccess'),
 		maxErrors: toRef(props, 'maxErrors'),
+		validateOn: toRef(props, 'validateOn'),
 		focused,
 		locales,
 	})
 
 	const forwardedAttrs = computed(() => {
 		const filteredAttrs = Object.fromEntries(
-			Object.entries(attrs).filter(([key]) => key !== 'display-asterisk'),
+			Object.entries(attrs).filter(([key]) => key !== 'display-asterisk' && key !== 'direction'),
 		) as Record<string, unknown>
 
 		// aria-controls coming from menu activators is invalid on the input itself; drop it
@@ -203,16 +203,12 @@
 			delete filteredAttrs['aria-controls']
 		}
 
-		if (!('validate-on' in filteredAttrs) && 'rules' in filteredAttrs && props.isValidateOnBlur) {
-			filteredAttrs['validate-on'] = 'blur lazy'
-		}
-
 		return filteredAttrs
 	})
 
 	const showClear = computed(() => {
 		if (!props.isClearable) return false
-		if (props.disabled) return false
+		if (props.disabled || (props.readonly && !props.allowIconButtonWhenReadonly)) return false
 		return model.value !== undefined && model.value !== null && String(model.value) !== '' && String(model.value) !== '__/__/____'
 	})
 
@@ -376,6 +372,29 @@
 
 	const syTextFieldRef = ref<ComponentPublicInstance | null>(null)
 
+	// Le helpText affiché sous le champ (quand des messages occupent la zone de messages)
+	// reste associé au champ via aria-describedby, comme lorsqu'il est affiché en hint.
+	const helpTextId = `sy-text-field-help-${useId()}`
+
+	const syncHelpTextDescribedby = () => {
+		const inputElement = syTextFieldRef.value?.$el?.querySelector('input')
+		if (!inputElement) return
+		const ids = (inputElement.getAttribute('aria-describedby') ?? '')
+			.split(' ')
+			.filter((id: string) => id.trim() && id !== helpTextId)
+		if (showHelpTextBelow.value) {
+			ids.push(helpTextId)
+		}
+		if (ids.length > 0) {
+			inputElement.setAttribute('aria-describedby', ids.join(' '))
+		}
+		else {
+			inputElement.removeAttribute('aria-describedby')
+		}
+	}
+
+	watch(showHelpTextBelow, syncHelpTextDescribedby, { flush: 'post' })
+
 	onMounted(() => {
 		nextTick(() => {
 			const removeSvgRole = () => {
@@ -488,6 +507,7 @@
 			}
 
 			setupAriaDescribedby()
+			syncHelpTextDescribedby()
 		})
 
 		// Watch for error state changes to update aria-describedby dynamically
@@ -598,7 +618,6 @@
 			:counter="props.counter"
 			:counter-value="props.counterValue"
 			:density="props.density"
-			:direction="props.direction"
 			:dirty="props.isDirty"
 			:disabled="props.disabled"
 			:error="hasError"
@@ -640,6 +659,7 @@
 				'success-field': hasSuccess,
 				'basic-field': !hasError && !hasWarning && !hasSuccess,
 				'help-text-as-hint': showHelpTextAsMessage,
+				'has-help-text-below': showHelpTextBelow,
 			}"
 			@focus="handleFocusEvent"
 			@blur="handleBlurEvent"
@@ -839,6 +859,14 @@
 
 			<template #details>
 				<slot name="details" />
+				<!-- Zone de détails de Vuetify : le texte d'aide s'aligne sous le champ, comme les messages. -->
+				<div
+					v-if="showHelpTextBelow"
+					:id="helpTextId"
+					class="help-text-below mt-1"
+				>
+					{{ props.helpText }}
+				</div>
 			</template>
 
 			<template #loader="{ color: loaderColor, isActive: loaderActive }">
@@ -851,14 +879,6 @@
 				/>
 			</template>
 		</VTextField>
-
-		<div
-			v-if="showHelpTextBelow"
-			class="help-text-below px-4 mt-1"
-			:class="{ 'text-disabled': props.disabled }"
-		>
-			{{ props.helpText }}
-		</div>
 	</div>
 </template>
 
@@ -918,6 +938,8 @@
 	:deep(.v-field) {
 		color: rgb(var(--v-theme-error)) !important;
 
+		--v-medium-emphasis-opacity: 1;
+
 		.v-field__outline {
 			--v-field-border-opacity: 1;
 
@@ -965,6 +987,12 @@
 }
 
 .basic-field {
+	:deep(.v-field:not(.v-field--disabled) .v-field-label--floating),
+	:deep(.v-field:not(.v-field--disabled) .v-text-field__prefix),
+	:deep(.v-field:not(.v-field--disabled) .v-text-field__suffix) {
+		--v-medium-emphasis-opacity: 1;
+	}
+
 	:deep(.v-icon:not(.sy-text-field__tooltip-icon) .v-icon__svg) {
 		fill: rgb(var(--v-theme-on-surface));
 	}
@@ -1046,18 +1074,31 @@
 		opacity: 1 !important;
 
 		.v-messages__message {
-			color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)) !important;
+			color: rgb(var(--v-theme-on-surface)) !important;
+			opacity: var(--v-medium-emphasis-opacity) !important;
 		}
+	}
+
+	&.v-input--disabled :deep(.v-messages .v-messages__message) {
+		opacity: 1 !important;
 	}
 }
 
 .help-text-below {
-	color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+	// Passe à la ligne sous le message (et l'éventuel compteur), dans la colonne du champ
+	flex-basis: 100%;
+	order: 1;
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-medium-emphasis-opacity);
 	font-size: var(--v-fontSize-liensEtLibelles);
 	line-height: 1.2;
 }
 
-.help-text-below.text-disabled {
-	color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+.has-help-text-below :deep(.v-input__details) {
+	flex-wrap: wrap;
+}
+
+.v-input--disabled .help-text-below {
+	opacity: 1;
 }
 </style>

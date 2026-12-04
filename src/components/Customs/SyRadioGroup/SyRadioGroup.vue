@@ -25,9 +25,12 @@
 			hideDetails?: boolean | 'auto'
 			id?: string
 			label?: string
-			modelValue?: PropertyKey | null
+			// Ne pas utiliser l'alias PropertyKey : le compilateur SFC ne le résout pas,
+			// ce qui réduit le type runtime à boolean | null et déclenche un warning Vue
+			// pour les valeurs string/number.
+			modelValue?: string | number | symbol | boolean | null
 			name?: string
-			options?: Array<{ label: string, value: PropertyKey }>
+			options?: Array<{ label: string, value: string | number | symbol | boolean }>
 			title?: string
 			locales?: DeepPartial<typeof defaultLocales>
 		} & FieldValidationProps>(),
@@ -91,7 +94,7 @@
 	const showHelpTextAsMessage = computed(() => !!props.helpText && !hasMessages.value)
 	const showHelpTextBelow = computed(() => !!props.helpText && hasMessages.value && props.hideDetails !== true)
 
-	const getAriaChecked = (value: PropertyKey) => {
+	const getAriaChecked = (value: string | number | symbol | boolean) => {
 		return model.value === value ? 'true' : 'false'
 	}
 
@@ -181,7 +184,7 @@
 				<slot>
 					<VRadio
 						v-for="opt in props.options"
-						:key="opt.value"
+						:key="typeof opt.value === 'boolean' ? String(opt.value) : opt.value"
 						:value="opt.value"
 						role="radio"
 						:label="opt.label"
@@ -211,10 +214,11 @@
 						:active="hasWarning || (hasSuccess && successes.length > 0)"
 						:messages="hasWarning ? warnings : successes"
 					/>
+					<!-- No disabled class here: Vuetify already dims the surrounding
+						.v-input__details block when the field is disabled. -->
 					<div
 						v-if="showHelpTextAsMessage"
 						class="sy-radio-group__help-text"
-						:class="{ 'text-disabled': props.disabled }"
 					>
 						{{ props.helpText }}
 					</div>
@@ -253,10 +257,39 @@
 	margin-top: -22px !important;
 }
 
+/* This block reuses the .v-input__details class while being rendered inside
+   the native .v-input__details (via the #details slot): Vuetify's disabled
+   rule (opacity: var(--v-disabled-opacity) on .v-input__details) would apply
+   to both containers and compound. Reset it here so the disabled opacity is
+   applied only once, by the native container. */
+.v-input--disabled .sy-radio-group__messages {
+	opacity: 1;
+}
+
 .sy-radio-group__help-text {
 	margin-top: 10px;
 	font-size: var(--v-fontSize-liensEtLibelles);
-	color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-medium-emphasis-opacity);
+}
+
+/* Disabled field: the help text lives inside .v-input__details, which Vuetify
+   already dims (--v-disabled-opacity); neutralize its own opacity so they
+   don't compound (0.38 x 0.75). */
+.v-input--disabled .sy-radio-group__help-text {
+	opacity: 1;
+}
+
+.help-text-below {
+	font-size: var(--v-fontSize-liensEtLibelles);
+	line-height: 1.2;
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-medium-emphasis-opacity);
+}
+
+.help-text-below.text-disabled {
+	color: rgb(var(--v-theme-on-surface));
+	opacity: var(--v-disabled-opacity);
 }
 
 .sb-show-main.sb-main-centered #storybook-root {

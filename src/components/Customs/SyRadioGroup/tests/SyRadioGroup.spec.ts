@@ -1,6 +1,6 @@
 import SyRadioGroup from '../SyRadioGroup.vue'
 import { mount } from '@vue/test-utils'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
 import type { ValidationRule } from '@/composables/unifyValidation/useValidation'
 
@@ -268,5 +268,57 @@ describe('SyRadioGroup', () => {
 		// Validation doit fonctionner en mode Vuetify
 		const isValid = await wrapper.vm.validateOnSubmit()
 		expect(typeof isValid).toBe('boolean')
+	})
+
+	it('accepts false as a valid choice when required (issue #2683)', async () => {
+		const wrapper = mount(SyRadioGroup, {
+			props: {
+				'modelValue': null,
+				'label': 'Debug',
+				'required': true,
+				'onUpdate:modelValue': e => wrapper.setProps({ modelValue: e }),
+				'options': [
+					{ label: 'Vrai', value: true },
+					{ label: 'Faux', value: false },
+				],
+			},
+		})
+
+		await wrapper.findAll('input[type="radio"]')[1]!.setValue(true)
+		await nextTick()
+
+		expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
+		expect(await wrapper.vm.validateOnSubmit()).toBe(true)
+		await nextTick()
+		expect(wrapper.text()).not.toContain('requis')
+	})
+
+	it('accepte des valeurs texte et numériques sans avertissement de type Vue', () => {
+		// Régression : l'alias PropertyKey n'était pas résolu par le compilateur SFC,
+		// le type runtime de modelValue se réduisait à Boolean | Null.
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+		mount(SyRadioGroup, {
+			props: {
+				modelValue: 'a',
+				options: [
+					{ label: 'A', value: 'a' },
+					{ label: 'Un', value: 1 },
+				],
+			},
+		})
+		mount(SyRadioGroup, {
+			props: {
+				modelValue: 1,
+				options: [{ label: 'Un', value: 1 }],
+			},
+		})
+
+		const typeWarnings = warn.mock.calls
+			.map(([message]) => String(message))
+			.filter(message => message.includes('Invalid prop'))
+		warn.mockRestore()
+
+		expect(typeWarnings).toEqual([])
 	})
 })

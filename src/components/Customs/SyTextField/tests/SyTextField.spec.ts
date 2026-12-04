@@ -39,6 +39,42 @@ describe('SyTextField', () => {
 		expect(textField.props('variant')).toBe('filled')
 	})
 
+	// Regression (opacity stacking): the help text of a disabled field used to
+	// carry the text-disabled utility class while Vuetify already dims the
+	// .v-input__details block that contains it, compounding to ~5 % opacity.
+	// The disabled dimming must come from the parent block only.
+	it('does not stack disabled dimming on the help text of a disabled field', async () => {
+		wrapper = mount(SyTextField, {
+			props: {
+				label: 'Test Field',
+				helpText: 'Texte d\'aide',
+				errorMessages: ['Erreur de test'],
+				disabled: true,
+			},
+		})
+		await flushPromises()
+
+		const helpText = wrapper.find('.help-text-below')
+		expect(helpText.exists()).toBe(true)
+		expect(helpText.classes()).not.toContain('text-disabled')
+		// The help text sits in the details block of the disabled input:
+		// that block carries the disabled opacity.
+		expect(wrapper.find('.v-input--disabled .v-input__details .help-text-below').exists()).toBe(true)
+
+		wrapper.unmount()
+	})
+
+	// Régression RGAA 8.2 : `direction` (prop supprimée, sans effet) finissait en attribut
+	// HTML invalide sur l'<input>, y compris passée en attribut par un consommateur.
+	it.each([undefined, 'horizontal', 'vertical'] as const)('does not render an invalid direction attribute on the input (direction: %s)', (direction) => {
+		wrapper = mount(SyTextField, {
+			props: { label: 'Test Field' },
+			attrs: direction ? { direction } : {},
+		})
+
+		expect(wrapper.find('input').attributes()).not.toHaveProperty('direction')
+	})
+
 	it('renders default slots correctly', () => {
 		wrapper = mount(SyTextField, {
 			props: { label: 'Test Field' },
@@ -743,6 +779,45 @@ describe('SyTextField - focus (clear button)', () => {
 		const btn = wrapper.get('.sy-text-field__clear').element as HTMLButtonElement
 		btn.focus()
 		expect(document.activeElement).toBe(btn)
+		wrapper.unmount()
+	})
+})
+
+describe('SyTextField - readonly with isClearable', () => {
+	it('does not render the clear button, so the value cannot be erased', () => {
+		const wrapper = mount(SyTextField, { props: { label: 'Nom', isClearable: true, readonly: true, modelValue: 'Texte' } })
+
+		expect(wrapper.find('.sy-text-field__clear').exists()).toBe(false)
+		expect(wrapper.find('input').element.value).toBe('Texte')
+		wrapper.unmount()
+	})
+
+	it('renders the clear button when allowIconButtonWhenReadonly is set', () => {
+		const wrapper = mount(SyTextField, { props: { label: 'Nom', isClearable: true, readonly: true, allowIconButtonWhenReadonly: true, modelValue: 'Texte' } })
+
+		expect(wrapper.find('.sy-text-field__clear').exists()).toBe(true)
+		wrapper.unmount()
+	})
+})
+
+describe('SyTextField with a Vuetify rule returning false', () => {
+	it('displays the generic message instead of an empty error', async () => {
+		const wrapper = mount({
+			components: { SyForm, SyTextField },
+			setup: () => ({ rules: [() => false] }),
+			template: `
+				<SyForm>
+					<SyTextField model-value="quelque chose" label="Champ" use-vuetify-validation :rules="rules" />
+				</SyForm>
+			`,
+		})
+		await flushPromises()
+
+		await wrapper.find('form').trigger('submit')
+		await flushPromises()
+
+		expect(wrapper.find('.v-input--error').exists()).toBe(true)
+		expect(wrapper.text()).toContain('La valeur est invalide.')
 		wrapper.unmount()
 	})
 })
