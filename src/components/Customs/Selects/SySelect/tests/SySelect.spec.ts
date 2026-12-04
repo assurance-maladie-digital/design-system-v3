@@ -1335,8 +1335,11 @@ describe('SySelect.vue', () => {
 
 			await open(wrapper, 'click')
 			expect(focusedOption()).toBe('Option 2')
-			await wrapper.find('input').trigger('keydown', { key: 'Escape' })
+			// Fermer par un clic sur le champ : avec Échap, VMenu rend le focus au div racine du
+			// champ, ce que happy-dom accepte (pas un navigateur) et qui fait échouer onFocus
+			await wrapper.find('.v-field').trigger('click')
 			await flushPromises()
+			expect(wrapper.find('input').attributes('aria-expanded')).toBe('false')
 
 			await wrapper.setProps({ modelValue: '4' })
 			await open(wrapper, 'click')
