@@ -6,4 +6,4 @@
 ## Conduite à tenir
 
 - Supprimez `retain-focus` / `retainFocus` des usages de `<DialogBox>` (le compilateur les signale, et la valeur serait ignorée).
-- Aucune action pour `scrim` : les usages existants continuent de fonctionner à l'identique.
+- Une valeur `scrim` passée jusqu'ici était ignorée ; elle est désormais appliquée, y compris avec `draggable`. Vérifiez le rendu des DialogBox concernées.

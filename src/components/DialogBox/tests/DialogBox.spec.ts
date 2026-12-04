@@ -825,7 +825,7 @@ describe('DialogBox', () => {
 		draggableWrapper.unmount()
 	})
 
-	it('transmits an attr added after an initial mount without any attrs (regression #full-attrs-reactivity)', async () => {
+	it('transmits an attr added after an initial mount without any attrs', async () => {
 		// Monté via un parent qui binde dynamiquement un objet d'attrs vide au premier rendu :
 		// le composant doit réagir quand une clé apparaît ensuite dans $attrs.
 		const extraAttrs = ref<Record<string, unknown>>({})
@@ -854,7 +854,6 @@ describe('DialogBox', () => {
 		extraAttrs.value = { fullscreen: true }
 		await nextTick()
 
-		// Le contenu de l'overlay est téléporté : interroger le document rendu, pas le wrapper
 		expect(document.querySelector('.v-dialog--fullscreen')).not.toBeNull()
 
 		wrapper.unmount()
