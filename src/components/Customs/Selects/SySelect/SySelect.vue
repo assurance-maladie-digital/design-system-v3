@@ -156,24 +156,11 @@
 	const htmlItemRefs = ref<HTMLElement[]>([])
 	let resizeObserver: ResizeObserver | null = null
 
-	const toggleMenu = (skipInitialFocus = false) => {
+	// L'option activée à l'ouverture est choisie par useSySelectKeyboard (option sélectionnée,
+	// sinon la première, ou celle demandée par la touche d'ouverture)
+	const toggleMenu = () => {
 		if (props.readonly) return
 		isOpen.value = !isOpen.value
-		if (isOpen.value) {
-			// Initialiser la sélection à l'ouverture seulement si pas ouvert via clavier
-			if (!skipInitialFocus) {
-				nextTick(() => {
-					// Si un élément est déjà sélectionné, l'activer
-					const selectedIndex = formattedItems.value.findIndex(item => isItemSelected(item))
-					if (selectedIndex >= 0) {
-						setActiveDescendant(selectedIndex)
-					}
-					else {
-						setActiveDescendant(0)
-					}
-				})
-			}
-		}
 	}
 
 	const closeList = (event?: Event) => {
@@ -575,6 +562,7 @@
 		toggleMenu,
 		selectItem,
 		getItemText,
+		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
 	})
 
 	// Function to check if an item is the default option (e.g., "-choisir-")
