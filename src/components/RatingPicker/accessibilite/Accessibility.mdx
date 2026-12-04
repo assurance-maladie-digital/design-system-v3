@@ -57,7 +57,7 @@ import {
         <ul>
             <li>Le composant doit être utilisable <strong>entièrement au clavier</strong>.</li>
             <li>On doit pouvoir se déplacer entre les notes facilement.</li>
-            <li>Les flèches du clavier sont attendues pour naviguer entre les options.</li>
+            <li>Les flèches du clavier sont attendues pour naviguer entre les options. Comme pour un groupe de boutons radio, elles cochent l’option atteinte. Avec <code>lock-after-selection</code> (valeur par défaut), elles déplacent seulement le focus et la note se valide avec <kbd>Espace</kbd> ou <kbd>Entrée</kbd>, pour éviter un choix définitif accidentel.</li>
             <li>Un seul item est placé dans l’ordre de tabulation (la radio cochée, sinon la première) ; les autres se parcourent aux flèches — c’est le pattern <em>roving tabindex</em> attendu pour un groupe <code>radiogroup</code>.</li>
             <li>Quand une note est sélectionnée, cela doit être clairement annoncé.</li>
             <li>Si la note ne peut être choisie qu’une seule fois, il faut le préciser à l’utilisateur.</li>

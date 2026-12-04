@@ -176,20 +176,21 @@ describe('EmotionPicker', () => {
 			await wrapper.vm.$nextTick()
 			expect(items[0]?.attributes('tabindex')).toBe('-1')
 			expect(items[1]?.attributes('tabindex')).toBe('0')
-
-			await items[1]?.trigger('keydown', { key: 'Enter' })
 			expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toBe(2)
-
 			expect(items[0]?.attributes('aria-checked')).toBe('false')
 			expect(items[1]?.attributes('aria-checked')).toBe('true')
+
+			await items[1]?.trigger('keydown', { key: 'Enter' })
+			expect(wrapper.emitted('update:modelValue')?.[1]?.[0]).toBe(2)
 
 			await items[1]?.trigger('keydown', { key: 'ArrowLeft' })
 			await wrapper.vm.$nextTick()
 			expect(items[0]?.attributes('tabindex')).toBe('0')
 			expect(items[1]?.attributes('tabindex')).toBe('-1')
+			expect(wrapper.emitted('update:modelValue')?.[2]?.[0]).toBe(1)
 
 			await items[0]?.trigger('keydown', { key: ' ' })
-			expect(wrapper.emitted('update:modelValue')?.[1]?.[0]).toBe(1)
+			expect(wrapper.emitted('update:modelValue')?.[3]?.[0]).toBe(1)
 
 			expect(items[0]?.attributes('aria-checked')).toBe('true')
 			expect(items[1]?.attributes('aria-checked')).toBe('false')

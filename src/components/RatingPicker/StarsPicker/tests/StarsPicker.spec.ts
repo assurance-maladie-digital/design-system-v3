@@ -150,10 +150,6 @@ describe('StarsPicker', () => {
 				expect(item.attributes('tabindex')).toBe('-1')
 			})
 			expect(items[1]?.attributes('tabindex')).toBe('0')
-
-			await items[1]!.trigger('keydown.enter')
-			await wrapper.vm.$nextTick()
-
 			expect(items[1]!.attributes('aria-checked')).toBe('true')
 			expect(wrapper.emitted('update:modelValue')![0]).toEqual([2])
 			items.forEach((item, i) => {
@@ -167,12 +163,13 @@ describe('StarsPicker', () => {
 				expect(item.attributes('tabindex')).toBe('-1')
 			})
 			expect(items[2]?.attributes('tabindex')).toBe('0')
+			expect(wrapper.emitted('update:modelValue')![1]).toEqual([3])
 
 			await items[2]?.trigger('keydown.space')
 			await wrapper.vm.$nextTick()
 
 			expect(items[2]!.attributes('aria-checked')).toBe('true')
-			expect(wrapper.emitted('update:modelValue')![1]).toEqual([3])
+			expect(wrapper.emitted('update:modelValue')![2]).toEqual([3])
 			items.forEach((item, i) => {
 				if (i === 2) return
 				expect(item.attributes('aria-checked')).toBe('false')

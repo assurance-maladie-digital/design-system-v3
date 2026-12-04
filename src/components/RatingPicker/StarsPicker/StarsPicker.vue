@@ -71,6 +71,7 @@
 		selectValue: emitInputEvent,
 		ratingElements: ratingElements,
 		wrap: true,
+		selectOnArrow: () => !props.lockAfterSelection && !props.readonly,
 	})
 
 	defineExpose({

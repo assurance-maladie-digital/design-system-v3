@@ -1,4 +1,4 @@
-import { nextTick, ref, watch, type Ref } from 'vue'
+import { nextTick, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
 
 type SelectValueFn = (value: number) => void
 
@@ -8,6 +8,7 @@ interface UseRatingFocusOptions {
 	selectValue: SelectValueFn
 	ratingElements: Ref<HTMLElement[]>
 	wrap?: boolean
+	selectOnArrow?: MaybeRefOrGetter<boolean>
 }
 
 export function useRatingFocus({
@@ -16,6 +17,7 @@ export function useRatingFocus({
 	selectValue,
 	ratingElements,
 	wrap = true,
+	selectOnArrow = false,
 }: UseRatingFocusOptions) {
 	const activeElementIndex = ref(getCurrentIndex())
 	function setFocus(index: number) {
@@ -36,6 +38,13 @@ export function useRatingFocus({
 		nextTick(() => setFocus(index))
 	}
 
+	function moveTo(index: number) {
+		if (toValue(selectOnArrow)) {
+			selectValue(index + 1)
+		}
+		setFocus(index)
+	}
+
 	function focusNextElement(index: number) {
 		let nextIndex = index + 1
 
@@ -46,7 +55,7 @@ export function useRatingFocus({
 			nextIndex = Math.min(nextIndex, length.value - 1)
 		}
 
-		setFocus(nextIndex)
+		moveTo(nextIndex)
 	}
 
 	function focusPrevElement(index: number) {
@@ -59,7 +68,7 @@ export function useRatingFocus({
 			prevIndex = Math.max(prevIndex, 0)
 		}
 
-		setFocus(prevIndex)
+		moveTo(prevIndex)
 	}
 
 	function focus() {
