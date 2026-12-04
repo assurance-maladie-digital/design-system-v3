@@ -44,7 +44,10 @@
 	let activeElement: HTMLElement | null = null
 	watch(dialog, (newValue) => {
 		if (newValue) {
-			activeElement = document.activeElement as HTMLElement
+			// document is undefined during SSR: skip focus capture on the server
+			activeElement = typeof document !== 'undefined' && document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null
 			if (props.autofocusValidateBtn) {
 				nextTick(() => {
 					confirmBtn.value?.$el.focus()

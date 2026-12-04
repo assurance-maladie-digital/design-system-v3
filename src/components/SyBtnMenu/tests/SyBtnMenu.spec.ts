@@ -291,6 +291,22 @@ describe('SyBtnMenu', () => {
 			wrapper.unmount()
 		})
 
+		// #2863 : `aria-owns` faisait entrer tout le popin ouvert dans le nom accessible du bouton.
+		it('does not attach the open menu to the button with aria-owns', async () => {
+			const wrapper = mount(SyBtnMenu, {
+				props: { primaryInfo: 'Jean Dupont', menuItems: ['Option 1'] },
+				attachTo: document.body,
+			})
+
+			const activator = wrapper.get('.sy-user-menu-btn')
+			await activator.trigger('click')
+
+			expect(activator.attributes('aria-expanded')).toBe('true')
+			expect(activator.attributes('aria-owns')).toBeUndefined()
+
+			wrapper.unmount()
+		})
+
 		it('does not show the identity block when showIdentityInList is false (default)', async () => {
 			const wrapper = mount(SyBtnMenu, {
 				props: {

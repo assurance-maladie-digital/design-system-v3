@@ -25,9 +25,12 @@
 			hideDetails?: boolean | 'auto'
 			id?: string
 			label?: string
-			modelValue?: PropertyKey | boolean | null
+			// Ne pas utiliser l'alias PropertyKey : le compilateur SFC ne le résout pas,
+			// ce qui réduit le type runtime à boolean | null et déclenche un warning Vue
+			// pour les valeurs string/number.
+			modelValue?: string | number | symbol | boolean | null
 			name?: string
-			options?: Array<{ label: string, value: PropertyKey | boolean }>
+			options?: Array<{ label: string, value: string | number | symbol | boolean }>
 			title?: string
 			locales?: DeepPartial<typeof defaultLocales>
 		} & FieldValidationProps>(),
@@ -91,7 +94,7 @@
 	const showHelpTextAsMessage = computed(() => !!props.helpText && !hasMessages.value)
 	const showHelpTextBelow = computed(() => !!props.helpText && hasMessages.value && props.hideDetails !== true)
 
-	const getAriaChecked = (value: PropertyKey | boolean) => {
+	const getAriaChecked = (value: string | number | symbol | boolean) => {
 		return model.value === value ? 'true' : 'false'
 	}
 

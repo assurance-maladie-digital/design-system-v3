@@ -199,6 +199,11 @@ export const Default: Story = {
 		`,
 	}),
 	parameters: {
+		docs: {
+			description: {
+				story: 'Les libellés des champs sont fixés dans les slots. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme contrôles.',
+			},
+		},
 		sourceCode: [
 			{
 				name: 'Template',
@@ -255,7 +260,7 @@ export const Default: Story = {
 			{
 				name: 'Script',
 				code: `
-				<script lang='ts setup>
+				<script setup lang="ts">
 import { ref } from 'vue'
 import { FilterInline, PeriodField, SearchListField } from '@cnamts/synapse'
 import { VTextField, VSelect } from 'vuetify/components'
@@ -587,6 +592,11 @@ export const FilterCombination: Story = {
 		`,
 	}),
 	parameters: {
+		docs: {
+			description: {
+				story: 'Les libellés des champs sont fixés dans les slots utilisés par FilterInline et FilterSideBar. Ils ne constituent pas des props de FilterInline et ne sont donc pas exposés comme contrôles.',
+			},
+		},
 		layout: 'fullscreen',
 		sourceCode: [
 			{
@@ -691,7 +701,7 @@ export const FilterCombination: Story = {
 				code: `
 <script setup lang="ts">
 import { ref } from 'vue'
-import { FilterSideBar, filterInline, SearchListField, PeriodField } from '@cnamts/synapse'
+import { FilterInline, FilterSideBar, SearchListField, PeriodField } from '@cnamts/synapse'
 import { VDivider, VSelect, VTextField } from 'vuetify/components'
 
 const filters = ref([

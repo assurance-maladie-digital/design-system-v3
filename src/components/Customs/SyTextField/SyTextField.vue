@@ -208,7 +208,7 @@
 
 	const showClear = computed(() => {
 		if (!props.isClearable) return false
-		if (props.disabled) return false
+		if (props.disabled || (props.readonly && !props.allowIconButtonWhenReadonly)) return false
 		return model.value !== undefined && model.value !== null && String(model.value) !== '' && String(model.value) !== '__/__/____'
 	})
 
