@@ -49,7 +49,7 @@ export const Apercus = ({ ancien, nouveau }) => themes.map(theme => {
   <p>Aide à la migration&nbsp;: correspondance entre les anciens tokens sémantiques et les nouveaux tokens unifiés.</p>
 </div>
 
-Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). La valeur est identique dans les trois thèmes (cnam, pa, amelipro), sauf mention contraire sous le nouveau token&nbsp;: dans ce cas, vérifiez le rendu après la migration. Les colonnes CNAM, PA et AmeliPro affichent, pour chaque thème, l'ancienne couleur puis la nouvelle, séparées par `=` (valeur identique) ou `≠` (valeur différente)&nbsp;; la valeur exacte s'affiche au survol. Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
+Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). La valeur est identique dans les trois thèmes (cnam, pa, amelipro), sauf mention contraire sous le nouveau token&nbsp;: dans ce cas, vérifiez le rendu après la migration. La section [Pourquoi certaines valeurs diffèrent](#pourquoi-certaines-valeurs-diffèrent), en bas de page, en donne les raisons. Les colonnes CNAM, PA et AmeliPro affichent, pour chaque thème, l'ancienne couleur puis la nouvelle, séparées par `=` (valeur identique) ou `≠` (valeur différente)&nbsp;; la valeur exacte s'affiche au survol. Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
 
 > **Version de référence**&nbsp;: ces correspondances décrivent la **version courante** du DS. Depuis l'arrivée des tokens unifiés (v1.0.27), certains ont été **renommés**&nbsp;:
 >
@@ -333,3 +333,52 @@ Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (an
     </tr>
   </tbody>
 </table>
+
+## Pourquoi certaines valeurs diffèrent
+
+Les contrastes ci-dessous sont mesurés sur fond blanc (`#FFFFFF`). Les seuils RGAA / WCAG sont de **4,5:1** pour un texte et de **3:1** pour un composant d'interface (bordure de champ, icône).
+
+<table>
+  <thead>
+    <tr>
+      <th>Nouveau token</th>
+      <th>Thèmes</th>
+      <th>Contraste (ancien → nouveau)</th>
+      <th>Raison</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>border-variant</code></td>
+      <td>CNAM, PA, AmeliPro</td>
+      <td>2,80:1 → 7,20:1</td>
+      <td>Correction d'accessibilité (v1.1.5)&nbsp;: l'ancienne bordure des champs de formulaire n'atteignait pas le seuil de 3:1.</td>
+    </tr>
+    <tr>
+      <td><code>primary</code></td>
+      <td>AmeliPro</td>
+      <td>4,25:1 → 6,71:1</td>
+      <td>Ajustement de la palette AmeliPro (v1.1.2). La nouvelle valeur atteint le seuil de 4,5:1 pour un texte, que l'ancienne n'atteignait pas.</td>
+    </tr>
+    <tr>
+      <td><code>primary-variant</code></td>
+      <td>AmeliPro</td>
+      <td>6,71:1 → 10,92:1</td>
+      <td>Ajustement de la palette AmeliPro (v1.1.2), décalé d'un cran comme <code>primary</code>. L'ancienne valeur était déjà conforme.</td>
+    </tr>
+    <tr>
+      <td><code>on-success-variant</code></td>
+      <td>AmeliPro</td>
+      <td>5,43:1 → 12,41:1</td>
+      <td>Ajustement de la palette AmeliPro. L'ancienne valeur était déjà conforme.</td>
+    </tr>
+    <tr>
+      <td><code>surface-dim</code></td>
+      <td>AmeliPro</td>
+      <td>Fond, sans enjeu de contraste</td>
+      <td>Ajustement de la palette AmeliPro (v1.1.2)&nbsp;: fond plus clair.</td>
+    </tr>
+  </tbody>
+</table>
+
+> **Attention — `on-surface-variant`**&nbsp;: depuis la v1.1.5, ce token vaut `#EEEEEE` dans les trois thèmes, soit un contraste de **1,16:1** sur fond blanc (contre 7,20:1 pour l'ancien `text.subdued` / `icon.subdued`). Ce contraste est **insuffisant pour un texte ou une icône**. Ce n'est pas une amélioration mais une régression, qui doit être corrigée. D'ici là, vérifiez le contraste de chaque usage de ce token.
