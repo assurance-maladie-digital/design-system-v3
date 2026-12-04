@@ -565,15 +565,18 @@
 		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
 	})
 
-	// Function to check if an item is the default option (e.g., "-choisir-")
+	// Placeholder option such as "-choisir-" or "- Veuillez sélectionner -": the whole label must be
+	// delimited by dashes, so a regular label that merely contains these words stays selectable
+	// (e.g. "JDD 02 - Tout sélectionner", "Pré-choisir les cibles").
+	const DEFAULT_OPTION_PATTERN = /^-.*(?:choisir|sélectionner).*-$/
+
 	const isDefaultOption = (item: ItemType | string | number | boolean) => {
 		// Normalize string/number items to objects for consistent access
 		const itemObj = typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean'
 			? { [props.textKey]: item, [props.valueKey]: item }
 			: item
-		// Check if this is the first item and has a placeholder-like text
-		const itemText = itemObj[props.textKey] as string
-		return typeof itemText === 'string' && itemText.includes('-') && (itemText.includes('choisir') || itemText.includes('sélectionner'))
+		const itemText = itemObj[props.textKey]
+		return typeof itemText === 'string' && DEFAULT_OPTION_PATTERN.test(itemText.trim())
 	}
 
 	// Function to check if an item is selected

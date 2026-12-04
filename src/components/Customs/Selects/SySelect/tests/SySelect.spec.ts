@@ -1350,6 +1350,70 @@ describe('SySelect.vue', () => {
 		})
 	})
 
+	describe('Labels containing the placeholder words (#2889)', () => {
+		const items = [
+			{ text: '-choisir-', value: null },
+			{ text: 'JDD 02 - Tout sélectionner', value: 'jdd02' },
+			{ text: 'Pré-choisir les cibles', value: 'jdd03' },
+		]
+
+		const openList = async (multiple: boolean, modelValue: unknown) => {
+			const wrapper = mount(SySelect, {
+				props: { items, multiple, modelValue },
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+			return wrapper
+		}
+
+		it.each([
+			['click', 1, 'jdd02'],
+			['click', 2, 'jdd03'],
+			['Enter', 1, 'jdd02'],
+			['Space', 2, 'jdd03'],
+		])('selects a regular option on %s in single mode (option %i)', async (interaction, index, expected) => {
+			const wrapper = await openList(false, null)
+			const option = wrapper.findComponent(VList).findAll('.v-list-item')[index]!
+
+			if (interaction === 'click') {
+				await option.trigger('click')
+			}
+			else {
+				await option.trigger('keydown', { key: interaction === 'Space' ? ' ' : 'Enter' })
+			}
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([expected])
+
+			wrapper.unmount()
+		})
+
+		it('adds a regular option to the selection in multiple mode instead of clearing it', async () => {
+			const wrapper = await openList(true, ['jdd03'])
+			const options = wrapper.findComponent(VList).findAll('.v-list-item')
+
+			// Une case à cocher pour chaque option, sauf le placeholder « -choisir- »
+			expect(wrapper.findComponent(VList).findAll('.sy-select-grid__cell--checkbox')).toHaveLength(2)
+
+			await options[1]!.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['jdd03', 'jdd02']])
+
+			wrapper.unmount()
+		})
+
+		it('keeps the delimited placeholder as the default option', async () => {
+			const wrapper = await openList(false, null)
+			const placeholder = wrapper.findComponent(VList).findAll('.v-list-item')[0]!
+
+			await placeholder.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+			wrapper.unmount()
+		})
+	})
+
 	describe('Multiple selection mode', () => {
 		it('handles multiple selection correctly', async () => {
 			const items = [
