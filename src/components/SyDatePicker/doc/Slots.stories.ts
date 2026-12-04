@@ -6,7 +6,7 @@ import SyDatePicker from '../SyDatePicker.vue'
 import SyDatePickerInput from '../SyDatePickerText/SyDatePickerInput.vue'
 
 const meta: Meta<typeof SyDatePicker> = {
-	title: 'Composants/Formulaires/SyDatePicker/Slots',
+	title: 'Labs/SyDatePicker/Slots',
 	component: SyDatePicker,
 	parameters: {
 		docs: {

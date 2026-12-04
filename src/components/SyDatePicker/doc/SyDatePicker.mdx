@@ -1,10 +1,12 @@
-import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks'
+import { Meta, Story, Canvas, Controls, Source } from '@storybook/addon-docs/blocks'
 import * as SyDatePickerStories from './SyDatePicker.stories.ts'
 import * as SyDatePickerSlotsStories from './Slots.stories.ts'
 import * as SyDatePickerCustomInputStories from './CustomInput.stories.ts'
 import SyDatePicker from '../SyDatePicker.vue'
 
-<Meta title="Composants/Formulaires/SyDatePicker" component={SyDatePicker} />
+<Meta title="Labs/SyDatePicker" component={SyDatePicker} />
+
+<Story of={SyDatePickerStories.LabsNotice} />
 
 <div className="header">
   <h1>SyDatePicker</h1>
@@ -28,7 +30,7 @@ import SyDatePicker from '../SyDatePicker.vue'
 
 <Source dark code={`
 <script setup lang="ts">
-import { SyDatePicker } from '@cnamts/synapse'
+import { SyDatePicker } from '@cnamts/synapse/lab'
 import { ref } from 'vue'
 
 const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))

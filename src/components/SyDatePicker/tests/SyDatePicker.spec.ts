@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick, computed, defineComponent, ref } from 'vue'
-import { SyDatePicker } from '@/components/index'
 import { calendarLocalesKey } from '@/components/Common/Calendar/locales'
+import { SyDatePicker } from '@/lab'
 import SyDatePickerComponent from '../SyDatePicker.vue'
 import SyDatePickerHeader from '../SyDatePickerVisual/SyDatePickerHeader.vue'
 
@@ -21,7 +21,7 @@ describe('SyDatePicker', () => {
 		document.body.innerHTML = ''
 	})
 
-	it('should expose SyDatePicker as the canonical public export', () => {
+	it('should expose SyDatePicker as the canonical lab export', () => {
 		expect(SyDatePicker).toBeDefined()
 		expect(SyDatePicker).toBe(SyDatePickerComponent)
 	})

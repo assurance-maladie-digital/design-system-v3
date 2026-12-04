@@ -9,7 +9,7 @@ import type { SyDatePickerProps } from '../types'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 const meta: Meta<SyDatePickerProps> = {
-	title: 'Composants/Formulaires/SyDatePicker/CustomInput',
+	title: 'Labs/SyDatePicker/CustomInput',
 	component: SyDatePicker,
 	parameters: {
 		docs: {
@@ -134,7 +134,7 @@ export const CustomInputSyTextField: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker, SyIcon, SyTextField } from '@cnamts/synapse'
+					import { SyIcon, SyTextField } from '@cnamts/synapse'\nimport { SyDatePicker } from '@cnamts/synapse/lab'
 					import { mdiCalendar } from '@mdi/js'
 					import { vMaska } from 'maska/vue'
 					import { ref } from 'vue'
@@ -318,7 +318,7 @@ export const CustomInputStyle: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { useId } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
@@ -451,7 +451,8 @@ export const CustomInputFormat: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyIcon } from '@cnamts/synapse'\nimport { SyDatePicker } from '@cnamts/synapse/lab'
+					import { mdiCalendar } from '@mdi/js'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))

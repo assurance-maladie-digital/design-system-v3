@@ -4,6 +4,7 @@ import SyDatePicker from '../SyDatePicker.vue'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
 import { parseDate } from '@/composables/date/useDateFormatDayjs'
+import { createLabsNotice } from '@/stories/LabsNotice/LabsNotice'
 
 const isWeekend = (date: Date): boolean => date.getDay() === 0 || date.getDay() === 6
 
@@ -58,7 +59,7 @@ const isPublicHolidayText = (value: string | undefined): boolean => {
 }
 
 const meta: Meta<typeof SyDatePicker> = {
-	title: 'Composants/Formulaires/SyDatePicker',
+	title: 'Labs/SyDatePicker',
 	component: SyDatePicker,
 	parameters: {
 		docs: {
@@ -498,6 +499,13 @@ const meta: Meta<typeof SyDatePicker> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+export const LabsNotice = {
+	...createLabsNotice(),
+	// Documentation banner: without the examples decorator's margin and min-height
+	parameters: { fullPage: true },
+	tags: ['!dev'],
+}
+
 export const Default: Story = {
 	args: {
 		'modelValue': new Date(2025, 10, 11),
@@ -555,7 +563,7 @@ export const Default: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
@@ -627,7 +635,7 @@ export const Range: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedRange = ref<[Date, Date] | undefined>([
@@ -705,7 +713,7 @@ export const Birthday: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const birthDate = ref<Date | undefined>(undefined)
@@ -732,6 +740,26 @@ export const CustomDisplayedYears: Story = {
 		'onClear': fn(),
 		'onKeydown': fn(),
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
 	parameters: {
 		sourceCode: [
 			{
@@ -750,7 +778,7 @@ export const CustomDisplayedYears: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
@@ -774,6 +802,26 @@ export const DisabledWeekends: Story = {
 			},
 		}],
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
 	parameters: {
 		docs: {
 			description: {
@@ -796,7 +844,7 @@ export const DisabledWeekends: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
@@ -832,6 +880,26 @@ export const DisabledPublicHolidays: Story = {
 			},
 		}],
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
 	parameters: {
 		docs: {
 			description: {
@@ -854,7 +922,7 @@ export const DisabledPublicHolidays: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 12))
@@ -911,6 +979,26 @@ export const Required: Story = {
 		modelValue: new Date(2025, 10, 11),
 		required: true,
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
 	parameters: {
 		docs: {
 			description: {
@@ -933,7 +1021,7 @@ export const Required: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
@@ -949,6 +1037,26 @@ export const Clearable: Story = {
 		modelValue: new Date(2025, 10, 11),
 		clearable: true,
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
 	parameters: {
 		docs: {
 			description: {
@@ -971,7 +1079,7 @@ export const Clearable: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
@@ -1009,7 +1117,7 @@ export const Disabled: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
@@ -1049,6 +1157,26 @@ export const CustomInputFormat: Story = {
 		inputFormat: 'YYYY-MM-DD',
 		helpText: 'Format AAAA-MM-JJ',
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
 	parameters: {
 		sourceCode: [
 			{
@@ -1075,6 +1203,26 @@ export const CustomRangeSeparator: Story = {
 		separator: ' au ',
 		helpText: 'Format JJ/MM/AAAA au JJ/MM/AAAA',
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<[Date, Date] | undefined>(args.modelValue as [Date, Date] | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as [Date, Date] | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
 	parameters: {
 		sourceCode: [
 			{
@@ -1156,7 +1304,7 @@ export const Multiple: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { SyDatePicker } from '@cnamts/synapse'
+					import { SyDatePicker } from '@cnamts/synapse/lab'
 					import { ref } from 'vue'
 
 					const selectedDates = ref<Date[]>([

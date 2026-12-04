@@ -21,7 +21,7 @@ const requiredCompleteDateRule = (value: unknown) => {
 }
 
 const meta: Meta<SyDatePickerStoryProps> = {
-	title: 'Composants/Formulaires/SyDatePicker/Validation',
+	title: 'Labs/SyDatePicker/Validation',
 	component: SyDatePicker,
 	decorators: [
 		() => ({
@@ -76,7 +76,7 @@ export const WithError: Story = {
 			code: `<SyDatePicker v-model="selectedDate" label="Date de début" :error-messages="['La date de début ne peut pas être postérieure à la date de fin.']" />`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
 		}],
 	},
 }
@@ -91,7 +91,7 @@ export const WithWarning: Story = {
 			code: `<SyDatePicker v-model="selectedDate" label="Date de début" :warning-messages="['Cette date est inhabituelle, veuillez la vérifier.']" />`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
 		}],
 	},
 }
@@ -107,7 +107,7 @@ export const WithSuccess: Story = {
 			code: `<SyDatePicker v-model="selectedDate" label="Date de début" show-success-messages :success-messages="['La date est valide.']" />`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
 		}],
 	},
 }
@@ -124,7 +124,7 @@ export const DisableErrorHandling: Story = {
 			code: `<SyDatePicker v-model="selectedDate" label="Avec validation interne" required />\n<SyDatePicker v-model="selectedDate" label="Validation interne désactivée" required disable-error-handling />`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
 		}],
 	},
 	render: args => ({
@@ -158,7 +158,7 @@ export const CustomRules: Story = {
 			code: `<SyDatePicker v-model="selectedDate" label="Date de début" :custom-rules="customRules" />`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst customRules = [{\n\ttype: 'custom' as const,\n\toptions: {\n\t\tvalidate: (value: string | undefined) => !value || (/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(value) && new Date(value.split('/').reverse().join('-')) >= new Date(2025, 0, 1)),\n\t\tmessage: 'La date doit être postérieure au 1er janvier 2025.',\n\t},\n}]`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst customRules = [{\n\ttype: 'custom' as const,\n\toptions: {\n\t\tvalidate: (value: string | undefined) => !value || (/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(value) && new Date(value.split('/').reverse().join('-')) >= new Date(2025, 0, 1)),\n\t\tmessage: 'La date doit être postérieure au 1er janvier 2025.',\n\t},\n}]`,
 		}],
 	},
 	render: args => ({
@@ -208,7 +208,7 @@ export const NoValidateOnBlur: Story = {
 			code: `<SyDatePicker v-model="selectedDate" label="Date de début" required :is-validate-on-blur="false" />`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
 		}],
 	},
 }
@@ -220,7 +220,7 @@ export const SyFormValidation: Story = {
 			code: `<SyForm @submit="onSubmit">\n\t<SyDatePicker v-model="selectedDate" label="Date de début" required display-asterisk />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</SyForm>`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker, SyForm } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst result = ref('')\nconst onSubmit = ({ isValid }: { isValid: boolean }) => {\n\tresult.value = isValid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
+			code: `import { SyForm } from '@cnamts/synapse'\nimport { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst result = ref('')\nconst onSubmit = ({ isValid }: { isValid: boolean }) => {\n\tresult.value = isValid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
 		}],
 	},
 	render: args => ({
@@ -254,7 +254,7 @@ export const VFormValidation: Story = {
 			code: `<VForm @submit.prevent="onSubmit">\n\t<SyDatePicker ref="datePicker" v-model="selectedDate" label="Date de début" required display-asterisk />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</VForm>`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst datePicker = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)\nconst result = ref('')\nconst onSubmit = async () => {\n\tresult.value = await datePicker.value?.validateOnSubmit() ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst datePicker = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)\nconst result = ref('')\nconst onSubmit = async () => {\n\tresult.value = await datePicker.value?.validateOnSubmit() ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
 		}],
 	},
 	render: args => ({
@@ -289,7 +289,7 @@ export const SyFormVuetifyValidation: Story = {
 			code: `<SyForm @submit="onSubmit">\n\t<SyDatePicker v-model="selectedDate" label="Date de début" />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</SyForm>`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker, SyForm } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst result = ref('')\nconst onSubmit = ({ isValid }: { isValid: boolean }) => {\n\tresult.value = isValid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
+			code: `import { SyForm } from '@cnamts/synapse'\nimport { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst result = ref('')\nconst onSubmit = ({ isValid }: { isValid: boolean }) => {\n\tresult.value = isValid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
 		}],
 	},
 	render: args => ({
@@ -323,7 +323,7 @@ export const VFormAndVuetifyValidation: Story = {
 			code: `<VForm ref="form" @submit.prevent="onSubmit">\n\t<SyDatePicker v-model="selectedDate" label="Date de début" />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</VForm>`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst form = ref<InstanceType<typeof VForm> | null>(null)\nconst result = ref('')\nconst onSubmit = async () => {\n\tconst validation = await form.value?.validate()\n\tresult.value = validation?.valid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst form = ref<InstanceType<typeof VForm> | null>(null)\nconst result = ref('')\nconst onSubmit = async () => {\n\tconst validation = await form.value?.validate()\n\tresult.value = validation?.valid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
 		}],
 	},
 	render: args => ({
