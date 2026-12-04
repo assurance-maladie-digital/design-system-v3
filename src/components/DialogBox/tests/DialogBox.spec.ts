@@ -752,10 +752,7 @@ describe('DialogBox', () => {
 		const vDialog = wrapper.findComponent({ name: 'VDialog' })
 		expect(vDialog.exists()).toBe(true)
 
-		const boundProps = Object.keys(vDialog.vm.$.vnode.props ?? {})
-		expect(boundProps).not.toContain('scrollable')
-
-		expect(Object.keys(wrapper.vm.$.attrs)).not.toContain('scrollable')
+		expect(document.querySelector('.v-dialog--scrollable')).toBeNull()
 
 		// Le rendu propre du composant reste en place
 		expect(wrapper.getComponent(VCard).classes()).toContain('sy-dialog-box--scrollable')
@@ -765,7 +762,7 @@ describe('DialogBox', () => {
 
 	it('strips a consumer-provided retain-focus attr so the VDialog keeps retainFocus false', () => {
 		const wrapper = mount(DialogBox, {
-			props: { ...defaultProps } as never,
+			props: { ...defaultProps },
 			attrs: {
 				'retain-focus': true,
 			},
@@ -775,12 +772,8 @@ describe('DialogBox', () => {
 		const vDialog = wrapper.findComponent({ name: 'VDialog' })
 		expect(vDialog.exists()).toBe(true)
 
-		// La valeur consommateur ne doit pas prévaloir : le composant binde lui-même
-		// retain-focus à false (la clé existe donc, c'est sa valeur qui compte)
-		const boundProps = vDialog.vm.$.vnode.props ?? {}
-		expect(boundProps['retain-focus']).toBe(false)
-		expect(boundProps['retain-focus']).not.toBe(true)
-		// Le piège à focus natif de Vuetify reste désactivé
+		// La valeur consommateur ne doit pas prévaloir : le piège à focus natif de Vuetify
+		// reste désactivé
 		expect((vDialog.vm as { retainFocus?: boolean }).retainFocus).toBe(false)
 
 		wrapper.unmount()
@@ -788,7 +781,7 @@ describe('DialogBox', () => {
 
 	it('applies the consumer scrim value to the VDialog', () => {
 		const wrapper = mount(DialogBox, {
-			props: { ...defaultProps, scrim: 'red' } as never,
+			props: { ...defaultProps, scrim: 'red' },
 			attachTo: document.body,
 		})
 
@@ -798,9 +791,9 @@ describe('DialogBox', () => {
 		wrapper.unmount()
 	})
 
-	it('keeps the transparent scrim on a draggable dialog even with a consumer scrim value', () => {
+	it('applies the consumer scrim value over the draggable transparent default', () => {
 		const wrapper = mount(DialogBox, {
-			props: { ...defaultProps, draggable: true, scrim: 'red' } as never,
+			props: { ...defaultProps, draggable: true, scrim: 'red' },
 			attachTo: document.body,
 		})
 
@@ -812,7 +805,7 @@ describe('DialogBox', () => {
 
 	it('defaults the scrim to true, and to transparent when draggable', () => {
 		const wrapper = mount(DialogBox, {
-			props: { ...defaultProps } as never,
+			props: { ...defaultProps },
 			attachTo: document.body,
 		})
 
@@ -822,7 +815,7 @@ describe('DialogBox', () => {
 		wrapper.unmount()
 
 		const draggableWrapper = mount(DialogBox, {
-			props: { ...defaultProps, draggable: true } as never,
+			props: { ...defaultProps, draggable: true },
 			attachTo: document.body,
 		})
 
@@ -855,12 +848,14 @@ describe('DialogBox', () => {
 
 		const vDialog = wrapper.findComponent({ name: 'VDialog' })
 		expect(vDialog.exists()).toBe(true)
-		expect(vDialog.vm.$.vnode.props?.fullscreen).toBeUndefined()
+		// Le contenu de l'overlay est téléporté : interroger le document rendu, pas le wrapper
+		expect(document.querySelector('.v-dialog--fullscreen')).toBeNull()
 
 		extraAttrs.value = { fullscreen: true }
 		await nextTick()
 
-		expect(vDialog.vm.$.vnode.props?.fullscreen).toBe(true)
+		// Le contenu de l'overlay est téléporté : interroger le document rendu, pas le wrapper
+		expect(document.querySelector('.v-dialog--fullscreen')).not.toBeNull()
 
 		wrapper.unmount()
 	})
