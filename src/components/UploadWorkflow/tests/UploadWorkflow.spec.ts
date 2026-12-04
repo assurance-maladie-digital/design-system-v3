@@ -7,6 +7,19 @@ import { locales as fileListLocales } from '@/components/FileList/UploadItem/loc
 import { locales as FileUploadLocales } from '@/components/FileUpload/locales'
 import { SySelect } from '@/components'
 
+vi.mock('pdfjs-dist', () => ({
+	GlobalWorkerOptions: {},
+	getDocument: () => ({
+		promise: Promise.resolve({
+			numPages: 1,
+			getPage: () => Promise.resolve({
+				getViewport: () => ({ width: 600, height: 800 }),
+				render: () => ({ promise: Promise.resolve() }),
+			}),
+		}),
+	}),
+}))
+
 describe('UploadWorkflow', () => {
 	afterEach(() => {
 		vi.clearAllMocks()
@@ -216,6 +229,48 @@ describe('UploadWorkflow', () => {
 		})
 
 		expect(wrapper.find('.file-item').text()).toContain('file2.pdf')
+	})
+
+	it.each([
+		{ label: 'by default', readonlyPreview: undefined, viewer: 'object', otherViewer: '.sy-file-preview__pdf-viewer' },
+		{ label: 'in readonly mode', readonlyPreview: true, viewer: '.sy-file-preview__pdf-viewer', otherViewer: 'object' },
+	])('renders both PDF previews $label', async ({ readonlyPreview, viewer, otherViewer }) => {
+		const wrapper = mount(UploadWorkflow, {
+			props: {
+				showFilePreview: true,
+				readonlyPreview,
+				uploadList: [{ id: 'bill', title: 'Facture de soin', showPreviewBtn: true }],
+			},
+			global: {
+				stubs: {
+					VDialog: {
+						props: ['modelValue'],
+						template: '<div v-if="modelValue"><slot /></div>',
+					},
+				},
+			},
+		})
+
+		try {
+			const file = new File(['%PDF-1.4'], 'facture.pdf', { type: 'application/pdf' })
+			await wrapper.find('.sy-file-upload').trigger('drop', {
+				dataTransfer: { files: [file] },
+			})
+
+			expect(wrapper.find(viewer).exists()).toBe(true)
+			expect(wrapper.find(otherViewer).exists()).toBe(false)
+
+			await wrapper.get('[data-test-id="confirm-btn"]').trigger('click')
+			expect(wrapper.find(viewer).exists()).toBe(false)
+
+			await wrapper.get('.file-item__action-preview').trigger('click')
+			expect(wrapper.find(viewer).exists()).toBe(true)
+			expect(wrapper.find(otherViewer).exists()).toBe(false)
+			expect(wrapper.emitted('preview')?.[0]?.[0]).toMatchObject({ id: 'bill', file })
+		}
+		finally {
+			wrapper.unmount()
+		}
 	})
 
 	it('show the preview of an image', async () => {
