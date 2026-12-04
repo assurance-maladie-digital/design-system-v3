@@ -1,5 +1,46 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import '../styles/shared.css';
+import '../styles/correspondances.css';
+import {
+  apLightTheme,
+  apSemanticTokens,
+  cnamLightTheme,
+  cnamSemanticTokens,
+  paLightTheme,
+  paSemanticTokens,
+} from '@/designTokens';
+
+export const themes = [
+  { nom: 'CNAM', ancien: cnamSemanticTokens, nouveau: cnamLightTheme },
+  { nom: 'PA', ancien: paSemanticTokens, nouveau: paLightTheme },
+  { nom: 'AmeliPro', ancien: apSemanticTokens, nouveau: apLightTheme },
+];
+
+export const valeurAncienne = (tokens, chemin) => chemin
+  .replace(/^colors\./, '')
+  .split('.')
+  .reduce((objet, cle) => objet?.[cle], tokens.colors);
+
+export const valeurNouvelle = (theme, nom) => theme[nom.replace(/-(\w)/g, (_, lettre) => lettre.toUpperCase())];
+
+export const Apercus = ({ ancien, nouveau }) => themes.map(theme => {
+  const a = valeurAncienne(theme.ancien, ancien);
+  const n = valeurNouvelle(theme.nouveau, nouveau);
+  const identique = String(a).toLowerCase() === String(n).toLowerCase();
+  return (
+    <td key={theme.nom} className={`corr-apercu${identique ? '' : ' corr-apercu--ecart'}`}>
+      <span
+        className="corr-apercu__paire"
+        role="img"
+        aria-label={`${theme.nom} : ancien ${a}, nouveau ${n}, ${identique ? 'valeur identique' : 'valeur différente'}`}
+      >
+        <span className="corr-apercu__pastille" style={{ backgroundColor: a }} title={`Ancien : ${a}`} />
+        <span className="corr-apercu__signe" aria-hidden="true">{identique ? '=' : '≠'}</span>
+        <span className="corr-apercu__pastille" style={{ backgroundColor: n }} title={`Nouveau : ${n}`} />
+      </span>
+    </td>
+  );
+});
 
 <Meta title="Design Tokens/Couleurs/Correspondances couleurs" />
 
@@ -8,7 +49,7 @@ import '../styles/shared.css';
   <p>Aide à la migration&nbsp;: correspondance entre les anciens tokens sémantiques et les nouveaux tokens unifiés.</p>
 </div>
 
-Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). La valeur est identique dans les trois thèmes (cnam, pa, amelipro), sauf mention contraire sous le nouveau token&nbsp;: dans ce cas, vérifiez le rendu après la migration. Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
+Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). La valeur est identique dans les trois thèmes (cnam, pa, amelipro), sauf mention contraire sous le nouveau token&nbsp;: dans ce cas, vérifiez le rendu après la migration. Les colonnes CNAM, PA et AmeliPro affichent, pour chaque thème, l'ancienne couleur puis la nouvelle, séparées par `=` (valeur identique) ou `≠` (valeur différente)&nbsp;; la valeur exacte s'affiche au survol. Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
 
 > **Version de référence**&nbsp;: ces correspondances décrivent la **version courante** du DS. Depuis l'arrivée des tokens unifiés (v1.0.27), certains ont été **renommés**&nbsp;:
 >
@@ -26,60 +67,76 @@ Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (an
     <tr>
       <th>Ancien token</th>
       <th>Nouveau token</th>
+      <th>CNAM</th>
+      <th>PA</th>
+      <th>AmeliPro</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code>colors.background.main</code></td>
       <td><code>background</code></td>
+      <Apercus ancien="colors.background.main" nouveau="background" />
     </tr>
     <tr>
       <td><code>colors.background.surface</code></td>
       <td><code>surface</code></td>
+      <Apercus ancien="colors.background.surface" nouveau="surface" />
     </tr>
     <tr>
       <td><code>colors.background.mainAlt</code></td>
       <td><code>background-variant</code></td>
+      <Apercus ancien="colors.background.mainAlt" nouveau="background-variant" />
     </tr>
     <tr>
       <td><code>colors.background.surfaceAlt</code></td>
       <td><code>surface-dim</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.background.surfaceAlt" nouveau="surface-dim" />
     </tr>
     <tr>
       <td><code>colors.background.raised</code></td>
       <td><code>surface-bright</code></td>
+      <Apercus ancien="colors.background.raised" nouveau="surface-bright" />
     </tr>
     <tr>
       <td><code>colors.background.accent</code></td>
       <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.background.accent" nouveau="primary" />
     </tr>
     <tr>
       <td><code>colors.background.info</code></td>
       <td><code>info-variant</code></td>
+      <Apercus ancien="colors.background.info" nouveau="info-variant" />
     </tr>
     <tr>
       <td><code>colors.background.infoContrasted</code></td>
       <td><code>info</code></td>
+      <Apercus ancien="colors.background.infoContrasted" nouveau="info" />
     </tr>
     <tr>
       <td><code>colors.background.successContrasted</code></td>
       <td><code>success</code></td>
+      <Apercus ancien="colors.background.successContrasted" nouveau="success" />
     </tr>
     <tr>
       <td><code>colors.background.warning</code></td>
       <td><code>warning-variant</code></td>
+      <Apercus ancien="colors.background.warning" nouveau="warning-variant" />
     </tr>
     <tr>
       <td><code>colors.background.warningContrasted</code></td>
       <td><code>warning</code></td>
+      <Apercus ancien="colors.background.warningContrasted" nouveau="warning" />
     </tr>
     <tr>
       <td><code>colors.background.errorContrasted</code></td>
       <td><code>error</code></td>
+      <Apercus ancien="colors.background.errorContrasted" nouveau="error" />
     </tr>
     <tr>
       <td><code>colors.background.disabled</code></td>
       <td><code>disabled</code></td>
+      <Apercus ancien="colors.background.disabled" nouveau="disabled" />
     </tr>
   </tbody>
 </table>
@@ -91,48 +148,61 @@ Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (an
     <tr>
       <th>Ancien token</th>
       <th>Nouveau token</th>
+      <th>CNAM</th>
+      <th>PA</th>
+      <th>AmeliPro</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code>colors.border.base</code></td>
       <td><code>border-variant</code><br /><small>(valeur différente depuis la v1.1.5)</small></td>
+      <Apercus ancien="colors.border.base" nouveau="border-variant" />
     </tr>
     <tr>
       <td><code>colors.border.subdued</code></td>
       <td><code>disabled</code></td>
+      <Apercus ancien="colors.border.subdued" nouveau="disabled" />
     </tr>
     <tr>
       <td><code>colors.border.accentPrimary</code></td>
       <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.border.accentPrimary" nouveau="primary" />
     </tr>
     <tr>
       <td><code>colors.border.accentPrimaryContrasted</code></td>
       <td><code>primary-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.border.accentPrimaryContrasted" nouveau="primary-variant" />
     </tr>
     <tr>
       <td><code>colors.border.accentPrimaryOnDark</code></td>
       <td><code>border-bright</code></td>
+      <Apercus ancien="colors.border.accentPrimaryOnDark" nouveau="border-bright" />
     </tr>
     <tr>
       <td><code>colors.border.info</code></td>
       <td><code>info</code><br /><small>(ou <code>on-info-variant</code> pour une bordure sur fond <code>info-variant</code>)</small></td>
+      <Apercus ancien="colors.border.info" nouveau="info" />
     </tr>
     <tr>
       <td><code>colors.border.success</code></td>
       <td><code>on-success-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.border.success" nouveau="on-success-variant" />
     </tr>
     <tr>
       <td><code>colors.border.warning</code></td>
       <td><code>on-warning-variant</code></td>
+      <Apercus ancien="colors.border.warning" nouveau="on-warning-variant" />
     </tr>
     <tr>
       <td><code>colors.border.error</code></td>
       <td><code>error</code><br /><small>(ou <code>on-error-variant</code> pour une bordure sur fond <code>error-variant</code>)</small></td>
+      <Apercus ancien="colors.border.error" nouveau="error" />
     </tr>
     <tr>
       <td><code>colors.border.disabled</code></td>
       <td><code>disabled</code></td>
+      <Apercus ancien="colors.border.disabled" nouveau="disabled" />
     </tr>
   </tbody>
 </table>
@@ -144,48 +214,61 @@ Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (an
     <tr>
       <th>Ancien token</th>
       <th>Nouveau token</th>
+      <th>CNAM</th>
+      <th>PA</th>
+      <th>AmeliPro</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code>colors.text.base</code></td>
       <td><code>on-surface</code></td>
+      <Apercus ancien="colors.text.base" nouveau="on-surface" />
     </tr>
     <tr>
       <td><code>colors.text.accentPrimary</code></td>
       <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.text.accentPrimary" nouveau="primary" />
     </tr>
     <tr>
       <td><code>colors.text.accentPrimaryContrasted</code></td>
       <td><code>primary-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.text.accentPrimaryContrasted" nouveau="primary-variant" />
     </tr>
     <tr>
       <td><code>colors.text.subdued</code></td>
       <td><code>on-background-variant</code><br /><small>(et non <code>on-surface-variant</code>, réservé à un texte sur fond <code>surface-variant</code>)</small></td>
+      <Apercus ancien="colors.text.subdued" nouveau="on-background-variant" />
     </tr>
     <tr>
       <td><code>colors.text.info</code></td>
       <td><code>info</code><br /><small>(ou <code>on-info-variant</code> pour un texte sur fond <code>info-variant</code>)</small></td>
+      <Apercus ancien="colors.text.info" nouveau="info" />
     </tr>
     <tr>
       <td><code>colors.text.success</code></td>
       <td><code>on-success-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.text.success" nouveau="on-success-variant" />
     </tr>
     <tr>
       <td><code>colors.text.warning</code></td>
       <td><code>on-warning-variant</code></td>
+      <Apercus ancien="colors.text.warning" nouveau="on-warning-variant" />
     </tr>
     <tr>
       <td><code>colors.text.error</code></td>
       <td><code>error</code><br /><small>(ou <code>on-error-variant</code> pour un texte sur fond <code>error-variant</code>)</small></td>
+      <Apercus ancien="colors.text.error" nouveau="error" />
     </tr>
     <tr>
       <td><code>colors.text.disabled</code></td>
       <td><code>on-disabled</code></td>
+      <Apercus ancien="colors.text.disabled" nouveau="on-disabled" />
     </tr>
     <tr>
       <td><code>colors.text.onDark</code></td>
       <td><code>on-primary</code></td>
+      <Apercus ancien="colors.text.onDark" nouveau="on-primary" />
     </tr>
   </tbody>
 </table>
@@ -197,44 +280,56 @@ Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (an
     <tr>
       <th>Ancien token</th>
       <th>Nouveau token</th>
+      <th>CNAM</th>
+      <th>PA</th>
+      <th>AmeliPro</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code>colors.icon.base</code></td>
       <td><code>on-surface</code></td>
+      <Apercus ancien="colors.icon.base" nouveau="on-surface" />
     </tr>
     <tr>
       <td><code>colors.icon.subdued</code></td>
       <td><code>on-background-variant</code><br /><small>(et non <code>on-surface-variant</code>, réservé à une icône sur fond <code>surface-variant</code>)</small></td>
+      <Apercus ancien="colors.icon.subdued" nouveau="on-background-variant" />
     </tr>
     <tr>
       <td><code>colors.icon.accentPrimary</code></td>
       <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.icon.accentPrimary" nouveau="primary" />
     </tr>
     <tr>
       <td><code>colors.icon.accentPrimaryContrasted</code></td>
       <td><code>primary-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
+      <Apercus ancien="colors.icon.accentPrimaryContrasted" nouveau="primary-variant" />
     </tr>
     <tr>
       <td><code>colors.icon.info</code></td>
       <td><code>info</code><br /><small>(ou <code>on-info-variant</code> pour une icône sur fond <code>info-variant</code>)</small></td>
+      <Apercus ancien="colors.icon.info" nouveau="info" />
     </tr>
     <tr>
       <td><code>colors.icon.success</code></td>
       <td><code>on-success-variant</code></td>
+      <Apercus ancien="colors.icon.success" nouveau="on-success-variant" />
     </tr>
     <tr>
       <td><code>colors.icon.error</code></td>
       <td><code>error</code><br /><small>(ou <code>on-error-variant</code> pour une icône sur fond <code>error-variant</code>)</small></td>
+      <Apercus ancien="colors.icon.error" nouveau="error" />
     </tr>
     <tr>
       <td><code>colors.icon.onDark</code></td>
       <td><code>on-primary</code></td>
+      <Apercus ancien="colors.icon.onDark" nouveau="on-primary" />
     </tr>
     <tr>
       <td><code>colors.icon.disabled</code></td>
       <td><code>on-disabled</code></td>
+      <Apercus ancien="colors.icon.disabled" nouveau="on-disabled" />
     </tr>
   </tbody>
 </table>
