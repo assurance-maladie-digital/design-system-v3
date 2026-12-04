@@ -1259,6 +1259,94 @@ describe('SySelect.vue', () => {
 		wrapper.unmount()
 	})
 
+	describe('Option focused when the list opens (#2891)', () => {
+		const items = [
+			{ text: 'Option 1', value: '1' },
+			{ text: 'Option 2', value: '2' },
+			{ text: 'Option 3', value: '3' },
+			{ text: 'Option 4', value: '4' },
+		]
+
+		const focusedOption = () => document.querySelector('.v-list-item.keyboard-focused')?.textContent?.trim()
+
+		const mountSelect = (modelValue: string | null) => mount(SySelect, {
+			props: { items, modelValue },
+			attachTo: document.body,
+		})
+
+		const open = async (wrapper: ReturnType<typeof mountSelect>, how: string) => {
+			if (how === 'click') {
+				await wrapper.find('.v-field').trigger('click')
+			}
+			else {
+				await wrapper.find('input').trigger('keydown', { key: how })
+			}
+			await flushPromises()
+		}
+
+		it.each(['click', 'Enter', ' ', 'ArrowDown'])('focuses the selected option when opened with %j', async (how) => {
+			const wrapper = mountSelect('3')
+
+			await open(wrapper, how)
+
+			expect(focusedOption()).toBe('Option 3')
+
+			wrapper.unmount()
+		})
+
+		it('moves from the selected option with the down arrow after opening with a click', async () => {
+			const wrapper = mountSelect('2')
+
+			await open(wrapper, 'click')
+			await wrapper.findComponent(VList).trigger('keydown', { key: 'ArrowDown' })
+			await flushPromises()
+
+			expect(focusedOption()).toBe('Option 3')
+
+			wrapper.unmount()
+		})
+
+		it('focuses the first option when nothing is selected', async () => {
+			const wrapper = mountSelect(null)
+
+			await open(wrapper, 'click')
+
+			expect(focusedOption()).toBe('Option 1')
+
+			wrapper.unmount()
+		})
+
+		it.each([
+			['ArrowUp', 'Option 1'],
+			['Home', 'Option 1'],
+			['End', 'Option 4'],
+		])('keeps %s moving to its own option', async (how, expected) => {
+			const wrapper = mountSelect('2')
+
+			await open(wrapper, how)
+
+			expect(focusedOption()).toBe(expected)
+
+			wrapper.unmount()
+		})
+
+		it('follows a selection changed from outside since the last opening', async () => {
+			const wrapper = mountSelect('2')
+
+			await open(wrapper, 'click')
+			expect(focusedOption()).toBe('Option 2')
+			await wrapper.find('input').trigger('keydown', { key: 'Escape' })
+			await flushPromises()
+
+			await wrapper.setProps({ modelValue: '4' })
+			await open(wrapper, 'click')
+
+			expect(focusedOption()).toBe('Option 4')
+
+			wrapper.unmount()
+		})
+	})
+
 	describe('Multiple selection mode', () => {
 		it('handles multiple selection correctly', async () => {
 			const items = [

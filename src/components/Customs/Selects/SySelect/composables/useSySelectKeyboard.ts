@@ -13,6 +13,12 @@ export interface UseSySelectKeyboardOptions {
 	optionIdPrefix?: string
 	focusListItem?: boolean
 	skipInitialFocus?: Ref<boolean>
+	/**
+	 * Index de l'option sélectionnée (-1 si aucune). S'il est fourni, la liste s'ouvre sur cette
+	 * option, sinon sur la première (motif APG « select-only combobox »). Sans lui, la liste
+	 * s'ouvre sur la dernière option parcourue, sinon sur la première.
+	 */
+	getSelectedIndex?: () => number
 }
 
 export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
@@ -25,6 +31,7 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 		optionIdPrefix = 'option',
 		focusListItem = true,
 		skipInitialFocus,
+		getSelectedIndex,
 	} = options
 
 	const getOptionId = (index: number) => `${optionIdPrefix}-${index}`
@@ -39,6 +46,38 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	// État central pour le focus et la navigation
 	const activeDescendantId = ref('')
 	const lastFocusedIndex = ref(-1)
+	// Vrai quand une touche ouvre la liste en choisissant elle-même l'option à activer
+	// (flèche haut, Home, End…) : le watcher d'ouverture ne doit pas la remplacer.
+	let openingWithExplicitFocus = false
+
+	/**
+	 * Option activée à l'ouverture de la liste (clic, Entrée, Espace, flèche bas)
+	 */
+	const getOpeningIndex = () => {
+		if (getSelectedIndex) {
+			const selectedIndex = getSelectedIndex()
+			return selectedIndex >= 0 && selectedIndex < formattedItems.value.length ? selectedIndex : 0
+		}
+		return lastFocusedIndex.value >= 0 && lastFocusedIndex.value < formattedItems.value.length
+			? lastFocusedIndex.value
+			: 0
+	}
+
+	/**
+	 * Ouvre la liste et active l'option donnée, sans que le watcher d'ouverture ne la remplace
+	 */
+	const openWithFocus = (getIndex: () => number) => {
+		openingWithExplicitFocus = true
+		toggleMenu(true)
+		nextTick(() => {
+			if (!isOpen.value) {
+				// Ouverture refusée (lecture seule…) : ne pas laisser le drapeau actif
+				openingWithExplicitFocus = false
+				return
+			}
+			setActiveDescendant(getIndex())
+		})
+	}
 
 	/**
 	 * Fonction centrale pour gérer le focus visuel et ARIA
@@ -201,15 +240,8 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 
 	const handleDownKey = () => {
 		if (!isOpen.value) {
-			// Passer skipInitialFocus=true pour éviter que toggleMenu override notre focus
-			toggleMenu(true)
-			nextTick(() => {
-				// Restaurer le dernier item qui avait le focus, ou le premier item par défaut
-				const indexToFocus = lastFocusedIndex.value >= 0 && lastFocusedIndex.value < formattedItems.value.length
-					? lastFocusedIndex.value
-					: 0
-				setActiveDescendant(indexToFocus)
-			})
+			// Ouvrir sans déplacer la sélection : l'option sélectionnée est activée (motif APG)
+			openWithFocus(getOpeningIndex)
 		}
 		else {
 			// Utiliser lastFocusedIndex comme point de départ (pas l'item sélectionné)
@@ -221,12 +253,8 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 
 	const handleUpKey = () => {
 		if (!isOpen.value) {
-			// Passer skipInitialFocus=true pour éviter que toggleMenu override notre focus
-			toggleMenu(true)
-			nextTick(() => {
-				// Aller au premier item quand on ouvre avec flèche haut (comportement RGAA correct)
-				setActiveDescendant(0)
-			})
+			// Aller au premier item quand on ouvre avec flèche haut (motif APG)
+			openWithFocus(() => 0)
 		}
 		else {
 			const currentIndex = findSelectedItemIndex()
@@ -245,11 +273,7 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 		if (index < 0) return
 
 		if (!isOpen.value) {
-			toggleMenu()
-			// Attendre que le menu soit ouvert avant de définir le focus
-			nextTick(() => {
-				setActiveDescendant(index)
-			})
+			openWithFocus(() => index)
 		}
 		else {
 			// Menu déjà ouvert, définir le focus immédiatement
@@ -259,11 +283,8 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 
 	const handleHomeKey = () => {
 		if (!isOpen.value) {
-			toggleMenu()
-			nextTick(() => {
-				// Aller au premier item
-				setActiveDescendant(0)
-			})
+			// Aller au premier item
+			openWithFocus(() => 0)
 		}
 		else {
 			// Menu déjà ouvert, aller au premier item
@@ -273,11 +294,8 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 
 	const handleEndKey = () => {
 		if (!isOpen.value) {
-			toggleMenu()
-			nextTick(() => {
-				// Aller au dernier item
-				setActiveDescendant(formattedItems.value.length - 1)
-			})
+			// Aller au dernier item
+			openWithFocus(() => formattedItems.value.length - 1)
 		}
 		else {
 			// Menu déjà ouvert, aller au dernier item
@@ -287,11 +305,8 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 
 	const handlePageUpKey = () => {
 		if (!isOpen.value) {
-			toggleMenu()
-			nextTick(() => {
-				// Aller au premier item
-				setActiveDescendant(0)
-			})
+			// Aller au premier item
+			openWithFocus(() => 0)
 		}
 		else {
 			// Menu déjà ouvert, naviguer de 10 items vers le haut
@@ -303,11 +318,8 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 
 	const handlePageDownKey = () => {
 		if (!isOpen.value) {
-			toggleMenu()
-			nextTick(() => {
-				// Aller au dernier item
-				setActiveDescendant(formattedItems.value.length - 1)
-			})
+			// Aller au dernier item
+			openWithFocus(() => formattedItems.value.length - 1)
 		}
 		else {
 			// Menu déjà ouvert, naviguer de 10 items vers le bas
@@ -341,17 +353,14 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	// Gérer l'ouverture et la fermeture de la liste
 	watch(isOpen, (open) => {
 		if (open) {
+			if (openingWithExplicitFocus) {
+				// La touche qui a ouvert la liste a déjà choisi l'option à activer
+				openingWithExplicitFocus = false
+				return
+			}
 			if (skipInitialFocus?.value) return
-			// À l'ouverture, restaurer le dernier focus ou initialiser au premier élément
 			nextTick(() => {
-				if (lastFocusedIndex.value >= 0 && lastFocusedIndex.value < formattedItems.value.length) {
-					// Restaurer le dernier focus
-					setActiveDescendant(lastFocusedIndex.value)
-				}
-				else {
-					// Initialiser au premier élément
-					setActiveDescendant(0)
-				}
+				setActiveDescendant(getOpeningIndex())
 			})
 		}
 		else {
