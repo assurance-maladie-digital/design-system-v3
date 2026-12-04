@@ -196,8 +196,9 @@ html.sb-docs-iframe .sb-show-main {
 		position: absolute;
 	}
 
-	/* SySelect */
-	#sy-select-menu {
+	/* SySelect : l'id de la listbox est unique par instance (sy-select-menu-v-N),
+	   on cible donc sa classe. */
+	.sy-select-grid {
 		margin-top: -22px !important;
 	}
 

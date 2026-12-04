@@ -372,6 +372,7 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	// Return the composable API
 	return {
 		activeDescendantId,
+		getOptionId,
 		lastFocusedIndex,
 		setActiveDescendant,
 		clearActiveDescendant,
