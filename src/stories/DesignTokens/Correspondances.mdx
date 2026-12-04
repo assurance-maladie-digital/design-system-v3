@@ -8,9 +8,9 @@ import '../styles/shared.css';
   <p>Aide à la migration&nbsp;: correspondance entre les anciens tokens sémantiques et les nouveaux tokens unifiés.</p>
 </div>
 
-Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (cnam, pa, amelipro)&nbsp;: seules sont listées celles dont la **valeur est préservée à l'identique** dans chaque thème (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
+Chaque ligne donne le **nouveau token qui joue le même rôle** que l'ancien (ancien `*Semantic.ts` → nouveau `*LightTheme.ts`). La valeur est identique dans les trois thèmes (cnam, pa, amelipro), sauf mention contraire sous le nouveau token&nbsp;: dans ce cas, vérifiez le rendu après la migration. Les nouveaux tokens sont exposés comme couleurs de thème (`var(--v-theme-<token>)`, classes `text-<token>`, `bg-<token>`…).
 
-> **Version de référence**&nbsp;: ces correspondances sont valables pour la **version courante** du DS. Les tokens unifiés sont arrivés en v1.0.27, puis ont encore changé&nbsp;:
+> **Version de référence**&nbsp;: ces correspondances et les mentions de valeur décrivent la **version courante** du DS. Les tokens unifiés sont arrivés en v1.0.27, puis ont encore changé&nbsp;:
 >
 > - **v1.1.2**&nbsp;:
 >   - renommage des tokens `*-variant-90` en `*-variant-lighten` (`info`, `success`, `warning`, `error` selon les thèmes)&nbsp;;
@@ -19,13 +19,15 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
 > - **v1.1.4**&nbsp;: refonte des tokens d'interaction&nbsp;: les tokens `interaction*Enabled` / `Hover` / `Pressed` / `Selected` sont remplacés par `interaction-dark`, `interaction-darken` et `interaction-lighten`&nbsp;;
 > - **v1.1.5**&nbsp;: valeurs modifiées dans les trois thèmes pour `border-variant`, `on-surface-variant` et `on-background-variant`.
 >
+> Seuls les renommages et les changements de valeur sont listés&nbsp;; les ajouts de tokens ne sont pas repris.
+>
 > Si vous avez migré sur une version antérieure à la v1.1.5, revérifiez lors de la montée de version les **noms exacts** des tokens utilisés&nbsp;: un `var(--v-theme-…)` qui pointe vers un token renommé ne produit pas d'erreur, la couleur retombe silencieusement sur la valeur héritée.
 
 > **Success (`text` / `border` / `icon`)** — ces tokens correspondent à `on-success-variant`.
 
 > **Premier plan feedback** — `on-info-variant`, `on-success-variant`, `on-warning-variant`, `on-error-variant` sont les couleurs de **texte / icône / bordure** à poser sur les fonds `info-variant` / `success-variant` / `warning-variant` / `error-variant`.
 >
-> - `on-success-variant` et `on-warning-variant` reprennent la valeur des anciens `text/border.success` et `.warning`.
+> - `on-success-variant` et `on-warning-variant` reprennent la valeur des anciens `text/border.success` et `.warning`, sauf `on-success-variant` en AmeliPro, plus foncé que l'ancien `text/border.success`.
 > - `on-info-variant` et `on-error-variant` sont des nuances **plus foncées introduites par la refonte**, **sans équivalent ancien** (l'ancien texte info/error utilisait la couleur principale → voir `info` / `error`).
 
 ## Background
@@ -52,7 +54,7 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
     </tr>
     <tr>
       <td><code>colors.background.surfaceAlt</code></td>
-      <td><code>surface-dim</code></td>
+      <td><code>surface-dim</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.background.raised</code></td>
@@ -60,7 +62,7 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
     </tr>
     <tr>
       <td><code>colors.background.accent</code></td>
-      <td><code>primary</code></td>
+      <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.background.info</code></td>
@@ -105,7 +107,7 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
   <tbody>
     <tr>
       <td><code>colors.border.base</code></td>
-      <td><code>border-variant</code></td>
+      <td><code>border-variant</code><br /><small>(valeur différente depuis la v1.1.5)</small></td>
     </tr>
     <tr>
       <td><code>colors.border.subdued</code></td>
@@ -113,11 +115,11 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
     </tr>
     <tr>
       <td><code>colors.border.accentPrimary</code></td>
-      <td><code>primary</code></td>
+      <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.border.accentPrimaryContrasted</code></td>
-      <td><code>primary-variant</code></td>
+      <td><code>primary-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.border.accentPrimaryOnDark</code></td>
@@ -129,7 +131,7 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
     </tr>
     <tr>
       <td><code>colors.border.success</code></td>
-      <td><code>on-success-variant</code></td>
+      <td><code>on-success-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.border.warning</code></td>
@@ -162,15 +164,15 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
     </tr>
     <tr>
       <td><code>colors.text.accentPrimary</code></td>
-      <td><code>primary</code></td>
+      <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.text.accentPrimaryContrasted</code></td>
-      <td><code>primary-variant</code></td>
+      <td><code>primary-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.text.subdued</code></td>
-      <td><code>on-surface-variant</code></td>
+      <td><code>on-surface-variant</code><br /><small>(valeur différente depuis la v1.1.5)</small></td>
     </tr>
     <tr>
       <td><code>colors.text.info</code></td>
@@ -178,7 +180,7 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
     </tr>
     <tr>
       <td><code>colors.text.success</code></td>
-      <td><code>on-success-variant</code></td>
+      <td><code>on-success-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.text.warning</code></td>
@@ -215,15 +217,15 @@ Ces correspondances sont **vérifiées contre le code dans les trois thèmes** (
     </tr>
     <tr>
       <td><code>colors.icon.subdued</code></td>
-      <td><code>on-surface-variant</code></td>
+      <td><code>on-surface-variant</code><br /><small>(valeur différente depuis la v1.1.5)</small></td>
     </tr>
     <tr>
       <td><code>colors.icon.accentPrimary</code></td>
-      <td><code>primary</code></td>
+      <td><code>primary</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.icon.accentPrimaryContrasted</code></td>
-      <td><code>primary-variant</code></td>
+      <td><code>primary-variant</code><br /><small>(valeur différente en AmeliPro)</small></td>
     </tr>
     <tr>
       <td><code>colors.icon.info</code></td>
