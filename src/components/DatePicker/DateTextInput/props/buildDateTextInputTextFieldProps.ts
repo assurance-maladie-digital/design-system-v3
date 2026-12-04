@@ -14,7 +14,11 @@ export const buildDateTextInputTextFieldProps = (
 	'append-icon': props.displayIcon && props.displayAppendIcon ? 'calendar' : undefined,
 	'disabled': props.disabled,
 	'disable-click-button': props.disableClickButton,
-	'disable-error-handling': props.disableErrorHandling,
+	// Le SyTextField imbriqué est toujours inerte : la validation est portée par la
+	// couche unifiée du DateTextInput (comme pour PhoneField / PasswordField). En mode
+	// Vuetify, l'item VForm est hébergé par la couche DatePicker (useDatePickerValidation),
+	// pas par le champ enfant.
+	'disable-error-handling': true,
 	'error-messages': errorMessages.value,
 	'label': props.label,
 	'placeholder': props.placeholder,
@@ -39,9 +43,4 @@ export const buildDateTextInputTextFieldProps = (
 	'hide-details': props.hideDetails,
 	'hint': props.hint,
 	'display-persistent-hint': props.persistentHint,
-	// En mode Vuetify, les `rules` sont portées par le champ texte, comme l'activateur du
-	// mode calendrier : il s'enregistre dans le VForm, qui les évalue au submit même si
-	// le champ n'a jamais été touché.
-	'use-vuetify-validation': props.useVuetifyValidation,
-	'rules': props.useVuetifyValidation ? props.rules : undefined,
 })

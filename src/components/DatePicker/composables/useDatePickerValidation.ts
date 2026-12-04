@@ -20,9 +20,10 @@
  *     → useCustomValidation (validation unifiée, couche basse)
  *       → useValidation (validation legacy) + useValidatable (form registration)
  */
-import { computed, ref, watch, unref, type ComputedRef, type Ref, type MaybeRef } from 'vue'
+import { computed, ref, watch, unref, useId, getCurrentInstance, type ComputedRef, type Ref, type MaybeRef } from 'vue'
 import { type ValidationResult, type ValidationRule, type VuetifyValidationRule } from '@/composables/unifyValidation/useValidation'
 import { useCustomValidation, type UseCustomValidationOptions } from '@/composables/unifyValidation/useCustomValidation'
+import { useVuetifyValidation as createVuetifyValidator } from '@/composables/unifyValidation/useVuetifyValidation'
 import { evaluateVuetifyRules } from '@/composables/unifyValidation/vuetifyRuleEvaluation'
 import {
 	normalizeMessages as normalizeMessagesUtil,
@@ -325,11 +326,64 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 				},
 			)
 
+	// --- Item VForm Vuetify hébergé par cette couche (mode Vuetify natif) ---
+	// L'item enregistré dans le VForm vit ICI, dans la couche de validation du
+	// DatePicker — jamais dans le SyTextField imbriqué, qui est inerte
+	// (`disable-error-handling`), comme pour PhoneField / PasswordField. C'est cet
+	// item qui fait bloquer le submit d'un champ pristine et porte le reset natif
+	// du VForm. Il est créé dès le montage, avec des règles vidées en mode Synapse
+	// (« item fantôme » qui n'évalue rien, cf. useValidation) : la bascule
+	// useVuetifyValidation garde ainsi un item à jour sans collision de nom.
+	const vuetifyItemLabel = computed(() => unref(options.fieldIdentifier) ?? locales.label)
+	const setupLabel = vuetifyItemLabel.value
+	const vuetifyItemName = unref(options.useVuetifyValidation) && setupLabel
+		? `${setupLabel}-${useId()}`
+		: undefined
+	// Modèle vu par l'item VForm : synchronisé sur le modèle externe. L'écriture du
+	// modèle métier reste la propriété du DatePicker (updateModel, resetField).
+	const vuetifyItemModel = ref<unknown>(unref(options.modelValue))
+	watch(() => unref(options.modelValue), (value) => {
+		vuetifyItemModel.value = value
+	})
+	// Erreurs de l'item VForm, dans une ref dédiée : l'item (via la sync de
+	// useVuetifyValidation) est son unique écrivain, les flows n'écrivent que
+	// `errors` (token-guardé) — pas de conflit entre les deux canaux. La ref est
+	// fusionnée dans l'affichage par useDisplayMessages (dédupliquée).
+	const vuetifyItemErrors = ref<string[]>([])
+	// L'hébergement de l'item VForm exige un contexte de setup (composable Vuetify).
+	// Hors contexte (tests unitaires appelant le composable directement), on retombe
+	// sur l'évaluation ad hoc des règles Vuetify (evaluateVuetifyRules).
+	const vuetifyValidator = getCurrentInstance()
+		? createVuetifyValidator(
+				vuetifyItemModel,
+				computed(() => (isCustomMode.value ? [] : options.rules?.value ?? []) as VuetifyValidationRule[]),
+				computed(() => Boolean(unref(options.disabled))),
+				vuetifyItemErrors,
+				computed(() => Boolean(unref(options.hasErrorProp))),
+				computed(() => options.errorMessages?.value || []),
+				ref(false), // focused — le DatePicker pilote ses propres validations au blur
+				computed(() => (options.maxErrors ? unref(options.maxErrors) : undefined)) as Ref<number>,
+				computed(() => vuetifyItemName),
+				vuetifyItemLabel,
+				computed(() => Boolean(unref(options.readonly))),
+				// `input` : l'item se re-valide au changement de modèle (le blur du DatePicker
+				// passe par updateModel), sans dépendre d'un état de focus que cette couche
+				// ne possède pas. La validation explicite des flows reste ad hoc (token-guardée).
+				computed(() => 'input' as const),
+			)
+		: null
+
 	// --- Mutateurs d'erreur ---
 
 	/** Vide toutes les refs d'erreurs / warnings / succès. */
 	const clearMessages = () => {
 		validation?.clearValidation()
+		// En mode Vuetify, remettre l'item VForm à l'état vierge : sans lui, sa sync
+		// réécrirait ses erreurs dans `errors` juste après le nettoyage (messages
+		// obsolètes qui survivent au reset / readonly / disabled). En mode Synapse,
+		// l'item est un fantôme pristine : le toucher déclencherait une sync qui
+		// effacerait les erreurs fraîchement écrites par le flow.
+		if (!isCustomMode.value) void vuetifyValidator?.resetValidation()
 		errors.value = []
 		warnings.value = []
 		successes.value = []
@@ -379,7 +433,12 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 		errors,
 		warnings,
 		successes,
-		externalErrors: () => options.errorMessages?.value,
+		// Erreurs injectées par le parent (props) + erreurs de l'item VForm hébergé
+		// (mode Vuetify natif, évaluées au changement de modèle et au submit du VForm).
+		externalErrors: () => [
+			...(options.errorMessages?.value ?? []),
+			...vuetifyItemErrors.value,
+		],
 		externalWarnings: () => options.warningMessages?.value,
 		externalSuccesses: () => options.successMessages?.value,
 		maxErrors: () => options.maxErrors ? unref(options.maxErrors) : undefined,
@@ -414,7 +473,12 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 	}, { flush: 'sync' })
 
 	// Les messages calculés dans un mode ne s'appliquent plus après bascule de l'autre.
-	watch(isCustomMode, () => clearValidation())
+	// En quittant le mode Vuetify, remettre l'item VForm à l'état vierge (fantôme) ;
+	// en quittant le mode Synapse, vider l'état custom.
+	watch(isCustomMode, (customMode) => {
+		if (customMode) void vuetifyValidator?.resetValidation()
+		clearValidation()
+	})
 
 	// --- Validation bas niveau : wrapper autour de useCustomValidation ---
 	const validateField = (
@@ -440,6 +504,12 @@ export function useDatePickerValidation(options: DatePickerValidationOptions): D
 		}
 
 		const token = currentValidationToken.value
+
+		// L'item VForm hébergé n'est PAS utilisé pour les validations explicites des
+		// flows : sa validation async n'est pas annulable, une résolution tardive
+		// réécrirait des messages obsolètes via sa sync. L'évaluation ad hoc
+		// (token-guardée) reste la source des messages ; l'item ne sert qu'au
+		// dialogue avec le VForm (submit bloqué sur champ pristine, reset natif).
 		return evaluateVuetifyRules(
 			unref(options.modelValue) ?? value,
 			options.rules?.value,

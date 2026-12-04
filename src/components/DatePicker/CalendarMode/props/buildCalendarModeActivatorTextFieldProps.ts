@@ -26,8 +26,9 @@ export const buildCalendarModeActivatorTextFieldProps = (
 	'disable-click-button': props.textFieldActivator,
 	'allow-icon-button-when-readonly': true,
 	'readonly': true,
-	'use-vuetify-validation': props.useVuetifyValidation,
-	'rules': props.rules,
+	// L'activateur est inerte : l'item VForm du mode Vuetify est hébergé par la couche
+	// de validation du DatePicker (useDatePickerValidation), pas par le champ enfant.
+	'disable-error-handling': true,
 	'label': labelWithAsterisk.value,
 	'placeholder': props.placeholder,
 	'no-icon': props.noIcon,

@@ -1208,7 +1208,12 @@
 	}
 
 	async function handleEmptyBlurValue(): Promise<void> {
-		emitModel(null)
+		// On garde le verrou jusqu'au nextTick pour bloquer le watcher modelValue déclenché
+		// par emitModel : sans lui, avec validate-on-model-change=false (ComplexDatePicker),
+		// le watcher effacerait aussitôt l'erreur « requis » poussée par runRules ci-dessous.
+		await withFormattingLock(() => {
+			emitModel(null)
+		}, true)
 		await runRules('', true)
 	}
 
@@ -1390,6 +1395,7 @@
 	<div class="date-text-input">
 		<SyTextField
 			ref="inputRef"
+			:key="fieldKey"
 			v-model="inputValue"
 			:aria-describedby="describedBy"
 			:class="{
