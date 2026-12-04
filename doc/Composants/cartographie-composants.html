@@ -1,0 +1,10630 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartographie des composants - Synapse</title>
+<style>
+	body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; }
+	table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+	th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
+	th { background: #f3f3f3; }
+	h2 { margin-top: 3rem; border-bottom: 2px solid #0c419a; padding-bottom: .3rem; }
+	pre { background: #fafafa; padding: 1rem; overflow-x: auto; }
+	pre.rendering::before { content: '⏳ rendu du diagramme…'; display: block; color: #0c419a; font-style: italic; }
+	pre.render-error::before { content: '⚠ diagramme non rendu (source brute)'; display: block; color: #b00020; }
+	#mermaid-status { position: sticky; top: 0; background: #fff8e1; border: 1px solid #e0c56e; padding: .5rem 1rem; font-size: .85rem; z-index: 10; }
+	#mermaid-status.ok { background: #e8f5e9; border-color: #7cb87c; }
+	#mermaid-status.warn { background: #ffebee; border-color: #d32f2f; }
+</style>
+</head>
+<body>
+<div id="mermaid-status">Chargement du moteur de rendu mermaid…</div>
+<main id="doc"><h1>Cartographie des composants du Design System</h1>
+<blockquote>
+<p>Généré automatiquement par scripts/component-graph.mjs : ne pas éditer à la main.
+Périmètre : 84 composants publics exportés par src/components/index.ts, <strong>hors composants Amelipro</strong>.</p>
+</blockquote>
+<h2>Méthodologie et limites</h2>
+<ul>
+<li><strong>Contrats</strong> : extraits via l&#39;AST TypeScript depuis le fichier racine exporté de chaque composant.
+defineProps (forme type et forme objet), withDefaults (valeurs par défaut, y compris les spreads
+d&#39;objets locaux comme validationPropsDefaults), defineModel (modèles nommés : burgerMenu, complete…).</li>
+<li><strong>Requis</strong> : prop non optionnelle dans le type ET sans valeur par défaut (avec withDefaults, Vue
+traite une prop avec défaut comme optionnelle côté consommateur).</li>
+<li><strong>Arêtes</strong> : qualifiées par la preuve détectée dans l&#39;arborescence du composant :
+« import + template » (importé et instancié), « import seul » (importé, usage non visible dans le
+template : rendu dynamique, re-export, référence de type), « template seul » (balise utilisée sans
+import détecté : enregistrement global ou résolution indirecte).</li>
+<li><strong>Types</strong> : les types sont repris du code source ; les références non résolues apparaissent telles
+quelles. Les props héritées d&#39;interfaces étendues (FieldValidationProps…) sont aplaties dans la liste.</li>
+<li><strong>Couverture</strong> : les contrats sont lus sur le fichier exporté seul ; les dépendances sont agrégées
+sur tous les .vue de l&#39;arborescence du composant (sous-composants inclus).</li>
+<li><strong>Diagrammes</strong> : dans les classDiagrams, « +prop? » = prop optionnelle ; « +nom<del>model</del> » = v-model
+(defineModel) ; les signatures complètes (type, requis, défaut) sont dans les tables sous chaque diagramme.</li>
+<li><strong>Dépréciés</strong> : un composant exposant une story DeprecationNotice est marqué « (déprécié → remplaçant) »
+dans les titres et regroupé dans le bloc « Dépréciés » (encadrement rouge pointillé) du graphe global.</li>
+<li><strong>Vuetify</strong> : usage relevé par composant sur son sous-arbre de fichiers (possédés + partagés,
+transitifs). Couleurs dans la visionneuse HTML : vert = import par sous-chemin (forme recommandée),
+rouge = import via le barrel &#39;vuetify/components&#39; (à corriger : pèse sur le bundle),
+bleu = API qui n&#39;est pas un composant Vue (composables useDisplay/useTheme, types, &#39;vuetify/lib&#39;).</li>
+</ul>
+<h2>Graphe global des imbrications</h2>
+<pre><code class="language-mermaid">---
+config:
+  layout: elk
+  elk:
+    mergeEdges: true
+    nodePlacementStrategy: NETWORK_SIMPLEX
+---
+flowchart TD
+	subgraph sg0[&quot;Structure&quot;]
+		FooterBar
+		HeaderBar
+		HeaderBurgerMenu
+		HeaderMenuItem
+		HeaderMenuSection
+		HeaderSubMenu
+		HeaderLogo
+		HeaderMenuBtn
+		HeaderLoading
+		HeaderToolbar
+		SubHeader
+		SyHeading
+	end
+	subgraph sg1[&quot;Layout&quot;]
+		PageContainer
+		ToolbarContainer
+	end
+	subgraph sg2[&quot;Navigation&quot;]
+		ContextualMenu
+		SyPagination
+		SyTabs
+		ExternalLinks
+		HeaderNavigationBar
+		SkipLink
+		SocialMediaLinks
+		SyBtnMenu
+		SyNavList
+	end
+	subgraph sg3[&quot;Boutons&quot;]
+		BackBtn
+		BackToTopBtn
+		CopyBtn
+		DownloadBtn
+		FranceConnectBtn
+		LangBtn
+		UserMenuBtn
+	end
+	subgraph sg4[&quot;Formulaires&quot;]
+		DatePicker
+		SelectBtnField
+		SySelect
+		SyAutocomplete
+		SyCheckbox
+		SyCheckBoxGroup
+		SyForm
+		SyRadioGroup
+		SyTextField
+		DiacriticPicker
+		FileUpload
+		LunarCalendar
+		MonthPicker
+		NirField
+		PasswordField
+		PeriodField
+		PhoneField
+		RangeField
+		SearchListField
+		SyTextArea
+		UploadWorkflow
+	end
+	subgraph sg5[&quot;Tableaux&quot;]
+		SyServerTable
+		SyTable
+		TableToolbar
+	end
+	subgraph sg6[&quot;Filtres&quot;]
+		FilterInline
+		FilterSideBar
+	end
+	subgraph sg7[&quot;Données&quot;]
+		Accordion
+		ChipList
+		CollapsibleList
+		SyIcon
+		SyIconButton
+		DataList
+		DataListGroup
+		DataListItem
+		FileList
+		FilePreview
+		Logo
+		LogoBrandSection
+	end
+	subgraph sg8[&quot;Feedback&quot;]
+		CookieBanner
+		CookiesInformation
+		CookiesSelection
+		CookiesTable
+		DialogBox
+		NotificationBar
+		RatingPicker
+		SyAlert
+	end
+	subgraph sg9[&quot;Templates&quot;]
+		ErrorPage
+		MaintenancePage
+		NotFoundPage
+		StatusPage
+		DeclarationAccessibilityPage
+	end
+	subgraph sgDep[&quot;Dépréciés&quot;]
+		Captcha
+		SyInputSelect
+		PaginatedTable
+	end
+	FooterBar --&gt; SocialMediaLinks
+	FooterBar --&gt; SyIcon
+	HeaderBar --&gt; HeaderLogo
+	HeaderBurgerMenu --&gt; HeaderMenuBtn
+	HeaderSubMenu --&gt; SyIcon
+	HeaderLogo --&gt; SyHeading
+	HeaderMenuBtn --&gt; SyIcon
+	HeaderToolbar --&gt; SyIcon
+	SubHeader --&gt; SyIcon
+	SubHeader --&gt; DataListGroup
+	SubHeader --&gt; HeaderLoading
+	SubHeader --&gt; SyHeading
+	SyPagination --&gt; SyHeading
+	ExternalLinks --&gt; SyIcon
+	HeaderNavigationBar --&gt; HeaderBar
+	HeaderNavigationBar --&gt; HeaderBurgerMenu
+	HeaderNavigationBar --&gt; HeaderMenuItem
+	HeaderNavigationBar --&gt; SyTabs
+	SocialMediaLinks --&gt; SyIcon
+	SyBtnMenu -.-&gt; SyIcon
+	SyNavList --&gt; SyIcon
+	SyNavList -.-&gt; SyIconButton
+	BackBtn --&gt; SyIcon
+	BackToTopBtn --&gt; SyIcon
+	CopyBtn --&gt; SyIcon
+	DownloadBtn --&gt; SyIcon
+	FranceConnectBtn --&gt; SyIcon
+	LangBtn --&gt; SyIcon
+	UserMenuBtn --&gt; SyBtnMenu
+	UserMenuBtn --&gt; SyIcon
+	DatePicker -.-&gt; SyIcon
+	DatePicker --&gt; SyHeading
+	DatePicker --&gt; SyTextField
+	DatePicker --&gt; SyForm
+	Captcha --&gt; SyIcon
+	Captcha --&gt; SyTextField
+	SelectBtnField --&gt; SyIcon
+	SyInputSelect --&gt; SyIcon
+	SySelect -.-&gt; SyCheckbox
+	SySelect -.-&gt; SyIcon
+	SyAutocomplete -.-&gt; SyCheckbox
+	SyAutocomplete --&gt; SyIcon
+	SyAutocomplete --&gt; SyTextField
+	SyCheckbox --&gt; SyIcon
+	SyCheckBoxGroup --&gt; SyCheckbox
+	SyForm --&gt; SyCheckbox
+	SyForm --&gt; SyTextField
+	SyForm --&gt; SyTextArea
+	SyForm --&gt; SyCheckBoxGroup
+	SyForm --&gt; SyRadioGroup
+	SyForm --&gt; SySelect
+	SyForm --&gt; SyAutocomplete
+	SyForm --&gt; SelectBtnField
+	SyForm --&gt; NirField
+	SyForm --&gt; PasswordField
+	SyForm --&gt; PhoneField
+	SyForm --&gt; MonthPicker
+	SyForm --&gt; LunarCalendar
+	SyTextField --&gt; SyIcon
+	FileUpload --&gt; SyIcon
+	LunarCalendar --&gt; SyTextField
+	MonthPicker --&gt; SyIcon
+	MonthPicker --&gt; SyTextField
+	NirField --&gt; SyTextField
+	PasswordField --&gt; SyIcon
+	PasswordField --&gt; SyTextField
+	PeriodField --&gt; DatePicker
+	PhoneField --&gt; SySelect
+	PhoneField --&gt; SyTextField
+	PhoneField --&gt; SyIcon
+	PhoneField --&gt; SyForm
+	RangeField --&gt; SyTextField
+	SearchListField --&gt; SyIcon
+	SearchListField ==&gt; SyTextField
+	SyTextArea --&gt; SyIcon
+	UploadWorkflow -.-&gt; SySelect
+	UploadWorkflow -.-&gt; DialogBox
+	UploadWorkflow --&gt; FileList
+	UploadWorkflow -.-&gt; FilePreview
+	UploadWorkflow --&gt; FileUpload
+	UploadWorkflow --&gt; SyHeading
+	PaginatedTable --&gt; SySelect
+	SyServerTable -.-&gt; SyCheckbox
+	SyServerTable -.-&gt; SyTextField
+	SyTable -.-&gt; SyCheckbox
+	SyTable -.-&gt; SyTextField
+	TableToolbar --&gt; SyIcon
+	FilterInline -.-&gt; ChipList
+	FilterInline --&gt; SyIcon
+	FilterSideBar --&gt; ChipList
+	FilterSideBar --&gt; SyIcon
+	FilterSideBar --&gt; SyHeading
+	Accordion --&gt; SyIcon
+	ChipList --&gt; SyIcon
+	CollapsibleList --&gt; SyHeading
+	SyIcon --&gt; SySelect
+	SyIcon --&gt; SyRadioGroup
+	SyIconButton --&gt; SyIcon
+	DataList --&gt; DataListItem
+	DataList --&gt; HeaderLoading
+	DataListGroup --&gt; DataList
+	DataListItem --&gt; SyIcon
+	FileList --&gt; SyIcon
+	LogoBrandSection --&gt; Logo
+	LogoBrandSection --&gt; SyHeading
+	CookieBanner --&gt; SyIcon
+	CookieBanner --&gt; CookiesSelection
+	CookieBanner --&gt; SyHeading
+	CookieBanner --&gt; SyIconButton
+	CookiesInformation --&gt; CookiesTable
+	CookiesInformation --&gt; SyIcon
+	CookiesInformation --&gt; SyHeading
+	CookiesSelection --&gt; CookiesInformation
+	DialogBox --&gt; SyHeading
+	DialogBox --&gt; SyIconButton
+	NotificationBar --&gt; SyIcon
+	RatingPicker --&gt; SyIcon
+	RatingPicker --&gt; SySelect
+	RatingPicker -.-&gt; SyAlert
+	SyAlert -.-&gt; SyIcon
+	ErrorPage --&gt; StatusPage
+	MaintenancePage --&gt; StatusPage
+	NotFoundPage --&gt; StatusPage
+	StatusPage --&gt; PageContainer
+	StatusPage --&gt; SyHeading
+	classDef cat0 fill:#e3f2fd,stroke:#1565c0,color:#000
+	class FooterBar,HeaderBar,HeaderBurgerMenu,HeaderMenuItem,HeaderMenuSection,HeaderSubMenu,HeaderLogo,HeaderMenuBtn,HeaderLoading,HeaderToolbar,SubHeader,SyHeading cat0
+	classDef cat1 fill:#e8f5e9,stroke:#2e7d32,color:#000
+	class PageContainer,ToolbarContainer cat1
+	classDef cat2 fill:#fff3e0,stroke:#e65100,color:#000
+	class ContextualMenu,SyPagination,SyTabs,ExternalLinks,HeaderNavigationBar,SkipLink,SocialMediaLinks,SyBtnMenu,SyNavList cat2
+	classDef cat3 fill:#f3e5f5,stroke:#6a1b9a,color:#000
+	class BackBtn,BackToTopBtn,CopyBtn,DownloadBtn,FranceConnectBtn,LangBtn,UserMenuBtn cat3
+	classDef cat4 fill:#e0f7fa,stroke:#00838f,color:#000
+	class DatePicker,Captcha,SelectBtnField,SyInputSelect,SySelect,SyAutocomplete,SyCheckbox,SyCheckBoxGroup,SyForm,SyRadioGroup,SyTextField,DiacriticPicker,FileUpload,LunarCalendar,MonthPicker,NirField,PasswordField,PeriodField,PhoneField,RangeField,SearchListField,SyTextArea,UploadWorkflow cat4
+	classDef cat5 fill:#fce4ec,stroke:#ad1457,color:#000
+	class PaginatedTable,SyServerTable,SyTable,TableToolbar cat5
+	classDef cat6 fill:#f1f8e9,stroke:#558b2f,color:#000
+	class FilterInline,FilterSideBar cat6
+	classDef cat7 fill:#ede7f6,stroke:#4527a0,color:#000
+	class Accordion,ChipList,CollapsibleList,SyIcon,SyIconButton,DataList,DataListGroup,DataListItem,FileList,FilePreview,Logo,LogoBrandSection cat7
+	classDef cat8 fill:#fffde7,stroke:#f9a825,color:#000
+	class CookieBanner,CookiesInformation,CookiesSelection,CookiesTable,DialogBox,NotificationBar,RatingPicker,SyAlert cat8
+	classDef cat9 fill:#efebe9,stroke:#4e342e,color:#000
+	class ErrorPage,MaintenancePage,NotFoundPage,StatusPage,DeclarationAccessibilityPage cat9
+	classDef deprecated stroke:#b00020,stroke-width:2px,stroke-dasharray:6 4
+	class Captcha,SyInputSelect,PaginatedTable deprecated
+</code></pre>
+<p><strong>Légende</strong> : arête pleine = import + template · pointillée = import seul · épaisse = template seul. Couleurs = catégories du sommaire (détail des arêtes dans les diagrammes par catégorie). Encadrement rouge pointillé = composant déprécié.</p>
+<h2>Structure</h2>
+<pre><code class="language-mermaid">classDiagram
+	class FooterBar {
+		«Structure»
+		+vuetifyOptions? ComponentsProps
+		+a11yCompliance? string
+		+linkItems? LinkItem null
+		+items? LinkItem null
+		+sitemapRoute? RouteLocationRaw
+		+helpRoute? RouteLocationRaw
+		+cguRoute? RouteLocationRaw
+		+cookiesRoute? RouteLocationRaw
+		+legalNoticeRoute? RouteLocationRaw
+		+a11yStatementRoute? RouteLocationRaw
+		+hideSitemapLink? boolean
+		+hideHelpLink? boolean
+		+hideCguLink? boolean
+		+hideCookiesLink? boolean
+		+hideLegalNoticeLink? boolean
+		+hideA11yLink? boolean
+		+version? string undefined
+		+hideLogo? boolean
+		+hideSocialMediaLinks? boolean
+		+socialMediaLinks? SocialMediaLink
+		+light? boolean
+		+backOffice? boolean
+		+backOfficeText? string
+	}
+	class HeaderBar {
+		«Structure»
+		+sticky? boolean
+		+hideWhenDown? boolean
+		+homeLink?
+		+width? string number
+		+homeAriaLabel? string
+		+serviceTitle? string
+		+serviceSubtitle? string
+		+headingLevelTitle? 1 2 3 4 5 6
+	}
+	class HeaderBurgerMenu {
+		«Structure»
+		+modelValue~model~ boolean
+		+innerTag? string
+	}
+	class HeaderMenuItem {
+		«Structure»
+		+tag? string
+		+disabled? boolean
+	}
+	class HeaderMenuSection {
+		«Structure»
+		+title? string
+		+innerTag? string
+		+tag? string
+		+titleTag? string
+		+showTitle? boolean
+	}
+	class HeaderSubMenu {
+		«Structure»
+		+innerTag? string
+		+tag? string
+	}
+	class HeaderLogo {
+		«Structure»
+		+logoAlt string
+		+serviceTitle? string
+		+serviceSubtitle? string
+		+homeLink?
+		+headingLevelTitle? 1 2 3 4 5 6
+	}
+	class HeaderMenuBtn {
+		«Structure»
+		+modelValue~model~ boolean
+	}
+	class HeaderLoading {
+		«Structure»
+		+width? string
+		+height? string
+		+statusMessageId? string
+		+standalone? boolean
+		+ariaLabel? string
+	}
+	class HeaderToolbar {
+		«Structure»
+		+leftMenu? PropType MenuItem
+		+currentPageIndex? number
+		+rightMenu? PropType MenuItem
+		+itemsSelectMenu? PropType SelectItem
+		+ariaLeftLabel? string
+		+ariaRightLabel? string
+		+newWindowText? string
+	}
+	class SubHeader {
+		«Structure»
+		+vuetifyOptions? ComponentsProps
+		+maxWidth? NumberOrNumberString
+		+minWidth? NumberOrNumberString
+		+width? NumberOrNumberString
+		+hideBackBtn? boolean
+		+backBtnText? string
+		+backBtnAccessibleName? string
+		+titleText? string
+		+titleAccessibleName? string
+		+subTitleText? string
+		+subTitleAccessibleName? string
+		+dataListGroupItems? DataListGroupItems undefined
+		+loading? boolean
+		+renderFixedHeight? boolean
+		+headingLevel? 1 2 3 4 5 6
+		+dataListTitleLevel? 1 2 3 4 5 6
+	}
+	class SyHeading {
+		«Structure»
+		+level? 1 2 3 4 5 6
+	}
+	HeaderBar o-- HeaderLogo : import + template
+	HeaderBurgerMenu o-- HeaderMenuBtn : import + template
+	HeaderLogo o-- SyHeading : import + template
+	SubHeader o-- HeaderLoading : import + template
+	SubHeader o-- SyHeading : import + template
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>FooterBar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>a11yCompliance</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;non-compliant&#39;</td>
+</tr>
+<tr>
+<td>linkItems</td>
+<td>LinkItem[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>items</td>
+<td>LinkItem[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>sitemapRoute</td>
+<td>RouteLocationRaw</td>
+<td>non</td>
+<td>() =&gt; ({ name: &#39;sitemap&#39; })</td>
+</tr>
+<tr>
+<td>helpRoute</td>
+<td>RouteLocationRaw</td>
+<td>non</td>
+<td>() =&gt; ({ name: &#39;help&#39; })</td>
+</tr>
+<tr>
+<td>cguRoute</td>
+<td>RouteLocationRaw</td>
+<td>non</td>
+<td>() =&gt; ({ name: &#39;cgu&#39; })</td>
+</tr>
+<tr>
+<td>cookiesRoute</td>
+<td>RouteLocationRaw</td>
+<td>non</td>
+<td>() =&gt; ({ name: &#39;cookies&#39; })</td>
+</tr>
+<tr>
+<td>legalNoticeRoute</td>
+<td>RouteLocationRaw</td>
+<td>non</td>
+<td>() =&gt; ({ name: &#39;legalNotice&#39; })</td>
+</tr>
+<tr>
+<td>a11yStatementRoute</td>
+<td>RouteLocationRaw</td>
+<td>non</td>
+<td>() =&gt; ({ name: &#39;a11yStatement&#39; })</td>
+</tr>
+<tr>
+<td>hideSitemapLink</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideHelpLink</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideCguLink</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideCookiesLink</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideLegalNoticeLink</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideA11yLink</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>version</td>
+<td>string | undefined</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>hideLogo</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideSocialMediaLinks</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>socialMediaLinks</td>
+<td>SocialMediaLink[]</td>
+<td>non</td>
+<td>() =&gt; defaultSocialMediaLinks as SocialMediaLink[]</td>
+</tr>
+<tr>
+<td>light</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>backOffice</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>backOfficeText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h4>HeaderBar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>sticky</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>hideWhenDown</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>homeLink</td>
+<td>{ &#39;aria-label&#39;?: string &#39;to&#39;?: RouteLocationRaw &#39;href&#39;?: string }</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string | number</td>
+<td>non</td>
+<td>&#39;1712px&#39;</td>
+</tr>
+<tr>
+<td>homeAriaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.homeAriaLabel</td>
+</tr>
+<tr>
+<td>serviceTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>serviceSubtitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>headingLevelTitle</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h4>HeaderBurgerMenu</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>innerTag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;ul&#39;</td>
+</tr>
+</tbody></table>
+<h4>HeaderMenuItem</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>tag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;li&#39;</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>HeaderMenuSection</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>title</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>innerTag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;ul&#39;</td>
+</tr>
+<tr>
+<td>tag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;li&#39;</td>
+</tr>
+<tr>
+<td>titleTag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;h2&#39;</td>
+</tr>
+<tr>
+<td>showTitle</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+</tbody></table>
+<h4>HeaderSubMenu</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>innerTag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;ul&#39;</td>
+</tr>
+<tr>
+<td>tag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;div&#39;</td>
+</tr>
+</tbody></table>
+<h4>HeaderLogo</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>logoAlt</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>serviceTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>serviceSubtitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>homeLink</td>
+<td>{ &#39;to&#39;?: RouteLocationRaw &#39;href&#39;?: string &#39;aria-label&#39;?: string }</td>
+<td>non</td>
+<td>() =&gt; ({ href: &#39;/&#39;, })</td>
+</tr>
+<tr>
+<td>headingLevelTitle</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h4>HeaderMenuBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>HeaderLoading</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;100px&#39;</td>
+</tr>
+<tr>
+<td>height</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;1rem&#39;</td>
+</tr>
+<tr>
+<td>statusMessageId</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>standalone</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Chargement en cours...&#39;</td>
+</tr>
+</tbody></table>
+<h4>HeaderToolbar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>leftMenu</td>
+<td>PropType&lt;MenuItem[]&gt;</td>
+<td>non</td>
+<td>() =&gt; [ { title: &#39;Assuré&#39;, href: &#39;<a href="https://www.ameli.fr/assu%E2%80%A6">https://www.ameli.fr/assu…</a></td>
+</tr>
+<tr>
+<td>currentPageIndex</td>
+<td>number</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>rightMenu</td>
+<td>PropType&lt;MenuItem[]&gt;</td>
+<td>non</td>
+<td>() =&gt; [ { title: &#39;Qui sommes-nous ?&#39;, href: &#39;<a href="https://www.as%E2%80%A6">https://www.as…</a></td>
+</tr>
+<tr>
+<td>itemsSelectMenu</td>
+<td>PropType&lt;SelectItem[]&gt;</td>
+<td>non</td>
+<td>() =&gt; [ { text: &#39;Chirurgien-dentiste&#39;, value: &#39;Chirurgien-d…</td>
+</tr>
+<tr>
+<td>ariaLeftLabel</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Choix du public&#39;</td>
+</tr>
+<tr>
+<td>ariaRightLabel</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Menu institutionnel&#39;</td>
+</tr>
+<tr>
+<td>newWindowText</td>
+<td>string</td>
+<td>non</td>
+<td>locales.newWindowText</td>
+</tr>
+</tbody></table>
+<h4>SubHeader</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>minWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>width</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hideBackBtn</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>backBtnText</td>
+<td>string</td>
+<td>non</td>
+<td>locales.backBtnText</td>
+</tr>
+<tr>
+<td>backBtnAccessibleName</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>titleText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>titleAccessibleName</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>subTitleText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>subTitleAccessibleName</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>dataListGroupItems</td>
+<td>DataListGroupItems | undefined</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>loading</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>renderFixedHeight</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+<tr>
+<td>dataListTitleLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h4>SyHeading</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>level</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<h2>Layout</h2>
+<pre><code class="language-mermaid">classDiagram
+	class PageContainer {
+		«Layout»
+		+size? xl lg md sm xs
+		+spacing? xl lg md sm xs
+		+color? string
+		+uniqueId? string
+		+role? AriaRole
+		+ariaLabelledby? string
+		+alignCenter? boolean
+	}
+	class ToolbarContainer {
+		«Layout»
+	}
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>PageContainer</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>size</td>
+<td>&#39;xl&#39; | &#39;lg&#39; | &#39;md&#39; | &#39;sm&#39; | &#39;xs&#39;</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>spacing</td>
+<td>&#39;xl&#39; | &#39;lg&#39; | &#39;md&#39; | &#39;sm&#39; | &#39;xs&#39;</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>color</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;transparent&#39;</td>
+</tr>
+<tr>
+<td>uniqueId</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>role</td>
+<td>AriaRole</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>ariaLabelledby</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>alignCenter</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>ToolbarContainer</h4>
+<p><em>Aucune prop détectée.</em></p>
+<h2>Navigation</h2>
+<pre><code class="language-mermaid">classDiagram
+	class ContextualMenu {
+		«Navigation»
+		+modelValue~model~ string null
+		+ariaLabel string
+		+items MenuItem
+	}
+	class SyPagination {
+		«Navigation»
+		+modelValue number
+		+pages? number
+		+visible? number
+		+label? string
+		+ariaControls? string
+		+buttonMode? boolean
+		+headingLevel? 1 2 3 4 5 6
+	}
+	class SyTabs {
+		«Navigation»
+		+items TabItem
+		+modelValue? number string
+		+confirmTabChange? boolean
+		+confirmationMessage? string
+		+lazy? boolean
+		+locales?
+		+vuetifyOptions?
+	}
+	class ExternalLinks {
+		«Navigation»
+		+vuetifyOptions? ComponentsProps
+		+items Array text string href string
+		+position?
+		+btnText? string
+		+nudgeTop? number string
+		+nudgeBottom? number string
+		+fixed? boolean
+		+ariaLabel? string
+		+newWindowText? string
+	}
+	class HeaderNavigationBar {
+		«Navigation»
+		+burgerMenu~model~ boolean
+		+vuetifyOptions? ComponentsProps
+		+homeAriaLabel? string
+		+serviceTitle? string
+		+serviceSubtitle? string
+		+homeLink?
+		+sticky? boolean
+		+hideWhenDown? boolean
+		+maxHorizontalMenuItems? number
+		+items? NavigationItem
+		+confirmTabChange? boolean
+		+confirmationMessage? string boolean
+		+width? string
+		+headingLevelTitle? 1 2 3 4 5 6
+	}
+	class SkipLink {
+		«Navigation»
+		+label? string
+		+skipLinks? SkipLinkItem
+		+target? string
+		+locales?
+	}
+	class SocialMediaLinks {
+		«Navigation»
+		+links? PropType SocialMediaLink
+		+headingLevel? number
+		+useNativeHeading? boolean
+		+dark? boolean
+	}
+	class SyBtnMenu {
+		«Navigation»
+		+modelValue? Object ou String ou null
+		+menuItems? PropType Item
+		+label? string
+		+required? boolean
+		+menuId? string
+		+textKey? string
+		+valueKey? string
+		+iconKey? string
+		+primaryInfo? string
+		+secondaryInfo? string
+		+hideIcon? boolean
+		+hideLogoutBtn? boolean
+		+isMobileView? boolean
+		+iconOnly? boolean
+		+showIdentityInList? boolean
+		+options? object
+	}
+	class SyNavList {
+		«Navigation»
+		+items SyNavListItem
+		+label? string
+		+iconColor? string
+		+width? number string
+		+actionsVisibility? SyNavListActionsVisibility
+		+flat? boolean
+		+locales? Partial SyNavListLocales
+	}
+	HeaderNavigationBar o-- SyTabs : import + template
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>ContextualMenu</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>string | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>items</td>
+<td>MenuItem[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyPagination</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>number</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>pages</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>visible</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>ariaControls</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>buttonMode</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<h4>SyTabs</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>items</td>
+<td>TabItem[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>number | string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>confirmTabChange</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>confirmationMessage</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Voulez-vous vraiment changer d&#39;onglet ?&#39;</td>
+</tr>
+<tr>
+<td>lazy</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>{ sheet?: { theme?: string dense?: boolean color?: string } tabs?: { height?: string show…</td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>ExternalLinks</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>items</td>
+<td>Array&lt;{ text: string href: string }&gt;</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>position</td>
+<td>&#39;top right&#39; | &#39;top left&#39; | &#39;bottom right&#39; | &#39;bottom left&#39;</td>
+<td>non</td>
+<td>&#39;top left&#39;</td>
+</tr>
+<tr>
+<td>btnText</td>
+<td>string</td>
+<td>non</td>
+<td>locales.btnText</td>
+</tr>
+<tr>
+<td>nudgeTop</td>
+<td>number | string</td>
+<td>non</td>
+<td>0</td>
+</tr>
+<tr>
+<td>nudgeBottom</td>
+<td>number | string</td>
+<td>non</td>
+<td>0</td>
+</tr>
+<tr>
+<td>fixed</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.ariaLabel</td>
+</tr>
+<tr>
+<td>newWindowText</td>
+<td>string</td>
+<td>non</td>
+<td>locales.newWindowText</td>
+</tr>
+</tbody></table>
+<h4>HeaderNavigationBar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:burgerMenu</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>homeAriaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>serviceTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>serviceSubtitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>homeLink</td>
+<td>{ ariaLabel?: string to?: RouteLocationRaw href?: string }</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>sticky</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>hideWhenDown</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxHorizontalMenuItems</td>
+<td>number</td>
+<td>non</td>
+<td>6</td>
+</tr>
+<tr>
+<td>items</td>
+<td>NavigationItem[]</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>confirmTabChange</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>confirmationMessage</td>
+<td>string | boolean</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;1712px&#39;</td>
+</tr>
+<tr>
+<td>headingLevelTitle</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h4>SkipLink</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>skipLinks</td>
+<td>SkipLinkItem[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>target</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;#main&#39;</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>SocialMediaLinks</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>links</td>
+<td>PropType&lt;SocialMediaLink[]&gt;</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>number</td>
+<td>non</td>
+<td>6</td>
+</tr>
+<tr>
+<td>useNativeHeading</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>dark</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>SyBtnMenu</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>Object ou String ou null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>menuItems</td>
+<td>PropType&lt;Item[]&gt;</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Menu utilisateur&#39;</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>menuId</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;custom-btn-select-menu&#39;</td>
+</tr>
+<tr>
+<td>textKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;text&#39;</td>
+</tr>
+<tr>
+<td>valueKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;value&#39;</td>
+</tr>
+<tr>
+<td>iconKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;icon&#39;</td>
+</tr>
+<tr>
+<td>primaryInfo</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Information principale&#39;</td>
+</tr>
+<tr>
+<td>secondaryInfo</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>hideIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideLogoutBtn</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>isMobileView</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>iconOnly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showIdentityInList</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>options</td>
+<td>object</td>
+<td>non</td>
+<td>() =&gt; ({ menu: {}, btn: {}, list: {} })</td>
+</tr>
+</tbody></table>
+<h4>SyNavList</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>items</td>
+<td>SyNavListItem[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>iconColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>width</td>
+<td>number | string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>actionsVisibility</td>
+<td>SyNavListActionsVisibility</td>
+<td>non</td>
+<td>&#39;hover&#39;</td>
+</tr>
+<tr>
+<td>flat</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>Partial<SyNavListLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h2>Boutons</h2>
+<pre><code class="language-mermaid">classDiagram
+	class BackBtn {
+		«Boutons»
+		+hideBackIcon? boolean
+		+dark? boolean
+		+color? string
+		+backgroundColor? string
+		+locales?
+	}
+	class BackToTopBtn {
+		«Boutons»
+		+threshold? number
+		+nudgeRight? string number
+		+nudgeBottom? string number
+		+target? string
+		+vuetifyOptions? ComponentsProps
+	}
+	class CopyBtn {
+		«Boutons»
+		+vuetifyOptions? ComponentsProps
+		+ariaLabel? string
+		+ariaOwns? string
+		+textToCopy? string string
+		+hideTooltip? boolean
+		+tooltipDuration? number
+		+separatorsToRemove? string string
+	}
+	class DownloadBtn {
+		«Boutons»
+		+filePromise Promise AxiosResponse Blob
+		+fallbackFilename? string
+		+backgroundColor? string
+		+dark? boolean
+		+locales?
+		+vuetifyOptions? ComponentsProps
+	}
+	class FranceConnectBtn {
+		«Boutons»
+		+href string
+		+isConnectPlus? boolean
+		+dark? boolean
+	}
+	class LangBtn {
+		«Boutons»
+		+vuetifyOptions? ComponentsProps
+		+modelValue? string
+		+hideDownArrow? boolean
+		+ariaLabel? string
+		+availableLanguages? string AllLanguagesChar
+	}
+	class UserMenuBtn {
+		«Boutons»
+		+modelValue~model~ MenuItem null
+		+vuetifyOptions? ComponentsProps
+		+menuItems? MenuItem
+		+additionalInformation? string
+		+fullName? string
+		+hideLogoutBtn? boolean
+		+isMobileView? boolean
+		+hideUserIcon? boolean
+		+logoutText? string
+	}
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>BackBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>hideBackIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>dark</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>color</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>backgroundColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>BackToTopBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>threshold</td>
+<td>number</td>
+<td>non</td>
+<td>120</td>
+</tr>
+<tr>
+<td>nudgeRight</td>
+<td>string | number</td>
+<td>non</td>
+<td>&#39;16px&#39;</td>
+</tr>
+<tr>
+<td>nudgeBottom</td>
+<td>string | number</td>
+<td>non</td>
+<td>&#39;16px&#39;</td>
+</tr>
+<tr>
+<td>target</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>CopyBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;bouton de copie&#39;</td>
+</tr>
+<tr>
+<td>ariaOwns</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;copy-btn&#39;</td>
+</tr>
+<tr>
+<td>textToCopy</td>
+<td>(() =&gt; string) | string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>hideTooltip</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>tooltipDuration</td>
+<td>number</td>
+<td>non</td>
+<td>5000</td>
+</tr>
+<tr>
+<td>separatorsToRemove</td>
+<td>string | string[]</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h4>DownloadBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>filePromise</td>
+<td>() =&gt; Promise&lt;AxiosResponse<Blob>&gt;</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>fallbackFilename</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>backgroundColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>dark</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>FranceConnectBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>href</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isConnectPlus</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>dark</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>LangBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;fr&#39;</td>
+</tr>
+<tr>
+<td>hideDownArrow</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.label</td>
+</tr>
+<tr>
+<td>availableLanguages</td>
+<td>string[] | AllLanguagesChar</td>
+<td>non</td>
+<td>() =&gt; [&#39;fr&#39;, &#39;en&#39;]</td>
+</tr>
+</tbody></table>
+<h4>UserMenuBtn</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>MenuItem | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>menuItems</td>
+<td>MenuItem[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>additionalInformation</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Information supplémentaire&#39;</td>
+</tr>
+<tr>
+<td>fullName</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Prénom Nom&#39;</td>
+</tr>
+<tr>
+<td>hideLogoutBtn</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>isMobileView</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideUserIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>logoutText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Se déconnecter&#39;</td>
+</tr>
+</tbody></table>
+<h2>Formulaires</h2>
+<pre><code class="language-mermaid">classDiagram
+	class DatePicker {
+		«Formulaires»
+		+useCombinedMode? boolean
+		+autoClamp? boolean
+		+bgColor? string
+		+birthDate? boolean
+		+clearable? boolean
+		+customRules? DatePickerRule
+		+customSuccessRules? DatePickerRule
+		+customWarningRules? DatePickerRule
+		+dateFormatReturn? string
+		+density? default comfortable compact
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+displayAppendIcon? boolean
+		+displayAsterisk? boolean
+		+displayHolidayDays? boolean
+		+displayIcon? boolean
+		+displayPrependIcon? boolean
+		+displayRange? boolean
+		+displayTodayButton? boolean
+		+displayWeekendDays? boolean
+		+format? string
+		+headingLevel? 1 2 3 4 5 6
+		+helpText? string
+		+hideDetails? boolean auto
+		+hint? string
+		+isBirthDate? boolean
+		+isOutlined? boolean
+		+isValidateOnBlur? boolean
+		+label? string
+		+maxErrors? number
+		+modelValue? DateInput
+		+noCalendar? boolean
+		+noIcon? boolean
+		+period? max? string min? string
+		+persistentHint? boolean
+		+placeholder? string
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+showWeekNumber? boolean
+		+textFieldActivator? boolean
+		+title? string false
+		+useVuetifyValidation? boolean
+		+validateWithReturnFormat? boolean
+		+warningMessages? string null
+		+width? string
+	}
+	class Captcha {
+		«Formulaires (déprécié)»
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+label? string
+		+maxErrors? number
+		+modelValue?
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+		+urlCreate string
+		+urlGetImage string
+		+urlGetAudio string
+		+type? CaptchaType
+		+tagTitle? string
+		+helpDesk? string false
+		+isClearable? boolean
+		+locale? string
+		+locales?
+	}
+	class SelectBtnField {
+		«Formulaires»
+		+modelValue? SelectBtnValue
+		+items? SelectBtnItem
+		+label? string
+		+ariaLabelledby? string undefined
+		+multiple? boolean
+		+inline? boolean
+		+helpText? string
+		+hideDetails? boolean
+		+locales?
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class SyInputSelect {
+		«Formulaires (déprécié)»
+		+vuetifyOptions? ComponentsProps
+		+modelValue?
+		+items? Record string unknown string
+		+textKey? string
+		+valueKey? string
+		+label? string
+		+outlined? boolean
+		+required? boolean
+		+errorMessages? string string
+		+isHeaderToolbar? boolean
+		+displayAsterisk? boolean
+		+readonly? boolean
+		+disabled? boolean
+		+clearable? boolean
+		+customRules? ValidationRule
+		+disableErrorHandling? boolean
+		+bgColor? string
+		+locales?
+	}
+	class SySelect {
+		«Formulaires»
+		+modelValue?
+		+items?
+		+label? string
+		+menuId? string
+		+outlined? boolean
+		+variantStyle? VariantStyle
+		+color? ColorType
+		+textKey? string
+		+plainTextKey? string
+		+valueKey? string
+		+displayAsterisk? boolean
+		+returnObject? boolean
+		+density? default comfortable compact
+		+bgColor? string
+		+clearable? boolean
+		+hideDetails? boolean
+		+width? string
+		+multiple? boolean
+		+chips? boolean
+		+helpText? string
+		+allowHtml? boolean
+		+autocomplete? on off string
+		+prependIcon? IconType
+		+appendIcon? IconType
+		+prependTooltip? string
+		+appendTooltip? string
+		+tooltipLocation? top bottom start end
+		+noIcon? boolean
+		+disableClickButton? boolean
+		+locales?
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class SyAutocomplete {
+		«Formulaires»
+		+bgColor? string
+		+chips? boolean
+		+clearable? boolean
+		+debounce? number
+		+density?
+		+displayAsterisk? boolean
+		+filter? boolean
+		+hideDetails? boolean
+		+hideNoData? boolean
+		+items? ItemType
+		+label? string
+		+loading? boolean
+		+menuId? string
+		+modelValue? SelectValue SelectArray
+		+multiple? boolean
+		+noDataText? string
+		+placeholder? string
+		+plainTextKey? string
+		+helpText? string
+		+returnObject? boolean
+		+selectionText? selected SelectArray string
+		+textKey? string
+		+valueKey? string
+		+locales?
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class SyCheckbox {
+		«Formulaires»
+		+modelValue? boolean unknown null
+		+indeterminate? boolean
+		+label? string
+		+helpText? string
+		+ariaLabel? string
+		+ariaLabelledby? string
+		+ariaDescribedby? string
+		+title? string
+		+color? string
+		+hideDetails? boolean auto
+		+density? default comfortable compact
+		+id? string
+		+name? string
+		+value?
+		+trueValue?
+		+falseValue?
+		+multiple? boolean
+		+controlsIds? never
+		+cycleIndeterminate? boolean
+		+displayAsterisk? boolean
+		+decorative? boolean
+		+locales? DeepPartial typeof locales
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class SyCheckBoxGroup {
+		«Formulaires»
+		+ariaLabel? string
+		+ariaLabelledby? string
+		+color? string
+		+density? default comfortable compact
+		+displayAsterisk? boolean
+		+helpText? string
+		+hideDetails? boolean auto
+		+id? string
+		+label? string
+		+modelValue?
+		+multiple? boolean
+		+name? string
+		+options? Option
+		+title? string
+		+locales? DeepPartial typeof locales
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class SyForm {
+		«Formulaires»
+		+modelValue~model~ boolean null
+		+validateOnSubmit? boolean
+	}
+	class SyRadioGroup {
+		«Formulaires»
+		+ariaLabel? string
+		+ariaLabelledby? string
+		+color? string
+		+density? default comfortable compact
+		+displayAsterisk? boolean
+		+helpText? string
+		+hideDetails? boolean auto
+		+id? string
+		+label? string
+		+modelValue?
+		+name? string
+		+options?
+		+title? string
+		+locales?
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class SyTextField {
+		«Formulaires»
+		+modelValue?
+		+prependIcon? IconType
+		+appendIcon? IconType
+		+prependInnerIcon? IconType
+		+appendInnerIcon? IconType
+		+prependTooltip? string
+		+appendTooltip? string
+		+tooltipLocation? top bottom start end
+		+variantStyle? VariantStyle
+		+color? ColorType
+		+isClearable? boolean
+		+showDivider? boolean
+		+label? string
+		+readonly? boolean
+		+isActive? boolean
+		+baseColor? string
+		+bgColor? string
+		+centerAffix? boolean
+		+counter? string number boolean
+		+counterValue?
+		+density? default comfortable compact
+		+isDirty? boolean
+		+disabled? boolean
+		+isFlat? boolean
+		+isFocused? boolean
+		+areSpinButtonsHidden? boolean
+		+hint? string
+		+id? string
+		+loading? string boolean
+		+maxWidth? string number
+		+messages? string string
+		+minWidth? string number
+		+name? string
+		+displayPersistentClear? boolean
+		+displayPersistentCounter? boolean
+		+displayPersistentHint? boolean
+		+displayPersistentPlaceholder? boolean
+		+placeholder? string
+		+prefix? string
+		+isReversed? boolean
+		+role? string
+		+rounded? string number boolean
+		+isOnSingleLine? boolean
+		+suffix? string
+		+theme? string
+		+isTiled? boolean
+		+type? string
+		+width? string number
+		+displayAsterisk? boolean
+		+noIcon? boolean
+		+disableClickButton? boolean
+		+allowIconButtonWhenReadonly? boolean
+		+autocomplete? string
+		+helpText? string
+		+maxlength? string number
+		+title? string false
+		+hideDetails? boolean auto
+		+locales? DeepPartial SyTextFieldLocales
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class DiacriticPicker {
+		«Formulaires»
+		+modelValue? string
+		+btnTitle? string
+		+diacritics? string
+		+inputAriaLabel? string
+		+vuetifyOptions? ComponentsProps
+	}
+	class FileUpload {
+		«Formulaires»
+		+modelValue File
+		+disabled? boolean
+		+multiple? boolean
+		+fileSizeMax? number
+		+fileSizeUnits? Array string
+		+allowedExtensions? Array string
+		+locales?
+		+maxWidth? NumberOrNumberString
+		+minWidth? NumberOrNumberString
+		+width? NumberOrNumberString
+	}
+	class LunarCalendar {
+		«Formulaires»
+		+modelValue~model~ string
+		+label? string
+		+placeholder? string
+		+isClearable? boolean
+		+displayPrependIcon? boolean
+		+displayAppendIcon? boolean
+		+minYear? number
+		+maxYear? number
+		+helpText? string
+		+noIcon? boolean
+		+displayAsterisk? boolean
+		+prependTooltip? string
+		+appendTooltip? string
+		+tooltipLocation? top bottom start end
+		+variantStyle? VariantStyle
+		+color? ColorType
+		+density? DensityType
+		+loading? boolean string
+		+hint? string
+		+bgColor? string
+		+baseColor? string
+		+counter? string number boolean
+		+id? string
+		+name? string
+		+autocomplete? string
+		+disabled? boolean
+		+readonly? boolean
+		+required? boolean
+		+hideDetails? boolean auto
+		+locales? DeepPartial typeof locales
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class MonthPicker {
+		«Formulaires»
+		+label string
+		+density? default comfortable compact
+		+hint? string false
+		+helpText? string
+		+placeholder? string
+		+disabled? boolean
+		+readonly? boolean
+		+clearable? boolean
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+modelValue?
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+		+minYear? number
+		+maxYear? number
+		+yearsOrder? asc desc
+		+initialView? months years
+		+locales?
+		+displayAsterisk? boolean
+	}
+	class NirField {
+		«Formulaires»
+		+modelValue? string undefined null
+		+label? string
+		+numberLabel? string
+		+keyLabel? string
+		+displayKey? boolean
+		+helpText? string
+		+nirTooltip? string
+		+keyTooltip? string
+		+nirTooltipPosition? prepend append
+		+keyTooltipPosition? prepend append
+		+displayAsterisk? boolean
+		+width? string
+		+bgColor? string
+		+density? default comfortable compact
+		+hideDetails? boolean auto
+		+hideSpinButtons? boolean
+		+placeholder? string
+		+variant?
+		+clearable? boolean
+		+counter? boolean number string
+		+numberHint? string
+		+keyHint? string
+		+persistentHint? boolean
+		+persistentPlaceholder? boolean
+		+disableErrorHandling? boolean
+		+nirType? simple complexe
+		+withoutFieldset? boolean
+		+customLocale?
+		+customKeyRules? SyValidationRule
+		+customKeyWarningRules? SyValidationRule
+		+customNumberRules? SyValidationRule
+		+customNumberWarningRules? SyValidationRule
+		+customRulesPrecedence? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+keyRules? VuetifyValidationRule
+		+maxErrors? number
+		+numberRules? VuetifyValidationRule
+		+readonly? boolean
+		+required? boolean
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+warningMessages? string null
+		+validateOn? ValidateOn undefined
+	}
+	class PasswordField {
+		«Formulaires»
+		+modelValue? string null
+		+variantStyle? outlined underlined
+		+color? ColorType
+		+label string
+		+clearable? boolean
+		+placeholder? string
+		+displayAsterisk? boolean
+		+bgColor? string
+		+autocompleteType? current password new password
+		+helpText? string
+		+hideDetails? boolean
+		+locales? DeepPartial typeof locales
+		+vuetifyOptions? ComponentsProps
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class PeriodField {
+		«Formulaires»
+		+bgColor? string
+		+customFromRules? ValidationRule
+		+customFromWarningRules? ValidationRule
+		+customRules? ValidationRule
+		+customToRules? ValidationRule
+		+customToWarningRules? ValidationRule
+		+customWarningRules? ValidationRule
+		+dateFormatReturn? string
+		+density? default comfortable compact
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+displayAppendIcon? boolean
+		+displayIcon? boolean
+		+format? string
+		+headingLevel? 1 2 3 4 5 6
+		+hideDetails? boolean auto
+		+isOutlined? boolean
+		+modelValue? PeriodValue
+		+noCalendar? boolean
+		+noIcon? boolean
+		+placeholderFrom? string
+		+placeholderTo? string
+		+readonly? boolean
+		+required? boolean
+		+showSuccessMessages? boolean
+		+showWeekNumber? boolean
+		+locales?
+	}
+	class PhoneField {
+		«Formulaires»
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+label? string
+		+maxErrors? number
+		+modelValue?
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+		+isClearable? boolean
+		+dialCodeModel? string Indicatif
+		+outlined? boolean
+		+withCountryCode? boolean
+		+displayFormat? DisplayFormat
+		+customIndicatifs? Indicatif
+		+useCustomIndicatifsOnly? boolean
+		+displayAsterisk? boolean
+		+bgColor? string
+		+helpText? string
+		+hideDetails? boolean
+		+autocompleteCountryCode? string
+		+autocompletePhone? string
+		+withoutFieldset? boolean
+		+locales?
+	}
+	class RangeField {
+		«Formulaires»
+		+modelValue~model~ number number
+		+vuetifyOptions? ComponentsProps
+		+min? number
+		+max? number
+		+step? number
+		+bgColor? string
+		+fieldsetLabel? string false
+		+thumbMinLabel? string
+		+thumbMaxLabel? string
+		+textFieldMinLabel? string
+		+textFieldMaxLabel? string
+	}
+	class SearchListField {
+		«Formulaires»
+		+modelValue?
+		+items? PropType SearchListItem
+		+outlined? boolean
+		+bgColor? string
+		+returnObject? boolean
+		+label string
+		+listLabel? string
+		+locales?
+	}
+	class SyTextArea {
+		«Formulaires»
+		+uniqueId? string
+		+counter? boolean number string
+		+modelValue? string
+		+trim? boolean
+		+replaceTabs? number
+		+maxLines? number
+		+autoWrap? number
+		+normalize? boolean
+		+variant? VTextarea variant
+		+color? string
+		+label string
+		+bgColor? string
+		+clearable? boolean
+		+helpText? string
+		+hideDetails? boolean
+		+displayAsterisk? boolean
+		+locales?
+		+customRules? SyValidationRule
+		+customSuccessRules? SyValidationRule
+		+customWarningRules? SyValidationRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+validateOn? ValidateOn
+		+warningMessages? string null
+	}
+	class UploadWorkflow {
+		«Formulaires»
+		+modelValue~model~ SelectedFile
+		+maxWidth? NumberOrNumberString
+		+minWidth? NumberOrNumberString
+		+width? NumberOrNumberString
+		+vuetifyOptions? ComponentsProps
+		+uploadList? UploadItem
+		+sectionTitle? string
+		+showFilePreview? boolean
+		+infoText? string
+		+headingLevel? 1 2 3 4 5 6
+		+locales?
+	}
+	DatePicker o-- SyTextField : import + template
+	DatePicker o-- SyForm : import + template
+	Captcha o-- SyTextField : import + template
+	SySelect o-- SyCheckbox : import seul
+	SyAutocomplete o-- SyCheckbox : import seul
+	SyAutocomplete o-- SyTextField : import + template
+	SyCheckBoxGroup o-- SyCheckbox : import + template
+	SyForm o-- SyCheckbox : import + template
+	SyForm o-- SyTextField : import + template
+	SyForm o-- SyTextArea : import + template
+	SyForm o-- SyCheckBoxGroup : import + template
+	SyForm o-- SyRadioGroup : import + template
+	SyForm o-- SySelect : import + template
+	SyForm o-- SyAutocomplete : import + template
+	SyForm o-- SelectBtnField : import + template
+	SyForm o-- NirField : import + template
+	SyForm o-- PasswordField : import + template
+	SyForm o-- PhoneField : import + template
+	SyForm o-- MonthPicker : import + template
+	SyForm o-- LunarCalendar : import + template
+	LunarCalendar o-- SyTextField : import + template
+	MonthPicker o-- SyTextField : import + template
+	NirField o-- SyTextField : import + template
+	PasswordField o-- SyTextField : import + template
+	PeriodField o-- DatePicker : import + template
+	PhoneField o-- SySelect : import + template
+	PhoneField o-- SyTextField : import + template
+	PhoneField o-- SyForm : import + template
+	RangeField o-- SyTextField : import + template
+	SearchListField o-- SyTextField : template seul
+	UploadWorkflow o-- SySelect : import seul
+	UploadWorkflow o-- FileUpload : import + template
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>DatePicker</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>useCombinedMode</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>autoClamp</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>birthDate</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>dateFormatReturn</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayAppendIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayHolidayDays</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayPrependIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayRange</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayTodayButton</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayWeekendDays</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hint</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isBirthDate</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isOutlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>DateInput</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>noCalendar</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>noIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>period</td>
+<td>{ max?: string min?: string }</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>persistentHint</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showWeekNumber</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>textFieldActivator</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string | false</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateWithReturnFormat</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>Captcha <em>(déprécié)</em></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>-</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>urlCreate</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>urlGetImage</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>urlGetAudio</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>type</td>
+<td>CaptchaType</td>
+<td>non</td>
+<td>&#39;image&#39;</td>
+</tr>
+<tr>
+<td>tagTitle</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;h3&#39;</td>
+</tr>
+<tr>
+<td>helpDesk</td>
+<td>string | false</td>
+<td>non</td>
+<td>&#39;3648&#39;</td>
+</tr>
+<tr>
+<td>isClearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locale</td>
+<td>string</td>
+<td>non</td>
+<td>() =&gt; (typeof navigator !== &#39;undefined&#39; ? navigator.languag…</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>SelectBtnField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>SelectBtnValue</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>items</td>
+<td>SelectBtnItem[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>ariaLabelledby</td>
+<td>string | undefined</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>inline</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyInputSelect <em>(déprécié → SySelect)</em></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>Record&lt;string, unknown&gt; | string | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>items</td>
+<td>Record&lt;string, unknown&gt;[] | string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>textKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;text&#39;</td>
+</tr>
+<tr>
+<td>valueKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;value&#39;</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Sélectionnez une option&#39;</td>
+</tr>
+<tr>
+<td>outlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string | string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>isHeaderToolbar</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>ValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>SySelect</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>Record&lt;string, unknown&gt; | string | number | boolean | null | SelectItemArrayType</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>items</td>
+<td>Array&lt;ItemType | string | number | boolean&gt;</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Sélectionnez une option&#39;</td>
+</tr>
+<tr>
+<td>menuId</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;sy-select-menu&#39;</td>
+</tr>
+<tr>
+<td>outlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>variantStyle</td>
+<td>VariantStyle</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>color</td>
+<td>ColorType</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>textKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;text&#39;</td>
+</tr>
+<tr>
+<td>plainTextKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>valueKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;value&#39;</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>returnObject</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;undefined&#39;</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>chips</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>allowHtml</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>autocomplete</td>
+<td>&#39;on&#39; | &#39;off&#39; | string</td>
+<td>non</td>
+<td>&#39;on&#39;</td>
+</tr>
+<tr>
+<td>prependIcon</td>
+<td>IconType</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>appendIcon</td>
+<td>IconType</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>prependTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>appendTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>tooltipLocation</td>
+<td>&#39;top&#39; | &#39;bottom&#39; | &#39;start&#39; | &#39;end&#39;</td>
+<td>non</td>
+<td>&#39;top&#39;</td>
+</tr>
+<tr>
+<td>noIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disableClickButton</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyAutocomplete</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>chips</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>debounce</td>
+<td>number</td>
+<td>non</td>
+<td>200</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39; | undefined</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>filter</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideNoData</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>items</td>
+<td>ItemType[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Rechercher&#39;</td>
+</tr>
+<tr>
+<td>loading</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>menuId</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;sy-autocomplete-menu&#39;</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>SelectValue | SelectArray</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>noDataText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>plainTextKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>returnObject</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>selectionText</td>
+<td>(selected: SelectArray) =&gt; string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>textKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;text&#39;</td>
+</tr>
+<tr>
+<td>valueKey</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;value&#39;</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyCheckbox</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>boolean | unknown[] | null</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>indeterminate</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>ariaLabelledby</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>ariaDescribedby</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>color</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>&#39;auto&#39;</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>id</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>value</td>
+<td>-</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>trueValue</td>
+<td>-</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>falseValue</td>
+<td>-</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>boolean</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>controlsIds</td>
+<td>never</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>cycleIndeterminate</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>decorative</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof locales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyCheckBoxGroup</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>ariaLabelledby</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>color</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>&#39;auto&#39;</td>
+</tr>
+<tr>
+<td>id</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>(string | number | boolean) | (string | number | boolean)[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>options</td>
+<td>Option[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof locales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyForm</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>boolean | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>validateOnSubmit</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+</tbody></table>
+<h4>SyRadioGroup</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>ariaLabelledby</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>color</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>&#39;auto&#39;</td>
+</tr>
+<tr>
+<td>id</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>string | number | symbol | boolean | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>options</td>
+<td>Array&lt;{ label: string, value: string | number | symbol | boolean }&gt;</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyTextField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>string | number | null | undefined | string[]</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>prependIcon</td>
+<td>IconType</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>appendIcon</td>
+<td>IconType</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>prependInnerIcon</td>
+<td>IconType</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>appendInnerIcon</td>
+<td>IconType</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>prependTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>appendTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>tooltipLocation</td>
+<td>&#39;top&#39; | &#39;bottom&#39; | &#39;start&#39; | &#39;end&#39;</td>
+<td>non</td>
+<td>&#39;top&#39;</td>
+</tr>
+<tr>
+<td>variantStyle</td>
+<td>VariantStyle</td>
+<td>non</td>
+<td>&#39;outlined&#39;</td>
+</tr>
+<tr>
+<td>color</td>
+<td>ColorType</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>isClearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showDivider</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isActive</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>baseColor</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>centerAffix</td>
+<td>boolean</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>counter</td>
+<td>string | number | boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>counterValue</td>
+<td>number | ((value: string | number | null | undefined | string[]) =&gt; number)</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>isDirty</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isFlat</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>isFocused</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>areSpinButtonsHidden</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hint</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>id</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>loading</td>
+<td>string | boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxWidth</td>
+<td>string | number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>messages</td>
+<td>string | string[]</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>minWidth</td>
+<td>string | number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>displayPersistentClear</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayPersistentCounter</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayPersistentHint</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayPersistentPlaceholder</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>prefix</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>isReversed</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>role</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>rounded</td>
+<td>string | number | boolean</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>isOnSingleLine</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>suffix</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>theme</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>isTiled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;text&#39;</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string | number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>noIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disableClickButton</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>allowIconButtonWhenReadonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>autocomplete</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;off&#39;</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>maxlength</td>
+<td>string | number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string | false</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<SyTextFieldLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>DiacriticPicker</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>btnTitle</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;éÉ&#39;</td>
+</tr>
+<tr>
+<td>diacritics</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; [ &#39;é&#39;, &#39;è&#39;, &#39;ê&#39;, &#39;ë&#39;, &#39;à&#39;, &#39;â&#39;, &#39;ä&#39;, &#39;æ&#39;, &#39;î&#39;, &#39;ï&#39;, &#39;…</td>
+</tr>
+<tr>
+<td>inputAriaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.inputAriaLabel</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>FileUpload</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>File[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>fileSizeMax</td>
+<td>number</td>
+<td>non</td>
+<td>10_485_760</td>
+</tr>
+<tr>
+<td>fileSizeUnits</td>
+<td>Array<string></td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>allowedExtensions</td>
+<td>Array<string></td>
+<td>non</td>
+<td>() =&gt; [&#39;pdf&#39;, &#39;jpg&#39;, &#39;jpeg&#39;, &#39;png&#39;]</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>maxWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>minWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>width</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>LunarCalendar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>isClearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayPrependIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>displayAppendIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>minYear</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>maxYear</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>noIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>prependTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>appendTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>tooltipLocation</td>
+<td>&#39;top&#39; | &#39;bottom&#39; | &#39;start&#39; | &#39;end&#39;</td>
+<td>non</td>
+<td>&#39;top&#39;</td>
+</tr>
+<tr>
+<td>variantStyle</td>
+<td>VariantStyle</td>
+<td>non</td>
+<td>&#39;outlined&#39;</td>
+</tr>
+<tr>
+<td>color</td>
+<td>ColorType</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>density</td>
+<td>DensityType</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>loading</td>
+<td>boolean | string</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hint</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>baseColor</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>counter</td>
+<td>string | number | boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>id</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>autocomplete</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;off&#39;</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof locales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>MonthPicker</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>label</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hint</td>
+<td>string | false</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Format MM/AAAA&#39;</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>-</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>minYear</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxYear</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>yearsOrder</td>
+<td>&#39;asc&#39; | &#39;desc&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>initialView</td>
+<td>&#39;months&#39; | &#39;years&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>NirField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>string | undefined | null</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Identifiant d&#39;assuré&#39;</td>
+</tr>
+<tr>
+<td>numberLabel</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Numéro de sécurité sociale&#39;</td>
+</tr>
+<tr>
+<td>keyLabel</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Clé de validation&#39;</td>
+</tr>
+<tr>
+<td>displayKey</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>nirTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>keyTooltip</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>nirTooltipPosition</td>
+<td>&#39;prepend&#39; | &#39;append&#39;</td>
+<td>non</td>
+<td>&#39;append&#39;</td>
+</tr>
+<tr>
+<td>keyTooltipPosition</td>
+<td>&#39;prepend&#39; | &#39;append&#39;</td>
+<td>non</td>
+<td>&#39;append&#39;</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;100%&#39;</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideSpinButtons</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>variant</td>
+<td>&#39;filled&#39; | &#39;outlined&#39; | &#39;plain&#39; | &#39;underlined&#39; | &#39;solo&#39;</td>
+<td>non</td>
+<td>&#39;outlined&#39;</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>counter</td>
+<td>boolean | number | string</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>numberHint</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>keyHint</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>persistentHint</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>persistentPlaceholder</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>nirType</td>
+<td>&#39;simple&#39; | &#39;complexe&#39;</td>
+<td>non</td>
+<td>&#39;simple&#39;</td>
+</tr>
+<tr>
+<td>withoutFieldset</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>customLocale</td>
+<td>Record&lt;keyof typeof locales, string&gt;</td>
+<td>non</td>
+<td>() =&gt; locales</td>
+</tr>
+<tr>
+<td>customKeyRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customKeyWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customNumberRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customNumberWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customRulesPrecedence</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>keyRules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>1</td>
+</tr>
+<tr>
+<td>numberRules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn | undefined</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h4>PasswordField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>string | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>variantStyle</td>
+<td>&#39;outlined&#39; | &#39;underlined&#39;</td>
+<td>non</td>
+<td>&#39;outlined&#39;</td>
+</tr>
+<tr>
+<td>color</td>
+<td>ColorType</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>autocompleteType</td>
+<td>&#39;current-password&#39; | &#39;new-password&#39;</td>
+<td>non</td>
+<td>&#39;current-password&#39;</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof locales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>PeriodField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>customFromRules</td>
+<td>ValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customFromWarningRules</td>
+<td>ValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>ValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customToRules</td>
+<td>ValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customToWarningRules</td>
+<td>ValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>ValidationRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>dateFormatReturn</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayAppendIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;DD/MM/YYYY&#39;</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>isOutlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>PeriodValue</td>
+<td>non</td>
+<td>() =&gt; ({ from: null, to: null })</td>
+</tr>
+<tr>
+<td>noCalendar</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>noIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>placeholderFrom</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Début&#39;</td>
+</tr>
+<tr>
+<td>placeholderTo</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Fin&#39;</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showWeekNumber</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>PhoneField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>-</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isClearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>dialCodeModel</td>
+<td>string | Indicatif</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>outlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>withCountryCode</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayFormat</td>
+<td>DisplayFormat</td>
+<td>non</td>
+<td>&#39;code&#39;</td>
+</tr>
+<tr>
+<td>customIndicatifs</td>
+<td>Indicatif[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>useCustomIndicatifsOnly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>autocompleteCountryCode</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;tel-country-code&#39;</td>
+</tr>
+<tr>
+<td>autocompletePhone</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;tel-national&#39;</td>
+</tr>
+<tr>
+<td>withoutFieldset</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>RangeField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>[number, number]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>min</td>
+<td>number</td>
+<td>non</td>
+<td>0</td>
+</tr>
+<tr>
+<td>max</td>
+<td>number</td>
+<td>non</td>
+<td>100</td>
+</tr>
+<tr>
+<td>step</td>
+<td>number</td>
+<td>non</td>
+<td>1</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>fieldsetLabel</td>
+<td>string | false</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>thumbMinLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.minLabel</td>
+</tr>
+<tr>
+<td>thumbMaxLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.maxLabel</td>
+</tr>
+<tr>
+<td>textFieldMinLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.minLabel</td>
+</tr>
+<tr>
+<td>textFieldMaxLabel</td>
+<td>string</td>
+<td>non</td>
+<td>locales.maxLabel</td>
+</tr>
+</tbody></table>
+<h4>SearchListField</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>PropType&lt;unknown[] | undefined | null&gt;</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>items</td>
+<td>PropType&lt;SearchListItem[]&gt;</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>outlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>returnObject</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>listLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>PropType&lt;DeepPartial<typeof defaultLocales>&gt;</td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>SyTextArea</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uniqueId</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>counter</td>
+<td>boolean | number | string</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>trim</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>replaceTabs</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>maxLines</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>autoWrap</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>normalize</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>variant</td>
+<td>VTextarea[&#39;variant&#39;]</td>
+<td>non</td>
+<td>&#39;outlined&#39;</td>
+</tr>
+<tr>
+<td>color</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;primary&#39;</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>SyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateOn</td>
+<td>ValidateOn</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>UploadWorkflow</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>SelectedFile[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>maxWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>minWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>width</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>uploadList</td>
+<td>UploadItem[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>sectionTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>showFilePreview</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>infoText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>4</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h2>Tableaux</h2>
+<pre><code class="language-mermaid">classDiagram
+	class PaginatedTable {
+		«Tableaux (déprécié)»
+		+options~model~ Partial DataOptions
+		+serverItemsLength? number
+		+suffix? string
+		+itemsPerPage? number
+		+caption? string
+		+multiSort? boolean
+		+mustSort? boolean
+		+locales?
+	}
+	class SyServerTable {
+		«Tableaux»
+		+options~model~ Partial DataOptions
+		+modelValue~model~ unknown
+		+serverItemsLength? number
+		+items? Items
+		+suffix string
+		+saveState? boolean
+		+caption? string
+		+hideCaption? boolean
+		+showFilters? boolean
+		+resizableColumns? boolean
+		+filterInputConfig?
+		+density? TableDensityType
+		+striped? boolean
+		+enableColumnControls? boolean
+		+headers? DataTableHeaders
+		+showSelect? boolean
+		+showSelectSingle? boolean
+		+stickySelect? boolean
+		+showExpand? boolean
+		+selectionKey? string
+		+multiSort? boolean
+		+mustSort? boolean
+		+itemsPerPageOptions? number
+		+headingLevel? 1 2 3 4 5 6
+		+pinnedColumns?
+		+pinnedColumnKey? string
+		+clickableRow? boolean
+		+pageInput? boolean
+		+hideDefaultFooter? boolean
+		+stickyBulkActions? boolean
+		+editable? boolean
+	}
+	class SyTable {
+		«Tableaux»
+		+options~model~ Partial DataOptions
+		+modelValue~model~ unknown
+		+items? Items
+		+suffix string
+		+saveState? boolean
+		+caption? string
+		+hideCaption? boolean
+		+showFilters? boolean
+		+filterInputConfig?
+		+density? TableDensityType
+		+striped? boolean
+		+resizableColumns? boolean
+		+enableColumnControls? boolean
+		+headers? DataTableHeaders
+		+showSelect? boolean
+		+showSelectSingle? boolean
+		+stickySelect? boolean
+		+showExpand? boolean
+		+selectionKey? string
+		+multiSort? boolean
+		+mustSort? boolean
+		+itemsPerPageOptions? number
+		+headingLevel? 1 2 3 4 5 6
+		+pinnedColumns?
+		+pinnedColumnKey? string
+		+clickableRow? boolean
+		+pageInput? boolean
+		+hideDefaultFooter? boolean
+		+stickyBulkActions? boolean
+		+editable? boolean
+	}
+	class TableToolbar {
+		«Tableaux»
+		+nbTotal? number
+		+nbFiltered? number
+		+search? string
+		+searchLabel? string
+		+showAddButton? boolean
+		+addButtonLabel? string
+		+loading? boolean
+		+locales?
+		+vuetifyOptions? ComponentsProps
+	}
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>PaginatedTable <em>(déprécié → SyTable)</em></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:options</td>
+<td>Partial<DataOptions></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>serverItemsLength</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>suffix</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>itemsPerPage</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>caption</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>multiSort</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>mustSort</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>() =&gt; DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>SyServerTable</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:options</td>
+<td>Partial<DataOptions></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>v-model:modelValue</td>
+<td>unknown[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>serverItemsLength</td>
+<td>number</td>
+<td>non</td>
+<td>0</td>
+</tr>
+<tr>
+<td>items</td>
+<td>Items</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>suffix</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>saveState</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>caption</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>hideCaption</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showFilters</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>resizableColumns</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>filterInputConfig</td>
+<td>Record&lt;string, TableFilterInputConfig&gt;</td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>density</td>
+<td>TableDensityType</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>striped</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>enableColumnControls</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headers</td>
+<td>DataTableHeaders[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSelect</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showSelectSingle</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>stickySelect</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showExpand</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>selectionKey</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>multiSort</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>mustSort</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>itemsPerPageOptions</td>
+<td>number[]</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+<tr>
+<td>pinnedColumns</td>
+<td>Array&lt;string | { key: string, side?: &#39;left&#39; | &#39;right&#39; }&gt;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>pinnedColumnKey</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>clickableRow</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>pageInput</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideDefaultFooter</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>stickyBulkActions</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>editable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>SyTable</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:options</td>
+<td>Partial<DataOptions></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>v-model:modelValue</td>
+<td>unknown[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>items</td>
+<td>Items</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>suffix</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>saveState</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>caption</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>hideCaption</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showFilters</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>filterInputConfig</td>
+<td>Record&lt;string, TableFilterInputConfig&gt;</td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>density</td>
+<td>TableDensityType</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>striped</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>resizableColumns</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>enableColumnControls</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headers</td>
+<td>DataTableHeaders[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSelect</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showSelectSingle</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>stickySelect</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showExpand</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>selectionKey</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>multiSort</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>mustSort</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>itemsPerPageOptions</td>
+<td>number[]</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+<tr>
+<td>pinnedColumns</td>
+<td>Array&lt;string | { key: string, side?: &#39;left&#39; | &#39;right&#39; }&gt;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>pinnedColumnKey</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>clickableRow</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>pageInput</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideDefaultFooter</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>stickyBulkActions</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>editable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>TableToolbar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>nbTotal</td>
+<td>number</td>
+<td>non</td>
+<td>0</td>
+</tr>
+<tr>
+<td>nbFiltered</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>search</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>searchLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>showAddButton</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>addButtonLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>loading</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h2>Filtres</h2>
+<pre><code class="language-mermaid">classDiagram
+	class FilterInline {
+		«Filtres»
+		+modelValue? FilterProp
+		+locales?
+	}
+	class FilterSideBar {
+		«Filtres»
+		+modelValue? FilterProp
+		+modale? boolean
+		+locales?
+		+zIndex? number
+		+title? string
+		+headingLevel? 1 2 3 4 5 6
+	}
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>FilterInline</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>FilterProp</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>FilterSideBar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelValue</td>
+<td>FilterProp</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>modale</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>zIndex</td>
+<td>number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<h2>Données</h2>
+<pre><code class="language-mermaid">classDiagram
+	class Accordion {
+		«Données»
+		+modelValue~model~ string
+		+items AccordionItem
+		+headingLevel? number
+		+groupId? string
+		+iconPosition? left right
+		+compact? boolean
+		+density? default comfortable compact
+		+vuetifyOptions?
+	}
+	class ChipList {
+		«Données»
+		+items? ChipItem
+		+overflowLimit? number
+		+readonly? boolean
+		+resetText? string
+		+displayPrependStateIcon? boolean
+		+displayAppendStateIcon? boolean
+		+customIcon? string
+		+listAriaLabel? string
+		+listAriaLabelledby? string
+		+vuetifyOptions?
+	}
+	class CollapsibleList {
+		«Données»
+		+listTitle string null
+		+items ListItem
+		+headingLevel? 1 2 3 4 5 6
+	}
+	class SyIcon {
+		«Données»
+		+icon IconValue
+		+label? string
+		+decorative? boolean
+		+role? img button presentation
+		+autoDetectButton? boolean
+		+color? string
+		+size? string
+		+width? string
+	}
+	class SyIconButton {
+		«Données»
+		+icon IconValue
+		+label string
+		+color? Color
+		+size? Size
+		+disabled? boolean
+		+variant? Variant
+	}
+	class DataList {
+		«Données»
+		+items PropType DataListItemInterface
+		+icons?
+		+listTitle? string
+		+titleClass? string
+		+titleTag? string
+		+row? boolean
+		+placeholder? string
+		+loading? boolean
+		+itemsNumberLoading? number
+		+headingLoading? boolean
+		+renderHtmlValue? boolean
+		+maxWidth? string
+		+minWidth? string
+		+width? string
+	}
+	class DataListGroup {
+		«Données»
+		+items PropType DataListGroupItems
+		+icons?
+		+itemWidth? string
+		+titlesTag? string
+		+loading? boolean
+		+renderHtmlValue? boolean
+	}
+	class DataListItem {
+		«Données»
+		+vuetifyOptions? ComponentsProps
+		+label? string
+		+value? string number
+		+action? string
+		+placeholder? string
+		+chip? boolean
+		+icon? string
+		+row? boolean
+		+renderHtmlValue? boolean
+	}
+	class FileList {
+		«Données»
+		+uploadList Item
+		+locales?
+		+seeLabel? string
+		+importLabel? string
+		+deleteLabel? string
+		+maxWidth? NumberOrNumberString
+		+minWidth? NumberOrNumberString
+		+width? NumberOrNumberString
+	}
+	class FilePreview {
+		«Données»
+		+complete~model~ boolean
+		+file? File Blob
+		+options?
+		+locales?
+		+trackConsultation? boolean
+		+readonly? boolean
+		+pdfWorkerSrc? string
+	}
+	class Logo {
+		«Données»
+		+hideSignature? boolean
+		+hideOrganism? boolean
+		+risquePro? boolean
+		+ariaLabel? string
+		+avatar? boolean
+		+dark? boolean
+		+size?
+	}
+	class LogoBrandSection {
+		«Données»
+		+theme? Theme
+		+serviceTitle? string
+		+serviceSubTitle? string
+		+mobileVersion? boolean
+		+reduceLogo? boolean
+		+homeLink?
+		+headingLevelTitle? 1 2 3 4 5 6
+		+headingLevelSubtitle? 1 2 3 4
+		+locales?
+	}
+	Accordion o-- SyIcon : import + template
+	ChipList o-- SyIcon : import + template
+	SyIconButton o-- SyIcon : import + template
+	DataList o-- DataListItem : import + template
+	DataListGroup o-- DataList : import + template
+	DataListItem o-- SyIcon : import + template
+	FileList o-- SyIcon : import + template
+	LogoBrandSection o-- Logo : import + template
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>Accordion</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>items</td>
+<td>AccordionItem[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>number</td>
+<td>non</td>
+<td>3</td>
+</tr>
+<tr>
+<td>groupId</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>iconPosition</td>
+<td>&#39;left&#39; | &#39;right&#39;</td>
+<td>non</td>
+<td>&#39;left&#39;</td>
+</tr>
+<tr>
+<td>compact</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>{ accordion?: { backgroundColor?: string titleColor?: string hoverColor?: string focusCol…</td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>ChipList</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>items</td>
+<td>ChipItem[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>overflowLimit</td>
+<td>number</td>
+<td>non</td>
+<td>4</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>resetText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>displayPrependStateIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayAppendStateIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>customIcon</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>listAriaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>listAriaLabelledby</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>{ chip?: { color?: string size?: string variant?: VuetifyVariant } }</td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>CollapsibleList</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>listTitle</td>
+<td>string | null</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>items</td>
+<td>ListItem[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>4</td>
+</tr>
+</tbody></table>
+<h4>SyIcon</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>icon</td>
+<td>IconValue</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>decorative</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>role</td>
+<td>&#39;img&#39; | &#39;button&#39; | &#39;presentation&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>autoDetectButton</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>color</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>size</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>SyIconButton</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>icon</td>
+<td>IconValue</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>color</td>
+<td>Color</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>size</td>
+<td>Size</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>variant</td>
+<td>Variant</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>DataList</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>items</td>
+<td>PropType&lt;DataListItemInterface[]&gt;</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>icons</td>
+<td>PropType&lt;DataListIcons | undefined&gt;</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>listTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>titleClass</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;text-subtitle-1 font-weight-bold mb-3&#39;</td>
+</tr>
+<tr>
+<td>titleTag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;h4&#39;</td>
+</tr>
+<tr>
+<td>row</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>loading</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>itemsNumberLoading</td>
+<td>number</td>
+<td>non</td>
+<td>1</td>
+</tr>
+<tr>
+<td>headingLoading</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>renderHtmlValue</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>maxWidth</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>minWidth</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h4>DataListGroup</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>items</td>
+<td>PropType<DataListGroupItems></td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>icons</td>
+<td>PropType&lt;DataListIcons | undefined&gt;</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>itemWidth</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;200px&#39;</td>
+</tr>
+<tr>
+<td>titlesTag</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;h4&#39;</td>
+</tr>
+<tr>
+<td>loading</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>renderHtmlValue</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>DataListItem</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;&#39;</td>
+</tr>
+<tr>
+<td>value</td>
+<td>string | number</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>action</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>locales.placeholder</td>
+</tr>
+<tr>
+<td>chip</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>icon</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>row</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>renderHtmlValue</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>FileList</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uploadList</td>
+<td>Item[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>seeLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>importLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>deleteLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>maxWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>minWidth</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>width</td>
+<td>NumberOrNumberString</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>FilePreview</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:complete</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>file</td>
+<td>File | Blob</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>options</td>
+<td>{ pdf?: Record&lt;string, string&gt; image?: Record&lt;string, string&gt; /** Délais de la sonde de r…</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+<tr>
+<td>trackConsultation</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>pdfWorkerSrc</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h4>Logo</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>hideSignature</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideOrganism</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>risquePro</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>ariaLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>avatar</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>dark</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>size</td>
+<td>PropType&lt;typeof LogoSize[keyof typeof LogoSize]&gt;</td>
+<td>non</td>
+<td>LogoSize.NORMAL</td>
+</tr>
+</tbody></table>
+<h4>LogoBrandSection</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>theme</td>
+<td>Theme</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>serviceTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>serviceSubTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>mobileVersion</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>reduceLogo</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>homeLink</td>
+<td>{ ariaLabel?: string to?: RouteLocationRaw href?: string }</td>
+<td>non</td>
+<td>() =&gt; ({ href: &#39;/&#39;, })</td>
+</tr>
+<tr>
+<td>headingLevelTitle</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+<tr>
+<td>headingLevelSubtitle</td>
+<td>1 | 2 | 3 | 4</td>
+<td>non</td>
+<td>2</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<typeof defaultLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h2>Feedback</h2>
+<pre><code class="language-mermaid">classDiagram
+	class CookieBanner {
+		«Feedback»
+		+modelValue~model~
+		+vuetifyOptions? ComponentsProps
+		+items? CookiesItems
+		+headingLevel? 1 2 3 4 5 6
+		+headingLevelInformation? 1 2 3 4 5 6
+		+locales?
+	}
+	class CookiesInformation {
+		«Feedback»
+		+modelValue~model~ boolean undefined
+		+type CookieTypes
+		+tableItems Cookie
+		+headingLevel? 1 2 3 4 5 6
+		+headingLevelRadioGroup? 1 2 3 4 5 6
+	}
+	class CookiesSelection {
+		«Feedback»
+		+items CookiesItems
+		+headingLevel? 1 2 3 4 5 6
+	}
+	class CookiesTable {
+		«Feedback»
+		+items Cookie
+	}
+	class DialogBox {
+		«Feedback»
+		+modelValue~model~ boolean
+		+title? string
+		+width? VDialog $props width
+		+cancelBtnText? string
+		+confirmBtnText? string
+		+hideActions? boolean
+		+persistent? boolean
+		+autofocusValidateBtn? boolean
+		+draggable? boolean
+		+headingLevel? 1 2 3 4 5 6
+		+scrollable? boolean
+		+vuetifyOptions? ComponentsProps
+	}
+	class NotificationBar {
+		«Feedback»
+		+vuetifyOptions? ComponentsProps
+		+closeBtnText? string
+		+rounded?
+		+bottom? true false
+		+showAll? boolean
+	}
+	class RatingPicker {
+		«Feedback»
+		+type string
+		+label? PropType string null
+		+readonly? boolean
+		+itemLabels? PropType string
+		+twoEmotions? boolean
+		+hideAlert? boolean
+		+modelValue? number
+		+center? boolean
+		+freeTextLabel? string
+		+lockAfterSelection? boolean
+		+locales?
+	}
+	class SyAlert {
+		«Feedback»
+		+modelValue~model~ boolean
+		+type? success info warning error
+		+closable? boolean
+		+density? default comfortable compact
+		+variant? tonal outlined
+		+role? string
+		+ariaLive? off polite assertive
+	}
+	CookieBanner o-- CookiesSelection : import + template
+	CookiesInformation o-- CookiesTable : import + template
+	CookiesSelection o-- CookiesInformation : import + template
+	RatingPicker o-- SyAlert : import seul
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>CookieBanner</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>-</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>items</td>
+<td>CookiesItems</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+<tr>
+<td>headingLevelInformation</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>3</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>DeepPartial<CookieBannerLocales></td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>CookiesInformation</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>boolean | undefined</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>type</td>
+<td>CookieTypes</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>tableItems</td>
+<td>Cookie[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+<tr>
+<td>headingLevelRadioGroup</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<h4>CookiesSelection</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>items</td>
+<td>CookiesItems</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<h4>CookiesTable</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>items</td>
+<td>Cookie[]</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>DialogBox</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>width</td>
+<td>VDialog[&#39;$props&#39;][&#39;width&#39;]</td>
+<td>non</td>
+<td>&#39;800px&#39;</td>
+</tr>
+<tr>
+<td>cancelBtnText</td>
+<td>string</td>
+<td>non</td>
+<td>locales.cancelBtn</td>
+</tr>
+<tr>
+<td>confirmBtnText</td>
+<td>string</td>
+<td>non</td>
+<td>locales.confirmBtn</td>
+</tr>
+<tr>
+<td>hideActions</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>persistent</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>autofocusValidateBtn</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>draggable</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>2</td>
+</tr>
+<tr>
+<td>scrollable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>NotificationBar</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vuetifyOptions</td>
+<td>ComponentsProps</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>closeBtnText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Fermer&#39;</td>
+</tr>
+<tr>
+<td>rounded</td>
+<td>0 | 1 | 2 | 3 | 4 | &#39;xs&#39; | &#39;sm&#39; | true | &#39;lg&#39; | &#39;xl&#39; | &#39;pill&#39; | &#39;circle&#39; | &#39;shaped&#39;</td>
+<td>non</td>
+<td>4</td>
+</tr>
+<tr>
+<td>bottom</td>
+<td>true | false</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>showAll</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>RatingPicker</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>type</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>PropType&lt;string | null&gt;</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>itemLabels</td>
+<td>PropType&lt;string[]&gt;</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>twoEmotions</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideAlert</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>number</td>
+<td>non</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>center</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>freeTextLabel</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Pouvez-vous nous en dire plus ?&#39;</td>
+</tr>
+<tr>
+<td>lockAfterSelection</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>locales</td>
+<td>PropType&lt;DeepPartial<typeof defaultLocales>&gt;</td>
+<td>non</td>
+<td>() =&gt; ({})</td>
+</tr>
+</tbody></table>
+<h4>SyAlert</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v-model:modelValue</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>type</td>
+<td>&#39;success&#39; | &#39;info&#39; | &#39;warning&#39; | &#39;error&#39;</td>
+<td>non</td>
+<td>&#39;info&#39;</td>
+</tr>
+<tr>
+<td>closable</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>variant</td>
+<td>&#39;tonal&#39; | &#39;outlined&#39;</td>
+<td>non</td>
+<td>&#39;tonal&#39;</td>
+</tr>
+<tr>
+<td>role</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;alert&#39;</td>
+</tr>
+<tr>
+<td>ariaLive</td>
+<td>&#39;off&#39; | &#39;polite&#39; | &#39;assertive&#39;</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h2>Templates</h2>
+<pre><code class="language-mermaid">classDiagram
+	class ErrorPage {
+		«Templates»
+		+pageTitle? string
+		+message? string
+		+code? string
+		+codeErrorText? string
+		+btnText? string
+		+btnHref? string
+		+btnLink? RouteRecordRaw string
+		+hideBtn? boolean
+		+headingLevel? 1 2 3 4 5 6
+		+uniqueId? string
+		+role? PageAriaRole
+	}
+	class MaintenancePage {
+		«Templates»
+		+pageTitle? string
+		+message? string
+		+code? string
+		+src? string
+		+uniqueId? string
+		+headingLevel? 1 2 3 4 5 6
+	}
+	class NotFoundPage {
+		«Templates»
+		+btnText? string
+		+btnHref? string
+		+btnLink? RouteRecordRaw string
+		+hideBtn? boolean
+		+headingLevel? 1 2 3 4 5 6
+		+src? string
+		+uniqueId? string
+	}
+	class StatusPage {
+		«Templates»
+		+pageTitle? string
+		+message? string
+		+code? string
+		+codeErrorText? string
+		+btnText? string
+		+btnHref? string
+		+btnLink? RouteRecordRaw string
+		+hideBtn? boolean
+		+uniqueId? string
+		+role? PageAriaRole
+		+headingLevel? 1 2 3 4 5 6
+	}
+	class DeclarationAccessibilityPage {
+		«Templates»
+		+entityName string
+		+schemaUrl? string
+		+schemaUrlLabel? string
+		+actionsRealisedUrl? string
+		+actionsRealisedUrlLabel? string
+		+planActionsUrl? string
+		+planActionsUrlLabel? string
+		+siteName string
+		+siteUrl string
+		+rgaaVersion? string
+		+auditEntity? string
+		+auditDate? string
+		+evaluationMethod? EvaluationMethod
+		+overallComplianceRate? number null
+		+averageComplianceRate? number null
+		+auditGridUrl? string
+		+contactEmail string
+		+contactPhone? string
+		+nonConformities? string
+		+exemptions? string
+		+nonObligatoryContents? string
+		+declarationDate? string
+		+updateDate? string
+		+technologies? string
+		+testEnvironments? string
+		+accessibilityTools? string
+		+verifiedPages? VerifiedPage
+	}
+	ErrorPage o-- StatusPage : import + template
+	MaintenancePage o-- StatusPage : import + template
+	NotFoundPage o-- StatusPage : import + template
+</code></pre>
+<h3>Signatures des props</h3>
+<h4>ErrorPage</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pageTitle</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>message</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>code</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>codeErrorText</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>btnText</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>btnHref</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>btnLink</td>
+<td>RouteRecordRaw | string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hideBtn</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>uniqueId</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>role</td>
+<td>PageAriaRole</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
+<h4>MaintenancePage</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pageTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>message</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>code</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>src</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>uniqueId</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h4>NotFoundPage</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>btnText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>btnHref</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>btnLink</td>
+<td>RouteRecordRaw | string</td>
+<td>non</td>
+<td>&#39;/&#39;</td>
+</tr>
+<tr>
+<td>hideBtn</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+<tr>
+<td>src</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>uniqueId</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+</tbody></table>
+<h4>StatusPage</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pageTitle</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>message</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>code</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>codeErrorText</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;Code d&#39;erreur\xa0: &#39;</td>
+</tr>
+<tr>
+<td>btnText</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>btnHref</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>btnLink</td>
+<td>RouteRecordRaw | string</td>
+<td>non</td>
+<td>&#39;/&#39;</td>
+</tr>
+<tr>
+<td>hideBtn</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>uniqueId</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>role</td>
+<td>PageAriaRole</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h4>DeclarationAccessibilityPage</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>entityName</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>schemaUrl</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>schemaUrlLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>actionsRealisedUrl</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>actionsRealisedUrlLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>planActionsUrl</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>planActionsUrlLabel</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>siteName</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>siteUrl</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rgaaVersion</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;4&#39;</td>
+</tr>
+<tr>
+<td>auditEntity</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>auditDate</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>evaluationMethod</td>
+<td>EvaluationMethod</td>
+<td>non</td>
+<td>&#39;auto-evaluation&#39;</td>
+</tr>
+<tr>
+<td>overallComplianceRate</td>
+<td>number | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>averageComplianceRate</td>
+<td>number | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>auditGridUrl</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>contactEmail</td>
+<td>string</td>
+<td>oui</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>contactPhone</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>nonConformities</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>exemptions</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>nonObligatoryContents</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>declarationDate</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>updateDate</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>technologies</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>testEnvironments</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>accessibilityTools</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>verifiedPages</td>
+<td>VerifiedPage[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+</tbody></table>
+<h2>Dépendants directs (composants les plus réutilisés)</h2>
+<p>Nombre de composants publics qui utilisent chaque composant (import ou template).</p>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Dépendants directs</th>
+<th>Nb</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SyIcon</td>
+<td>FooterBar, HeaderSubMenu, HeaderMenuBtn, HeaderToolbar, SubHeader, ExternalLinks, SocialMediaLinks, SyBtnMenu, SyNavList, BackBtn, BackToTopBtn, CopyBtn, DownloadBtn, FranceConnectBtn, LangBtn, UserMenuBtn, DatePicker, Captcha, SelectBtnField, SyInputSelect, SySelect, SyAutocomplete, SyCheckbox, SyTextField, FileUpload, MonthPicker, PasswordField, PhoneField, SearchListField, SyTextArea, TableToolbar, FilterInline, FilterSideBar, Accordion, ChipList, SyIconButton, DataListItem, FileList, CookieBanner, CookiesInformation, NotificationBar, RatingPicker, SyAlert</td>
+<td>43</td>
+</tr>
+<tr>
+<td>SyTextField</td>
+<td>DatePicker, Captcha, SyAutocomplete, SyForm, LunarCalendar, MonthPicker, NirField, PasswordField, PhoneField, RangeField, SearchListField, SyServerTable, SyTable</td>
+<td>13</td>
+</tr>
+<tr>
+<td>SyHeading</td>
+<td>HeaderLogo, SubHeader, SyPagination, DatePicker, UploadWorkflow, FilterSideBar, CollapsibleList, LogoBrandSection, CookieBanner, CookiesInformation, DialogBox, StatusPage</td>
+<td>12</td>
+</tr>
+<tr>
+<td>SySelect</td>
+<td>SyForm, PhoneField, UploadWorkflow, PaginatedTable, SyIcon, RatingPicker</td>
+<td>6</td>
+</tr>
+<tr>
+<td>SyCheckbox</td>
+<td>SySelect, SyAutocomplete, SyCheckBoxGroup, SyForm, SyServerTable, SyTable</td>
+<td>6</td>
+</tr>
+<tr>
+<td>SyIconButton</td>
+<td>SyNavList, CookieBanner, DialogBox</td>
+<td>3</td>
+</tr>
+<tr>
+<td>StatusPage</td>
+<td>ErrorPage, MaintenancePage, NotFoundPage</td>
+<td>3</td>
+</tr>
+<tr>
+<td>HeaderLoading</td>
+<td>SubHeader, DataList</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SyForm</td>
+<td>DatePicker, PhoneField</td>
+<td>2</td>
+</tr>
+<tr>
+<td>SyRadioGroup</td>
+<td>SyForm, SyIcon</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ChipList</td>
+<td>FilterInline, FilterSideBar</td>
+<td>2</td>
+</tr>
+<tr>
+<td>HeaderBar</td>
+<td>HeaderNavigationBar</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HeaderBurgerMenu</td>
+<td>HeaderNavigationBar</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HeaderMenuItem</td>
+<td>HeaderNavigationBar</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HeaderLogo</td>
+<td>HeaderBar</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HeaderMenuBtn</td>
+<td>HeaderBurgerMenu</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PageContainer</td>
+<td>StatusPage</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SyTabs</td>
+<td>HeaderNavigationBar</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SocialMediaLinks</td>
+<td>FooterBar</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SyBtnMenu</td>
+<td>UserMenuBtn</td>
+<td>1</td>
+</tr>
+<tr>
+<td>DatePicker</td>
+<td>PeriodField</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SelectBtnField</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SyAutocomplete</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SyCheckBoxGroup</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FileUpload</td>
+<td>UploadWorkflow</td>
+<td>1</td>
+</tr>
+<tr>
+<td>LunarCalendar</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MonthPicker</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>NirField</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PasswordField</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PhoneField</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SyTextArea</td>
+<td>SyForm</td>
+<td>1</td>
+</tr>
+<tr>
+<td>DataList</td>
+<td>DataListGroup</td>
+<td>1</td>
+</tr>
+<tr>
+<td>DataListGroup</td>
+<td>SubHeader</td>
+<td>1</td>
+</tr>
+<tr>
+<td>DataListItem</td>
+<td>DataList</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FileList</td>
+<td>UploadWorkflow</td>
+<td>1</td>
+</tr>
+<tr>
+<td>FilePreview</td>
+<td>UploadWorkflow</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Logo</td>
+<td>LogoBrandSection</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CookiesInformation</td>
+<td>CookiesSelection</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CookiesSelection</td>
+<td>CookieBanner</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CookiesTable</td>
+<td>CookiesInformation</td>
+<td>1</td>
+</tr>
+<tr>
+<td>DialogBox</td>
+<td>UploadWorkflow</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SyAlert</td>
+<td>RatingPicker</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h2>Composants Vuetify utilisés</h2>
+<p>Imports relevés sur le sous-arbre de fichiers de chaque composant (possédés, partagés, .ts inclus).</p>
+<p>Comment lire la colonne « API Vuetify » (les couleurs s&#39;affichent dans la visionneuse HTML) :</p>
+<ul>
+<li><span style="color:#2e7d32;font-weight:600">vert</span> : importé par son sous-chemin dédié <code>vuetify/components/X</code> (forme recommandée).</li>
+<li><span style="color:#b00020;font-weight:600">rouge</span> : importé via le barrel <code>vuetify/components</code>, le point d&#39;entrée qui expose tous les composants d&#39;un coup : déconseillé (pèse sur le bundle), à remplacer par le sous-chemin.</li>
+<li><span style="color:#1565c0;font-weight:600">bleu</span> : n&#39;est pas un composant Vue mais une API Vuetify : composable (<code>useDisplay</code>, <code>useTheme</code>), type, directive ou chemin interne (<code>vuetify/lib/…</code>, surface non publique, plus à risque lors d&#39;un upgrade).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>API Vuetify</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FooterBar</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span></td>
+</tr>
+<tr>
+<td>HeaderLogo</td>
+<td><span style="color:#1565c0;font-weight:600">useTheme</span></td>
+</tr>
+<tr>
+<td>HeaderLoading</td>
+<td><span style="color:#2e7d32;font-weight:600">VSkeletonLoader</span></td>
+</tr>
+<tr>
+<td>HeaderToolbar</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#b00020;font-weight:600">VListItem</span>, <span style="color:#b00020;font-weight:600">VMenu</span></td>
+</tr>
+<tr>
+<td>SubHeader</td>
+<td><span style="color:#b00020;font-weight:600">VThemeProvider</span></td>
+</tr>
+<tr>
+<td>PageContainer</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>HeaderNavigationBar</td>
+<td><span style="color:#b00020;font-weight:600">VSheet</span></td>
+</tr>
+<tr>
+<td>SyBtnMenu</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>SyNavList</td>
+<td><span style="color:#1565c0;font-weight:600">IconValue</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#b00020;font-weight:600">VListItem</span></td>
+</tr>
+<tr>
+<td>BackToTopBtn</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#b00020;font-weight:600">VBtn</span></td>
+</tr>
+<tr>
+<td>FranceConnectBtn</td>
+<td><span style="color:#1565c0;font-weight:600">useTheme</span></td>
+</tr>
+<tr>
+<td>LangBtn</td>
+<td><span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span></td>
+</tr>
+<tr>
+<td>UserMenuBtn</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>DatePicker</td>
+<td><span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDatePicker</span>, <span style="color:#b00020;font-weight:600">VIcon</span>, <span style="color:#b00020;font-weight:600">VSpacer</span></td>
+</tr>
+<tr>
+<td>SySelect</td>
+<td><span style="color:#b00020;font-weight:600">VChip</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#b00020;font-weight:600">VTextField</span>, <span style="color:#b00020;font-weight:600">VTooltip</span></td>
+</tr>
+<tr>
+<td>SyAutocomplete</td>
+<td><span style="color:#1565c0;font-weight:600">ValidationRule</span></td>
+</tr>
+<tr>
+<td>SyCheckbox</td>
+<td><span style="color:#2e7d32;font-weight:600">VCheckbox</span></td>
+</tr>
+<tr>
+<td>SyCheckBoxGroup</td>
+<td><span style="color:#b00020;font-weight:600">VMessages</span></td>
+</tr>
+<tr>
+<td>SyForm</td>
+<td><span style="color:#b00020;font-weight:600">VCheckbox</span>, <span style="color:#2e7d32;font-weight:600">VForm</span>, <span style="color:#b00020;font-weight:600">VSelect</span>, <span style="color:#b00020;font-weight:600">VTextarea</span>, <span style="color:#b00020;font-weight:600">VTextField</span></td>
+</tr>
+<tr>
+<td>SyRadioGroup</td>
+<td><span style="color:#2e7d32;font-weight:600">VMessages</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span>, <span style="color:#2e7d32;font-weight:600">VRadioGroup</span></td>
+</tr>
+<tr>
+<td>DiacriticPicker</td>
+<td><span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VCard</span>, <span style="color:#b00020;font-weight:600">VCardText</span>, <span style="color:#b00020;font-weight:600">VCardTitle</span>, <span style="color:#b00020;font-weight:600">VDialog</span></td>
+</tr>
+<tr>
+<td>FileUpload</td>
+<td><span style="color:#1565c0;font-weight:600">useTheme</span></td>
+</tr>
+<tr>
+<td>MonthPicker</td>
+<td><span style="color:#1565c0;font-weight:600">ValidationRule</span></td>
+</tr>
+<tr>
+<td>NirField</td>
+<td><span style="color:#1565c0;font-weight:600">ValidationRule</span></td>
+</tr>
+<tr>
+<td>PasswordField</td>
+<td><span style="color:#1565c0;font-weight:600">ValidationRule</span></td>
+</tr>
+<tr>
+<td>RangeField</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>SyTextArea</td>
+<td><span style="color:#b00020;font-weight:600">VTextarea</span></td>
+</tr>
+<tr>
+<td>PaginatedTable</td>
+<td><span style="color:#1565c0;font-weight:600">useLocale</span>, <span style="color:#1565c0;font-weight:600">usePagination</span>, <span style="color:#2e7d32;font-weight:600">VDataTable</span></td>
+</tr>
+<tr>
+<td>SyServerTable</td>
+<td><span style="color:#b00020;font-weight:600">VDataTable</span>, <span style="color:#b00020;font-weight:600">VDataTableServer</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span></td>
+</tr>
+<tr>
+<td>SyTable</td>
+<td><span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDataTable</span>, <span style="color:#b00020;font-weight:600">VDataTableServer</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span></td>
+</tr>
+<tr>
+<td>TableToolbar</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span></td>
+</tr>
+<tr>
+<td>FilterSideBar</td>
+<td><span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#2e7d32;font-weight:600">VNavigationDrawer</span></td>
+</tr>
+<tr>
+<td>CollapsibleList</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>SyIcon</td>
+<td><span style="color:#1565c0;font-weight:600">IconValue</span></td>
+</tr>
+<tr>
+<td>SyIconButton</td>
+<td><span style="color:#1565c0;font-weight:600">IconValue</span></td>
+</tr>
+<tr>
+<td>DataListItem</td>
+<td><span style="color:#1565c0;font-weight:600">useTheme</span></td>
+</tr>
+<tr>
+<td>CookieBanner</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>CookiesInformation</td>
+<td><span style="color:#2e7d32;font-weight:600">VRadio</span>, <span style="color:#2e7d32;font-weight:600">VRadioGroup</span></td>
+</tr>
+<tr>
+<td>CookiesSelection</td>
+<td><span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#2e7d32;font-weight:600">VForm</span></td>
+</tr>
+<tr>
+<td>DialogBox</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDialog</span></td>
+</tr>
+<tr>
+<td>NotificationBar</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>RatingPicker</td>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+</tr>
+<tr>
+<td>SyAlert</td>
+<td><span style="color:#b00020;font-weight:600">VIcon</span></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>API Vuetify</th>
+<th>Utilisée par</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span style="color:#1565c0;font-weight:600">useDisplay</span></td>
+<td>BackToTopBtn, CollapsibleList, CookieBanner, DialogBox, FooterBar, HeaderToolbar, NotificationBar, PageContainer, RangeField, RatingPicker, SyBtnMenu, TableToolbar, UserMenuBtn</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VBtn</span></td>
+<td>BackToTopBtn, CookiesSelection, DatePicker, DiacriticPicker, DialogBox, FilterSideBar, LangBtn, SyTable</td>
+</tr>
+<tr>
+<td><span style="color:#1565c0;font-weight:600">useTheme</span></td>
+<td>DataListItem, FileUpload, FooterBar, FranceConnectBtn, HeaderLogo, HeaderToolbar, TableToolbar</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VListItem</span></td>
+<td>HeaderToolbar, LangBtn, SyNavList, SyServerTable, SyTable</td>
+</tr>
+<tr>
+<td><span style="color:#1565c0;font-weight:600">ValidationRule</span></td>
+<td>MonthPicker, NirField, PasswordField, SyAutocomplete</td>
+</tr>
+<tr>
+<td><span style="color:#2e7d32;font-weight:600">VRadio</span></td>
+<td>CookiesInformation, SyRadioGroup, SyServerTable, SyTable</td>
+</tr>
+<tr>
+<td><span style="color:#1565c0;font-weight:600">IconValue</span></td>
+<td>SyIcon, SyIconButton, SyNavList</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VDataTable</span></td>
+<td>PaginatedTable, SyServerTable, SyTable</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VList</span></td>
+<td>HeaderToolbar, SyNavList, SySelect</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VCheckbox</span></td>
+<td>SyCheckbox, SyForm</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VDataTableServer</span></td>
+<td>SyServerTable, SyTable</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VDialog</span></td>
+<td>DiacriticPicker, DialogBox</td>
+</tr>
+<tr>
+<td><span style="color:#2e7d32;font-weight:600">VForm</span></td>
+<td>CookiesSelection, SyForm</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VIcon</span></td>
+<td>DatePicker, SyAlert</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VMessages</span></td>
+<td>SyCheckBoxGroup, SyRadioGroup</td>
+</tr>
+<tr>
+<td><span style="color:#2e7d32;font-weight:600">VRadioGroup</span></td>
+<td>CookiesInformation, SyRadioGroup</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VTextarea</span></td>
+<td>SyForm, SyTextArea</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VTextField</span></td>
+<td>SyForm, SySelect</td>
+</tr>
+<tr>
+<td><span style="color:#1565c0;font-weight:600">useLocale</span></td>
+<td>PaginatedTable</td>
+</tr>
+<tr>
+<td><span style="color:#1565c0;font-weight:600">usePagination</span></td>
+<td>PaginatedTable</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VCard</span></td>
+<td>DiacriticPicker</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VCardText</span></td>
+<td>DiacriticPicker</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VCardTitle</span></td>
+<td>DiacriticPicker</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VChip</span></td>
+<td>SySelect</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VDatePicker</span></td>
+<td>DatePicker</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VMenu</span></td>
+<td>HeaderToolbar</td>
+</tr>
+<tr>
+<td><span style="color:#2e7d32;font-weight:600">VNavigationDrawer</span></td>
+<td>FilterSideBar</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VSelect</span></td>
+<td>SyForm</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VSheet</span></td>
+<td>HeaderNavigationBar</td>
+</tr>
+<tr>
+<td><span style="color:#2e7d32;font-weight:600">VSkeletonLoader</span></td>
+<td>HeaderLoading</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VSpacer</span></td>
+<td>DatePicker</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VThemeProvider</span></td>
+<td>SubHeader</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VTooltip</span></td>
+<td>SySelect</td>
+</tr>
+</tbody></table>
+<h2>Sous-composants internes (non exportés)</h2>
+<p>Fichiers .vue rattachés à un composant public mais non exportés eux-mêmes.</p>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Sous-composants internes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ContextualMenu</td>
+<td>DeepMenu</td>
+</tr>
+<tr>
+<td>HeaderNavigationBar</td>
+<td>HorizontalNavbar</td>
+</tr>
+<tr>
+<td>SyNavList</td>
+<td>SyNavListPanel</td>
+</tr>
+<tr>
+<td>DatePicker</td>
+<td>BidirectionalComplexValidation, ComplexDatePicker, DatePickerBidirectionalValidation, DatePickerControls, DatePickerDay, DatePickerLiveRegion, DatePickerMonthOption, DatePickerSyFormValidity, DatePickerValidationExamples, DatePickerYearOption, DateTextInput</td>
+</tr>
+<tr>
+<td>Captcha</td>
+<td>CaptchaAlert, CaptchaBase, CaptchaBtn, CaptchaForm, CaptchaHelpdesk, CaptchaImg, CaptchaInformation, VolumeUp</td>
+</tr>
+<tr>
+<td>SySelect</td>
+<td>IconSlot*</td>
+</tr>
+<tr>
+<td>SyForm</td>
+<td>IntegrationMixedForm, IntegrationTestForm</td>
+</tr>
+<tr>
+<td>SyTextField</td>
+<td>FieldState</td>
+</tr>
+<tr>
+<td>FileUpload</td>
+<td>FileUploadContent</td>
+</tr>
+<tr>
+<td>MonthPicker</td>
+<td>MonthPickerInput, MonthPickerVisual, MonthSelector, VisualPickerFooter, VisualPickerHeader, YearSelector</td>
+</tr>
+<tr>
+<td>PhoneField</td>
+<td>PhoneField.reset.fixture</td>
+</tr>
+<tr>
+<td>RangeField</td>
+<td>RangeSlider, Tooltip</td>
+</tr>
+<tr>
+<td>PaginatedTable</td>
+<td>Pagination</td>
+</tr>
+<tr>
+<td>SyServerTable</td>
+<td>AutocompleteFilter*, DateFilter*, NumberFilter*, OrganizeColumns*, PeriodFilter*, SelectFilter*, SyTableFilter*, SyTablePagination*, TableBulkActions*, TableHeader*, TextFilter*</td>
+</tr>
+<tr>
+<td>SyTable</td>
+<td>AutocompleteFilter*, DateFilter*, NumberFilter*, OrganizeColumns*, PeriodFilter*, SelectFilter*, SyTableFilter*, SyTablePagination*, TableBulkActions*, TableHeader*, TextFilter*</td>
+</tr>
+<tr>
+<td>SyIcon</td>
+<td>SyIconAccessibility</td>
+</tr>
+<tr>
+<td>DataList</td>
+<td>DataListLoading</td>
+</tr>
+<tr>
+<td>FileList</td>
+<td>UploadItem</td>
+</tr>
+<tr>
+<td>NotificationBar</td>
+<td>Notification</td>
+</tr>
+<tr>
+<td>RatingPicker</td>
+<td>EmotionPicker, NumberPicker, StarsPicker</td>
+</tr>
+</tbody></table>
+<p>* = fichier partagé, hors arborescence propre du composant (rattaché par import).</p>
+</main>
+<!-- mermaid UMD vendored : les scripts classiques fonctionnent en file:// -->
+<script src="./vendor/mermaid.min.js"></script>
+<script>
+	(async () => {
+		const status = document.getElementById('mermaid-status')
+		const blocks = [...document.querySelectorAll('.language-mermaid')]
+		const mermaid = window.mermaid
+		if (!mermaid) {
+			status.className = 'warn'
+			status.textContent = 'vendor/mermaid.min.js introuvable : ' + blocks.length + ' diagrammes affichés en source brute.'
+			return
+		}
+
+		// Le loader ELK est un module ESM : importable seulement si la page est
+		// servie en HTTP (file:// bloque les modules). Sinon repli dagre.
+		let elkOk = false
+		try {
+			const elk = await import('./vendor/layout-elk/mermaid-layout-elk.esm.min.mjs')
+			mermaid.registerLayoutLoaders(elk.default)
+			elkOk = true
+		}
+		catch { /* file:// ou vendor absent : dagre */ }
+
+		mermaid.initialize({ startOnLoad: false })
+		let rendered = 0
+		const update = () => {
+			status.className = 'ok'
+			status.textContent = 'Diagrammes : ' + rendered + '/' + blocks.length + ' rendus (les autres se rendent au défilement).'
+				+ (elkOk ? ' Layout ELK actif.' : ' ELK indisponible en file://. Graphe global rendu en dagre ; servir la page en HTTP (ex. pnpm dev) pour l’activer.')
+		}
+		update()
+		const io = new IntersectionObserver((entries, obs) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue
+				obs.unobserve(e.target)
+				const el = e.target
+				const pre = el.closest('pre') ?? el
+				pre.classList.add('rendering')
+				if (!elkOk) el.textContent = el.textContent.replace('layout: elk', 'layout: dagre')
+				mermaid.run({ nodes: [el] })
+					.catch(() => pre.classList.add('render-error'))
+					.finally(() => { pre.classList.remove('rendering'); rendered++; update() })
+			}
+		}, { rootMargin: '400px' })
+		blocks.forEach(b => io.observe(b))
+	})()
+</script>
+</body>
+</html>
