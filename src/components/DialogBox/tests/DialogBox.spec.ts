@@ -2,7 +2,7 @@
 import { mount, shallowMount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
-import { defineComponent, nextTick } from 'vue'
+import { defineComponent, nextTick, ref } from 'vue'
 import { VCard } from 'vuetify/components'
 import DialogBox from '../DialogBox.vue'
 import { locales } from '../locales'
@@ -830,5 +830,38 @@ describe('DialogBox', () => {
 		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe('transparent')
 
 		draggableWrapper.unmount()
+	})
+
+	it('transmits an attr added after an initial mount without any attrs (regression #full-attrs-reactivity)', async () => {
+		// Monté via un parent qui binde dynamiquement un objet d'attrs vide au premier rendu :
+		// le composant doit réagir quand une clé apparaît ensuite dans $attrs.
+		const extraAttrs = ref<Record<string, unknown>>({})
+		const Parent = defineComponent({
+			components: { DialogBox },
+			setup: () => ({
+				modelValue: ref(true),
+				extraAttrs,
+			}),
+			template: `<DialogBox
+				v-model="modelValue"
+				title="Test title"
+				v-bind="extraAttrs"
+			/>`,
+		})
+
+		const wrapper = mount(Parent, {
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect(vDialog.exists()).toBe(true)
+		expect(vDialog.vm.$.vnode.props?.fullscreen).toBeUndefined()
+
+		extraAttrs.value = { fullscreen: true }
+		await nextTick()
+
+		expect(vDialog.vm.$.vnode.props?.fullscreen).toBe(true)
+
+		wrapper.unmount()
 	})
 })

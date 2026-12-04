@@ -114,17 +114,15 @@
 
 	// retainFocus is locked by DialogBox (it manages the Tab cycle and focus restoration itself):
 	// strip any consumer value (camelCase or kebab-case) from the fallthrough attrs so it never
-	// reaches the VDialog.
+	// reaches the VDialog. Called at render time (not in a computed): Vue always re-renders a
+	// component whose attrs change, so this sees fresh attrs even on an initial mount with none.
 	const attrs = useAttrs()
-	const filteredAttrs = computed(() => {
-		const rest: Record<string, unknown> = {}
-		for (const key in attrs) {
-			if (key !== 'retainFocus' && key !== 'retain-focus') {
-				rest[key] = attrs[key]
-			}
-		}
+	function omitRetainFocus(source: Record<string, unknown>): Record<string, unknown> {
+		const rest = { ...source }
+		delete rest.retainFocus
+		delete rest['retain-focus']
 		return rest
-	})
+	}
 
 	const display = useDisplay()
 
@@ -142,7 +140,7 @@
 	<VDialog
 		v-model="dialog"
 		:scrim="effectiveScrim"
-		v-bind="filteredAttrs"
+		v-bind="omitRetainFocus(attrs)"
 		:width="props.width"
 		:persistent="props.persistent"
 		:retain-focus="false"
