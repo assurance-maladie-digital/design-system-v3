@@ -381,4 +381,4 @@ Les contrastes ci-dessous sont mesurés sur fond blanc (`#FFFFFF`). Les seuils R
   </tbody>
 </table>
 
-> **Attention — `on-surface-variant`**&nbsp;: depuis la v1.1.5, ce token vaut `#EEEEEE` dans les trois thèmes, soit un contraste de **1,16:1** sur fond blanc (contre 7,20:1 pour l'ancien `text.subdued` / `icon.subdued`). Ce contraste est **insuffisant pour un texte ou une icône**. Ce n'est pas une amélioration mais une régression, qui doit être corrigée. D'ici là, vérifiez le contraste de chaque usage de ce token.
+> **À ne pas confondre — `on-surface-variant` et `on-background-variant`**&nbsp;: `on-surface-variant` (`#EEEEEE`) est la couleur du texte posé sur `surface-variant`, un **fond foncé** (`#434647`), avec un contraste de 8,21:1&nbsp;; c'est le couple que Vuetify utilise pour ses infobulles (`VTooltip`). Sur un fond clair, il tombe à 1,16:1 et devient quasi invisible. Pour un texte ou une icône secondaire sur fond clair (anciens `text.subdued` / `icon.subdued`), utilisez `on-background-variant` (`#545859`, 7,20:1 sur fond blanc).
