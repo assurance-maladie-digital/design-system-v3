@@ -237,6 +237,7 @@
 		<DialogBox
 			v-model="showPreviewDialog"
 			:heading-level="props.headingLevel"
+			:title="locales.previewTitle"
 			v-bind="options.previewDialog"
 			hide-actions
 		>
