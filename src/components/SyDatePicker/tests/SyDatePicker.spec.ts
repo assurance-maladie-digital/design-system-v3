@@ -109,6 +109,8 @@ describe('SyDatePicker', () => {
 
 	it('should open the menu when clicking on the toggle button', async () => {
 		vi.useFakeTimers()
+		// Freeze the clock so the "today" cell stays deterministic in the snapshot
+		vi.setSystemTime(new Date(2026, 11, 1))
 		const wrapper = mount(SyDatePickerComponent, {
 			props: {
 				label: 'Début du projet',
@@ -272,7 +274,8 @@ describe('SyDatePicker', () => {
 
 			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 			expect(wrapper.find('.v-field--error').exists()).toBe(true)
-			expect(wrapper.find('.v-input__details').text()).toBe('Invalid date format. Use DD/MM/YYYY.')
+			// Since the dev merge, the help text stays visible and associated after the error message
+			expect(wrapper.find('.v-input__details').text()).toBe('Invalid date format. Use DD/MM/YYYY.Format JJ/MM/AAAA')
 
 			wrapper.unmount()
 		})

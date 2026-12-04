@@ -46,7 +46,8 @@ describe('SyDatePicker validation (sélection via le picker visuel)', () => {
 
 		expect(wrapper.find('input').element.value).toBe('04/09/2026')
 		expect(wrapper.find('.v-field--error').exists()).toBe(true)
-		expect(wrapper.find('.v-input__details').text()).toBe('The date must be in 2027 or later.')
+		// Since the dev merge, the help text stays visible and associated after the error message
+		expect(wrapper.find('.v-input__details').text()).toBe('The date must be in 2027 or later.Format JJ/MM/AAAA')
 
 		wrapper.unmount()
 	})

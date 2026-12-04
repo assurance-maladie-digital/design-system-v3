@@ -57,7 +57,8 @@ describe('SyDatePicker validation (saisie manuelle)', () => {
 		await input.trigger('blur')
 
 		expect(wrapper.find('.v-field--error').exists()).toBe(true)
-		expect(wrapper.find('.v-input__details').text()).toBe('always fails')
+		// Since the dev merge, the help text stays visible and associated after the error message
+		expect(wrapper.find('.v-input__details').text()).toBe('always failsFormat JJ/MM/AAAA')
 
 		wrapper.unmount()
 	})
@@ -127,7 +128,8 @@ describe('SyDatePicker validation (saisie manuelle)', () => {
 
 		expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 		expect(wrapper.find('.v-field--error').exists()).toBe(true)
-		expect(wrapper.find('.v-input__details').text()).toBe('Invalid date format. Use DD/MM/YYYY.')
+		// Since the dev merge, the help text stays visible and associated after the error message
+		expect(wrapper.find('.v-input__details').text()).toBe('Invalid date format. Use DD/MM/YYYY.Format JJ/MM/AAAA')
 
 		wrapper.unmount()
 	})
@@ -153,7 +155,8 @@ describe('SyDatePicker validation (saisie manuelle)', () => {
 
 		expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 		expect(wrapper.find('.v-field--error').exists()).toBe(true)
-		expect(wrapper.find('.v-input__details').text()).toBe('Invalid date format. Use DD/MM/YYYY.')
+		// Since the dev merge, the help text stays visible and associated after the error message
+		expect(wrapper.find('.v-input__details').text()).toBe('Invalid date format. Use DD/MM/YYYY.Format JJ/MM/AAAA')
 
 		wrapper.unmount()
 	})

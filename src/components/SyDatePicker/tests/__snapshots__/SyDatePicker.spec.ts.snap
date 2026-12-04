@@ -13,7 +13,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
           sy-date-picker-header__label
           visual-picker-header__date
         "
-        id="v-6-title"
+        id="v-7-title"
       >
         Saturday, December 12, 2026
       </div>
@@ -114,7 +114,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
       ></div>
       <div
         class="d-sr-only"
-        id="sy-calendar-instructions-v-8"
+        id="sy-calendar-instructions-v-9"
       >
         Utilisez les flèches pour naviguer, Espace pour sélectionner.
       </div>
@@ -126,7 +126,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
       >
         <div class="sy-calendar__table-wrapper">
           <table
-            aria-describedby="sy-calendar-instructions-v-8"
+            aria-describedby="sy-calendar-instructions-v-9"
             aria-label="December 2026"
             class="sy-calendar"
             role="grid"
@@ -209,10 +209,12 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
+                  aria-current="date"
                   aria-label="Tuesday, December 1, 2026"
                   class="
                     day-2026-12-01
                     sy-calendar__day
+                    sy-calendar__day--today
                   "
                   data-date="2026-12-01"
                   role="gridcell"
@@ -948,20 +950,19 @@ exports[`SyDatePicker > should render SyDatePicker 1`] = `
                   v-field-label
                   v-label
                 "
-                id="input-v-4-label"
+                id="input-v-5-label"
               >
                 <!---->
                 Début du projet
               </label>
               <!---->
               <input
-                aria-describedby="input-v-4-messages"
+                aria-describedby="input-v-5-messages"
                 aria-label="Début du projet"
-                aria-labelledby="input-v-4-label"
+                aria-labelledby="input-v-5-label"
                 autocomplete="off"
                 class="v-field__input"
-                direction="horizontal"
-                id="input-v-4"
+                id="input-v-5"
                 name="v-1"
                 size="1"
                 title="Début du projet"
@@ -989,7 +990,7 @@ exports[`SyDatePicker > should render SyDatePicker 1`] = `
                     v-field-label--floating
                     v-label
                   "
-                  for="input-v-4"
+                  for="input-v-5"
                 >
                   <!---->
                   Début du projet
@@ -1033,7 +1034,7 @@ exports[`SyDatePicker > should render SyDatePicker 1`] = `
         <div
           aria-live="polite"
           class="v-input__details"
-          id="input-v-4-messages"
+          id="input-v-5-messages"
           role="alert"
         >
           <transition-group-stub
@@ -1048,10 +1049,11 @@ exports[`SyDatePicker > should render SyDatePicker 1`] = `
               Format JJ/MM/AAAA
             </div>
           </transition-group-stub>
+          <!-- Zone de détails de Vuetify : le texte d'aide s'aligne sous le champ, comme les messages. -->
+          <!-- v-if -->
           <!---->
         </div>
       </div>
-      <!-- v-if -->
     </div>
   </div>
   <!---->
