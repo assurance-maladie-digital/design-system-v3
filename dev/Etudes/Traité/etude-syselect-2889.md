@@ -74,6 +74,7 @@ Le motif est appliqué au libellé sans les espaces de début et de fin.
 
 - Les tests de régression échouent avec l’ancienne détection (5 tests) et passent avec le correctif.
 - Les tests de `SySelect` passent (195 tests), ainsi qu’ESLint et `vue-tsc`.
+- Les tests des composants construits sur `SySelect` passent (Tables, PhoneField, UploadWorkflow, RatingPicker, PaginatedTable : 737 tests).
 - Le markup n’est pas modifié : la suite axe n’a pas été relancée.
 
 ## Décisions
@@ -81,6 +82,12 @@ Le motif est appliqué au libellé sans les espaces de début et de fin.
 - La règle reste sensible à la casse, comme avant. Le `/i` proposé dans l’issue (`/^-\s*(choisir|sélectionner)\s*-$/i`) rendrait non sélectionnable `-Choisir-`, qui l’est aujourd’hui.
 - Les placeholders entourés de tirets avec du texte autour du mot (`- Veuillez sélectionner -`) restent reconnus : le motif de l’issue, limité à `-choisir-` / `-sélectionner-`, aurait changé leur comportement.
 - Aucune note ReleasesAlerts : aucun placeholder reconnu aujourd’hui ne change de comportement, seuls des libellés bloqués à tort redeviennent sélectionnables.
+
+## Autres composants
+
+- **Selects du DS :** la détection n’existe que dans `SySelect.vue`. `SyAutocomplete`, `SyInputSelect` et `SelectBtnField` n’en ont pas. `SyAutocomplete` réutilise la navigation clavier de `SySelect` (`useSySelectKeyboard`), qui ne contient pas cette détection.
+- **SyAutocomplete, vérifié avec les libellés de l’issue :** en sélection simple, « JDD 02 - Tout sélectionner » est sélectionné. En sélection multiple, l’option s’ajoute à la sélection et chaque option a sa case à cocher. Même `-choisir-` y est une option normale : `SyAutocomplete` n’a pas d’option par défaut. Aucune modification n’est nécessaire.
+- **Composants construits sur `SySelect` :** ils bénéficient du correctif sans autre modification. Ce sont le filtre select des tableaux (`SelectFilter`), les paginations (`SyTablePagination`, `PaginatedTable/Pagination`), `PhoneField`, `UploadWorkflow` et `NumberPicker`.
 
 ## Hors périmètre
 
