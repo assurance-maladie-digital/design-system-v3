@@ -20,6 +20,7 @@ const meta: Meta<typeof UploadWorkflow> = {
 	title: (plural: boolean) => string,
 	importTitle: string,
 	modalTitle: string,
+	previewTitle: string,
 	cancelBtn: string,
 	confirmBtn: string,
 }` },
