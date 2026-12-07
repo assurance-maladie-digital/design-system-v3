@@ -18,12 +18,14 @@
 	const props = withDefaults(defineProps<{
 		userMenu?: PageLayoutUserMenuProps
 		serviceName?: string
+		version?: string
 		contentColor?: string
 		hideSkipLink?: boolean
 		locales?: DeepPartial<typeof defaultLocales>
 	}>(), {
 		userMenu: undefined,
 		serviceName: undefined,
+		version: undefined,
 		contentColor: 'transparent',
 		hideSkipLink: false,
 		locales: () => ({}),
@@ -167,7 +169,10 @@
 			<slot />
 		</VSheet>
 
-		<FooterBar @event="emit('footer-event', $event)">
+		<FooterBar
+			:version="version"
+			@event="emit('footer-event', $event)"
+		>
 			<template #prepend>
 				<li class="d-flex mx-4">
 					<img

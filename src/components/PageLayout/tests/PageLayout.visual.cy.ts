@@ -4,6 +4,7 @@ import { h } from 'vue'
 const props = {
 	userMenu: { fullName: 'Dr Georges Duval', additionalInformation: '68 av Roger Salengro\n01500 Ambérieu en Bugey' },
 	serviceName: 'NOM DU TÉLÉSERVICE',
+	version: '0.0',
 }
 
 const slots = { default: () => h('p', 'Contenu de la page') }

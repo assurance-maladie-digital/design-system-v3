@@ -26,6 +26,8 @@ L'en-tête et le pied de page ne sont pas configurables :
 - l'en-tête affiche le logo de l'Assurance Maladie, une icône maison et le logo amelipro ;
 - le pied de page affiche le numéro 3608 et les liens AmeliPro du [FooterBar](/?path=/docs/composants-structure-footerbar--docs) : aide et configuration, conditions générales d'utilisation, mentions légales et déclaration d'accessibilité. Ces liens utilisent les routes nommées `help`, `cgu`, `legalNotice` et `a11yStatement`, qui doivent exister dans le routeur de l'application.
 
+Seule la version de l'application est à fournir, avec la prop `version` : elle est affichée à la fin des liens du pied de page. Sans cette prop, aucune version n'est affichée.
+
 # Bandeau du téléservice
 
 La prop `serviceName` affiche, sous l'en-tête, un bandeau avec un bouton « Précédent » et le nom du téléservice. Le nom est le titre de niveau 1 de la page. Le clic sur « Précédent » émet l'événement `back`.

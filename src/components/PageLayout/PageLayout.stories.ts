@@ -14,6 +14,8 @@ const userMenu: PageLayoutUserMenuProps = {
 
 const serviceName = 'NOM DU TÉLÉSERVICE'
 
+const version = '0.0'
+
 const meta = {
 	title: 'Composants/Layout/PageLayout',
 	component: PageLayout,
@@ -30,6 +32,11 @@ const meta = {
 		'serviceName': {
 			control: 'text',
 			description: 'Nom du téléservice, affiché en titre de niveau 1 dans le bandeau sous l\'en-tête. Sans cette prop, le bandeau n\'est pas affiché',
+			table: { category: 'props', type: { summary: 'string | undefined' } },
+		},
+		'version': {
+			control: 'text',
+			description: 'Version de l\'application, affichée dans le pied de page. Sans cette prop, aucune version n\'est affichée',
 			table: { category: 'props', type: { summary: 'string | undefined' } },
 		},
 		'contentColor': {
@@ -124,6 +131,7 @@ export const Default: Story = {
 	<PageLayout
 		:user-menu="userMenu"
 		service-name="NOM DU TÉLÉSERVICE"
+		version="0.0"
 		@back="onBack"
 		@logout="onLogout"
 	/>
@@ -132,7 +140,7 @@ export const Default: Story = {
 			{ name: 'Script', code: userMenuScript },
 		],
 	},
-	args: { userMenu, serviceName },
+	args: { userMenu, serviceName, version },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),

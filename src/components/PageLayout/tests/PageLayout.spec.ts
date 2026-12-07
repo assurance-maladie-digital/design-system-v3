@@ -62,6 +62,18 @@ describe('PageLayout', () => {
 		expect(footer.find('img[alt="au 3608 : Service gratuit + prix appel"]').exists()).toBe(true)
 	})
 
+	it('affiche la version fournie dans le footer', () => {
+		const wrapper = mountLayout({ props: { version: '1.2.3' } })
+
+		expect(wrapper.find('footer').text()).toContain('Version 1.2.3')
+	})
+
+	it('n’affiche pas de version sans prop version', () => {
+		const wrapper = mountLayout()
+
+		expect(wrapper.find('footer').text()).not.toContain('Version')
+	})
+
 	it('ne rend pas le bandeau du téléservice sans serviceName', () => {
 		const wrapper = mountLayout()
 
