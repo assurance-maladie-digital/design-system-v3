@@ -1,0 +1,74 @@
+import { Controls, Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
+
+import * as PageLayoutStories from './PageLayout.stories';
+
+<Meta of={PageLayoutStories} />
+
+<div className="header">
+  <h1>PageLayout</h1>
+  <p>Le composant `PageLayout` assemble la structure d'une page : le lien d'évitement, l'en-tête (`HeaderBar`) avec le menu utilisateur (`UserMenuBtn`), le contenu principal (`PageContainer`) et le pied de page (`FooterBar`).</p>
+</div>
+
+<Canvas of={PageLayoutStories.Default} />
+
+# API
+
+<Controls of={PageLayoutStories.Default} />
+
+# Configuration des composants internes
+
+Chaque composant interne se configure avec une prop dédiée. La largeur de l'en-tête et du pied de page est toujours alignée sur celle du contenu : elle n'est pas configurable.
+
+| Prop | Composant cible | Exemples de propriétés |
+| --- | --- | --- |
+| `header` | [HeaderBar](/?path=/docs/composants-structure-headerbar--docs) | `serviceTitle`, `serviceSubtitle`, `homeLink`, `headingLevelTitle`, `sticky` |
+| `userMenu` | [UserMenuBtn](/?path=/docs/composants-boutons-usermenubtn--docs) | `fullName`, `additionalInformation`, `menuItems`, `logoutText`, `hideOnMobile` |
+| `footer` | [FooterBar](/?path=/docs/composants-structure-footerbar--docs) | `version`, `a11yCompliance`, `linkItems`, routes |
+| `container` | [PageContainer](/?path=/docs/composants-layout-pagecontainer--docs) | `size`, `spacing`, `color` |
+
+# Menu utilisateur
+
+- Le menu utilisateur n'est affiché que si la prop `userMenu` est renseignée. Pour une page publique, ne pas la renseigner.
+- Sur mobile, le menu passe automatiquement en mode icône. `userMenu.hideOnMobile` permet de le masquer sous le breakpoint `md`.
+- L'élément sélectionné est disponible via `v-model:user-menu-value`, et l'événement `logout` est émis au clic sur le bouton de déconnexion.
+
+<Source dark code={`
+<script setup lang="ts">
+	import { ref } from 'vue'
+	import { PageLayout, type PageLayoutUserMenuItem } from '@cnamts/synapse'
+
+	const selectedItem = ref<PageLayoutUserMenuItem | null>(null)
+	const menuItems = [{ text: 'Mon profil', value: 'profil' }]
+
+	function onLogout(): void {
+		// Déconnexion de l'utilisateur
+	}
+</script>
+
+<template>
+	<PageLayout
+		v-model:user-menu-value="selectedItem"
+		:user-menu="{ fullName: 'Dr. Jean Dupont', menuItems }"
+		@logout="onLogout"
+	>
+		Contenu de la page
+	</PageLayout>
+</template>
+`} />
+
+# Slots de personnalisation
+
+- `header-side` remplace le menu utilisateur, par exemple par un bouton « Se connecter ».
+- `header-append` ajoute un contenu sous l'en-tête, par exemple un bandeau ou une navigation.
+- `custom-footer` remplace le `FooterBar`. Il reçoit `{ width }` pour s'aligner sur le contenu.
+- `user-menu-header` et `user-menu-header-list-item` sont transmis aux slots `menu-header` et `header-list-item` du `UserMenuBtn`.
+
+<Canvas of={PageLayoutStories.WithoutUserMenu} />
+
+<Canvas of={PageLayoutStories.WithHeaderAppend} />
+
+<Canvas of={PageLayoutStories.CustomFooter} />
+
+# Accessibilité
+
+Le contenu du slot par défaut est rendu dans `<main id="main">`, ciblé par le lien d'évitement. Ne pas ajouter de `<main>` supplémentaire dans le slot. Voir l'onglet Accessibilité pour le détail.
