@@ -46,6 +46,22 @@ describe('PageLayout - Visual regression tests', () => {
 		})
 	})
 
+	for (const width of [1280, 2000]) {
+		it(`spans header, content and footer over the full ${width}px viewport`, () => {
+			cy.viewport(width, 800)
+			mountLayout()
+			// Le harnais Cypress ajoute 16px de padding autour du composant monté.
+			cy.get('.v-application__wrap').invoke('css', 'padding', '0')
+
+			cy.get('.sy-page-layout').should('be.visible')
+			cy.get('.inner-header, main, footer').each(($el) => {
+				const rect = $el[0]!.getBoundingClientRect()
+				expect(rect.left).to.be.closeTo(0, 1)
+				expect(rect.width).to.be.closeTo(width, 1)
+			})
+		})
+	}
+
 	it('keeps the footer at the bottom of the full-height layout with short content', () => {
 		cy.viewport(1280, 800)
 		mountLayout()

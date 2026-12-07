@@ -57,10 +57,10 @@ const meta = {
 			description: 'Props transmises au `FooterBar` (`version`, `a11yCompliance`, routes, liens…)',
 			table: { category: 'props', type: { summary: 'PageLayoutFooterProps' } },
 		},
-		'container': {
-			control: 'object',
-			description: 'Props transmises au `PageContainer` (`size`, `spacing`, `color`)',
-			table: { category: 'props', type: { summary: 'PageLayoutContainerProps' } },
+		'contentColor': {
+			control: 'text',
+			description: 'Couleur de fond du contenu principal (couleur du thème ou valeur CSS)',
+			table: { category: 'props', type: { summary: 'string' }, defaultValue: { summary: 'transparent' } },
 		},
 		'hideSkipLink': {
 			control: 'boolean',
@@ -94,8 +94,8 @@ const meta = {
 		},
 		'custom-footer': {
 			control: false,
-			description: 'Remplace le `FooterBar`. Reçoit `{ width }` pour s\'aligner sur le contenu',
-			table: { category: 'slots', type: { summary: '{ width: string }' } },
+			description: 'Remplace le `FooterBar`',
+			table: { category: 'slots', type: { summary: 'VNode' } },
 		},
 		'user-menu-header': {
 			control: false,
@@ -277,11 +277,8 @@ ${indent(content, 2)}
 	}),
 }
 
-const customFooterTemplate = `<template #custom-footer="{ width }">
-	<footer
-		class="bg-grey-lighten-3 pa-4 mx-auto"
-		:style="{ width }"
-	>
+const customFooterTemplate = `<template #custom-footer>
+	<footer class="bg-grey-lighten-3 py-4 px-4 px-md-14">
 		<p class="mb-0">Pied de page personnalisé</p>
 	</footer>
 </template>`

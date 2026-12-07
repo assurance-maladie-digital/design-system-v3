@@ -6,7 +6,7 @@ import * as PageLayoutStories from './PageLayout.stories';
 
 <div className="header">
   <h1>PageLayout</h1>
-  <p>Le composant `PageLayout` assemble la structure d'une page : le lien d'évitement, l'en-tête (`HeaderBar`) avec le menu utilisateur (`UserMenuBtn`), le contenu principal (`PageContainer`) et le pied de page (`FooterBar`).</p>
+  <p>Le composant `PageLayout` assemble la structure d'une page : le lien d'évitement, l'en-tête (`HeaderBar`) avec le menu utilisateur (`UserMenuBtn`), le contenu principal et le pied de page (`FooterBar`). Toutes les zones occupent la pleine largeur de la page.</p>
 </div>
 
 <Canvas of={PageLayoutStories.Default} />
@@ -17,14 +17,13 @@ import * as PageLayoutStories from './PageLayout.stories';
 
 # Configuration des composants internes
 
-Chaque composant interne se configure avec une prop dédiée. La largeur de l'en-tête et du pied de page est toujours alignée sur celle du contenu : elle n'est pas configurable.
+Chaque composant interne se configure avec une prop dédiée. L'en-tête, le contenu et le pied de page occupent toute la largeur de la page : leur largeur n'est pas configurable. La couleur de fond du contenu se règle avec la prop `contentColor`.
 
 | Prop | Composant cible | Exemples de propriétés |
 | --- | --- | --- |
 | `header` | [HeaderBar](/?path=/docs/composants-structure-headerbar--docs) | `serviceTitle`, `serviceSubtitle`, `homeLink`, `headingLevelTitle`, `sticky` |
 | `userMenu` | [UserMenuBtn](/?path=/docs/composants-boutons-usermenubtn--docs) | `fullName`, `additionalInformation`, `menuItems`, `logoutText`, `hideOnMobile` |
 | `footer` | [FooterBar](/?path=/docs/composants-structure-footerbar--docs) | `version`, `a11yCompliance`, `linkItems`, routes |
-| `container` | [PageContainer](/?path=/docs/composants-layout-pagecontainer--docs) | `size`, `spacing`, `color` |
 
 # Menu utilisateur
 
@@ -60,7 +59,7 @@ Chaque composant interne se configure avec une prop dédiée. La largeur de l'en
 
 - `header-side` remplace le menu utilisateur, par exemple par un bouton « Se connecter ».
 - `header-append` ajoute un contenu sous l'en-tête, par exemple un bandeau ou une navigation.
-- `custom-footer` remplace le `FooterBar`. Il reçoit `{ width }` pour s'aligner sur le contenu.
+- `custom-footer` remplace le `FooterBar`.
 - `user-menu-header` et `user-menu-header-list-item` sont transmis aux slots `menu-header` et `header-list-item` du `UserMenuBtn`.
 
 <Canvas of={PageLayoutStories.WithoutUserMenu} />

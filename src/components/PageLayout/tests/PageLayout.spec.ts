@@ -86,10 +86,18 @@ describe('PageLayout', () => {
 		expect(wrapper.find('a.sy-skip-link').text()).toBe('Aller au contenu principal')
 	})
 
-	it('transmet size au PageContainer', () => {
-		const wrapper = mountLayout({ props: { container: { size: 'md' } } })
+	it('applique contentColor au contenu principal', () => {
+		const wrapper = mountLayout({ props: { contentColor: 'primary' } })
 
-		expect(wrapper.find('.vd-page-container__content .v-sheet').attributes('style')).toContain('800px')
+		expect(wrapper.find('main').classes()).toContain('bg-primary')
+	})
+
+	it('ne contraint pas la largeur du header, du contenu et du footer', () => {
+		const wrapper = mountLayout()
+
+		expect(wrapper.find('.vd-page-container').exists()).toBe(false)
+		expect(wrapper.find('main').attributes('style') ?? '').not.toMatch(/width/)
+		expect(wrapper.find('.inner-header').attributes('style') ?? '').not.toMatch(/\d+px/)
 	})
 
 	it('est exporté par la librairie', async () => {
@@ -257,13 +265,12 @@ describe('PageLayout – slots', () => {
 		expect(wrapper.find('header .bandeau').text()).toBe('Mon Espace Personnel')
 	})
 
-	it('le slot custom-footer remplace FooterBar et reçoit la largeur', () => {
+	it('le slot custom-footer remplace FooterBar', () => {
 		const wrapper = mountLayout({
-			props: { container: { size: 'md' } },
-			slots: { 'custom-footer': '<template #custom-footer="{ width }"><div class="custom-footer">{{ width }}</div></template>' },
+			slots: { 'custom-footer': '<div class="custom-footer">Pied de page</div>' },
 		})
 
-		expect(wrapper.find('.custom-footer').text()).toBe('800px')
+		expect(wrapper.find('.custom-footer').text()).toBe('Pied de page')
 		expect(wrapper.find('footer').exists()).toBe(false)
 	})
 

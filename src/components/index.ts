@@ -25,7 +25,6 @@ export { default as SyHeading } from './SyHeading/SyHeading.vue'
 export { default as PageContainer } from './PageContainer/PageContainer.vue'
 export { default as PageLayout } from './PageLayout/PageLayout.vue'
 export type {
-	PageLayoutContainerProps,
 	PageLayoutFooterProps,
 	PageLayoutHeaderProps,
 	PageLayoutUserMenuItem,

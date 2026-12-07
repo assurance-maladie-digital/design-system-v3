@@ -3,8 +3,6 @@ import type { A11yComplianceType } from '@/components/FooterBar/A11yCompliance'
 import type { LinkItem } from '@/components/FooterBar/types'
 import type { SocialMediaLink } from '@/components/SocialMediaLinks/types'
 
-type Size = 'xl' | 'lg' | 'md' | 'sm' | 'xs'
-
 /** Props transmises au `HeaderBar`. La largeur est gérée par le `PageLayout`. */
 export interface PageLayoutHeaderProps {
 	/** Titre du service affiché à côté du logo. */
@@ -107,14 +105,4 @@ export interface PageLayoutFooterProps {
 	backOffice?: boolean
 	/** Texte affiché en mode back-office. */
 	backOfficeText?: string
-}
-
-/** Props transmises au `PageContainer`. */
-export interface PageLayoutContainerProps {
-	/** Largeur maximale du contenu. */
-	size?: Size
-	/** Espacement horizontal du contenu. */
-	spacing?: Size
-	/** Couleur de fond du contenu. */
-	color?: string
 }
