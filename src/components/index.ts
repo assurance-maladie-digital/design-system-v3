@@ -24,10 +24,7 @@ export { default as SyHeading } from './SyHeading/SyHeading.vue'
 // ===========================
 export { default as PageContainer } from './PageContainer/PageContainer.vue'
 export { default as PageLayout } from './PageLayout/PageLayout.vue'
-export type {
-	PageLayoutUserMenuItem,
-	PageLayoutUserMenuProps,
-} from './PageLayout/types'
+export type { PageLayoutHeaderInfos } from './PageLayout/types'
 export { default as ToolbarContainer } from './ToolbarContainer/ToolbarContainer.vue'
 
 // ===========================

@@ -2,8 +2,27 @@ import PageLayout from '../PageLayout.vue'
 import { h } from 'vue'
 
 const props = {
-	userMenu: { fullName: 'Dr Georges Duval', additionalInformation: '68 av Roger Salengro\n01500 Ambérieu en Bugey' },
-	serviceName: 'NOM DU TÉLÉSERVICE',
+	ameliproHeaderInfos: {
+		serviceName: 'PAM',
+		homeHref: '/',
+		userInformationSummaryInfos: {
+			userName: 'John Doe',
+			denomination: 'M',
+			categorieSpecialite: 'Endocrinologue',
+			nomCabinet: 'Polyclinique des nuages',
+			adresseLigne1: '69 rue du Nirvana',
+			adresseLigne2: '00 000 ESPACE',
+		},
+		userMenuInfos: {
+			lastConnexion: 'le 22/10/2023 à 14h56',
+			userMenuDetailsInfos: {
+				userName: 'Mr John Doe',
+				rpps: '14567892',
+				adeli: '254685',
+				email: 'mrJohnDoe@yahoo.fr',
+			},
+		},
+	},
 	version: '0.0',
 }
 
@@ -34,6 +53,15 @@ describe('PageLayout - Visual regression tests', () => {
 
 		cy.get('.sy-page-layout').should('be.visible')
 		cy.matchImageSnapshot('page-layout-mobile', cy.get('.sy-page-layout'))
+	})
+
+	it('displays the open user menu', () => {
+		cy.viewport(1280, 800)
+		mountLayout()
+
+		cy.get('.sy-user-menu-btn').click()
+		cy.get('.sy-page-layout__user-menu-details').should('be.visible')
+		cy.matchImageSnapshot('page-layout-user-menu-open', cy.get('.sy-page-layout__user-menu-details'))
 	})
 
 	it('fits header, content and footer within 320px (reflow)', () => {

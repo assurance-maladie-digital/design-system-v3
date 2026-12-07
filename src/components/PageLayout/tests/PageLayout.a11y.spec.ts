@@ -30,6 +30,28 @@ function mountLayout(options: MountOptions = {}) {
 	})
 }
 
+const ameliproHeaderInfos = {
+	serviceName: 'PAM',
+	homeHref: '/',
+	userInformationSummaryInfos: {
+		userName: 'John Doe',
+		denomination: 'M',
+		categorieSpecialite: 'Endocrinologue',
+		nomCabinet: 'Polyclinique des nuages',
+		adresseLigne1: '69 rue du Nirvana',
+		adresseLigne2: '00 000 ESPACE',
+	},
+	userMenuInfos: {
+		lastConnexion: 'le 22/10/2023 à 14h56',
+		userMenuDetailsInfos: {
+			userName: 'Mr John Doe',
+			rpps: '14567892',
+			adeli: '254685',
+			email: 'mrJohnDoe@yahoo.fr',
+		},
+	},
+}
+
 const content = '<h2>Bienvenue</h2><p>Contenu de la page.</p>'
 
 describe('PageLayout – accessibility (axe)', () => {
@@ -40,8 +62,7 @@ describe('PageLayout – accessibility (axe)', () => {
 	it('n’a pas de violation axe en rendu complet', async () => {
 		const wrapper = mountLayout({
 			props: {
-				serviceName: 'Nom du téléservice',
-				userMenu: { fullName: 'Dr Georges Duval', additionalInformation: '68 av Roger Salengro', menuItems: [{ text: 'Mon profil', value: 'profil' }] },
+				ameliproHeaderInfos,
 			},
 			slots: { default: content },
 		})
@@ -57,8 +78,22 @@ describe('PageLayout – accessibility (axe)', () => {
 		wrapper.unmount()
 	})
 
+	it('n’a pas de violation axe avec le menu utilisateur ouvert', async () => {
+		const wrapper = mountLayout({ props: { ameliproHeaderInfos }, slots: { default: content } })
+
+		await wrapper.get('.sy-user-menu-btn').trigger('click')
+		const menu = document.body.querySelector<HTMLElement>('.sy-page-layout__user-menu-details')
+		expect(menu).not.toBeNull()
+
+		assertNoA11yViolations(await axe(menu!), 'PageLayout – menu utilisateur ouvert', {
+			// Le menu est téléporté hors des repères de la page : axe l'analyse isolément.
+			ignoreRules: ['region'],
+		})
+		wrapper.unmount()
+	})
+
 	it('expose un seul titre de niveau 1, porté par serviceName', () => {
-		const wrapper = mountLayout({ props: { serviceName: 'Nom du téléservice' }, slots: { default: content } })
+		const wrapper = mountLayout({ props: { ameliproHeaderInfos: { serviceName: 'Nom du téléservice' } }, slots: { default: content } })
 
 		const headings = document.querySelectorAll('h1')
 		expect(headings).toHaveLength(1)
@@ -68,7 +103,7 @@ describe('PageLayout – accessibility (axe)', () => {
 
 	it('expose un seul repère main, header et footer', () => {
 		const wrapper = mountLayout({
-			props: { userMenu: { fullName: 'Jean Dupont' } },
+			props: { ameliproHeaderInfos },
 			slots: { default: content },
 		})
 
@@ -80,7 +115,7 @@ describe('PageLayout – accessibility (axe)', () => {
 
 	it('donne un nom accessible distinct à chaque <nav>', () => {
 		const wrapper = mountLayout({
-			props: { userMenu: { fullName: 'Jean Dupont' } },
+			props: { ameliproHeaderInfos },
 			slots: { default: content },
 		})
 

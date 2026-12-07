@@ -1,7 +1,6 @@
 <script setup lang="ts">
 	import { mdiArrowLeft, mdiHome } from '@mdi/js'
-	import { computed, useSlots } from 'vue'
-	import { useDisplay } from 'vuetify'
+	import { computed } from 'vue'
 	import ameliProLogo from '@/components/LogoBrandSection/assets/ameli-pro.svg'
 	import phoneNumberImg from '@/assets/amelipro/img/numero_3608.svg'
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
@@ -13,18 +12,16 @@
 	import { useLocales } from '@/composables/useLocales'
 	import type { DeepPartial } from '@/utils/locales/mergeLocales'
 	import { locales as defaultLocales } from './locales'
-	import type { PageLayoutUserMenuItem, PageLayoutUserMenuProps } from './types'
+	import type { PageLayoutHeaderInfos } from './types'
 
 	const props = withDefaults(defineProps<{
-		userMenu?: PageLayoutUserMenuProps
-		serviceName?: string
+		ameliproHeaderInfos?: PageLayoutHeaderInfos
 		version?: string
 		contentColor?: string
 		hideSkipLink?: boolean
 		locales?: DeepPartial<typeof defaultLocales>
 	}>(), {
-		userMenu: undefined,
-		serviceName: undefined,
+		ameliproHeaderInfos: undefined,
 		version: undefined,
 		contentColor: 'transparent',
 		hideSkipLink: false,
@@ -32,38 +29,42 @@
 	})
 
 	defineSlots<{
-		'default': () => unknown
-		'user-menu-header-list-item': () => unknown
-		'user-menu-header': () => unknown
+		default: () => unknown
 	}>()
 
 	const locales = useLocales(defaultLocales, () => props.locales)
 
 	const emit = defineEmits<{
+		(e: 'account'): void
 		(e: 'logout'): void
 		(e: 'back'): void
 		(e: 'footer-event', item: string): void
 	}>()
 
-	const userMenuValue = defineModel<PageLayoutUserMenuItem | null>('userMenuValue', { default: null })
+	const serviceName = computed(() => props.ameliproHeaderInfos?.serviceName)
 
-	const slots = useSlots()
-	const { smAndDown } = useDisplay()
-
-	const userMenuBtnProps = computed(() => {
-		if (!props.userMenu) {
-			return undefined
-		}
-		const { fullName, additionalInformation, menuItems, hideLogoutBtn, hideUserIcon, isMobileView, logoutText } = props.userMenu
-		return { fullName, additionalInformation, menuItems, hideLogoutBtn, hideUserIcon, isMobileView, logoutText }
+	const homeLink = computed(() => {
+		const href = props.ameliproHeaderInfos?.homeHref
+		return href ? { href } : undefined
 	})
 
-	const showUserMenu = computed(() => {
-		if (!props.userMenu) {
-			return false
+	const userSummary = computed(() => props.ameliproHeaderInfos?.userInformationSummaryInfos)
+
+	// Le header n'a de place que pour le nom et deux lignes d'information.
+	const additionalInformation = computed(() => {
+		const summary = userSummary.value
+		if (!summary) {
+			return ''
 		}
-		return !(props.userMenu.hideOnMobile && smAndDown.value)
+		return [
+			summary.nomCabinet || summary.categorieSpecialite,
+			summary.adresseLigne1,
+			summary.adresseLigne2,
+		].filter(Boolean).slice(0, 2).join('\n')
 	})
+
+	const userMenuInfos = computed(() => props.ameliproHeaderInfos?.userMenuInfos)
+	const userMenuDetails = computed(() => userMenuInfos.value?.userMenuDetailsInfos)
 </script>
 
 <template>
@@ -77,7 +78,10 @@
 			target="#main"
 			:label="locales.skipLinkLabel"
 		/>
-		<HeaderBar width="100%">
+		<HeaderBar
+			width="100%"
+			:home-link="homeLink"
+		>
 			<template #logo-brand-content>
 				<span class="sy-page-layout__brand d-flex align-center">
 					<svg
@@ -105,26 +109,60 @@
 				</span>
 			</template>
 			<template
-				v-if="showUserMenu"
+				v-if="userSummary"
 				#header-side
 			>
 				<UserMenuBtn
-					v-bind="userMenuBtnProps"
-					v-model="userMenuValue"
+					:full-name="userSummary.userName"
+					:additional-information="additionalInformation"
+					hide-logout-btn
+					:vuetify-options="{ menu: { minWidth: '320px' } }"
 					class="mr-2 mr-sm-4"
-					@logout="emit('logout')"
 				>
-					<template
-						v-if="slots['user-menu-header-list-item']"
-						#header-list-item
-					>
-						<slot name="user-menu-header-list-item" />
-					</template>
-					<template
-						v-if="slots['user-menu-header']"
-						#menu-header
-					>
-						<slot name="user-menu-header" />
+					<template #menu-header>
+						<div class="sy-page-layout__user-menu-details">
+							<div class="ma-6">
+								<p v-if="userMenuDetails?.userName">
+									<strong>{{ userMenuDetails.userName }}</strong>
+								</p>
+								<p v-if="userMenuDetails?.profil">
+									{{ userMenuDetails.profil }}
+								</p>
+								<p v-if="userMenuDetails?.rpps">
+									{{ locales.rpps(userMenuDetails.rpps) }}
+								</p>
+								<p v-if="userMenuDetails?.adeli">
+									{{ locales.adeli(userMenuDetails.adeli) }}
+								</p>
+								<p v-if="userMenuDetails?.email">
+									{{ locales.email(userMenuDetails.email) }}
+								</p>
+								<p
+									v-if="userMenuInfos?.lastConnexion"
+									class="text-caption"
+								>
+									{{ locales.lastConnexion(userMenuInfos.lastConnexion) }}
+								</p>
+							</div>
+							<div class="d-flex ma-6">
+								<VBtn
+									class="flex-grow-1"
+									color="primary"
+									variant="text"
+									@click="emit('account')"
+								>
+									{{ locales.accountLabel }}
+								</VBtn>
+								<VBtn
+									class="flex-grow-1"
+									color="primary"
+									variant="text"
+									@click="emit('logout')"
+								>
+									{{ locales.logoutLabel }}
+								</VBtn>
+							</div>
+						</div>
 					</template>
 				</UserMenuBtn>
 			</template>

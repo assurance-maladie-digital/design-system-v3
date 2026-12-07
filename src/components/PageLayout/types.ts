@@ -1,35 +1,22 @@
-import type { RouteLocationRaw } from 'vue-router'
+import type { UserInformationSummaryInfos } from '@/components/Amelipro/UserInformationSummary/types'
+import type { UserMenuInfos } from '@/components/Amelipro/UserMenu/types'
 
-/** Élément du menu utilisateur. */
-export interface PageLayoutUserMenuItem {
-	/** Libellé affiché. */
-	text: string
-	/** Valeur de l'élément, renvoyée par `v-model:user-menu-value`. */
-	value: string
-	/** URL externe. */
-	link?: string
-	/** Route interne. */
-	to?: RouteLocationRaw
-	/** Icône (chemin SVG `@mdi/js`). */
-	icon?: string
-}
-
-/** Props transmises au `UserMenuBtn`, plus les options propres au `PageLayout`. */
-export interface PageLayoutUserMenuProps {
-	/** Nom affiché de l'utilisateur. */
-	fullName?: string
-	/** Information complémentaire affichée sous le nom. */
-	additionalInformation?: string
-	/** Éléments du menu. */
-	menuItems?: PageLayoutUserMenuItem[]
-	/** Masque le bouton de déconnexion. */
-	hideLogoutBtn?: boolean
-	/** Masque l'icône utilisateur. */
-	hideUserIcon?: boolean
-	/** Force l'affichage mobile du bouton. */
-	isMobileView?: boolean
-	/** Libellé du bouton de déconnexion. */
-	logoutText?: string
-	/** Masque le menu utilisateur sous le breakpoint `md`. */
-	hideOnMobile?: boolean
+/**
+ * Informations de l'en-tête AmeliPro, au format `AmeliproHeaderInfos`.
+ */
+export interface PageLayoutHeaderInfos {
+	/** Nom du téléservice, affiché en titre de niveau 1 dans le bandeau sous l'en-tête. */
+	serviceName?: string
+	/** URL du lien du logo vers l'accueil. */
+	homeHref?: string
+	/** Informations affichées dans le bouton du menu utilisateur fermé. Sans cette clé, le menu utilisateur n'est pas affiché. */
+	userInformationSummaryInfos?: UserInformationSummaryInfos
+	/** Informations affichées dans le menu utilisateur ouvert. */
+	userMenuInfos?: UserMenuInfos
+	/** Non supporté par `PageLayout` : accepté pour compatibilité, sans effet. */
+	displayStructureWebComponent?: boolean
+	/** Non supporté par `PageLayout` : accepté pour compatibilité, sans effet. */
+	displayServiceWebComponent?: boolean
+	/** Non supporté par `PageLayout` : accepté pour compatibilité, sans effet. */
+	backoffice?: boolean
 }

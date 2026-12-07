@@ -1,18 +1,57 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { fn } from 'storybook/test'
 import PageLayout from './PageLayout.vue'
-import type { PageLayoutUserMenuProps } from './types'
+import type { PageLayoutHeaderInfos } from './types'
 
-const userMenu: PageLayoutUserMenuProps = {
-	fullName: 'Dr Georges Duval',
-	additionalInformation: '68 av Roger Salengro\n01500 Ambérieu en Bugey',
-	menuItems: [
-		{ text: 'Mon profil', value: 'profil' },
-		{ text: 'Paramètres', value: 'parametres' },
-	],
+const ameliproHeaderInfos: PageLayoutHeaderInfos = {
+	serviceName: 'PAM',
+	homeHref: '/',
+	userInformationSummaryInfos: {
+		userName: 'John Doe',
+		denomination: 'M',
+		categorieSpecialite: 'Endocrinologue',
+		nomCabinet: 'Polyclinique des nuages',
+		adresseLigne1: '69 rue du Nirvana',
+		adresseLigne2: '00 000 ESPACE',
+	},
+	userMenuInfos: {
+		lastConnexion: 'le 22/10/2023 à 14h56',
+		userMenuDetailsInfos: {
+			userName: 'Mr John Doe',
+			rpps: '14567892',
+			adeli: '254685',
+			email: 'mrJohnDoe@yahoo.fr',
+		},
+	},
+	displayStructureWebComponent: false,
+	displayServiceWebComponent: false,
+	backoffice: false,
 }
 
-const serviceName = 'NOM DU TÉLÉSERVICE'
+const ameliproHeaderInfosCode = `{
+		serviceName: 'PAM',
+		homeHref: '/',
+		userInformationSummaryInfos: {
+			userName: 'John Doe',
+			denomination: 'M',
+			categorieSpecialite: 'Endocrinologue',
+			nomCabinet: 'Polyclinique des nuages',
+			adresseLigne1: '69 rue du Nirvana',
+			adresseLigne2: '00 000 ESPACE',
+		},
+		userMenuInfos: {
+			lastConnexion: 'le 22/10/2023 à 14h56',
+			userMenuDetailsInfos: {
+				userName: 'Mr John Doe',
+				rpps: '14567892',
+				adeli: '254685',
+				email: 'mrJohnDoe@yahoo.fr',
+			},
+		},
+		displayStructureWebComponent: false,
+		displayServiceWebComponent: false,
+		backoffice: false,
+	}`
 
 const version = '0.0'
 
@@ -24,15 +63,10 @@ const meta = {
 		layout: 'fullscreen',
 	},
 	argTypes: {
-		'userMenu': {
+		'ameliproHeaderInfos': {
 			control: 'object',
-			description: 'Props transmises au `UserMenuBtn`, plus `hideOnMobile`. Sans cette prop, aucun menu utilisateur n\'est affiché',
-			table: { category: 'props', type: { summary: 'PageLayoutUserMenuProps | undefined' } },
-		},
-		'serviceName': {
-			control: 'text',
-			description: 'Nom du téléservice, affiché en titre de niveau 1 dans le bandeau sous l\'en-tête. Sans cette prop, le bandeau n\'est pas affiché',
-			table: { category: 'props', type: { summary: 'string | undefined' } },
+			description: 'Informations de l\'en-tête au format `AmeliproHeaderInfos` : `serviceName` (bandeau et titre de niveau 1), `homeHref` (lien du logo), `userInformationSummaryInfos` (menu utilisateur fermé) et `userMenuInfos` (menu utilisateur ouvert). `displayStructureWebComponent`, `displayServiceWebComponent` et `backoffice` sont acceptées sans effet',
+			table: { category: 'props', type: { summary: 'PageLayoutHeaderInfos | undefined' } },
 		},
 		'version': {
 			control: 'text',
@@ -51,32 +85,22 @@ const meta = {
 		},
 		'locales': {
 			control: 'object',
-			description: 'Surcharge des libellés (`skipLinkLabel`, `backLabel`, `ameliProLogoAlt`, `phoneNumberAlt`)',
+			description: 'Surcharge des libellés (`skipLinkLabel`, `backLabel`, `accountLabel`, `logoutLabel`, `rpps`, `adeli`, `email`, `lastConnexion`, `ameliProLogoAlt`, `phoneNumberAlt`)',
 			table: { category: 'props', type: { summary: 'DeepPartial<typeof locales>' } },
-		},
-		'userMenuValue': {
-			control: false,
-			description: 'Élément sélectionné dans le menu utilisateur (`v-model:user-menu-value`)',
-			table: { category: 'props', type: { summary: 'PageLayoutUserMenuItem | null' } },
 		},
 		'default': {
 			control: false,
 			description: 'Contenu principal, rendu dans `<main id="main">`',
 			table: { category: 'slots', type: { summary: 'VNode' } },
 		},
-		'user-menu-header': {
-			control: false,
-			description: 'Transmis au slot `menu-header` du `UserMenuBtn`',
-			table: { category: 'slots', type: { summary: 'VNode' } },
-		},
-		'user-menu-header-list-item': {
-			control: false,
-			description: 'Transmis au slot `header-list-item` du `UserMenuBtn` (bloc d\'identité en vue mobile)',
-			table: { category: 'slots', type: { summary: 'VNode' } },
+		'onAccount': {
+			action: 'account',
+			description: 'Émis au clic sur le bouton « Mon compte » du menu utilisateur',
+			table: { category: 'events', type: { summary: '() => void' } },
 		},
 		'onLogout': {
 			action: 'logout',
-			description: 'Émis au clic sur le bouton de déconnexion du menu utilisateur',
+			description: 'Émis au clic sur le bouton « Déconnexion » du menu utilisateur',
 			table: { category: 'events', type: { summary: '() => void' } },
 		},
 		'onBack': {
@@ -91,6 +115,7 @@ const meta = {
 		},
 	},
 	args: {
+		'onAccount': fn(),
 		'onLogout': fn(),
 		'onBack': fn(),
 		'onFooter-event': fn(),
@@ -101,27 +126,6 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const userMenuScript = `<script setup lang="ts">
-	import { PageLayout } from '@cnamts/synapse'
-
-	const userMenu = {
-		fullName: 'Dr Georges Duval',
-		additionalInformation: '68 av Roger Salengro\\n01500 Ambérieu en Bugey',
-		menuItems: [
-			{ text: 'Mon profil', value: 'profil' },
-			{ text: 'Paramètres', value: 'parametres' },
-		],
-	}
-
-	function onBack(): void {
-		// Retour à la page précédente
-	}
-
-	function onLogout(): void {
-		// Déconnexion de l'utilisateur
-	}
-</script>`
-
 export const Default: Story = {
 	parameters: {
 		sourceCode: [
@@ -129,18 +133,37 @@ export const Default: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:user-menu="userMenu"
-		service-name="NOM DU TÉLÉSERVICE"
+		:amelipro-header-infos="ameliproHeaderInfos"
 		version="0.0"
 		@back="onBack"
+		@account="onAccount"
 		@logout="onLogout"
 	/>
 </template>`,
 			},
-			{ name: 'Script', code: userMenuScript },
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
+
+	const ameliproHeaderInfos: PageLayoutHeaderInfos = ${ameliproHeaderInfosCode}
+
+	function onBack(): void {
+		// Retour à la page précédente
+	}
+
+	function onAccount(): void {
+		// Ouvrir le compte utilisateur
+	}
+
+	function onLogout(): void {
+		// Déconnexion de l'utilisateur
+	}
+</script>`,
+			},
 		],
 	},
-	args: { userMenu, serviceName, version },
+	args: { ameliproHeaderInfos, version },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
@@ -155,7 +178,8 @@ export const WithoutUserMenu: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		service-name="NOM DU TÉLÉSERVICE"
+		:amelipro-header-infos="{ serviceName: 'PAM', homeHref: '/' }"
+		version="0.0"
 		@back="onBack"
 	/>
 </template>`,
@@ -172,7 +196,7 @@ export const WithoutUserMenu: Story = {
 			},
 		],
 	},
-	args: { serviceName },
+	args: { ameliproHeaderInfos: { serviceName: 'PAM', homeHref: '/' }, version },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
@@ -187,7 +211,9 @@ export const WithoutServiceName: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:user-menu="userMenu"
+		:amelipro-header-infos="ameliproHeaderInfos"
+		version="0.0"
+		@account="onAccount"
 		@logout="onLogout"
 	>
 		<h1>Titre de la page</h1>
@@ -197,11 +223,24 @@ export const WithoutServiceName: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-	import { PageLayout } from '@cnamts/synapse'
+	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
 
-	const userMenu = {
-		fullName: 'Dr Georges Duval',
-		additionalInformation: '68 av Roger Salengro\\n01500 Ambérieu en Bugey',
+	const ameliproHeaderInfos: PageLayoutHeaderInfos = {
+		homeHref: '/',
+		userInformationSummaryInfos: {
+			userName: 'John Doe',
+			categorieSpecialite: 'Endocrinologue',
+		},
+		userMenuInfos: {
+			userMenuDetailsInfos: {
+				userName: 'Mr John Doe',
+				email: 'mrJohnDoe@yahoo.fr',
+			},
+		},
+	}
+
+	function onAccount(): void {
+		// Ouvrir le compte utilisateur
 	}
 
 	function onLogout(): void {
@@ -211,36 +250,18 @@ export const WithoutServiceName: Story = {
 			},
 		],
 	},
-	args: { userMenu: { fullName: userMenu.fullName, additionalInformation: userMenu.additionalInformation } },
+	args: {
+		ameliproHeaderInfos: {
+			homeHref: '/',
+			userInformationSummaryInfos: { userName: 'John Doe', categorieSpecialite: 'Endocrinologue' },
+			userMenuInfos: { userMenuDetailsInfos: { userName: 'Mr John Doe', email: 'mrJohnDoe@yahoo.fr' } },
+		},
+		version,
+	},
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
 		template: '<PageLayout v-bind="args"><h1>Titre de la page</h1></PageLayout>',
-	}),
-}
-
-export const HideUserMenuOnMobile: Story = {
-	parameters: {
-		sourceCode: [
-			{
-				name: 'Template',
-				code: `<template>
-	<PageLayout
-		:user-menu="{ ...userMenu, hideOnMobile: true }"
-		service-name="NOM DU TÉLÉSERVICE"
-		@back="onBack"
-		@logout="onLogout"
-	/>
-</template>`,
-			},
-			{ name: 'Script', code: userMenuScript },
-		],
-	},
-	args: { userMenu: { ...userMenu, hideOnMobile: true }, serviceName },
-	render: args => ({
-		components: { PageLayout },
-		setup: () => ({ args }),
-		template: '<PageLayout v-bind="args" />',
 	}),
 }
 
