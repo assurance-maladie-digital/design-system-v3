@@ -46,6 +46,8 @@ Vous pouvez spécifier des fichiers optionnels en utilisant la propriété `opti
 - **Avant validation**, activez `show-file-preview` pour afficher le fichier sélectionné dans la boîte de dialogue de confirmation.
 - **Après validation**, définissez `showPreviewBtn: true` sur les éléments de `uploadList` concernés. Une fois le fichier ajouté, le bouton « Voir » ouvre son aperçu et déclenche l’événement `preview`.
 
+La boîte de dialogue ouverte par « Voir » affiche le titre « Aperçu du fichier », qui lui donne son nom accessible. Modifiez-le avec `locales.previewTitle`. Si vous affichiez déjà un titre dans le slot `preview-description`, retirez-le pour éviter un doublon.
+
 La prop `readonly-preview` active la lecture seule pour les PDF dans les deux boîtes de dialogue. Elle utilise pdf.js et retire les outils natifs d’annotation, de téléchargement et d’impression de l’aperçu. Elle vaut `false` par défaut et s’utilise indépendamment de `show-file-preview` et de `showPreviewBtn`.
 
 Le lecteur en lecture seule affiche les pages dans des canvas. Si le contenu du PDF doit être consultable avec un lecteur d’écran, fournissez un équivalent accessible via les slots `modal-description` et `preview-description`.
