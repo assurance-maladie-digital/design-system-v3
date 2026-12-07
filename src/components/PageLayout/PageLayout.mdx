@@ -6,7 +6,7 @@ import * as PageLayoutStories from './PageLayout.stories';
 
 <div className="header">
   <h1>PageLayout</h1>
-  <p>Le composant `PageLayout` assemble la structure d'une page : le lien d'évitement, l'en-tête (`HeaderBar`) avec le menu utilisateur (`UserMenuBtn`), le contenu principal et le pied de page (`FooterBar`). Toutes les zones occupent la pleine largeur de la page.</p>
+  <p>Le composant `PageLayout` assemble la structure d'une page AmeliPro : le lien d'évitement, l'en-tête avec le logo amelipro et le menu utilisateur, le bandeau du téléservice, le contenu principal et le pied de page. Toutes les zones occupent la pleine largeur de la page.</p>
 </div>
 
 <Canvas of={PageLayoutStories.Default} />
@@ -15,21 +15,31 @@ import * as PageLayoutStories from './PageLayout.stories';
 
 <Controls of={PageLayoutStories.Default} />
 
-# Configuration des composants internes
+# Thème AmeliPro
 
-Chaque composant interne se configure avec une prop dédiée. L'en-tête, le contenu et le pied de page occupent toute la largeur de la page : leur largeur n'est pas configurable. La couleur de fond du contenu se règle avec la prop `contentColor`.
+Le composant est réservé aux téléservices AmeliPro : il applique toujours le thème Vuetify `ap`, quel que soit le thème de l'application. L'instance Vuetify de l'application doit déclarer ce thème, ce que fait la configuration du Design System (`vuetifyConfig`).
 
-| Prop | Composant cible | Exemples de propriétés |
-| --- | --- | --- |
-| `header` | [HeaderBar](/?path=/docs/composants-structure-headerbar--docs) | `serviceTitle`, `serviceSubtitle`, `homeLink`, `headingLevelTitle`, `sticky` |
-| `userMenu` | [UserMenuBtn](/?path=/docs/composants-boutons-usermenubtn--docs) | `fullName`, `additionalInformation`, `menuItems`, `logoutText`, `hideOnMobile` |
-| `footer` | [FooterBar](/?path=/docs/composants-structure-footerbar--docs) | `version`, `a11yCompliance`, `linkItems`, routes |
+# Configuration fixe
+
+L'en-tête et le pied de page ne sont pas configurables :
+
+- l'en-tête affiche le logo de l'Assurance Maladie, une icône maison et le logo amelipro ;
+- le pied de page affiche le numéro 3608 et les liens AmeliPro du [FooterBar](/?path=/docs/composants-structure-footerbar--docs) : aide et configuration, conditions générales d'utilisation, mentions légales et déclaration d'accessibilité. Ces liens utilisent les routes nommées `help`, `cgu`, `legalNotice` et `a11yStatement`, qui doivent exister dans le routeur de l'application.
+
+# Bandeau du téléservice
+
+La prop `serviceName` affiche, sous l'en-tête, un bandeau avec un bouton « Précédent » et le nom du téléservice. Le nom est le titre de niveau 1 de la page. Le clic sur « Précédent » émet l'événement `back`.
+
+Sans `serviceName`, le bandeau n'est pas affiché : le titre de niveau 1 doit alors être fourni par le contenu de la page.
+
+<Canvas of={PageLayoutStories.WithoutServiceName} />
 
 # Menu utilisateur
 
 - Le menu utilisateur n'est affiché que si la prop `userMenu` est renseignée. Pour une page publique, ne pas la renseigner.
 - Sur mobile, le menu passe automatiquement en mode icône. `userMenu.hideOnMobile` permet de le masquer sous le breakpoint `md`.
 - L'élément sélectionné est disponible via `v-model:user-menu-value`, et l'événement `logout` est émis au clic sur le bouton de déconnexion.
+- Les slots `user-menu-header` et `user-menu-header-list-item` sont transmis aux slots `menu-header` et `header-list-item` du [UserMenuBtn](/?path=/docs/composants-boutons-usermenubtn--docs).
 
 <Source dark code={`
 <script setup lang="ts">
@@ -47,7 +57,8 @@ Chaque composant interne se configure avec une prop dédiée. L'en-tête, le con
 <template>
 	<PageLayout
 		v-model:user-menu-value="selectedItem"
-		:user-menu="{ fullName: 'Dr. Jean Dupont', menuItems }"
+		:user-menu="{ fullName: 'Dr Georges Duval', menuItems }"
+		service-name="Nom du téléservice"
 		@logout="onLogout"
 	>
 		Contenu de la page
@@ -55,18 +66,7 @@ Chaque composant interne se configure avec une prop dédiée. L'en-tête, le con
 </template>
 `} />
 
-# Slots de personnalisation
-
-- `header-side` remplace le menu utilisateur, par exemple par un bouton « Se connecter ».
-- `header-append` ajoute un contenu sous l'en-tête, par exemple un bandeau ou une navigation.
-- `custom-footer` remplace le `FooterBar`.
-- `user-menu-header` et `user-menu-header-list-item` sont transmis aux slots `menu-header` et `header-list-item` du `UserMenuBtn`.
-
 <Canvas of={PageLayoutStories.WithoutUserMenu} />
-
-<Canvas of={PageLayoutStories.WithHeaderAppend} />
-
-<Canvas of={PageLayoutStories.CustomFooter} />
 
 # Accessibilité
 

@@ -1,38 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { fn } from 'storybook/test'
-import { VBtn } from 'vuetify/components'
 import PageLayout from './PageLayout.vue'
-import type { PageLayoutFooterProps, PageLayoutHeaderProps, PageLayoutUserMenuProps } from './types'
-
-const header: PageLayoutHeaderProps = {
-	serviceTitle: 'Mon espace',
-	serviceSubtitle: 'Service de santé',
-}
+import type { PageLayoutUserMenuProps } from './types'
 
 const userMenu: PageLayoutUserMenuProps = {
-	fullName: 'Dr. Jean Dupont',
-	additionalInformation: 'Cabinet médical',
+	fullName: 'Dr Georges Duval',
+	additionalInformation: '68 av Roger Salengro\n01500 Ambérieu en Bugey',
 	menuItems: [
 		{ text: 'Mon profil', value: 'profil' },
 		{ text: 'Paramètres', value: 'parametres' },
 	],
 }
 
-const footer: PageLayoutFooterProps = {
-	version: '3.0.0',
-	a11yCompliance: 'partially-compliant',
-}
-
-const content = `<h2 class="text-h5 mb-4">Bienvenue dans votre espace professionnel</h2>
-<p>
-	Le lorem ipsum est, en imprimerie, une suite de mots sans signification utilisée
-	à titre provisoire pour calibrer une mise en page.
-</p>`
-
-const indent = (code: string, spaces: number): string => code
-	.split('\n')
-	.map(line => `${' '.repeat(spaces)}${line}`)
-	.join('\n')
+const serviceName = 'NOM DU TÉLÉSERVICE'
 
 const meta = {
 	title: 'Composants/Layout/PageLayout',
@@ -42,20 +22,15 @@ const meta = {
 		layout: 'fullscreen',
 	},
 	argTypes: {
-		'header': {
-			control: 'object',
-			description: 'Props transmises au `HeaderBar` (`serviceTitle`, `serviceSubtitle`, `homeLink`, `headingLevelTitle`, `sticky`, `hideWhenDown`, `homeAriaLabel`)',
-			table: { category: 'props', type: { summary: 'PageLayoutHeaderProps' } },
-		},
 		'userMenu': {
 			control: 'object',
 			description: 'Props transmises au `UserMenuBtn`, plus `hideOnMobile`. Sans cette prop, aucun menu utilisateur n\'est affiché',
 			table: { category: 'props', type: { summary: 'PageLayoutUserMenuProps | undefined' } },
 		},
-		'footer': {
-			control: 'object',
-			description: 'Props transmises au `FooterBar` (`version`, `a11yCompliance`, routes, liens…)',
-			table: { category: 'props', type: { summary: 'PageLayoutFooterProps' } },
+		'serviceName': {
+			control: 'text',
+			description: 'Nom du téléservice, affiché en titre de niveau 1 dans le bandeau sous l\'en-tête. Sans cette prop, le bandeau n\'est pas affiché',
+			table: { category: 'props', type: { summary: 'string | undefined' } },
 		},
 		'contentColor': {
 			control: 'text',
@@ -69,8 +44,8 @@ const meta = {
 		},
 		'locales': {
 			control: 'object',
-			description: 'Surcharge des libellés (`skipLinkLabel`)',
-			table: { category: 'props', type: { summary: '{ skipLinkLabel?: string }' } },
+			description: 'Surcharge des libellés (`skipLinkLabel`, `backLabel`, `ameliProLogoAlt`, `phoneNumberAlt`)',
+			table: { category: 'props', type: { summary: 'DeepPartial<typeof locales>' } },
 		},
 		'userMenuValue': {
 			control: false,
@@ -80,21 +55,6 @@ const meta = {
 		'default': {
 			control: false,
 			description: 'Contenu principal, rendu dans `<main id="main">`',
-			table: { category: 'slots', type: { summary: 'VNode' } },
-		},
-		'header-side': {
-			control: false,
-			description: 'Remplace le menu utilisateur dans l\'en-tête (ex. bouton « Se connecter »)',
-			table: { category: 'slots', type: { summary: 'VNode' } },
-		},
-		'header-append': {
-			control: false,
-			description: 'Contenu sous l\'en-tête (bandeau, navigation…)',
-			table: { category: 'slots', type: { summary: 'VNode' } },
-		},
-		'custom-footer': {
-			control: false,
-			description: 'Remplace le `FooterBar`',
 			table: { category: 'slots', type: { summary: 'VNode' } },
 		},
 		'user-menu-header': {
@@ -112,14 +72,20 @@ const meta = {
 			description: 'Émis au clic sur le bouton de déconnexion du menu utilisateur',
 			table: { category: 'events', type: { summary: '() => void' } },
 		},
+		'onBack': {
+			action: 'back',
+			description: 'Émis au clic sur le bouton « Précédent » du bandeau',
+			table: { category: 'events', type: { summary: '() => void' } },
+		},
 		'onFooter-event': {
 			action: 'footer-event',
-			description: 'Émis au clic sur un lien du `FooterBar`, avec le texte du lien',
+			description: 'Émis au clic sur un lien du pied de page, avec le texte du lien',
 			table: { category: 'events', type: { summary: '(item: string) => void' } },
 		},
 	},
 	args: {
 		'onLogout': fn(),
+		'onBack': fn(),
 		'onFooter-event': fn(),
 	},
 } satisfies Meta<typeof PageLayout>
@@ -128,13 +94,21 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-const defaultScript = `<script setup lang="ts">
+const userMenuScript = `<script setup lang="ts">
 	import { PageLayout } from '@cnamts/synapse'
 
-	const menuItems = [
-		{ text: 'Mon profil', value: 'profil' },
-		{ text: 'Paramètres', value: 'parametres' },
-	]
+	const userMenu = {
+		fullName: 'Dr Georges Duval',
+		additionalInformation: '68 av Roger Salengro\\n01500 Ambérieu en Bugey',
+		menuItems: [
+			{ text: 'Mon profil', value: 'profil' },
+			{ text: 'Paramètres', value: 'parametres' },
+		],
+	}
+
+	function onBack(): void {
+		// Retour à la page précédente
+	}
 
 	function onLogout(): void {
 		// Déconnexion de l'utilisateur
@@ -148,23 +122,21 @@ export const Default: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:header="{ serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' }"
-		:user-menu="{ fullName: 'Dr. Jean Dupont', additionalInformation: 'Cabinet médical', menuItems }"
-		:footer="{ version: '3.0.0', a11yCompliance: 'partially-compliant' }"
+		:user-menu="userMenu"
+		service-name="NOM DU TÉLÉSERVICE"
+		@back="onBack"
 		@logout="onLogout"
-	>
-${indent(content, 2)}
-	</PageLayout>
+	/>
 </template>`,
 			},
-			{ name: 'Script', code: defaultScript },
+			{ name: 'Script', code: userMenuScript },
 		],
 	},
-	args: { header, userMenu, footer },
+	args: { userMenu, serviceName },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
-		template: `<PageLayout v-bind="args">${content}</PageLayout>`,
+		template: '<PageLayout v-bind="args" />',
 	}),
 }
 
@@ -175,18 +147,42 @@ export const WithoutUserMenu: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:header="{ serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' }"
-		:footer="{ version: '3.0.0', a11yCompliance: 'partially-compliant' }"
+		service-name="NOM DU TÉLÉSERVICE"
+		@back="onBack"
+	/>
+</template>`,
+			},
+			{
+				name: 'Script',
+				code: `<script setup lang="ts">
+	import { PageLayout } from '@cnamts/synapse'
+
+	function onBack(): void {
+		// Retour à la page précédente
+	}
+</script>`,
+			},
+		],
+	},
+	args: { serviceName },
+	render: args => ({
+		components: { PageLayout },
+		setup: () => ({ args }),
+		template: '<PageLayout v-bind="args" />',
+	}),
+}
+
+export const WithoutServiceName: Story = {
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `<template>
+	<PageLayout
+		:user-menu="userMenu"
+		@logout="onLogout"
 	>
-		<template #header-side>
-			<VBtn
-				color="primary"
-				@click="onLogin"
-			>
-				Se connecter
-			</VBtn>
-		</template>
-${indent(content, 2)}
+		<h1>Titre de la page</h1>
 	</PageLayout>
 </template>`,
 			},
@@ -194,59 +190,24 @@ ${indent(content, 2)}
 				name: 'Script',
 				code: `<script setup lang="ts">
 	import { PageLayout } from '@cnamts/synapse'
-	import { VBtn } from 'vuetify/components'
 
-	function onLogin(): void {
-		// Redirection vers la page de connexion
+	const userMenu = {
+		fullName: 'Dr Georges Duval',
+		additionalInformation: '68 av Roger Salengro\\n01500 Ambérieu en Bugey',
+	}
+
+	function onLogout(): void {
+		// Déconnexion de l'utilisateur
 	}
 </script>`,
 			},
 		],
 	},
-	args: { header, footer },
-	render: args => ({
-		components: { PageLayout, VBtn },
-		setup: () => ({ args }),
-		template: `<PageLayout v-bind="args">
-			<template #header-side>
-				<VBtn color="primary">Se connecter</VBtn>
-			</template>
-			${content}
-		</PageLayout>`,
-	}),
-}
-
-const bannerTemplate = `<template #header-append>
-	<div class="bg-primary d-flex align-center justify-center" style="min-height: 48px;">
-		<p class="text-white font-weight-medium mb-0">Mon Espace Personnel</p>
-	</div>
-</template>`
-
-export const WithHeaderAppend: Story = {
-	parameters: {
-		sourceCode: [
-			{
-				name: 'Template',
-				code: `<template>
-	<PageLayout
-		:header="{ serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' }"
-		:user-menu="{ fullName: 'Dr. Jean Dupont', additionalInformation: 'Cabinet médical', menuItems }"
-		:footer="{ version: '3.0.0', a11yCompliance: 'partially-compliant' }"
-		@logout="onLogout"
-	>
-${indent(bannerTemplate, 2)}
-${indent(content, 2)}
-	</PageLayout>
-</template>`,
-			},
-			{ name: 'Script', code: defaultScript },
-		],
-	},
-	args: { header, userMenu, footer },
+	args: { userMenu: { fullName: userMenu.fullName, additionalInformation: userMenu.additionalInformation } },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
-		template: `<PageLayout v-bind="args">${bannerTemplate}${content}</PageLayout>`,
+		template: '<PageLayout v-bind="args"><h1>Titre de la page</h1></PageLayout>',
 	}),
 }
 
@@ -257,56 +218,21 @@ export const HideUserMenuOnMobile: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:header="{ serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' }"
-		:user-menu="{ fullName: 'Dr. Jean Dupont', additionalInformation: 'Cabinet médical', menuItems, hideOnMobile: true }"
-		:footer="{ version: '3.0.0', a11yCompliance: 'partially-compliant' }"
+		:user-menu="{ ...userMenu, hideOnMobile: true }"
+		service-name="NOM DU TÉLÉSERVICE"
+		@back="onBack"
 		@logout="onLogout"
-	>
-${indent(content, 2)}
-	</PageLayout>
+	/>
 </template>`,
 			},
-			{ name: 'Script', code: defaultScript },
+			{ name: 'Script', code: userMenuScript },
 		],
 	},
-	args: { header, userMenu: { ...userMenu, hideOnMobile: true }, footer },
+	args: { userMenu: { ...userMenu, hideOnMobile: true }, serviceName },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
-		template: `<PageLayout v-bind="args">${content}</PageLayout>`,
-	}),
-}
-
-const customFooterTemplate = `<template #custom-footer>
-	<footer class="bg-grey-lighten-3 py-4 px-4 px-md-14">
-		<p class="mb-0">Pied de page personnalisé</p>
-	</footer>
-</template>`
-
-export const CustomFooter: Story = {
-	parameters: {
-		sourceCode: [
-			{
-				name: 'Template',
-				code: `<template>
-	<PageLayout
-		:header="{ serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' }"
-		:user-menu="{ fullName: 'Dr. Jean Dupont', additionalInformation: 'Cabinet médical', menuItems }"
-		@logout="onLogout"
-	>
-${indent(customFooterTemplate, 2)}
-${indent(content, 2)}
-	</PageLayout>
-</template>`,
-			},
-			{ name: 'Script', code: defaultScript },
-		],
-	},
-	args: { header, userMenu },
-	render: args => ({
-		components: { PageLayout },
-		setup: () => ({ args }),
-		template: `<PageLayout v-bind="args">${customFooterTemplate}${content}</PageLayout>`,
+		template: '<PageLayout v-bind="args" />',
 	}),
 }
 

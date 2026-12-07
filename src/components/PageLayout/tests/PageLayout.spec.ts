@@ -1,8 +1,8 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { defineComponent, nextTick } from 'vue'
-import { createVuetify } from 'vuetify'
+import { nextTick } from 'vue'
 import { createRouter, createMemoryHistory } from 'vue-router'
+import { createVuetifyInstance } from '@/vuetifyConfig'
 import PageLayout from '../PageLayout.vue'
 
 const router = createRouter({
@@ -23,28 +23,83 @@ function mountLayout(options: MountOptions = {}) {
 	return mount(PageLayout, {
 		...options,
 		global: {
-			plugins: [router],
+			plugins: [router, createVuetifyInstance()],
 			...options?.global,
 		},
 	})
 }
 
 describe('PageLayout', () => {
-	it('affiche le titre et le sous-titre du service passés via header', () => {
-		const wrapper = mountLayout({
-			props: { header: { serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' } },
-		})
+	it('force le thème AmeliPro (ap)', () => {
+		const wrapper = mountLayout()
 
-		expect(wrapper.find('header').text()).toContain('Mon espace')
-		expect(wrapper.find('header').text()).toContain('Service de santé')
+		expect(wrapper.find('.v-theme--ap').exists()).toBe(true)
 	})
 
-	it('affiche la version passée via footer', () => {
-		const wrapper = mountLayout({
-			props: { footer: { version: '3.0.0' } },
-		})
+	it('applique la classe theme-ap pour les variables CSS AmeliPro du Design System', () => {
+		const wrapper = mountLayout()
 
-		expect(wrapper.find('footer').text()).toContain('3.0.0')
+		expect(wrapper.classes()).toContain('theme-ap')
+	})
+
+	it('affiche le logo amelipro précédé d’une icône maison décorative dans le header', () => {
+		const wrapper = mountLayout()
+
+		const brand = wrapper.find('header .sy-page-layout__brand')
+		const icon = brand.find('.sy-page-layout__home-icon')
+		expect(icon.exists()).toBe(true)
+		expect(icon.attributes('aria-hidden')).toBe('true')
+		expect(brand.find('img[alt="Logo de ameli-pro"]').exists()).toBe(true)
+	})
+
+	it('affiche les liens AmeliPro du footer et le numéro 3608', () => {
+		const wrapper = mountLayout()
+
+		const footer = wrapper.find('footer')
+		expect(footer.text()).toContain('Aide et configuration')
+		expect(footer.text()).toContain('Mentions légales')
+		expect(footer.text()).not.toContain('Plan du site')
+		expect(footer.find('img[alt="au 3608 : Service gratuit + prix appel"]').exists()).toBe(true)
+	})
+
+	it('ne rend pas le bandeau du téléservice sans serviceName', () => {
+		const wrapper = mountLayout()
+
+		expect(wrapper.find('.sy-page-layout__service-bar').exists()).toBe(false)
+		expect(wrapper.find('h1').exists()).toBe(false)
+	})
+
+	it('affiche serviceName en titre de niveau 1 dans le bandeau du header', () => {
+		const wrapper = mountLayout({ props: { serviceName: 'Nom du téléservice' } })
+
+		const bar = wrapper.find('header .sy-page-layout__service-bar')
+		expect(bar.find('h1').text()).toBe('Nom du téléservice')
+		expect(wrapper.findAll('h1')).toHaveLength(1)
+	})
+
+	it('émet back au clic sur « Précédent »', async () => {
+		const wrapper = mountLayout({ props: { serviceName: 'Nom du téléservice' } })
+
+		const backBtn = wrapper.find('.sy-page-layout__service-bar button')
+		expect(backBtn.text()).toBe('Précédent')
+		await backBtn.trigger('click')
+
+		expect(wrapper.emitted('back')).toHaveLength(1)
+	})
+
+	it('permet de surcharger le libellé du bouton retour via locales', () => {
+		const wrapper = mountLayout({ props: { serviceName: 'Nom', locales: { backLabel: 'Retour' } } })
+
+		expect(wrapper.find('.sy-page-layout__service-bar button').text()).toBe('Retour')
+	})
+
+	it('émet footer-event quand un lien du FooterBar est cliqué', async () => {
+		const wrapper = mountLayout()
+
+		const link = wrapper.findAll('footer a').find(a => a.text() === 'Mentions légales')
+		await link?.trigger('click')
+
+		expect(wrapper.emitted('footer-event')?.[0]).toEqual(['Mentions légales'])
 	})
 
 	it('rend le contenu par défaut dans un <main id="main" tabindex="-1"> unique', () => {
@@ -117,7 +172,7 @@ describe('PageLayout – menu utilisateur', () => {
 		Object.defineProperty(window, 'innerWidth', { value: 500, configurable: true })
 		return mountLayout({
 			...options,
-			global: { plugins: [router, createVuetify()] },
+			global: { plugins: [router, createVuetifyInstance()] },
 		})
 	}
 
@@ -225,63 +280,5 @@ describe('PageLayout – menu utilisateur', () => {
 
 		expect(document.body.querySelector('.custom-menu-header')).not.toBeNull()
 		wrapper.unmount()
-	})
-})
-
-describe('PageLayout – slots', () => {
-	it('affiche ou retire un slot header-side conditionnel sans userMenu', async () => {
-		const Host = defineComponent({
-			components: { PageLayout },
-			props: { showLogin: Boolean },
-			template: `<PageLayout>
-				<template v-if="showLogin" #header-side><button class="login">Se connecter</button></template>
-			</PageLayout>`,
-		})
-		const wrapper = mount(Host, { global: { plugins: [router] } })
-		expect(wrapper.find('.header-side').exists()).toBe(false)
-
-		await wrapper.setProps({ showLogin: true })
-		expect(wrapper.find('header .login').exists()).toBe(true)
-
-		await wrapper.setProps({ showLogin: false })
-		expect(wrapper.find('.header-side').exists()).toBe(false)
-	})
-
-	it('le slot header-side remplace UserMenuBtn même si userMenu est fourni', () => {
-		const wrapper = mountLayout({
-			props: { userMenu: { fullName: 'Jean Dupont' } },
-			slots: { 'header-side': '<button class="login">Se connecter</button>' },
-		})
-
-		expect(wrapper.find('header .login').exists()).toBe(true)
-		expect(wrapper.find('.user-menu-btn').exists()).toBe(false)
-	})
-
-	it('rend le slot header-append dans le header', () => {
-		const wrapper = mountLayout({
-			slots: { 'header-append': '<div class="bandeau">Mon Espace Personnel</div>' },
-		})
-
-		expect(wrapper.find('header .bandeau').text()).toBe('Mon Espace Personnel')
-	})
-
-	it('le slot custom-footer remplace FooterBar', () => {
-		const wrapper = mountLayout({
-			slots: { 'custom-footer': '<div class="custom-footer">Pied de page</div>' },
-		})
-
-		expect(wrapper.find('.custom-footer').text()).toBe('Pied de page')
-		expect(wrapper.find('footer').exists()).toBe(false)
-	})
-
-	it('émet footer-event quand un lien du FooterBar est cliqué', async () => {
-		const wrapper = mountLayout({
-			props: { footer: { linkItems: [{ text: 'Lien', href: '#lien' }] } },
-		})
-
-		const link = wrapper.findAll('footer a').find(a => a.text() === 'Lien')
-		await link?.trigger('click')
-
-		expect(wrapper.emitted('footer-event')?.[0]).toEqual(['Lien'])
 	})
 })

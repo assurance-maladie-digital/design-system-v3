@@ -4,6 +4,7 @@ import { defineComponent } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import { VApp } from 'vuetify/components'
 import * as DesignSystem from '@/components'
+import { createVuetifyInstance } from '@/vuetifyConfig'
 import { generateRequiredProps, isMountableComponent } from '@tests/helpers/attrsFallthrough'
 import { registerHeaderMenuKey } from '@/components/HeaderBar/consts'
 import { registerSubMenuKey } from '@/components/HeaderBar/HeaderBurgerMenu/conts'
@@ -51,6 +52,10 @@ const PROP_OVERRIDES: Record<string, Record<string, unknown>> = {
 // Vuetify normalement fournie par VApp, absente d'un montage isolé.
 const NEEDS_VAPP_LAYOUT = new Set(['FilterSideBar', 'AmeliproMenu'])
 
+// Composants qui forcent un thème du Design System (ex: `ap`) : l'instance Vuetify de test
+// par défaut ne déclare pas ces thèmes, il faut celle de la configuration du DS.
+const NEEDS_DS_VUETIFY = new Set(['PageLayout'])
+
 // Composants exclus : incompatibilités structurelles avec un montage générique isolé,
 // chacune documentée individuellement. Ne pas ajouter d'entrée sans raison précise.
 const EXCLUDED_COMPONENTS: Record<string, string> = {}
@@ -80,6 +85,7 @@ describe('Attributs HTML transmis (fallthrough) sur tous les composants', () => 
 			attrs: { [ATTR_NAME]: ATTR_VALUE },
 			attachTo: document.body,
 			global: {
+				...(NEEDS_DS_VUETIFY.has(name) ? { plugins: [createVuetifyInstance()] } : {}),
 				// RouterLink n'est pas résolvable hors contexte vue-router ; registerHeaderMenu/registerSubMenu
 				// sont normalement fournis par HeaderBar/HeaderBurgerMenu
 				stubs: { RouterLink: true },

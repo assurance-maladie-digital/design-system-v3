@@ -5,6 +5,7 @@ import { mount } from '@vue/test-utils'
 import { axe } from 'vitest-axe'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { assertNoA11yViolations } from '@tests/unit/accessibility/axeUtils'
+import { createVuetifyInstance } from '@/vuetifyConfig'
 import PageLayout from '../PageLayout.vue'
 
 const router = createRouter({
@@ -24,7 +25,7 @@ type MountOptions = Parameters<typeof mount<typeof PageLayout>>[1]
 function mountLayout(options: MountOptions = {}) {
 	return mount(PageLayout, {
 		...options,
-		global: { plugins: [router] },
+		global: { plugins: [router, createVuetifyInstance()] },
 		attachTo: document.body,
 	})
 }
@@ -39,9 +40,8 @@ describe('PageLayout – accessibility (axe)', () => {
 	it('n’a pas de violation axe en rendu complet', async () => {
 		const wrapper = mountLayout({
 			props: {
-				header: { serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' },
-				userMenu: { fullName: 'Dr. Jean Dupont', additionalInformation: 'Cabinet médical', menuItems: [{ text: 'Mon profil', value: 'profil' }] },
-				footer: { version: '3.0.0', a11yCompliance: 'partially-compliant' },
+				serviceName: 'Nom du téléservice',
+				userMenu: { fullName: 'Dr Georges Duval', additionalInformation: '68 av Roger Salengro', menuItems: [{ text: 'Mon profil', value: 'profil' }] },
 			},
 			slots: { default: content },
 		})
@@ -50,29 +50,19 @@ describe('PageLayout – accessibility (axe)', () => {
 		wrapper.unmount()
 	})
 
-	it('n’a pas de violation axe sans menu utilisateur, avec un bouton « Se connecter »', async () => {
-		const wrapper = mountLayout({
-			props: { header: { serviceTitle: 'Mon espace' } },
-			slots: {
-				'default': content,
-				'header-side': '<button type="button">Se connecter</button>',
-			},
-		})
+	it('n’a pas de violation axe sans menu utilisateur ni bandeau', async () => {
+		const wrapper = mountLayout({ slots: { default: content } })
 
-		assertNoA11yViolations(await axe(wrapper.element as HTMLElement), 'PageLayout – sans menu utilisateur')
+		assertNoA11yViolations(await axe(wrapper.element as HTMLElement), 'PageLayout – minimal')
 		wrapper.unmount()
 	})
 
-	it('n’a pas de violation axe avec header-append', async () => {
-		const wrapper = mountLayout({
-			props: { header: { serviceTitle: 'Mon espace' } },
-			slots: {
-				'default': content,
-				'header-append': '<p>Mon Espace Personnel</p>',
-			},
-		})
+	it('expose un seul titre de niveau 1, porté par serviceName', () => {
+		const wrapper = mountLayout({ props: { serviceName: 'Nom du téléservice' }, slots: { default: content } })
 
-		assertNoA11yViolations(await axe(wrapper.element as HTMLElement), 'PageLayout – header-append')
+		const headings = document.querySelectorAll('h1')
+		expect(headings).toHaveLength(1)
+		expect(headings[0]!.textContent?.trim()).toBe('Nom du téléservice')
 		wrapper.unmount()
 	})
 

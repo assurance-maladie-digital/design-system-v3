@@ -2,9 +2,8 @@ import PageLayout from '../PageLayout.vue'
 import { h } from 'vue'
 
 const props = {
-	header: { serviceTitle: 'Mon espace', serviceSubtitle: 'Service de santé' },
-	userMenu: { fullName: 'Dr. Jean Dupont', additionalInformation: 'Cabinet médical' },
-	footer: { version: '3.0.0', a11yCompliance: 'partially-compliant' },
+	userMenu: { fullName: 'Dr Georges Duval', additionalInformation: '68 av Roger Salengro\n01500 Ambérieu en Bugey' },
+	serviceName: 'NOM DU TÉLÉSERVICE',
 }
 
 const slots = { default: () => h('p', 'Contenu de la page') }
@@ -45,6 +44,18 @@ describe('PageLayout - Visual regression tests', () => {
 			expect($el[0]!.getBoundingClientRect().right).to.be.at.most(320)
 		})
 	})
+
+	for (const width of [320, 375]) {
+		it(`keeps the user menu inside the ${width}px viewport`, () => {
+			cy.viewport(width, 800)
+			mountLayout()
+			cy.get('.v-application__wrap').invoke('css', 'padding', '0')
+
+			cy.get('.sy-user-menu-btn').should(($btn) => {
+				expect($btn[0]!.getBoundingClientRect().right).to.be.at.most(width)
+			})
+		})
+	}
 
 	for (const width of [1280, 2000]) {
 		it(`spans header, content and footer over the full ${width}px viewport`, () => {
