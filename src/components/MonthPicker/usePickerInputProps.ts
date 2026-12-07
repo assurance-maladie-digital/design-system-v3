@@ -12,21 +12,21 @@ export interface PickerValidationState {
 }
 
 /** Props shared by picker text inputs: forwarded attrs, field props and validation state */
-export type PickerInputProps =
-	TextFieldProps
-	& {
-		required?: boolean
-		displayAsterisk?: boolean
-		showSuccessMessages?: boolean
-		errorMessages: string[]
-		warningMessages: string[]
-		successMessages: string[]
-		hasError: boolean
-		hasWarning: boolean
-		hasSuccess: boolean
-	}
+export type PickerInputProps
+	= TextFieldProps
+		& {
+			required?: boolean
+			displayAsterisk?: boolean
+			showSuccessMessages?: boolean
+			errorMessages: string[]
+			warningMessages: string[]
+			successMessages: string[]
+			hasError: boolean
+			hasWarning: boolean
+			hasSuccess: boolean
+		}
 	// Attributes forwarded by the root (classes, listeners, etc.)
-	& Record<string, unknown>
+		& Record<string, unknown>
 
 /**
  * Builds the props to `v-bind` on a picker text input: attrs forwarded by the root

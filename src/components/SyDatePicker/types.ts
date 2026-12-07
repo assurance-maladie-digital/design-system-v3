@@ -12,43 +12,43 @@ export type SyDatePickerMode = 'single' | 'range' | 'multiple'
 // The model's empty value follows the Vuetify convention: a cleared field emits `null`.
 export type SyDatePickerValue = Date | SyDatePickerRange | SyDatePickerMultiple | null
 
-export type SyDatePickerProps =
-	TextFieldProps
-	& FieldValidationProps
-	& Partial<SyDatePickerVisualProps>
-	& {
-		modelValue?: SyDatePickerValue
-		/** Panel displayed by the visual picker, two-way (`v-model:view`). Reopen restores `initialView`. */
-		view?: PickerView
-		mode?: SyDatePickerMode
-		inputFormat?: string
-		separator?: string
-		displayAsterisk?: boolean
-		locales?: DeepPartial<typeof defaultLocales>
-		disabled?: boolean
-		readonly?: boolean
-	}
+export type SyDatePickerProps
+	= TextFieldProps
+		& FieldValidationProps
+		& Partial<SyDatePickerVisualProps>
+		& {
+			modelValue?: SyDatePickerValue
+			/** Panel displayed by the visual picker, two-way (`v-model:view`). Reopen restores `initialView`. */
+			view?: PickerView
+			mode?: SyDatePickerMode
+			inputFormat?: string
+			separator?: string
+			displayAsterisk?: boolean
+			locales?: DeepPartial<typeof defaultLocales>
+			disabled?: boolean
+			readonly?: boolean
+		}
 
 /** Props ready to be v-bind on a custom text field (attrs + field props + validation state) */
-export type SyDatePickerInputProps =
-	TextFieldProps
-	& {
-		required?: boolean
-		displayAsterisk?: boolean
-		inputFormat?: string
-		separator?: string
-		mode: SyDatePickerMode
-		locale: string
-		errorMessages?: string[] | null
-		warningMessages?: string[] | null
-		successMessages?: string[] | null
-		hasError?: boolean
-		hasWarning?: boolean
-		hasSuccess?: boolean
-		showSuccessMessages?: boolean
-	}
+export type SyDatePickerInputProps
+	= TextFieldProps
+		& {
+			required?: boolean
+			displayAsterisk?: boolean
+			inputFormat?: string
+			separator?: string
+			mode: SyDatePickerMode
+			locale: string
+			errorMessages?: string[] | null
+			warningMessages?: string[] | null
+			successMessages?: string[] | null
+			hasError?: boolean
+			hasWarning?: boolean
+			hasSuccess?: boolean
+			showSuccessMessages?: boolean
+		}
 	// Attributes forwarded by the root (classes, listeners, etc.)
-	& Record<string, unknown>
+		& Record<string, unknown>
 
 /** Slot props for the `input` slot of SyDatePicker */
 export interface SyDatePickerInputSlotProps {
