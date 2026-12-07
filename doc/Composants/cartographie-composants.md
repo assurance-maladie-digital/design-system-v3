@@ -1,7 +1,7 @@
 # Cartographie des composants du Design System
 
 > Généré automatiquement par scripts/component-graph.mjs : ne pas éditer à la main.
-> Périmètre : 84 composants publics exportés par src/components/index.ts, **hors composants Amelipro**.
+> Périmètre : 86 composants publics exportés par src/components/index.ts, **hors composants Amelipro**.
 
 ## Méthodologie et limites
 
@@ -98,6 +98,8 @@ flowchart TD
 		SearchListField
 		SyTextArea
 		UploadWorkflow
+		DateTextInput
+		ComplexDatePicker
 	end
 	subgraph sg5["Tableaux"]
 		SyServerTable
@@ -176,7 +178,9 @@ flowchart TD
 	UserMenuBtn --> SyIcon
 	DatePicker -.-> SyIcon
 	DatePicker --> SyHeading
-	DatePicker --> SyTextField
+	DatePicker -.-> SyTextField
+	DatePicker -.-> ComplexDatePicker
+	DatePicker --> DateTextInput
 	DatePicker --> SyForm
 	Captcha --> SyIcon
 	Captcha --> SyTextField
@@ -269,6 +273,12 @@ flowchart TD
 	NotFoundPage --> StatusPage
 	StatusPage --> PageContainer
 	StatusPage --> SyHeading
+	DateTextInput --> SyTextField
+	DateTextInput -.-> DatePicker
+	ComplexDatePicker --> DateTextInput
+	ComplexDatePicker -.-> SyIcon
+	ComplexDatePicker -.-> SyHeading
+	ComplexDatePicker -.-> DatePicker
 	classDef cat0 fill:#e3f2fd,stroke:#1565c0,color:#000
 	class FooterBar,HeaderBar,HeaderBurgerMenu,HeaderMenuItem,HeaderMenuSection,HeaderSubMenu,HeaderLogo,HeaderMenuBtn,HeaderLoading,HeaderToolbar,SubHeader,SyHeading cat0
 	classDef cat1 fill:#e8f5e9,stroke:#2e7d32,color:#000
@@ -278,7 +288,7 @@ flowchart TD
 	classDef cat3 fill:#f3e5f5,stroke:#6a1b9a,color:#000
 	class BackBtn,BackToTopBtn,CopyBtn,DownloadBtn,FranceConnectBtn,LangBtn,UserMenuBtn cat3
 	classDef cat4 fill:#e0f7fa,stroke:#00838f,color:#000
-	class DatePicker,Captcha,SelectBtnField,SyInputSelect,SySelect,SyAutocomplete,SyCheckbox,SyCheckBoxGroup,SyForm,SyRadioGroup,SyTextField,DiacriticPicker,FileUpload,LunarCalendar,MonthPicker,NirField,PasswordField,PeriodField,PhoneField,RangeField,SearchListField,SyTextArea,UploadWorkflow cat4
+	class DatePicker,Captcha,SelectBtnField,SyInputSelect,SySelect,SyAutocomplete,SyCheckbox,SyCheckBoxGroup,SyForm,SyRadioGroup,SyTextField,DiacriticPicker,FileUpload,LunarCalendar,MonthPicker,NirField,PasswordField,PeriodField,PhoneField,RangeField,SearchListField,SyTextArea,UploadWorkflow,DateTextInput,ComplexDatePicker cat4
 	classDef cat5 fill:#fce4ec,stroke:#ad1457,color:#000
 	class PaginatedTable,SyServerTable,SyTable,TableToolbar cat5
 	classDef cat6 fill:#f1f8e9,stroke:#558b2f,color:#000
@@ -1747,7 +1757,111 @@ classDiagram
 		+headingLevel? 1 2 3 4 5 6
 		+locales?
 	}
-	DatePicker o-- SyTextField : import + template
+	class DateTextInput {
+		«Formulaires»
+		+calendarActivator? boolean
+		+disableClickButton? boolean
+		+externalErrorMessages? string
+		+validateOnModelChange? boolean
+		+modelValue? DateInput
+		+customRules? DatePickerRule
+		+customSuccessRules? DatePickerRule
+		+customWarningRules? DatePickerRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+label? string
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+warningMessages? string null
+		+density? default comfortable compact
+		+persistentHint? boolean
+		+hideDetails? boolean auto
+		+hint? string
+		+clearable? boolean
+		+bgColor? string
+		+placeholder? string
+		+title? string false
+		+autoClamp? boolean
+		+birthDate? boolean
+		+dateFormatReturn? string
+		+displayAppendIcon? boolean
+		+displayIcon? boolean
+		+displayPrependIcon? boolean
+		+displayRange? boolean
+		+format? string
+		+helpText? string
+		+isBirthDate? boolean
+		+isOutlined? boolean
+		+noIcon? boolean
+		+validateWithReturnFormat? boolean
+	}
+	class ComplexDatePicker {
+		«Formulaires»
+		+autoClamp? boolean
+		+bgColor? string
+		+birthDate? boolean
+		+clearable? boolean
+		+customRules? DatePickerRule
+		+customSuccessRules? DatePickerRule
+		+customWarningRules? DatePickerRule
+		+dateFormatReturn? string
+		+density? default comfortable compact
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+displayAppendIcon? boolean
+		+displayAsterisk? boolean
+		+displayHolidayDays? boolean
+		+displayIcon? boolean
+		+displayPrependIcon? boolean
+		+displayRange? boolean
+		+displayTodayButton? boolean
+		+displayWeekendDays? boolean
+		+format? string
+		+headingLevel? 1 2 3 4 5 6
+		+helpText? string
+		+hideDetails? boolean auto
+		+hint? string
+		+isBirthDate? boolean
+		+isOutlined? boolean
+		+isValidateOnBlur? boolean
+		+label? string
+		+maxErrors? number
+		+modelValue? DateInput
+		+noCalendar? boolean
+		+noIcon? boolean
+		+period? max? string min? string
+		+persistentHint? boolean
+		+placeholder? string
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+showWeekNumber? boolean
+		+textFieldActivator? boolean
+		+title? string false
+		+useVuetifyValidation? boolean
+		+validateWithReturnFormat? boolean
+		+warningMessages? string null
+		+width? string
+	}
+	DatePicker o-- SyTextField : import seul
+	DatePicker o-- ComplexDatePicker : import seul
+	DatePicker o-- DateTextInput : import + template
 	DatePicker o-- SyForm : import + template
 	Captcha o-- SyTextField : import + template
 	SySelect o-- SyCheckbox : import seul
@@ -1779,6 +1893,10 @@ classDiagram
 	SearchListField o-- SyTextField : template seul
 	UploadWorkflow o-- SySelect : import seul
 	UploadWorkflow o-- FileUpload : import + template
+	DateTextInput o-- SyTextField : import + template
+	DateTextInput o-- DatePicker : import seul
+	ComplexDatePicker o-- DateTextInput : import + template
+	ComplexDatePicker o-- DatePicker : import seul
 ```
 
 ### Signatures des props
@@ -2605,6 +2723,112 @@ classDiagram
 | infoText | string | non | '' |
 | headingLevel | 1 \| 2 \| 3 \| 4 \| 5 \| 6 | non | 4 |
 | locales | DeepPartial<typeof defaultLocales> | non | () => ({}) |
+
+#### DateTextInput
+
+| Prop | Type | Requis | Défaut |
+|---|---|---|---|
+| calendarActivator | boolean | non | false |
+| disableClickButton | boolean | non | false |
+| externalErrorMessages | string[] | non | () => [] |
+| validateOnModelChange | boolean | non | true |
+| modelValue | DateInput | non | undefined |
+| customRules | DatePickerRule[] | non | () => [] |
+| customSuccessRules | DatePickerRule[] | non | () => [] |
+| customWarningRules | DatePickerRule[] | non | () => [] |
+| disableErrorHandling | boolean | non | false |
+| disabled | boolean | non | false |
+| errorMessages | string[] \| null | non | null |
+| hasError | boolean | non | false |
+| hasSuccess | boolean | non | false |
+| hasWarning | boolean | non | false |
+| isValidateOnBlur | boolean | non | true |
+| label | string | non | pas de défaut |
+| maxErrors | number | non | 1 |
+| readonly | boolean | non | false |
+| required | boolean | non | false |
+| rules | VuetifyValidationRule[] | non | pas de défaut |
+| showSuccessMessages | boolean | non | false |
+| successMessages | string[] \| null | non | null |
+| useVuetifyValidation | boolean | non | pas de défaut |
+| warningMessages | string[] \| null | non | null |
+| density | 'default' \| 'comfortable' \| 'compact' | non | 'default' |
+| persistentHint | boolean | non | false |
+| hideDetails | boolean \| 'auto' | non | false |
+| hint | string | non | undefined |
+| clearable | boolean | non | true |
+| bgColor | string | non | 'white' |
+| placeholder | string | non | undefined |
+| title | string \| false | non | false |
+| autoClamp | boolean | non | false |
+| birthDate | boolean | non | pas de défaut |
+| dateFormatReturn | string | non | undefined |
+| displayAppendIcon | boolean | non | false |
+| displayIcon | boolean | non | true |
+| displayPrependIcon | boolean | non | true |
+| displayRange | boolean | non | false |
+| format | string | non | locales.formatDefault |
+| helpText | string | non | pas de défaut |
+| isBirthDate | boolean | non | pas de défaut |
+| isOutlined | boolean | non | true |
+| noIcon | boolean | non | false |
+| validateWithReturnFormat | boolean | non | false |
+
+#### ComplexDatePicker
+
+| Prop | Type | Requis | Défaut |
+|---|---|---|---|
+| autoClamp | boolean | non | pas de défaut |
+| bgColor | string | non | pas de défaut |
+| birthDate | boolean | non | pas de défaut |
+| clearable | boolean | non | pas de défaut |
+| customRules | DatePickerRule[] | non | pas de défaut |
+| customSuccessRules | DatePickerRule[] | non | pas de défaut |
+| customWarningRules | DatePickerRule[] | non | pas de défaut |
+| dateFormatReturn | string | non | pas de défaut |
+| density | 'default' \| 'comfortable' \| 'compact' | non | pas de défaut |
+| disableErrorHandling | boolean | non | pas de défaut |
+| disabled | boolean | non | pas de défaut |
+| errorMessages | string[] \| null | non | pas de défaut |
+| hasError | boolean | non | pas de défaut |
+| hasSuccess | boolean | non | pas de défaut |
+| hasWarning | boolean | non | pas de défaut |
+| displayAppendIcon | boolean | non | pas de défaut |
+| displayAsterisk | boolean | non | pas de défaut |
+| displayHolidayDays | boolean | non | pas de défaut |
+| displayIcon | boolean | non | pas de défaut |
+| displayPrependIcon | boolean | non | pas de défaut |
+| displayRange | boolean | non | pas de défaut |
+| displayTodayButton | boolean | non | pas de défaut |
+| displayWeekendDays | boolean | non | pas de défaut |
+| format | string | non | pas de défaut |
+| headingLevel | 1 \| 2 \| 3 \| 4 \| 5 \| 6 | non | pas de défaut |
+| helpText | string | non | pas de défaut |
+| hideDetails | boolean \| 'auto' | non | pas de défaut |
+| hint | string | non | pas de défaut |
+| isBirthDate | boolean | non | pas de défaut |
+| isOutlined | boolean | non | pas de défaut |
+| isValidateOnBlur | boolean | non | pas de défaut |
+| label | string | non | pas de défaut |
+| maxErrors | number | non | pas de défaut |
+| modelValue | DateInput | non | pas de défaut |
+| noCalendar | boolean | non | pas de défaut |
+| noIcon | boolean | non | pas de défaut |
+| period | { max?: string min?: string } | non | pas de défaut |
+| persistentHint | boolean | non | pas de défaut |
+| placeholder | string | non | pas de défaut |
+| readonly | boolean | non | pas de défaut |
+| required | boolean | non | pas de défaut |
+| rules | VuetifyValidationRule[] | non | pas de défaut |
+| showSuccessMessages | boolean | non | pas de défaut |
+| successMessages | string[] \| null | non | pas de défaut |
+| showWeekNumber | boolean | non | pas de défaut |
+| textFieldActivator | boolean | non | pas de défaut |
+| title | string \| false | non | pas de défaut |
+| useVuetifyValidation | boolean | non | pas de défaut |
+| validateWithReturnFormat | boolean | non | pas de défaut |
+| warningMessages | string[] \| null | non | pas de défaut |
+| width | string | non | pas de défaut |
 
 
 ## Tableaux
@@ -3505,17 +3729,19 @@ Nombre de composants publics qui utilisent chaque composant (import ou template)
 
 | Composant | Dépendants directs | Nb |
 |---|---|---|
-| SyIcon | FooterBar, HeaderSubMenu, HeaderMenuBtn, HeaderToolbar, SubHeader, ExternalLinks, SocialMediaLinks, SyBtnMenu, SyNavList, BackBtn, BackToTopBtn, CopyBtn, DownloadBtn, FranceConnectBtn, LangBtn, UserMenuBtn, DatePicker, Captcha, SelectBtnField, SyInputSelect, SySelect, SyAutocomplete, SyCheckbox, SyTextField, FileUpload, MonthPicker, PasswordField, PhoneField, SearchListField, SyTextArea, TableToolbar, FilterInline, FilterSideBar, Accordion, ChipList, SyIconButton, DataListItem, FileList, CookieBanner, CookiesInformation, NotificationBar, RatingPicker, SyAlert | 43 |
-| SyTextField | DatePicker, Captcha, SyAutocomplete, SyForm, LunarCalendar, MonthPicker, NirField, PasswordField, PhoneField, RangeField, SearchListField, SyServerTable, SyTable | 13 |
-| SyHeading | HeaderLogo, SubHeader, SyPagination, DatePicker, UploadWorkflow, FilterSideBar, CollapsibleList, LogoBrandSection, CookieBanner, CookiesInformation, DialogBox, StatusPage | 12 |
+| SyIcon | FooterBar, HeaderSubMenu, HeaderMenuBtn, HeaderToolbar, SubHeader, ExternalLinks, SocialMediaLinks, SyBtnMenu, SyNavList, BackBtn, BackToTopBtn, CopyBtn, DownloadBtn, FranceConnectBtn, LangBtn, UserMenuBtn, DatePicker, Captcha, SelectBtnField, SyInputSelect, SySelect, SyAutocomplete, SyCheckbox, SyTextField, FileUpload, MonthPicker, PasswordField, PhoneField, SearchListField, SyTextArea, TableToolbar, FilterInline, FilterSideBar, Accordion, ChipList, SyIconButton, DataListItem, FileList, CookieBanner, CookiesInformation, NotificationBar, RatingPicker, SyAlert, ComplexDatePicker | 44 |
+| SyTextField | DatePicker, Captcha, SyAutocomplete, SyForm, LunarCalendar, MonthPicker, NirField, PasswordField, PhoneField, RangeField, SearchListField, SyServerTable, SyTable, DateTextInput | 14 |
+| SyHeading | HeaderLogo, SubHeader, SyPagination, DatePicker, UploadWorkflow, FilterSideBar, CollapsibleList, LogoBrandSection, CookieBanner, CookiesInformation, DialogBox, StatusPage, ComplexDatePicker | 13 |
 | SySelect | SyForm, PhoneField, UploadWorkflow, PaginatedTable, SyIcon, RatingPicker | 6 |
 | SyCheckbox | SySelect, SyAutocomplete, SyCheckBoxGroup, SyForm, SyServerTable, SyTable | 6 |
+| DatePicker | PeriodField, DateTextInput, ComplexDatePicker | 3 |
 | SyIconButton | SyNavList, CookieBanner, DialogBox | 3 |
 | StatusPage | ErrorPage, MaintenancePage, NotFoundPage | 3 |
 | HeaderLoading | SubHeader, DataList | 2 |
 | SyForm | DatePicker, PhoneField | 2 |
 | SyRadioGroup | SyForm, SyIcon | 2 |
 | ChipList | FilterInline, FilterSideBar | 2 |
+| DateTextInput | DatePicker, ComplexDatePicker | 2 |
 | HeaderBar | HeaderNavigationBar | 1 |
 | HeaderBurgerMenu | HeaderNavigationBar | 1 |
 | HeaderMenuItem | HeaderNavigationBar | 1 |
@@ -3525,7 +3751,6 @@ Nombre de composants publics qui utilisent chaque composant (import ou template)
 | SyTabs | HeaderNavigationBar | 1 |
 | SocialMediaLinks | FooterBar | 1 |
 | SyBtnMenu | UserMenuBtn | 1 |
-| DatePicker | PeriodField | 1 |
 | SelectBtnField | SyForm | 1 |
 | SyAutocomplete | SyForm | 1 |
 | SyCheckBoxGroup | SyForm | 1 |
@@ -3547,6 +3772,7 @@ Nombre de composants publics qui utilisent chaque composant (import ou template)
 | CookiesTable | CookiesInformation | 1 |
 | DialogBox | UploadWorkflow | 1 |
 | SyAlert | RatingPicker | 1 |
+| ComplexDatePicker | DatePicker | 1 |
 
 ## Composants Vuetify utilisés
 
@@ -3603,6 +3829,7 @@ Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visi
 | NotificationBar | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
 | RatingPicker | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
 | SyAlert | <span style="color:#b00020;font-weight:600">VIcon</span> |
+| ComplexDatePicker | <span style="color:#b00020;font-weight:600">VDatePicker</span> |
 
 | API Vuetify | Utilisée par |
 |---|---|
@@ -3617,6 +3844,7 @@ Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visi
 | <span style="color:#b00020;font-weight:600">VList</span> | HeaderToolbar, SyNavList, SySelect |
 | <span style="color:#b00020;font-weight:600">VCheckbox</span> | SyCheckbox, SyForm |
 | <span style="color:#b00020;font-weight:600">VDataTableServer</span> | SyServerTable, SyTable |
+| <span style="color:#b00020;font-weight:600">VDatePicker</span> | ComplexDatePicker, DatePicker |
 | <span style="color:#b00020;font-weight:600">VDialog</span> | DiacriticPicker, DialogBox |
 | <span style="color:#2e7d32;font-weight:600">VForm</span> | CookiesSelection, SyForm |
 | <span style="color:#b00020;font-weight:600">VIcon</span> | DatePicker, SyAlert |
@@ -3630,7 +3858,6 @@ Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visi
 | <span style="color:#b00020;font-weight:600">VCardText</span> | DiacriticPicker |
 | <span style="color:#b00020;font-weight:600">VCardTitle</span> | DiacriticPicker |
 | <span style="color:#b00020;font-weight:600">VChip</span> | SySelect |
-| <span style="color:#b00020;font-weight:600">VDatePicker</span> | DatePicker |
 | <span style="color:#b00020;font-weight:600">VMenu</span> | HeaderToolbar |
 | <span style="color:#2e7d32;font-weight:600">VNavigationDrawer</span> | FilterSideBar |
 | <span style="color:#b00020;font-weight:600">VSelect</span> | SyForm |
@@ -3649,7 +3876,7 @@ Fichiers .vue rattachés à un composant public mais non exportés eux-mêmes.
 | ContextualMenu | DeepMenu |
 | HeaderNavigationBar | HorizontalNavbar |
 | SyNavList | SyNavListPanel |
-| DatePicker | BidirectionalComplexValidation, ComplexDatePicker, DatePickerBidirectionalValidation, DatePickerControls, DatePickerDay, DatePickerLiveRegion, DatePickerMonthOption, DatePickerSyFormValidity, DatePickerValidationExamples, DatePickerYearOption, DateTextInput |
+| DatePicker | BidirectionalComplexValidation, DatePickerBidirectionalValidation, DatePickerControls, DatePickerDay, DatePickerLiveRegion, DatePickerMonthOption, DatePickerSyFormValidity, DatePickerValidationExamples, DatePickerYearOption |
 | Captcha | CaptchaAlert, CaptchaBase, CaptchaBtn, CaptchaForm, CaptchaHelpdesk, CaptchaImg, CaptchaInformation, VolumeUp |
 | SySelect | IconSlot* |
 | SyForm | IntegrationMixedForm, IntegrationTestForm |

@@ -55,4 +55,41 @@ export interface NodeData {
 	highlighted: boolean
 	dimmed: boolean
 	selected: boolean
+	impactedBy: string[]
+	absorbs: string[]
+}
+
+// Décision simulée dans le scénario v2 (non persistante côté DS)
+export type Decision =
+	| { kind: 'deprecate', name: string, comment?: string }
+	| { kind: 'merge', name: string, into: string, comment?: string }
+
+// Sous-ensemble structurel du type Node de @vue-flow/core.
+// Le type générique complet provoque des erreurs TS « instantiation
+// excessively deep » dans les computed qui le remappent.
+export interface FlowNode {
+	id: string
+	type?: any
+	position: { x: number, y: number }
+	data?: any
+	hidden?: any
+	class?: any
+	style?: any
+	draggable?: any
+	selectable?: any
+	connectable?: any
+}
+
+export interface FlowEdge {
+	id: string
+	source: string
+	target: string
+	type?: any
+	animated?: boolean
+	markerEnd?: any
+	style?: any
+	label?: string
+	data?: any
+	hidden?: any
+	class?: any
 }

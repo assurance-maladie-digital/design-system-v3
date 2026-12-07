@@ -85,6 +85,18 @@ for (const raw of indexSrc.split('\n')) {
 	}
 }
 
+// Sous-composants documentés ajoutés manuellement au graphe, sans export dans
+// index.ts : le périmètre reste « public + cette liste », pas d'impact sur
+// l'API du DS.
+const EXTRA_COMPONENTS = [
+	{ name: 'DateTextInput', file: 'components/DatePicker/DateTextInput/DateTextInput.vue', category: 'Formulaires' },
+	{ name: 'ComplexDatePicker', file: 'components/DatePicker/ComplexDatePicker/ComplexDatePicker.vue', category: 'Formulaires' },
+]
+for (const extra of EXTRA_COMPONENTS) {
+	const f = path.join(SRC, extra.file)
+	if (fs.existsSync(f) && !f.includes(AMELI)) components.push({ name: extra.name, file: f, category: extra.category })
+}
+
 // répertoires propres à chaque composant public
 const compDirs = components.map(c => ({ name: c.name, dir: path.dirname(c.file) }))
 
@@ -102,6 +114,10 @@ function ownerOf(file) {
 	const top = rel.split(path.sep)[0]
 	const inTop = compDirs.filter(d => path.relative(COMPONENTS, d.dir).split(path.sep)[0] === top)
 	if (inTop.length === 1) return inTop[0].name
+	// plusieurs publics dans le même dossier (ex. DatePicker/ avec DateTextInput
+	// et ComplexDatePicker en nœuds manuels) : rattacher au composant éponyme
+	const named = inTop.find(d => d.name.toLowerCase() === top.toLowerCase())
+	if (named) return named.name
 	return null
 }
 

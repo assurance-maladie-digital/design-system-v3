@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { VueFlow, useVueFlow } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
-import type { Edge, Node, NodeMouseEvent } from '@vue-flow/core'
+import type { Edge, NodeMouseEvent } from '@vue-flow/core'
 import ComponentNode from './components/ComponentNode.vue'
 import CatGroupNode from './components/CatGroupNode.vue'
 import DetailPanel from './components/DetailPanel.vue'
+import ScenarioPanel from './components/ScenarioPanel.vue'
 import { buildElements, catColor, isGroupNode, NODE_W, nodeHeight } from './graph'
-import type { ComponentInfo, GraphData, GroupData, NodeData } from './types'
+import type { ComponentInfo, Decision, FlowEdge, FlowNode, GraphData, GroupData, NodeData } from './types'
 
 import '@vue-flow/core/dist/style.css'
 import '@vue-flow/core/dist/theme-default.css'
@@ -17,13 +18,56 @@ import '@vue-flow/controls/dist/style.css'
 import '@vue-flow/minimap/dist/style.css'
 
 const graphData = ref<GraphData | null>(null)
-const baseNodes = ref<Node[]>([])
-const baseEdges = ref<Edge[]>([])
+const baseNodes = ref<FlowNode[]>([])
+const baseEdges = ref<FlowEdge[]>([])
 
 const showProps = ref(false)
+const onlyDeprecated = ref(false)
 const activeCats = ref<Set<string>>(new Set())
 const query = ref('')
 const selected = ref<ComponentInfo | null>(null)
+const decisions = ref<Decision[]>([])
+
+// persistance locale du scénario v2
+const SCENARIO_KEY = 'carto-scenario-v2'
+try {
+	const raw = localStorage.getItem(SCENARIO_KEY)
+	if (raw) decisions.value = JSON.parse(raw) as Decision[]
+}
+catch {
+	// localStorage indisponible : scénario non persisté
+}
+
+function saveDecisions(): void {
+	try {
+		localStorage.setItem(SCENARIO_KEY, JSON.stringify(decisions.value))
+	}
+	catch {
+		// localStorage indisponible
+	}
+}
+
+function addDecision(d: Decision): void {
+	decisions.value = [...decisions.value.filter(x => x.name !== d.name), d]
+	saveDecisions()
+	rebuild()
+}
+
+function deprecateComp(name: string): void {
+	addDecision({ kind: 'deprecate', name })
+}
+
+function removeDecision(name: string): void {
+	decisions.value = decisions.value.filter(d => d.name !== name)
+	saveDecisions()
+	rebuild()
+}
+
+function clearDecisions(): void {
+	decisions.value = []
+	saveDecisions()
+	rebuild()
+}
 
 const { fitView, setCenter } = useVueFlow()
 
@@ -37,10 +81,14 @@ onMounted(async () => {
 
 function rebuild(): void {
 	if (!graphData.value) return
-	const { nodes, edges } = buildElements(graphData.value, showProps.value, activeCats.value)
+	const { nodes, edges } = buildElements(graphData.value, showProps.value, activeCats.value, decisions.value, onlyDeprecated.value)
 	baseNodes.value = nodes
 	baseEdges.value = edges
-	if (selected.value && !activeCats.value.has(selected.value.category)) selected.value = null
+	if (
+		selected.value
+		&& (!activeCats.value.has(selected.value.category)
+			|| (onlyDeprecated.value && !selected.value.deprecated))
+	) selected.value = null
 }
 
 const compByName = computed(() => {
@@ -68,7 +116,7 @@ const matches = computed<Set<string>>(() => {
 	return s
 })
 
-const nodes = computed<Node[]>(() => baseNodes.value.map((n) => {
+const nodes = computed<FlowNode[]>(() => baseNodes.value.map((n): FlowNode => {
 	if (isGroupNode(n.id)) {
 		const g = n.data as GroupData
 		return {
@@ -92,14 +140,37 @@ const nodes = computed<Node[]>(() => baseNodes.value.map((n) => {
 	}
 }))
 
-const edges = computed<Edge[]>(() => baseEdges.value.map((e) => {
+const edges = computed<FlowEdge[]>(() => baseEdges.value.map((e): FlowEdge => {
 	const dimmed = neighborhood.value !== null
 		&& !(e.source === selected.value?.name || e.target === selected.value?.name)
 	return { ...e, class: dimmed ? 'dimmed' : '' }
 }))
 
-const visibleCount = computed(() => nodes.value.filter(n => n.type === 'component').length)
-const visibleEdges = computed(() => edges.value.length)
+// réduction de composants dans le scénario : chaque décision
+// (fusion ou dépréciation) retire un nœud
+const removedCount = computed(() => decisions.value.length)
+const effectiveCount = computed(() => (graphData.value?.components.length ?? 0) - removedCount.value)
+
+// comptage par catégorie ajusté au scénario : les composants sous
+// décision n'existent plus dans leur catégorie
+const catCounts = computed(() => {
+	const counts = new Map<string, number>()
+	if (!graphData.value) return counts
+	const removedNames = new Set(decisions.value.map(d => d.name))
+	for (const c of graphData.value.components) {
+		if (removedNames.has(c.name)) continue
+		counts.set(c.category, (counts.get(c.category) ?? 0) + 1)
+	}
+	return counts
+})
+
+async function onToggleDeprecated(): Promise<void> {
+	rebuild()
+	// le layout repositionne les nœuds restants près de l'origine :
+	// attendre que Vue Flow ait appliqué les nouveaux nœuds avant de recaler la vue
+	await nextTick()
+	fitView({ duration: 300 })
+}
 
 function toggleCat(cat: string): void {
 	if (activeCats.value.has(cat)) activeCats.value.delete(cat)
@@ -144,7 +215,7 @@ function onSearch(): void {
 	if (first) centerOn(first)
 }
 
-function miniMapColor(node: Node): string {
+function miniMapColor(node: FlowNode): string {
 	return (node.data as NodeData | undefined)?.fill ?? '#ccc'
 }
 </script>
@@ -154,7 +225,9 @@ function miniMapColor(node: Node): string {
 	<div v-else class="app">
 		<aside class="sidebar">
 			<h1>Cartographie Synapse</h1>
-			<p class="sub">{{ graphData.components.length }} composants publics, hors Amelipro</p>
+			<p class="sub">
+				{{ effectiveCount }} composants publics, hors Amelipro<template v-if="removedCount"> ({{ graphData.components.length }} avant scénario)</template>
+			</p>
 
 			<div class="field">
 				<label for="search">Rechercher un composant</label>
@@ -187,7 +260,7 @@ function miniMapColor(node: Node): string {
 								:style="{ background: catColor(cat, graphData.categories)[0], borderColor: catColor(cat, graphData.categories)[1] }"
 							/>
 							{{ cat }}
-							<span class="count">{{ graphData.components.filter(c => c.category === cat).length }}</span>
+							<span class="count">{{ catCounts.get(cat) ?? 0 }}</span>
 						</button>
 						<button
 							type="button"
@@ -206,16 +279,25 @@ function miniMapColor(node: Node): string {
 				Afficher les props dans les nœuds
 			</label>
 
+			<label class="toggle">
+				<input v-model="onlyDeprecated" type="checkbox" @change="onToggleDeprecated">
+				N'afficher que les composants dépréciés
+			</label>
+
+			<ScenarioPanel
+				:components="graphData.components"
+				:decisions="decisions"
+				@add="addDecision"
+				@remove="removeDecision"
+				@clear="clearDecisions"
+			/>
+
 			<div class="legend">
 				<div><span class="edge" /> import + template</div>
 				<div><span class="edge dashed" /> import seul</div>
 				<div><span class="edge thick" /> template seul</div>
 			</div>
 
-			<div class="stats">
-				{{ visibleCount }} nœuds visibles · {{ visibleEdges }} arêtes<br>
-				Cliquez un nœud pour le détail et son voisinage.
-			</div>
 		</aside>
 
 		<main class="canvas">
@@ -226,12 +308,15 @@ function miniMapColor(node: Node): string {
 				:max-zoom="2.5"
 				:fit-view-on-init="true"
 				:nodes-draggable="false"
+				:nodes-connectable="false"
+				:delete-key-code="null"
+				elevate-edges-on-select
 				@node-click="onNodeClick"
 				@pane-click="onPaneClick"
 			>
 				<Background :gap="24" />
 				<Controls position="bottom-left" />
-				<MiniMap :node-color="miniMapColor" position="bottom-right" />
+				<MiniMap :node-color="miniMapColor" position="bottom-right" pannable zoomable />
 				<template #node-component="props">
 					<ComponentNode v-bind="props" />
 				</template>
@@ -241,8 +326,7 @@ function miniMapColor(node: Node): string {
 			</VueFlow>
 			<button
 				type="button"
-				class="cat-chip"
-				style="position:absolute;top:10px;right:10px;z-index:5"
+				class="reset-view"
 				@click="fitView({ duration: 300 })"
 			>
 				Réinitialiser la vue
@@ -254,8 +338,11 @@ function miniMapColor(node: Node): string {
 			:comp="selected"
 			:cat-fill="catColor(selected.category, graphData.categories)[0]"
 			:cat-stroke="catColor(selected.category, graphData.categories)[1]"
+			@deprecate="deprecateComp"
+			:decisions="decisions"
 			@close="selected = null"
 			@focus="centerOn"
+			@remove-decision="removeDecision"
 		/>
 	</div>
 </template>

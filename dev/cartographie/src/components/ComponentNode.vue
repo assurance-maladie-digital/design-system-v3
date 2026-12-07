@@ -23,6 +23,16 @@ defineProps<{ data: NodeData }>()
 		<div class="cnode-meta">
 			<span class="cat" :style="{ color: data.stroke }">{{ data.comp.category }}</span>
 			<span class="badge">{{ data.comp.props.length }} props</span>
+			<span
+				v-if="data.impactedBy.length"
+				class="badge impacted"
+				:title="`Dépend de ${data.impactedBy.join(', ')} (déprécié${data.impactedBy.length > 1 ? 's' : ''})`"
+			>impacté</span>
+			<span
+				v-if="data.absorbs.length"
+				class="badge absorbs"
+				:title="`Absorbe ${data.absorbs.join(', ')} dans le scénario`"
+			>+{{ data.absorbs.length }}</span>
 		</div>
 		<ul v-if="data.showProps" class="cnode-props">
 			<li v-for="p in data.comp.props.slice(0, MAX_SHOWN)" :key="p.name">

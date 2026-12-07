@@ -19,6 +19,16 @@ Relancer le script puis commiter le JSON après toute évolution du catalogue.
 
 ## Dev local
 
+Prérequis : Node >= 22 et pnpm 10 dans le PATH. Si `node` n'est pas
+reconnu (installation via nvm sans version active), ouvrir un terminal
+et faire d'abord `nvm use 22.17.0`, ou préfixer le PATH :
+
+```powershell
+$env:PATH = "$env:APPDATA\nvm\v22.17.0;$env:PATH"
+```
+
+Puis :
+
 ```bash
 cd dev/cartographie
 pnpm install --ignore-workspace   # hors pnpm-workspace racine

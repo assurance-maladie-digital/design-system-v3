@@ -1,16 +1,24 @@
 <script setup lang="ts">
-import type { ComponentInfo } from '../types'
+import { computed } from 'vue'
+import type { ComponentInfo, Decision } from '../types'
 
-defineProps<{
+const props = defineProps<{
 	comp: ComponentInfo
 	catFill: string
 	catStroke: string
+	decisions?: Decision[]
 }>()
 
 const emit = defineEmits<{
 	close: []
 	focus: [name: string]
+	removeDecision: [name: string]
+	deprecate: [name: string]
 }>()
+
+const decision = computed<Decision | undefined>(() =>
+	(props.decisions ?? []).find(d => d.name === props.comp.name),
+)
 
 function vtClass(v: { barrel: boolean, api: boolean }): string {
 	return v.barrel ? 'vt-barrel' : v.api ? 'vt-api' : 'vt-ok'
@@ -28,6 +36,24 @@ function vtClass(v: { barrel: boolean, api: boolean }): string {
 			<span v-if="comp.deprecated" class="tag dep">
 				Déprécié{{ comp.replacements.length ? ` → ${comp.replacements.join(', ')}` : '' }}
 			</span>
+		</div>
+
+		<div v-if="!decision" class="scenario-actions">
+			<button type="button" @click="emit('deprecate', comp.name)">
+				Déprécier dans le scénario
+			</button>
+		</div>
+
+		<div v-if="decision" class="scenario-note">
+			<p v-if="decision.kind === 'deprecate'">Scénario : dépréciation simulée.</p>
+			<p v-else>
+				Scénario : fusion simulée dans
+				<button type="button" @click="emit('focus', decision.into)">{{ decision.into }}</button>.
+			</p>
+			<p v-if="comp.dependants.length">
+				Cette décision impacterait {{ comp.dependants.length }} composant{{ comp.dependants.length > 1 ? 's' : '' }} (liste « Utilisé par » ci-dessous).
+			</p>
+			<button type="button" class="small" @click="emit('removeDecision', comp.name)">Retirer la décision</button>
 		</div>
 
 		<h3>Utilisé par ({{ comp.dependants.length }})</h3>

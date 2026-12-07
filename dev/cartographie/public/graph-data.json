@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-04T13:23:56.931Z",
+	"generatedAt": "2026-12-07T15:46:27.644Z",
 	"categories": [
 		"Structure",
 		"Layout",
@@ -909,7 +909,8 @@
 				"CookieBanner",
 				"CookiesInformation",
 				"DialogBox",
-				"StatusPage"
+				"StatusPage",
+				"ComplexDatePicker"
 			],
 			"vuetify": [],
 			"internalChildren": [],
@@ -2624,6 +2625,14 @@
 				},
 				{
 					"target": "SyTextField",
+					"kind": "import seul"
+				},
+				{
+					"target": "ComplexDatePicker",
+					"kind": "import seul"
+				},
+				{
+					"target": "DateTextInput",
 					"kind": "import + template"
 				},
 				{
@@ -2632,7 +2641,9 @@
 				}
 			],
 			"dependants": [
-				"PeriodField"
+				"PeriodField",
+				"DateTextInput",
+				"ComplexDatePicker"
 			],
 			"vuetify": [
 				{
@@ -2658,7 +2669,6 @@
 			],
 			"internalChildren": [
 				"BidirectionalComplexValidation",
-				"ComplexDatePicker",
 				"DatePickerBidirectionalValidation",
 				"DatePickerControls",
 				"DatePickerDay",
@@ -2666,8 +2676,7 @@
 				"DatePickerMonthOption",
 				"DatePickerSyFormValidity",
 				"DatePickerValidationExamples",
-				"DatePickerYearOption",
-				"DateTextInput"
+				"DatePickerYearOption"
 			],
 			"sharedChildren": []
 		},
@@ -5712,7 +5721,8 @@
 				"RangeField",
 				"SearchListField",
 				"SyServerTable",
-				"SyTable"
+				"SyTable",
+				"DateTextInput"
 			],
 			"vuetify": [],
 			"internalChildren": [
@@ -9627,7 +9637,8 @@
 				"CookiesInformation",
 				"NotificationBar",
 				"RatingPicker",
-				"SyAlert"
+				"SyAlert",
+				"ComplexDatePicker"
 			],
 			"vuetify": [
 				{
@@ -11532,6 +11543,780 @@
 			"deps": [],
 			"dependants": [],
 			"vuetify": [],
+			"internalChildren": [],
+			"sharedChildren": []
+		},
+		{
+			"name": "DateTextInput",
+			"category": "Formulaires",
+			"deprecated": false,
+			"replacements": [],
+			"props": [
+				{
+					"name": "calendarActivator",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "disableClickButton",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "externalErrorMessages",
+					"type": "string[]",
+					"optional": true,
+					"required": false,
+					"def": "() => []",
+					"kind": "prop"
+				},
+				{
+					"name": "validateOnModelChange",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "true",
+					"kind": "prop"
+				},
+				{
+					"name": "modelValue",
+					"type": "DateInput",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
+					"kind": "prop"
+				},
+				{
+					"name": "customRules",
+					"type": "DatePickerRule[]",
+					"optional": true,
+					"required": false,
+					"def": "() => []",
+					"kind": "prop"
+				},
+				{
+					"name": "customSuccessRules",
+					"type": "DatePickerRule[]",
+					"optional": true,
+					"required": false,
+					"def": "() => []",
+					"kind": "prop"
+				},
+				{
+					"name": "customWarningRules",
+					"type": "DatePickerRule[]",
+					"optional": true,
+					"required": false,
+					"def": "() => []",
+					"kind": "prop"
+				},
+				{
+					"name": "disableErrorHandling",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "disabled",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "errorMessages",
+					"type": "string[] | null",
+					"optional": true,
+					"required": false,
+					"def": "null",
+					"kind": "prop"
+				},
+				{
+					"name": "hasError",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "hasSuccess",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "hasWarning",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "isValidateOnBlur",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "true",
+					"kind": "prop"
+				},
+				{
+					"name": "label",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "maxErrors",
+					"type": "number",
+					"optional": true,
+					"required": false,
+					"def": "1",
+					"kind": "prop"
+				},
+				{
+					"name": "readonly",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "required",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "rules",
+					"type": "VuetifyValidationRule[]",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "showSuccessMessages",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "successMessages",
+					"type": "string[] | null",
+					"optional": true,
+					"required": false,
+					"def": "null",
+					"kind": "prop"
+				},
+				{
+					"name": "useVuetifyValidation",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "warningMessages",
+					"type": "string[] | null",
+					"optional": true,
+					"required": false,
+					"def": "null",
+					"kind": "prop"
+				},
+				{
+					"name": "density",
+					"type": "'default' | 'comfortable' | 'compact'",
+					"optional": true,
+					"required": false,
+					"def": "'default'",
+					"kind": "prop"
+				},
+				{
+					"name": "persistentHint",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "hideDetails",
+					"type": "boolean | 'auto'",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "hint",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
+					"kind": "prop"
+				},
+				{
+					"name": "clearable",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "true",
+					"kind": "prop"
+				},
+				{
+					"name": "bgColor",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"def": "'white'",
+					"kind": "prop"
+				},
+				{
+					"name": "placeholder",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
+					"kind": "prop"
+				},
+				{
+					"name": "title",
+					"type": "string | false",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "autoClamp",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "birthDate",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "dateFormatReturn",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
+					"kind": "prop"
+				},
+				{
+					"name": "displayAppendIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "displayIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "true",
+					"kind": "prop"
+				},
+				{
+					"name": "displayPrependIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "true",
+					"kind": "prop"
+				},
+				{
+					"name": "displayRange",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "format",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"def": "locales.formatDefault",
+					"kind": "prop"
+				},
+				{
+					"name": "helpText",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "isBirthDate",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "isOutlined",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "true",
+					"kind": "prop"
+				},
+				{
+					"name": "noIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "validateWithReturnFormat",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				}
+			],
+			"deps": [
+				{
+					"target": "SyTextField",
+					"kind": "import + template"
+				},
+				{
+					"target": "DatePicker",
+					"kind": "import seul"
+				}
+			],
+			"dependants": [
+				"DatePicker",
+				"ComplexDatePicker"
+			],
+			"vuetify": [],
+			"internalChildren": [],
+			"sharedChildren": []
+		},
+		{
+			"name": "ComplexDatePicker",
+			"category": "Formulaires",
+			"deprecated": false,
+			"replacements": [],
+			"props": [
+				{
+					"name": "autoClamp",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "bgColor",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "birthDate",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "clearable",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "customRules",
+					"type": "DatePickerRule[]",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "customSuccessRules",
+					"type": "DatePickerRule[]",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "customWarningRules",
+					"type": "DatePickerRule[]",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "dateFormatReturn",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "density",
+					"type": "'default' | 'comfortable' | 'compact'",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "disableErrorHandling",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "disabled",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "errorMessages",
+					"type": "string[] | null",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "hasError",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "hasSuccess",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "hasWarning",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayAppendIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayAsterisk",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayHolidayDays",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayPrependIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayRange",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayTodayButton",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "displayWeekendDays",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "format",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "headingLevel",
+					"type": "1 | 2 | 3 | 4 | 5 | 6",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "helpText",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "hideDetails",
+					"type": "boolean | 'auto'",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "hint",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "isBirthDate",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "isOutlined",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "isValidateOnBlur",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "label",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "maxErrors",
+					"type": "number",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "modelValue",
+					"type": "DateInput",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "noCalendar",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "noIcon",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "period",
+					"type": "{ max?: string min?: string }",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "persistentHint",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "placeholder",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "readonly",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "required",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "rules",
+					"type": "VuetifyValidationRule[]",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "showSuccessMessages",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "successMessages",
+					"type": "string[] | null",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "showWeekNumber",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "textFieldActivator",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "title",
+					"type": "string | false",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "useVuetifyValidation",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "validateWithReturnFormat",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "warningMessages",
+					"type": "string[] | null",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				},
+				{
+					"name": "width",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"kind": "prop"
+				}
+			],
+			"deps": [
+				{
+					"target": "DateTextInput",
+					"kind": "import + template"
+				},
+				{
+					"target": "SyIcon",
+					"kind": "import seul"
+				},
+				{
+					"target": "SyHeading",
+					"kind": "import seul"
+				},
+				{
+					"target": "DatePicker",
+					"kind": "import seul"
+				}
+			],
+			"dependants": [
+				"DatePicker"
+			],
+			"vuetify": [
+				{
+					"name": "VDatePicker",
+					"barrel": true,
+					"api": false
+				}
+			],
 			"internalChildren": [],
 			"sharedChildren": []
 		}

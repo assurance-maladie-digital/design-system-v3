@@ -1,7 +1,7 @@
 # Props et valeurs par défaut
 
 > Généré automatiquement par scripts/component-graph.mjs : ne pas éditer à la main.
-> 84 composants publics (hors Amelipro). « pas de défaut » = aucune valeur par défaut détectée.
+> 86 composants publics (hors Amelipro). « pas de défaut » = aucune valeur par défaut détectée.
 
 ## Structure
 
@@ -1179,6 +1179,112 @@ _Aucune prop._
 | infoText | '' |
 | headingLevel | 4 |
 | locales | () => ({}) |
+
+### DateTextInput
+
+| Prop | Valeur par défaut |
+|---|---|
+| calendarActivator | false |
+| disableClickButton | false |
+| externalErrorMessages | () => [] |
+| validateOnModelChange | true |
+| modelValue | undefined |
+| customRules | () => [] |
+| customSuccessRules | () => [] |
+| customWarningRules | () => [] |
+| disableErrorHandling | false |
+| disabled | false |
+| errorMessages | null |
+| hasError | false |
+| hasSuccess | false |
+| hasWarning | false |
+| isValidateOnBlur | true |
+| label | pas de défaut |
+| maxErrors | 1 |
+| readonly | false |
+| required | false |
+| rules | pas de défaut |
+| showSuccessMessages | false |
+| successMessages | null |
+| useVuetifyValidation | pas de défaut |
+| warningMessages | null |
+| density | 'default' |
+| persistentHint | false |
+| hideDetails | false |
+| hint | undefined |
+| clearable | true |
+| bgColor | 'white' |
+| placeholder | undefined |
+| title | false |
+| autoClamp | false |
+| birthDate | pas de défaut |
+| dateFormatReturn | undefined |
+| displayAppendIcon | false |
+| displayIcon | true |
+| displayPrependIcon | true |
+| displayRange | false |
+| format | locales.formatDefault |
+| helpText | pas de défaut |
+| isBirthDate | pas de défaut |
+| isOutlined | true |
+| noIcon | false |
+| validateWithReturnFormat | false |
+
+### ComplexDatePicker
+
+| Prop | Valeur par défaut |
+|---|---|
+| autoClamp | pas de défaut |
+| bgColor | pas de défaut |
+| birthDate | pas de défaut |
+| clearable | pas de défaut |
+| customRules | pas de défaut |
+| customSuccessRules | pas de défaut |
+| customWarningRules | pas de défaut |
+| dateFormatReturn | pas de défaut |
+| density | pas de défaut |
+| disableErrorHandling | pas de défaut |
+| disabled | pas de défaut |
+| errorMessages | pas de défaut |
+| hasError | pas de défaut |
+| hasSuccess | pas de défaut |
+| hasWarning | pas de défaut |
+| displayAppendIcon | pas de défaut |
+| displayAsterisk | pas de défaut |
+| displayHolidayDays | pas de défaut |
+| displayIcon | pas de défaut |
+| displayPrependIcon | pas de défaut |
+| displayRange | pas de défaut |
+| displayTodayButton | pas de défaut |
+| displayWeekendDays | pas de défaut |
+| format | pas de défaut |
+| headingLevel | pas de défaut |
+| helpText | pas de défaut |
+| hideDetails | pas de défaut |
+| hint | pas de défaut |
+| isBirthDate | pas de défaut |
+| isOutlined | pas de défaut |
+| isValidateOnBlur | pas de défaut |
+| label | pas de défaut |
+| maxErrors | pas de défaut |
+| modelValue | pas de défaut |
+| noCalendar | pas de défaut |
+| noIcon | pas de défaut |
+| period | pas de défaut |
+| persistentHint | pas de défaut |
+| placeholder | pas de défaut |
+| readonly | pas de défaut |
+| required | pas de défaut |
+| rules | pas de défaut |
+| showSuccessMessages | pas de défaut |
+| successMessages | pas de défaut |
+| showWeekNumber | pas de défaut |
+| textFieldActivator | pas de défaut |
+| title | pas de défaut |
+| useVuetifyValidation | pas de défaut |
+| validateWithReturnFormat | pas de défaut |
+| warningMessages | pas de défaut |
+| width | pas de défaut |
 
 ## Tableaux
 

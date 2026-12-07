@@ -23,7 +23,7 @@
 <main id="doc"><h1>Cartographie des composants du Design System</h1>
 <blockquote>
 <p>Généré automatiquement par scripts/component-graph.mjs : ne pas éditer à la main.
-Périmètre : 84 composants publics exportés par src/components/index.ts, <strong>hors composants Amelipro</strong>.</p>
+Périmètre : 86 composants publics exportés par src/components/index.ts, <strong>hors composants Amelipro</strong>.</p>
 </blockquote>
 <h2>Méthodologie et limites</h2>
 <ul>
@@ -118,6 +118,8 @@ flowchart TD
 		SearchListField
 		SyTextArea
 		UploadWorkflow
+		DateTextInput
+		ComplexDatePicker
 	end
 	subgraph sg5[&quot;Tableaux&quot;]
 		SyServerTable
@@ -196,7 +198,9 @@ flowchart TD
 	UserMenuBtn --&gt; SyIcon
 	DatePicker -.-&gt; SyIcon
 	DatePicker --&gt; SyHeading
-	DatePicker --&gt; SyTextField
+	DatePicker -.-&gt; SyTextField
+	DatePicker -.-&gt; ComplexDatePicker
+	DatePicker --&gt; DateTextInput
 	DatePicker --&gt; SyForm
 	Captcha --&gt; SyIcon
 	Captcha --&gt; SyTextField
@@ -289,6 +293,12 @@ flowchart TD
 	NotFoundPage --&gt; StatusPage
 	StatusPage --&gt; PageContainer
 	StatusPage --&gt; SyHeading
+	DateTextInput --&gt; SyTextField
+	DateTextInput -.-&gt; DatePicker
+	ComplexDatePicker --&gt; DateTextInput
+	ComplexDatePicker -.-&gt; SyIcon
+	ComplexDatePicker -.-&gt; SyHeading
+	ComplexDatePicker -.-&gt; DatePicker
 	classDef cat0 fill:#e3f2fd,stroke:#1565c0,color:#000
 	class FooterBar,HeaderBar,HeaderBurgerMenu,HeaderMenuItem,HeaderMenuSection,HeaderSubMenu,HeaderLogo,HeaderMenuBtn,HeaderLoading,HeaderToolbar,SubHeader,SyHeading cat0
 	classDef cat1 fill:#e8f5e9,stroke:#2e7d32,color:#000
@@ -298,7 +308,7 @@ flowchart TD
 	classDef cat3 fill:#f3e5f5,stroke:#6a1b9a,color:#000
 	class BackBtn,BackToTopBtn,CopyBtn,DownloadBtn,FranceConnectBtn,LangBtn,UserMenuBtn cat3
 	classDef cat4 fill:#e0f7fa,stroke:#00838f,color:#000
-	class DatePicker,Captcha,SelectBtnField,SyInputSelect,SySelect,SyAutocomplete,SyCheckbox,SyCheckBoxGroup,SyForm,SyRadioGroup,SyTextField,DiacriticPicker,FileUpload,LunarCalendar,MonthPicker,NirField,PasswordField,PeriodField,PhoneField,RangeField,SearchListField,SyTextArea,UploadWorkflow cat4
+	class DatePicker,Captcha,SelectBtnField,SyInputSelect,SySelect,SyAutocomplete,SyCheckbox,SyCheckBoxGroup,SyForm,SyRadioGroup,SyTextField,DiacriticPicker,FileUpload,LunarCalendar,MonthPicker,NirField,PasswordField,PeriodField,PhoneField,RangeField,SearchListField,SyTextArea,UploadWorkflow,DateTextInput,ComplexDatePicker cat4
 	classDef cat5 fill:#fce4ec,stroke:#ad1457,color:#000
 	class PaginatedTable,SyServerTable,SyTable,TableToolbar cat5
 	classDef cat6 fill:#f1f8e9,stroke:#558b2f,color:#000
@@ -2890,7 +2900,111 @@ flowchart TD
 		+headingLevel? 1 2 3 4 5 6
 		+locales?
 	}
-	DatePicker o-- SyTextField : import + template
+	class DateTextInput {
+		«Formulaires»
+		+calendarActivator? boolean
+		+disableClickButton? boolean
+		+externalErrorMessages? string
+		+validateOnModelChange? boolean
+		+modelValue? DateInput
+		+customRules? DatePickerRule
+		+customSuccessRules? DatePickerRule
+		+customWarningRules? DatePickerRule
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+isValidateOnBlur? boolean
+		+label? string
+		+maxErrors? number
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+useVuetifyValidation? boolean
+		+warningMessages? string null
+		+density? default comfortable compact
+		+persistentHint? boolean
+		+hideDetails? boolean auto
+		+hint? string
+		+clearable? boolean
+		+bgColor? string
+		+placeholder? string
+		+title? string false
+		+autoClamp? boolean
+		+birthDate? boolean
+		+dateFormatReturn? string
+		+displayAppendIcon? boolean
+		+displayIcon? boolean
+		+displayPrependIcon? boolean
+		+displayRange? boolean
+		+format? string
+		+helpText? string
+		+isBirthDate? boolean
+		+isOutlined? boolean
+		+noIcon? boolean
+		+validateWithReturnFormat? boolean
+	}
+	class ComplexDatePicker {
+		«Formulaires»
+		+autoClamp? boolean
+		+bgColor? string
+		+birthDate? boolean
+		+clearable? boolean
+		+customRules? DatePickerRule
+		+customSuccessRules? DatePickerRule
+		+customWarningRules? DatePickerRule
+		+dateFormatReturn? string
+		+density? default comfortable compact
+		+disableErrorHandling? boolean
+		+disabled? boolean
+		+errorMessages? string null
+		+hasError? boolean
+		+hasSuccess? boolean
+		+hasWarning? boolean
+		+displayAppendIcon? boolean
+		+displayAsterisk? boolean
+		+displayHolidayDays? boolean
+		+displayIcon? boolean
+		+displayPrependIcon? boolean
+		+displayRange? boolean
+		+displayTodayButton? boolean
+		+displayWeekendDays? boolean
+		+format? string
+		+headingLevel? 1 2 3 4 5 6
+		+helpText? string
+		+hideDetails? boolean auto
+		+hint? string
+		+isBirthDate? boolean
+		+isOutlined? boolean
+		+isValidateOnBlur? boolean
+		+label? string
+		+maxErrors? number
+		+modelValue? DateInput
+		+noCalendar? boolean
+		+noIcon? boolean
+		+period? max? string min? string
+		+persistentHint? boolean
+		+placeholder? string
+		+readonly? boolean
+		+required? boolean
+		+rules? VuetifyValidationRule
+		+showSuccessMessages? boolean
+		+successMessages? string null
+		+showWeekNumber? boolean
+		+textFieldActivator? boolean
+		+title? string false
+		+useVuetifyValidation? boolean
+		+validateWithReturnFormat? boolean
+		+warningMessages? string null
+		+width? string
+	}
+	DatePicker o-- SyTextField : import seul
+	DatePicker o-- ComplexDatePicker : import seul
+	DatePicker o-- DateTextInput : import + template
 	DatePicker o-- SyForm : import + template
 	Captcha o-- SyTextField : import + template
 	SySelect o-- SyCheckbox : import seul
@@ -2922,6 +3036,10 @@ flowchart TD
 	SearchListField o-- SyTextField : template seul
 	UploadWorkflow o-- SySelect : import seul
 	UploadWorkflow o-- FileUpload : import + template
+	DateTextInput o-- SyTextField : import + template
+	DateTextInput o-- DatePicker : import seul
+	ComplexDatePicker o-- DateTextInput : import + template
+	ComplexDatePicker o-- DatePicker : import seul
 </code></pre>
 <h3>Signatures des props</h3>
 <h4>DatePicker</h4>
@@ -7425,6 +7543,604 @@ flowchart TD
 <td>() =&gt; ({})</td>
 </tr>
 </tbody></table>
+<h4>DateTextInput</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>calendarActivator</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disableClickButton</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>externalErrorMessages</td>
+<td>string[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>validateOnModelChange</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>DateInput</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>() =&gt; []</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>1</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>null</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>&#39;default&#39;</td>
+</tr>
+<tr>
+<td>persistentHint</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>hint</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>&#39;white&#39;</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string | false</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>autoClamp</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>birthDate</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>dateFormatReturn</td>
+<td>string</td>
+<td>non</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>displayAppendIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>displayIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>displayPrependIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>displayRange</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>non</td>
+<td>locales.formatDefault</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isBirthDate</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isOutlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>true</td>
+</tr>
+<tr>
+<td>noIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+<tr>
+<td>validateWithReturnFormat</td>
+<td>boolean</td>
+<td>non</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<h4>ComplexDatePicker</h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Requis</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>autoClamp</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>bgColor</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>birthDate</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customSuccessRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>customWarningRules</td>
+<td>DatePickerRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>dateFormatReturn</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>density</td>
+<td>&#39;default&#39; | &#39;comfortable&#39; | &#39;compact&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disableErrorHandling</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>errorMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasError</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasSuccess</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hasWarning</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayAppendIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayAsterisk</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayHolidayDays</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayPrependIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayRange</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayTodayButton</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>displayWeekendDays</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>headingLevel</td>
+<td>1 | 2 | 3 | 4 | 5 | 6</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>helpText</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hideDetails</td>
+<td>boolean | &#39;auto&#39;</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>hint</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isBirthDate</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isOutlined</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>isValidateOnBlur</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>label</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>maxErrors</td>
+<td>number</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>modelValue</td>
+<td>DateInput</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>noCalendar</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>noIcon</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>period</td>
+<td>{ max?: string min?: string }</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>persistentHint</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>readonly</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>required</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>rules</td>
+<td>VuetifyValidationRule[]</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showSuccessMessages</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>successMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>showWeekNumber</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>textFieldActivator</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string | false</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>useVuetifyValidation</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>validateWithReturnFormat</td>
+<td>boolean</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>warningMessages</td>
+<td>string[] | null</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+<tr>
+<td>width</td>
+<td>string</td>
+<td>non</td>
+<td>pas de défaut</td>
+</tr>
+</tbody></table>
 <h2>Tableaux</h2>
 <pre><code class="language-mermaid">classDiagram
 	class PaginatedTable {
@@ -9950,18 +10666,18 @@ flowchart TD
 </thead>
 <tbody><tr>
 <td>SyIcon</td>
-<td>FooterBar, HeaderSubMenu, HeaderMenuBtn, HeaderToolbar, SubHeader, ExternalLinks, SocialMediaLinks, SyBtnMenu, SyNavList, BackBtn, BackToTopBtn, CopyBtn, DownloadBtn, FranceConnectBtn, LangBtn, UserMenuBtn, DatePicker, Captcha, SelectBtnField, SyInputSelect, SySelect, SyAutocomplete, SyCheckbox, SyTextField, FileUpload, MonthPicker, PasswordField, PhoneField, SearchListField, SyTextArea, TableToolbar, FilterInline, FilterSideBar, Accordion, ChipList, SyIconButton, DataListItem, FileList, CookieBanner, CookiesInformation, NotificationBar, RatingPicker, SyAlert</td>
-<td>43</td>
+<td>FooterBar, HeaderSubMenu, HeaderMenuBtn, HeaderToolbar, SubHeader, ExternalLinks, SocialMediaLinks, SyBtnMenu, SyNavList, BackBtn, BackToTopBtn, CopyBtn, DownloadBtn, FranceConnectBtn, LangBtn, UserMenuBtn, DatePicker, Captcha, SelectBtnField, SyInputSelect, SySelect, SyAutocomplete, SyCheckbox, SyTextField, FileUpload, MonthPicker, PasswordField, PhoneField, SearchListField, SyTextArea, TableToolbar, FilterInline, FilterSideBar, Accordion, ChipList, SyIconButton, DataListItem, FileList, CookieBanner, CookiesInformation, NotificationBar, RatingPicker, SyAlert, ComplexDatePicker</td>
+<td>44</td>
 </tr>
 <tr>
 <td>SyTextField</td>
-<td>DatePicker, Captcha, SyAutocomplete, SyForm, LunarCalendar, MonthPicker, NirField, PasswordField, PhoneField, RangeField, SearchListField, SyServerTable, SyTable</td>
-<td>13</td>
+<td>DatePicker, Captcha, SyAutocomplete, SyForm, LunarCalendar, MonthPicker, NirField, PasswordField, PhoneField, RangeField, SearchListField, SyServerTable, SyTable, DateTextInput</td>
+<td>14</td>
 </tr>
 <tr>
 <td>SyHeading</td>
-<td>HeaderLogo, SubHeader, SyPagination, DatePicker, UploadWorkflow, FilterSideBar, CollapsibleList, LogoBrandSection, CookieBanner, CookiesInformation, DialogBox, StatusPage</td>
-<td>12</td>
+<td>HeaderLogo, SubHeader, SyPagination, DatePicker, UploadWorkflow, FilterSideBar, CollapsibleList, LogoBrandSection, CookieBanner, CookiesInformation, DialogBox, StatusPage, ComplexDatePicker</td>
+<td>13</td>
 </tr>
 <tr>
 <td>SySelect</td>
@@ -9972,6 +10688,11 @@ flowchart TD
 <td>SyCheckbox</td>
 <td>SySelect, SyAutocomplete, SyCheckBoxGroup, SyForm, SyServerTable, SyTable</td>
 <td>6</td>
+</tr>
+<tr>
+<td>DatePicker</td>
+<td>PeriodField, DateTextInput, ComplexDatePicker</td>
+<td>3</td>
 </tr>
 <tr>
 <td>SyIconButton</td>
@@ -10001,6 +10722,11 @@ flowchart TD
 <tr>
 <td>ChipList</td>
 <td>FilterInline, FilterSideBar</td>
+<td>2</td>
+</tr>
+<tr>
+<td>DateTextInput</td>
+<td>DatePicker, ComplexDatePicker</td>
 <td>2</td>
 </tr>
 <tr>
@@ -10046,11 +10772,6 @@ flowchart TD
 <tr>
 <td>SyBtnMenu</td>
 <td>UserMenuBtn</td>
-<td>1</td>
-</tr>
-<tr>
-<td>DatePicker</td>
-<td>PeriodField</td>
 <td>1</td>
 </tr>
 <tr>
@@ -10156,6 +10877,11 @@ flowchart TD
 <tr>
 <td>SyAlert</td>
 <td>RatingPicker</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ComplexDatePicker</td>
+<td>DatePicker</td>
 <td>1</td>
 </tr>
 </tbody></table>
@@ -10346,6 +11072,10 @@ flowchart TD
 <td>SyAlert</td>
 <td><span style="color:#b00020;font-weight:600">VIcon</span></td>
 </tr>
+<tr>
+<td>ComplexDatePicker</td>
+<td><span style="color:#b00020;font-weight:600">VDatePicker</span></td>
+</tr>
 </tbody></table>
 <table>
 <thead>
@@ -10399,6 +11129,10 @@ flowchart TD
 <td>SyServerTable, SyTable</td>
 </tr>
 <tr>
+<td><span style="color:#b00020;font-weight:600">VDatePicker</span></td>
+<td>ComplexDatePicker, DatePicker</td>
+</tr>
+<tr>
 <td><span style="color:#b00020;font-weight:600">VDialog</span></td>
 <td>DiacriticPicker, DialogBox</td>
 </tr>
@@ -10449,10 +11183,6 @@ flowchart TD
 <tr>
 <td><span style="color:#b00020;font-weight:600">VChip</span></td>
 <td>SySelect</td>
-</tr>
-<tr>
-<td><span style="color:#b00020;font-weight:600">VDatePicker</span></td>
-<td>DatePicker</td>
 </tr>
 <tr>
 <td><span style="color:#b00020;font-weight:600">VMenu</span></td>
@@ -10510,7 +11240,7 @@ flowchart TD
 </tr>
 <tr>
 <td>DatePicker</td>
-<td>BidirectionalComplexValidation, ComplexDatePicker, DatePickerBidirectionalValidation, DatePickerControls, DatePickerDay, DatePickerLiveRegion, DatePickerMonthOption, DatePickerSyFormValidity, DatePickerValidationExamples, DatePickerYearOption, DateTextInput</td>
+<td>BidirectionalComplexValidation, DatePickerBidirectionalValidation, DatePickerControls, DatePickerDay, DatePickerLiveRegion, DatePickerMonthOption, DatePickerSyFormValidity, DatePickerValidationExamples, DatePickerYearOption</td>
 </tr>
 <tr>
 <td>Captcha</td>
