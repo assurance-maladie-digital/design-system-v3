@@ -91,11 +91,17 @@ Le slot `input` remplace entièrement le champ texte par défaut. Il reçoit les
 Les slots internes de champs text (SyTextField utilisés à l'intérieur du composant) permettent de personnaliser le rendu du champ texte à l'intérieur du composant.
 <Canvas of={SyDatePickerSlotsStories.Field} />
 
-### Slot Calendar
+### Slots du calendrier
 
-Le slot `calendar` permet d'écraser le rendu du calendrier à l'intérieur du composant.
+Les slots `header`, `footer`, `day` et `day-YYYY-MM-DD` permettent de personnaliser le sélecteur visuel sans remplacer le composant : `header` surcharge l'en-tête (navigation entre mois, bornes d'années), `footer` ajoute un contenu d'action en bas du panneau, `day` surcharge le rendu de chaque case du calendrier, et `day-YYYY-MM-DD` cible une date précise (ex. : `day-2026-09-04`).
 
 <Canvas of={SyDatePickerSlotsStories.Calendar} />
+
+### Slot `menu`
+
+Le slot `menu` remplace entièrement le contenu du popup du sélecteur visuel (le calendrier inclus). Il reçoit le contexte courant : `modelValue` (`null` quand le champ est vide), `locale`, `view` (`'days' | 'months' | 'years'`), `readonly`, `disabled`, `isOpen` et `setOpen` — appelez `setOpen(false)` pour fermer le popup après une action personnalisée.
+
+<Canvas of={SyDatePickerSlotsStories.Menu} />
 
 ## Années affichées
 

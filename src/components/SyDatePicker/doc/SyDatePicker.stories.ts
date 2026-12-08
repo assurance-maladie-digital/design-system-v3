@@ -128,7 +128,8 @@ const meta: Meta<typeof SyDatePicker> = {
 				type: {
 					summary: 'SyDatePickerMenuSlotProps',
 					detail: `{
-	modelValue: Date | [Date, Date] | Date[] | undefined,
+	modelValue: Date | [Date, Date] | Date[] | null,
+	locale: string,
 	view: 'days' | 'months' | 'years',
 	readonly: boolean,
 	disabled: boolean,
@@ -187,6 +188,7 @@ const meta: Meta<typeof SyDatePicker> = {
 	isPreviewed: boolean,
 	isPreviewStart: boolean,
 	isPreviewEnd: boolean,
+	isDisabled: boolean,
 }`,
 				},
 				category: 'slots',
@@ -245,10 +247,10 @@ const meta: Meta<typeof SyDatePicker> = {
 		},
 		'modelValue': {
 			control: 'object',
-			description: 'Date sélectionnée en mode simple, plage de dates [start, end] en mode range, ou liste de dates en mode multiple. La valeur est renvoyée au format JavaScript Date, ou undefined si le champ est vide.',
+			description: 'Date sélectionnée en mode simple, plage de dates [start, end] en mode range, ou liste de dates en mode multiple. La valeur est renvoyée au format JavaScript Date, ou null si le champ est vide.',
 			table: {
-				type: { summary: 'Date | [Date, Date] | Date[] | undefined' },
-				defaultValue: { summary: 'undefined' },
+				type: { summary: 'Date | [Date, Date] | Date[] | null' },
+				defaultValue: { summary: 'null' },
 				category: 'props',
 			},
 		},
@@ -426,9 +428,9 @@ const meta: Meta<typeof SyDatePicker> = {
 
 		'onUpdate:modelValue': {
 			action: 'update:modelValue',
-			description: 'Événement émis lorsqu’une date valide est saisie dans le champ ou sélectionnée dans la modale (objet Date, plage de dates en mode range, liste de dates en mode multiple), ou avec `undefined` lorsque le champ est vidé.',
+			description: 'Événement émis lorsqu’une date valide est saisie dans le champ ou sélectionnée dans la modale (objet Date, plage de dates en mode range, liste de dates en mode multiple), ou avec `null` lorsque le champ est vidé.',
 			table: {
-				type: { summary: 'Date | [Date, Date] | Date[] | undefined' },
+				type: { summary: 'Date | [Date, Date] | Date[] | null' },
 			},
 		},
 		'onUpdate:open': {
@@ -463,9 +465,9 @@ const meta: Meta<typeof SyDatePicker> = {
 		},
 		'onChange': {
 			action: 'change',
-			description: 'Événement émis lorsque la valeur change par interaction utilisateur : date valide saisie au clavier, sélectionnée dans le sélecteur visuel ou champ vidé.',
+			description: 'Événement émis lorsque la valeur change par interaction utilisateur : date valide saisie au clavier, sélectionnée dans le sélecteur visuel ou champ vidé (avec `null`).',
 			table: {
-				type: { summary: 'Date | [Date, Date] | Date[] | undefined' },
+				type: { summary: 'Date | [Date, Date] | Date[] | null' },
 			},
 		},
 		'onFocus': {
