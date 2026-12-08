@@ -1,3 +1,5 @@
+<!-- Titre de la PR : « Composant : descriptif », par exemple « SyAlert : corriger le focus à la fermeture ». -->
+
 ## Pourquoi
 
 <!--
@@ -21,7 +23,10 @@
 
 ## Comment vérifier
 
-<!-- La story à ouvrir et les étapes à suivre pour constater le changement. -->
+<!--
+  La story à ouvrir et les étapes à suivre pour constater le changement.
+  Pour un changement visuel, ajoutez une capture avant et après.
+-->
 
 1.
 
@@ -45,9 +50,10 @@
   La CI vérifie déjà le lint, les tests unitaires, les tests axe, le build et les tests visuels : inutile de le redire ici.
 -->
 
-- [ ] J'ai relu, compris et testé ce code, qu'il soit généré ou non
+- [ ] J'ai relu, compris et testé ce code, et relu cette description, qu'ils soient générés ou non
 - [ ] Passe IA faite avec la skill `review`, avant l'ouverture de la PR (voir `doc/Review/README.md`)
-- [ ] Maquettes respectées, équipe design informée si évolution
+- [ ] Maquettes respectées et design tokens utilisés, équipe design informée si évolution
+- [ ] Responsive vérifié, aucun impact sur les usages existants
 - [ ] Story créée ou mise à jour (usage standard, état d'erreur ou vide)
 - [ ] Test de régression ajouté (pour un correctif)
 
