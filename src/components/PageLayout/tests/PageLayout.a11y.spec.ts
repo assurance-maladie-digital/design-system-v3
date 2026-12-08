@@ -62,6 +62,14 @@ describe('PageLayout – accessibility (axe)', () => {
 		const wrapper = mountLayout({
 			props: {
 				headerInfos,
+				footerInfos: {
+					version: '0.1.0-SNAPSHOT',
+					noSiteMap: false,
+					aboutHref: '/inscription/#/apropos',
+					configurationHref: '/inscription/#/aide?scroll=configuration',
+					legalNoticeHref: '/inscription/#/mentionslegales',
+					cguHref: '/inscription/#/cgu',
+				},
 			},
 			slots: { default: content },
 		})

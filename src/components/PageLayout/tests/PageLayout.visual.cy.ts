@@ -22,7 +22,17 @@ const props = {
 			},
 		},
 	},
-	version: '0.0',
+	footerInfos: {
+		version: '0.1.0-SNAPSHOT',
+		a11yCompliance: 'non-conforme',
+		noSiteMap: true,
+		aboutHref: '/inscription/#/apropos',
+		configurationHref: '/inscription/#/aide?scroll=configuration',
+		legalNoticeHref: '/inscription/#/mentionslegales',
+		cguHref: '/inscription/#/cgu',
+		noA11y: true,
+		backOffice: false,
+	},
 }
 
 const slots = { default: () => h('p', 'Contenu de la page') }
@@ -61,6 +71,13 @@ describe('PageLayout - Visual regression tests', () => {
 		cy.get('.sy-user-menu-btn').click()
 		cy.get('.sy-page-layout__user-menu-details').should('be.visible')
 		cy.matchImageSnapshot('page-layout-user-menu-open', cy.get('.sy-page-layout__user-menu-details'))
+	})
+
+	it('displays the footer version with the on-disabled-variant color at 40% opacity', () => {
+		cy.viewport(1280, 800)
+		mountLayout()
+
+		cy.get('.vd-footer-bar .version').should('have.css', 'color', 'rgba(255, 255, 255, 0.4)')
 	})
 
 	it('fits header, content and footer within 320px (reflow)', () => {

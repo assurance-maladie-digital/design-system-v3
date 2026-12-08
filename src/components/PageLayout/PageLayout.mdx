@@ -19,14 +19,9 @@ import * as PageLayoutStories from './PageLayout.stories';
 
 Le composant est réservé aux téléservices AmeliPro : il applique toujours le thème Vuetify `ap`, quel que soit le thème de l'application. L'instance Vuetify de l'application doit déclarer ce thème, ce que fait la configuration du Design System (`vuetifyConfig`).
 
-# Configuration fixe
+# En-tête fixe
 
-L'en-tête et le pied de page ne sont pas configurables :
-
-- l'en-tête affiche le logo de l'Assurance Maladie et le logo amelipro ;
-- le pied de page affiche le numéro 3608 et les liens AmeliPro du [FooterBar](/?path=/docs/composants-structure-footerbar--docs) : aide et configuration, conditions générales d'utilisation, mentions légales et déclaration d'accessibilité. Ces liens utilisent les routes nommées `help`, `cgu`, `legalNotice` et `a11yStatement`, qui doivent exister dans le routeur de l'application.
-
-Seule la version de l'application est à fournir, avec la prop `version` : elle est affichée à la fin des liens du pied de page. Sans cette prop, aucune version n'est affichée.
+L'en-tête affiche le logo de l'Assurance Maladie et le logo amelipro. Son contenu se règle avec la prop `headerInfos`, le pied de page avec la prop `footerInfos`.
 
 # Informations de l'en-tête
 
@@ -63,11 +58,53 @@ L'en-tête se remplit avec la prop `headerInfos` (type `PageLayoutHeaderInfos`) 
 <template>
 	<PageLayout
 		:header-infos="headerInfos"
-		version="1.0.0"
+		:footer-infos="{ version: '1.0.0' }"
 		@back="onBack"
 		@account="onAccount"
 		@logout="onLogout"
 	>
+		Contenu de la page
+	</PageLayout>
+</template>
+`} />
+
+# Informations du pied de page
+
+Le pied de page, rendu par le [FooterBar](/?path=/docs/composants-structure-footerbar--docs), affiche toujours le numéro 3608. Ses liens et sa version se règlent avec la prop `footerInfos` (type `PageLayoutFooterInfos`). Les liens apparaissent dans l'ordre du tableau :
+
+| Clé | Rôle |
+| --- | --- |
+| `noSiteMap` | Le lien « Plan du site » n'est affiché qu'avec `noSiteMap: false`. Il pointe vers la route nommée `sitemap`. |
+| `aboutHref` | URL du lien « À propos ». Sans cette clé, le lien est masqué. |
+| `configurationHref` | URL du lien « Aide et configuration ». Sans cette clé, le lien est masqué. |
+| `legalNoticeHref` | URL du lien « Mentions légales ». Sans cette clé, le lien est masqué. |
+| `cguHref` | URL du lien « Conditions générales d'utilisation ». Sans cette clé, le lien est masqué. |
+| `noA11y` | Masque le lien d'accessibilité. Sinon, il est affiché et pointe vers la route nommée `a11yStatement`. |
+| `a11yCompliance` | Niveau de conformité affiché dans le lien d'accessibilité : `non-conforme` (par défaut), `partiellement-conforme` ou `conforme`. |
+| `version` | Version de l'application, affichée à la fin des liens. Sans cette clé, aucune version n'est affichée. |
+| `backOffice` | Mode back-office : masque tous les liens et affiche « CNAM - ». |
+
+Les routes nommées `sitemap` et `a11yStatement` doivent exister dans le routeur de l'application quand leur lien est affiché. Sans `footerInfos`, seul le lien d'accessibilité est affiché.
+
+<Source dark code={`
+<script setup lang="ts">
+	import { PageLayout, type PageLayoutFooterInfos } from '@cnamts/synapse'
+
+	const footerInfos: PageLayoutFooterInfos = {
+		version: '0.1.0-SNAPSHOT',
+		a11yCompliance: 'non-conforme',
+		noSiteMap: true,
+		aboutHref: '/inscription/#/apropos',
+		configurationHref: '/inscription/#/aide?scroll=configuration',
+		legalNoticeHref: '/inscription/#/mentionslegales',
+		cguHref: '/inscription/#/cgu',
+		noA11y: true,
+		backOffice: false,
+	}
+</script>
+
+<template>
+	<PageLayout :footer-infos="footerInfos">
 		Contenu de la page
 	</PageLayout>
 </template>

@@ -24,7 +24,7 @@ export { default as SyHeading } from './SyHeading/SyHeading.vue'
 // ===========================
 export { default as PageContainer } from './PageContainer/PageContainer.vue'
 export { default as PageLayout } from './PageLayout/PageLayout.vue'
-export type { PageLayoutHeaderInfos, PageLayoutUserMenuDetailsInfos, PageLayoutUserMenuInfos, PageLayoutUserSummaryInfos } from './PageLayout/types'
+export type { PageLayoutA11yCompliance, PageLayoutFooterInfos, PageLayoutHeaderInfos, PageLayoutUserMenuDetailsInfos, PageLayoutUserMenuInfos, PageLayoutUserSummaryInfos } from './PageLayout/types'
 export { default as ToolbarContainer } from './ToolbarContainer/ToolbarContainer.vue'
 
 // ===========================

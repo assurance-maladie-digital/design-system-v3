@@ -10,20 +10,21 @@
 	import UserMenuBtn from '@/components/UserMenuBtn/UserMenuBtn.vue'
 	import { useLocales } from '@/composables/useLocales'
 	import type { DeepPartial } from '@/utils/locales/mergeLocales'
+	import type { LinkItem } from '@/components/FooterBar/types'
 	import { locales as defaultLocales } from './locales'
-	import type { PageLayoutHeaderInfos } from './types'
+	import type { PageLayoutFooterInfos, PageLayoutHeaderInfos } from './types'
 
 	const props = withDefaults(defineProps<{
 		headerInfos?: PageLayoutHeaderInfos
+		footerInfos?: PageLayoutFooterInfos
 		mainId?: string
-		version?: string
 		contentColor?: string
 		hideSkipLink?: boolean
 		locales?: DeepPartial<typeof defaultLocales>
 	}>(), {
 		headerInfos: undefined,
+		footerInfos: undefined,
 		mainId: 'main',
-		version: undefined,
 		contentColor: 'transparent',
 		hideSkipLink: false,
 		locales: () => ({}),
@@ -66,6 +67,24 @@
 
 	const userMenuInfos = computed(() => props.headerInfos?.userMenuInfos)
 	const userMenuDetails = computed(() => userMenuInfos.value?.userMenuDetailsInfos)
+
+	// Liens fournis par href : sans href, le lien est masqué. Le plan du site et
+	// l'accessibilité n'ont pas de href et pointent vers des routes nommées.
+	const footerLinks = computed<LinkItem[]>(() => {
+		const infos = props.footerInfos ?? {}
+		const links: (LinkItem | false)[] = [
+			infos.noSiteMap === false && { text: locales.value.sitemapLabel, to: { name: 'sitemap' } },
+			!!infos.aboutHref && { text: locales.value.aboutLabel, href: infos.aboutHref },
+			!!infos.configurationHref && { text: locales.value.configurationLabel, href: infos.configurationHref },
+			!!infos.legalNoticeHref && { text: locales.value.legalNoticeLabel, href: infos.legalNoticeHref },
+			!!infos.cguHref && { text: locales.value.cguLabel, href: infos.cguHref },
+			!infos.noA11y && {
+				text: locales.value.a11yLabel(locales.value.a11yCompliance[infos.a11yCompliance ?? 'non-conforme']),
+				to: { name: 'a11yStatement' },
+			},
+		]
+		return links.filter((link): link is LinkItem => link !== false)
+	})
 </script>
 
 <template>
@@ -204,7 +223,9 @@
 		</VSheet>
 
 		<FooterBar
-			:version="version"
+			:link-items="footerLinks"
+			:version="footerInfos?.version"
+			:back-office="footerInfos?.backOffice"
 			@event="emit('footer-event', $event)"
 		>
 			<template #prepend>
@@ -261,5 +282,9 @@
 
 .sy-page-layout__main:focus {
 	outline: none;
+}
+
+.sy-page-layout :deep(footer.vd-footer-bar .vd-footer-bar-links li.version) {
+	color: rgba(var(--v-theme-on-disabled-variant), 0.4);
 }
 </style>

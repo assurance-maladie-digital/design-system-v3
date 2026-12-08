@@ -18,6 +18,18 @@ const router = createRouter({
 
 type MountOptions = Parameters<typeof mount<typeof PageLayout>>[1]
 
+const footerInfos = {
+	version: '0.1.0-SNAPSHOT',
+	a11yCompliance: 'non-conforme',
+	noSiteMap: true,
+	aboutHref: '/inscription/#/apropos',
+	configurationHref: '/inscription/#/aide?scroll=configuration',
+	legalNoticeHref: '/inscription/#/mentionslegales',
+	cguHref: '/inscription/#/cgu',
+	noA11y: true,
+	backOffice: false,
+} as const
+
 function mountLayout(options: MountOptions = {}) {
 	return mount(PageLayout, {
 		...options,
@@ -61,26 +73,75 @@ describe('PageLayout', () => {
 		expect(wrapper.find('header .sy-page-layout__brand svg').attributes('fill')).toBe('currentColor')
 	})
 
-	it('affiche les liens AmeliPro du footer et le numéro 3608', () => {
+	it('affiche le numéro 3608 et, sans footerInfos, seulement le lien d’accessibilité dans le footer', () => {
 		const wrapper = mountLayout()
 
 		const footer = wrapper.find('footer')
-		expect(footer.text()).toContain('Aide et configuration')
-		expect(footer.text()).toContain('Mentions légales')
-		expect(footer.text()).not.toContain('Plan du site')
 		expect(footer.find('img[alt="au 3608 : Service gratuit + prix appel"]').exists()).toBe(true)
+		const links = footer.findAll('a')
+		expect(links.map(a => a.text())).toEqual(['Accessibilité\u00a0: non conforme'])
+		expect(links[0]!.attributes('href')).toBe('/a11yStatement')
 	})
 
-	it('affiche la version fournie dans le footer', () => {
-		const wrapper = mountLayout({ props: { version: '1.2.3' } })
+	it('construit les liens du footer à partir de footerInfos, dans l’ordre, et masque ceux sans href', () => {
+		const wrapper = mountLayout({ props: { footerInfos } })
 
-		expect(wrapper.find('footer').text()).toContain('Version 1.2.3')
+		const links = wrapper.find('footer').findAll('a')
+		expect(links.map(a => [a.text(), a.attributes('href')])).toEqual([
+			['À propos', '/inscription/#/apropos'],
+			['Aide et configuration', '/inscription/#/aide?scroll=configuration'],
+			['Mentions légales', '/inscription/#/mentionslegales'],
+			['Conditions générales d’utilisation', '/inscription/#/cgu'],
+		])
 	})
 
-	it('n’affiche pas de version sans prop version', () => {
+	it('masque chaque lien dont le href n’est pas fourni', () => {
+		const wrapper = mountLayout({ props: { footerInfos: { legalNoticeHref: '/mentions', noA11y: true } } })
+
+		expect(wrapper.find('footer').findAll('a').map(a => a.text())).toEqual(['Mentions légales'])
+	})
+
+	it('affiche le plan du site, vers la route sitemap, avec noSiteMap à false', () => {
+		const wrapper = mountLayout({ props: { footerInfos: { noSiteMap: false } } })
+
+		const link = wrapper.find('footer').findAll('a').find(a => a.text() === 'Plan du site')
+		expect(link?.attributes('href')).toBe('/sitemap')
+	})
+
+	it.each([
+		['non-conforme', 'non conforme'],
+		['partiellement-conforme', 'partiellement conforme'],
+		['conforme', 'conforme'],
+	] as const)('affiche le niveau de conformité %s dans le lien d’accessibilité', (a11yCompliance, label) => {
+		const wrapper = mountLayout({ props: { footerInfos: { a11yCompliance } } })
+
+		expect(wrapper.find('footer').text()).toContain(`Accessibilité\u00a0: ${label}`)
+	})
+
+	it('affiche la version de footerInfos dans le footer', () => {
+		const wrapper = mountLayout({ props: { footerInfos } })
+
+		expect(wrapper.find('footer').text()).toContain('Version 0.1.0-SNAPSHOT')
+	})
+
+	it('n’affiche pas de version sans footerInfos.version', () => {
 		const wrapper = mountLayout()
 
 		expect(wrapper.find('footer').text()).not.toContain('Version')
+	})
+
+	it('masque les liens et affiche « CNAM - » en mode backOffice', () => {
+		const wrapper = mountLayout({ props: { footerInfos: { ...footerInfos, backOffice: true } } })
+
+		const footer = wrapper.find('footer')
+		expect(footer.findAll('a')).toHaveLength(0)
+		expect(footer.text()).toContain('CNAM -')
+	})
+
+	it('permet de surcharger les libellés des liens du footer via locales', () => {
+		const wrapper = mountLayout({ props: { footerInfos, locales: { aboutLabel: 'Qui sommes-nous' } } })
+
+		expect(wrapper.find('footer').findAll('a')[0]!.text()).toBe('Qui sommes-nous')
 	})
 
 	it('ne rend pas le bandeau du téléservice sans headerInfos.serviceName', () => {
@@ -121,7 +182,7 @@ describe('PageLayout', () => {
 	})
 
 	it('émet footer-event quand un lien du FooterBar est cliqué', async () => {
-		const wrapper = mountLayout()
+		const wrapper = mountLayout({ props: { footerInfos } })
 
 		const link = wrapper.findAll('footer a').find(a => a.text() === 'Mentions légales')
 		await link?.trigger('click')

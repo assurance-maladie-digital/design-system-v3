@@ -19,4 +19,22 @@ export const locales = {
 	accountLabel: 'Mon compte',
 	/** Libellé du bouton de déconnexion dans le menu utilisateur. */
 	logoutLabel: 'Déconnexion',
+	/** Libellé du lien vers le plan du site dans le footer. */
+	sitemapLabel: 'Plan du site',
+	/** Libellé du lien « À propos » dans le footer. */
+	aboutLabel: 'À propos',
+	/** Libellé du lien vers l'aide et la configuration dans le footer. */
+	configurationLabel: 'Aide et configuration',
+	/** Libellé du lien vers les mentions légales dans le footer. */
+	legalNoticeLabel: 'Mentions légales',
+	/** Libellé du lien vers les conditions générales d'utilisation dans le footer. */
+	cguLabel: 'Conditions générales d’utilisation',
+	/** Libellé du lien d'accessibilité dans le footer. */
+	a11yLabel: (complianceLabel: string): string => `Accessibilité\xa0: ${complianceLabel}`,
+	/** Libellés des niveaux de conformité du lien d'accessibilité. */
+	a11yCompliance: {
+		'non-conforme': 'non conforme',
+		'partiellement-conforme': 'partiellement conforme',
+		'conforme': 'conforme',
+	},
 }

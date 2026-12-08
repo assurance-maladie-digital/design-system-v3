@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { fn } from 'storybook/test'
 import PageLayout from './PageLayout.vue'
-import type { PageLayoutHeaderInfos } from './types'
+import type { PageLayoutFooterInfos, PageLayoutHeaderInfos } from './types'
 
 const headerInfos: PageLayoutHeaderInfos = {
 	serviceName: 'PAM',
@@ -45,7 +45,29 @@ const headerInfosCode = `{
 		},
 	}`
 
-const version = '0.0'
+const footerInfos: PageLayoutFooterInfos = {
+	version: '0.1.0-SNAPSHOT',
+	a11yCompliance: 'non-conforme',
+	noSiteMap: true,
+	aboutHref: '/inscription/#/apropos',
+	configurationHref: '/inscription/#/aide?scroll=configuration',
+	legalNoticeHref: '/inscription/#/mentionslegales',
+	cguHref: '/inscription/#/cgu',
+	noA11y: true,
+	backOffice: false,
+}
+
+const footerInfosCode = `{
+		version: '0.1.0-SNAPSHOT',
+		a11yCompliance: 'non-conforme',
+		noSiteMap: true,
+		aboutHref: '/inscription/#/apropos',
+		configurationHref: '/inscription/#/aide?scroll=configuration',
+		legalNoticeHref: '/inscription/#/mentionslegales',
+		cguHref: '/inscription/#/cgu',
+		noA11y: true,
+		backOffice: false,
+	}`
 
 const meta = {
 	title: 'Composants/Layout/PageLayout',
@@ -65,10 +87,10 @@ const meta = {
 			description: 'Identifiant du `<main>`, également utilisé comme cible du lien d\'évitement',
 			table: { category: 'props', type: { summary: 'string' }, defaultValue: { summary: 'main' } },
 		},
-		'version': {
-			control: 'text',
-			description: 'Version de l\'application, affichée dans le pied de page. Sans cette prop, aucune version n\'est affichée',
-			table: { category: 'props', type: { summary: 'string | undefined' } },
+		'footerInfos': {
+			control: 'object',
+			description: 'Informations du pied de page : `version`, `a11yCompliance` (`non-conforme`, `partiellement-conforme` ou `conforme`), `aboutHref`, `configurationHref`, `legalNoticeHref`, `cguHref` (lien masqué sans href), `noSiteMap` (plan du site affiché seulement avec `false`, route `sitemap`), `noA11y` (masque le lien d\'accessibilité, route `a11yStatement`) et `backOffice`',
+			table: { category: 'props', type: { summary: 'PageLayoutFooterInfos | undefined' } },
 		},
 		'contentColor': {
 			control: 'text',
@@ -82,7 +104,7 @@ const meta = {
 		},
 		'locales': {
 			control: 'object',
-			description: 'Surcharge des libellés (`skipLinkLabel`, `backLabel`, `accountLabel`, `logoutLabel`, `rpps`, `adeli`, `email`, `lastConnexion`, `logoAlt`, `phoneNumberAlt`)',
+			description: 'Surcharge des libellés (`skipLinkLabel`, `backLabel`, `accountLabel`, `logoutLabel`, `rpps`, `adeli`, `email`, `lastConnexion`, `logoAlt`, `phoneNumberAlt`, `sitemapLabel`, `aboutLabel`, `configurationLabel`, `legalNoticeLabel`, `cguLabel`, `a11yLabel`, `a11yCompliance`)',
 			table: { category: 'props', type: { summary: 'DeepPartial<typeof locales>' } },
 		},
 		'default': {
@@ -131,7 +153,7 @@ export const Default: Story = {
 				code: `<template>
 	<PageLayout
 		:header-infos="headerInfos"
-		version="0.0"
+		:footer-infos="footerInfos"
 		@back="onBack"
 		@account="onAccount"
 		@logout="onLogout"
@@ -141,9 +163,11 @@ export const Default: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
+	import { PageLayout, type PageLayoutFooterInfos, type PageLayoutHeaderInfos } from '@cnamts/synapse'
 
 	const headerInfos: PageLayoutHeaderInfos = ${headerInfosCode}
+
+	const footerInfos: PageLayoutFooterInfos = ${footerInfosCode}
 
 	function onBack(): void {
 		// Retour à la page précédente
@@ -160,7 +184,7 @@ export const Default: Story = {
 			},
 		],
 	},
-	args: { headerInfos, version },
+	args: { headerInfos, footerInfos },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
@@ -176,7 +200,7 @@ export const WithoutUserMenu: Story = {
 				code: `<template>
 	<PageLayout
 		:header-infos="{ serviceName: 'PAM', homeHref: '/' }"
-		version="0.0"
+		:footer-infos="{ version: '0.1.0-SNAPSHOT' }"
 		@back="onBack"
 	/>
 </template>`,
@@ -193,7 +217,7 @@ export const WithoutUserMenu: Story = {
 			},
 		],
 	},
-	args: { headerInfos: { serviceName: 'PAM', homeHref: '/' }, version },
+	args: { headerInfos: { serviceName: 'PAM', homeHref: '/' }, footerInfos: { version: '0.1.0-SNAPSHOT' } },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
@@ -209,7 +233,7 @@ export const WithoutServiceName: Story = {
 				code: `<template>
 	<PageLayout
 		:header-infos="headerInfos"
-		version="0.0"
+		:footer-infos="{ version: '0.1.0-SNAPSHOT' }"
 		@account="onAccount"
 		@logout="onLogout"
 	>
@@ -253,7 +277,7 @@ export const WithoutServiceName: Story = {
 			userInformationSummaryInfos: { userName: 'John Doe', categorieSpecialite: 'Endocrinologue' },
 			userMenuInfos: { userMenuDetailsInfos: { userName: 'Mr John Doe', email: 'mrJohnDoe@yahoo.fr' } },
 		},
-		version,
+		footerInfos: { version: '0.1.0-SNAPSHOT' },
 	},
 	render: args => ({
 		components: { PageLayout },
