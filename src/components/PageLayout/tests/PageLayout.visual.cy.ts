@@ -110,10 +110,15 @@ describe('PageLayout - Visual regression tests', () => {
 			cy.get('.v-application__wrap').invoke('css', 'padding', '0')
 
 			cy.get('.sy-page-layout').should('be.visible')
-			cy.get('.inner-header, main, footer').each(($el) => {
-				const rect = $el[0]!.getBoundingClientRect()
-				expect(rect.left).to.be.closeTo(0, 1)
-				expect(rect.width).to.be.closeTo(width, 1)
+			// Vuetify force `html { overflow-y: scroll }` : la barre de défilement réduit la largeur disponible.
+			cy.document().then((doc) => {
+				const availableWidth = doc.documentElement.clientWidth
+				expect(availableWidth).to.be.within(width - 20, width)
+				cy.get('.inner-header, main, footer').each(($el) => {
+					const rect = $el[0]!.getBoundingClientRect()
+					expect(rect.left).to.be.closeTo(0, 1)
+					expect(rect.width).to.be.closeTo(availableWidth, 1)
+				})
 			})
 		})
 	}
