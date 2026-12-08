@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { nextTick, ref } from 'vue'
+import en from 'dayjs/locale/en'
+import fr from 'dayjs/locale/fr'
 import type { SyDatePickerValue } from '../../types'
 import { useSyDatePickerTextSync } from '../useSyDatePickerTextSync'
 
@@ -13,6 +15,7 @@ describe('useSyDatePickerTextSync', () => {
 			inputFormat: 'D MMMM YYYY',
 			separator: ' - ',
 			locale: 'en-US',
+			dayjsLocale: en,
 			internalValue,
 			textValue,
 			onUserValueChange: value => emittedValues.push(value),
@@ -32,6 +35,7 @@ describe('useSyDatePickerTextSync', () => {
 			inputFormat: 'D MMMM YYYY',
 			separator: ' - ',
 			locale: 'fr-FR',
+			dayjsLocale: fr,
 			internalValue,
 			textValue,
 			onUserValueChange: () => {},
@@ -49,6 +53,7 @@ describe('useSyDatePickerTextSync', () => {
 			inputFormat: 'D MMMM YYYY',
 			separator: ' - ',
 			locale: 'fr-FR',
+			dayjsLocale: fr,
 			internalValue,
 			textValue,
 			onUserValueChange: value => emittedValues.push(value),

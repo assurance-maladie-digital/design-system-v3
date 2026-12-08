@@ -1,12 +1,15 @@
 import { computed, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
-import { formatValue, parseValue, sameValue } from './dateValueConversion'
+import { formatValue, parseValue, sameValue, type DayjsLocale } from './dateValueConversion'
 import type { SyDatePickerMode, SyDatePickerValue } from '../types'
 
 interface UseSyDatePickerTextSyncOptions {
 	mode: MaybeRefOrGetter<SyDatePickerMode>
 	inputFormat: MaybeRefOrGetter<string>
 	separator: MaybeRefOrGetter<string>
+	/** IETF tag (e.g. 'fr-FR'), reduced to its dayjs language code for the field */
 	locale: MaybeRefOrGetter<string>
+	/** Dayjs locale object from the `locales` prop, providing the MMMM/MMM month names */
+	dayjsLocale: MaybeRefOrGetter<DayjsLocale>
 	/** Model ref returned by `defineModel` */
 	internalValue: Ref<SyDatePickerValue | undefined>
 	/** Text of the field, shared with the validation and wiring composables */
@@ -26,9 +29,9 @@ export function useSyDatePickerTextSync(options: UseSyDatePickerTextSyncOptions)
 	// The text itself only travels upward, from the input events. A model incoherent
 	// with the mode formats to nothing: clear it as the typed text would.
 	watch(
-		[modelValue, () => toValue(options.mode), () => toValue(options.inputFormat), () => toValue(options.separator), () => toValue(options.locale)],
+		[modelValue, () => toValue(options.mode), () => toValue(options.inputFormat), () => toValue(options.separator), () => toValue(options.locale), () => toValue(options.dayjsLocale)],
 		() => {
-			const formatted = formatValue(toValue(options.mode), modelValue.value, toValue(options.inputFormat), toValue(options.separator), toValue(options.locale))
+			const formatted = formatValue(toValue(options.mode), modelValue.value, toValue(options.inputFormat), toValue(options.separator), toValue(options.locale), toValue(options.dayjsLocale))
 			if (options.textValue.value !== formatted) {
 				options.textValue.value = formatted
 			}
@@ -49,7 +52,7 @@ export function useSyDatePickerTextSync(options: UseSyDatePickerTextSyncOptions)
 			}
 			return
 		}
-		const parsed = parseValue(toValue(options.mode), value, toValue(options.inputFormat), toValue(options.separator), toValue(options.locale))
+		const parsed = parseValue(toValue(options.mode), value, toValue(options.inputFormat), toValue(options.separator), toValue(options.locale), toValue(options.dayjsLocale))
 		if (parsed && !sameValue(toValue(options.mode), parsed, modelValue.value)) {
 			options.onUserValueChange(parsed)
 		}

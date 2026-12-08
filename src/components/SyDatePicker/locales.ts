@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE } from '@/constants/locales'
+import fr from 'dayjs/locale/fr'
 
 export const locales = {
 	fallbackLocale: DEFAULT_LOCALE,
@@ -19,4 +20,5 @@ export const locales = {
 	closeBtnLabel: 'Fermer',
 	closeBtnAriaLabel: 'Fermer le sélecteur de date',
 	fieldRequired: (label?: string) => `${label ? `Le champ ${label}` : 'Ce champ'} est requis.`,
+	dayjsLocale: fr,
 }

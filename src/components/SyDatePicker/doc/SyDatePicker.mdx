@@ -66,7 +66,7 @@ En mode `multiple`, le champ accepte une liste de dates séparées par la prop `
 
 ## Format de saisie
 
-La prop `inputFormat` permet de définir le format de saisie et d'affichage des dates. Les jetons `D`, `M` et `Y` représentent respectivement le jour, le mois et l'année. Pensez à adapter le `helpText` en conséquence.
+La prop `inputFormat` permet de définir le format de saisie et d'affichage des dates. Les jetons `D`, `M` et `Y` représentent respectivement le jour, le mois et l'année ; `MMMM` et `MMM` insèrent le nom du mois long ou abrégé (issu de `locales.dayjsLocale`, cf. section Langue). Pensez à adapter le `helpText` en conséquence.
 
 <Canvas of={SyDatePickerStories.CustomInputFormat} />
 
@@ -78,7 +78,9 @@ La prop `separator` définit le séparateur utilisé entre les dates en mode `ra
 
 ## Langue
 
-La prop `locale` (tag IETF, ex. `fr-FR`, `en-US`) fixe la langue utilisée pour le formatage et le parsing des dates (dayjs) ainsi que pour les libellés du sélecteur visuel (mois via Intl). Par défaut, le composant utilise la locale du design system (`fr-FR`).
+La prop `locale` (tag IETF, ex. `fr-FR`, `en-US`) fixe la langue utilisée pour les libellés du sélecteur visuel (mois et jours via Intl). Par défaut, le composant utilise la locale du design system (`fr-FR`).
+
+La saisie et l'affichage des dates dans le champ ne dépend d'aucune locale dayjs embarquée : les tokens numériques (`DD/MM/YYYY`) fonctionnent dans toutes les langues, et les tokens à noms de mois (`MMMM`, `MMM`) utilisent la locale dayjs fournie par `locales.dayjsLocale` (français par défaut) — surchargez-la pour une autre langue (ex. `import en from 'dayjs/locale/en'`).
 
 La langue du navigateur n'est **pas** détectée : le rendu est identique côté serveur (SSR) et côté client. Pour adapter la langue à l'utilisateur, passez-la explicitement depuis votre application (`navigator.language`, préférences du compte…), comme avec toute locale de librairie de composants.
 

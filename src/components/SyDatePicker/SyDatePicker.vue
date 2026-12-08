@@ -163,6 +163,8 @@
 		inputFormat: toRef(props, 'inputFormat'),
 		separator: toRef(props, 'separator'),
 		locale,
+		// Getter: avoids an extra computed for a single consumer (MMMM/MMM month names)
+		dayjsLocale: () => locales.value.dayjsLocale,
 		internalValue,
 		textValue,
 		onUserValueChange: onUserSelect,

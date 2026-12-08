@@ -1,20 +1,32 @@
 import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
-import 'dayjs/locale/fr'
-import 'dayjs/locale/en'
 import type { SyDatePickerMode, SyDatePickerMultiple, SyDatePickerRange, SyDatePickerValue } from '../types'
 
 dayjs.extend(customParseFormat)
+
+// Shape shared by every dayjs locale module (typeof import('dayjs/locale/*'))
+export type DayjsLocale = typeof import('dayjs/locale/fr')
 
 function language(locale: string): string {
 	return locale.split('-')[0] || 'fr'
 }
 
-function formatDate(date: Date, format: string, locale: string): string {
-	return dayjs(date).locale(language(locale)).format(format)
+// Generated locale: month names from the `locales` prop, keyed by the language code
+// of the `locale` prop — no dayjs locale file is imported (SSR-safe, tree-shakeable)
+function toGeneratedLocale(locale: string, dayjsLocale: DayjsLocale): DayjsLocale {
+	return { ...dayjsLocale, name: language(locale) }
 }
 
-function parseDate(value: string, format: string, locale: string): Date | null {
+function formatDate(date: Date, format: string, locale: string, dayjsLocale: DayjsLocale): string {
+	// Instance-level .locale(object) applies the generated locale without leaking
+	// it into dayjs' global state, and registers it under its language code
+	return dayjs(date).locale(toGeneratedLocale(locale, dayjsLocale)).format(format)
+}
+
+function parseDate(value: string, format: string, locale: string, dayjsLocale: DayjsLocale): Date | null {
+	// Register the generated locale before parsing, so month-name tokens resolve
+	// from the `locales` prop instead of a dayjs locale file
+	dayjs().locale(toGeneratedLocale(locale, dayjsLocale))
 	const parsedDate = dayjs(value, format, language(locale), true)
 	if (!parsedDate.isValid()) return null
 
@@ -44,30 +56,30 @@ function isDateMultiple(value: unknown): value is SyDatePickerMultiple {
 }
 
 // A model incoherent with the mode (e.g. a range received in single mode) formats to nothing
-export function formatValue(mode: SyDatePickerMode, value: SyDatePickerValue, inputFormat: string, separator: string, locale: string): string | undefined {
+export function formatValue(mode: SyDatePickerMode, value: SyDatePickerValue, inputFormat: string, separator: string, locale: string, dayjsLocale: DayjsLocale): string | undefined {
 	if (mode === 'range') {
-		return isDateRange(value) ? `${formatDate(value[0], inputFormat, locale)}${separator}${formatDate(value[1], inputFormat, locale)}` : undefined
+		return isDateRange(value) ? `${formatDate(value[0], inputFormat, locale, dayjsLocale)}${separator}${formatDate(value[1], inputFormat, locale, dayjsLocale)}` : undefined
 	}
 	if (mode === 'multiple') {
-		return isDateMultiple(value) ? value.map(date => formatDate(date, inputFormat, locale)).join(separator) : undefined
+		return isDateMultiple(value) ? value.map(date => formatDate(date, inputFormat, locale, dayjsLocale)).join(separator) : undefined
 	}
-	return isDateValue(value) ? formatDate(value, inputFormat, locale) : undefined
+	return isDateValue(value) ? formatDate(value, inputFormat, locale, dayjsLocale) : undefined
 }
 
 // Both range bounds must parse to emit; range-order rules stay in the root validation
-export function parseValue(mode: SyDatePickerMode, value: string | null, inputFormat: string, separator: string, locale: string): SyDatePickerValue {
+export function parseValue(mode: SyDatePickerMode, value: string | null, inputFormat: string, separator: string, locale: string, dayjsLocale: DayjsLocale): SyDatePickerValue {
 	if (value === null) return null
 	if (mode === 'range') {
 		const [startStr, endStr] = value.split(separator)
-		const start = startStr ? parseDate(startStr, inputFormat, locale) : null
-		const end = endStr ? parseDate(endStr, inputFormat, locale) : null
+		const start = startStr ? parseDate(startStr, inputFormat, locale, dayjsLocale) : null
+		const end = endStr ? parseDate(endStr, inputFormat, locale, dayjsLocale) : null
 		return start && end ? [start, end] : null
 	}
 	if (mode === 'multiple') {
-		const dates = value.split(separator).map(date => parseDate(date, inputFormat, locale))
+		const dates = value.split(separator).map(date => parseDate(date, inputFormat, locale, dayjsLocale))
 		return dates.length > 0 && dates.every(isDateValue) ? dates : null
 	}
-	return parseDate(value, inputFormat, locale) ?? null
+	return parseDate(value, inputFormat, locale, dayjsLocale) ?? null
 }
 
 export function sameValue(mode: SyDatePickerMode, a: SyDatePickerValue, b: SyDatePickerValue): boolean {

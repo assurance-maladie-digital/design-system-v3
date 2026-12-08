@@ -76,7 +76,7 @@ const meta: Meta<typeof SyDatePicker> = {
 	},
 	argTypes: {
 		'locales': {
-			description: 'Surcharge partielle des libellés et messages contextuels affichés par le composant. La prop accepte un objet dont seules les clés fournies remplacent les valeurs par défaut du fichier locales.ts.',
+			description: 'Surcharge partielle des libellés et messages contextuels affichés par le composant. La prop accepte un objet dont seules les clés fournies remplacent les valeurs par défaut du fichier locales.ts. La clé `dayjsLocale` fournit la locale dayjs utilisée par le champ pour les tokens à noms de mois (`MMMM`/`MMM` de `inputFormat`).',
 			control: 'object',
 			table: {
 				type: {
@@ -97,13 +97,14 @@ const meta: Meta<typeof SyDatePicker> = {
 	closeBtnLabel?: string,
 	closeBtnAriaLabel?: string,
 	fieldRequired?: (label?: string) => string,
+	dayjsLocale?: import('dayjs/locale/*'),
 }`,
 				},
 				category: 'props',
 			},
 		},
 		'locale': {
-			description: 'Langue (tag IETF, ex. `fr-FR`, `en-US`) utilisée pour le formatage et le parsing des dates (dayjs/Intl). La langue du navigateur n’est pas détectée : le rendu est identique en SSR et côté client. Passez la langue de l’utilisateur explicitement depuis votre application si elle diffère du défaut.',
+			description: 'Langue (tag IETF, ex. `fr-FR`, `en-US`) utilisée pour les libellés du sélecteur visuel (mois et jours via Intl). La langue du navigateur n’est pas détectée : le rendu est identique en SSR et côté client. Passez la langue de l’utilisateur explicitement depuis votre application si elle diffère du défaut.',
 			control: 'text',
 			table: {
 				type: { summary: 'string' },
