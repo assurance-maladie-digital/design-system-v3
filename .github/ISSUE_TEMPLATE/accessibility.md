@@ -35,6 +35,8 @@ labels:
 3. Utilisez la technologie d'assistance '...'
 4. Observez que '...' -->
 
+- [ ] J'ai reproduit ce problème moi-même en suivant ces étapes
+
 ## Solution proposée
 
 <!-- Si vous avez une suggestion pour résoudre le problème, décrivez-la ici -->
