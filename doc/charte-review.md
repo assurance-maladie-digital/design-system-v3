@@ -1,0 +1,65 @@
+# Charte review et IA — Synapse
+
+
+## Pourquoi cette charte
+
+Une PR doit avoir une ligne d'arrivée connue de tous : c'est ce que cette charte fixe. Aujourd'hui, chacun relance sa propre IA sur les PR des autres. Chaque passe trouve de nouvelles remarques, les reviews s'allongent et on se parle moins.
+
+L'IA reste la bienvenue. On cadre seulement le moment où elle intervient et le poids de ce qu'elle produit.
+
+Le principe qui guide toutes les règles : l'IA propose, un humain décide et signe.
+
+## Avant la PR : l'auteur
+
+La passe IA a lieu une seule fois, avant l'ouverture de la PR, et c'est l'auteur qui la fait.
+
+- L'auteur lance la review IA avec la configuration partagée, versionnée dans le dépôt : la skill [`review`](../.agents/skills/review/SKILL.md), référencée dans [AGENTS.md](../AGENTS.md).
+- Il traite les remarques pertinentes et écarte les autres, sans avoir à s'en justifier.
+- Il a relu, compris et testé le code avant d'ouvrir la PR, qu'il soit généré ou non : il doit pouvoir expliquer chaque ligne.
+- Il ouvre la PR avec la checklist remplie et une description courte, qui suit le [gabarit de PR](../.github/PULL_REQUEST_TEMPLATE.md) et dit ce qui est volontairement laissé de côté.
+- Si la description est générée, il la relit et la raccourcit. Un texte que l'auteur n'a pas lu, personne n'a à le lire.
+- Une PR vise un seul sujet. Si elle grossit, on la découpe.
+- Pour un changement conséquent (API publique, nouveau composant), 15 minutes de cadrage à deux précèdent le code.
+- API publique, tokens et dépréciations restent des décisions humaines : l'IA peut en proposer, elle ne les tranche pas.
+
+## Pendant la review : le reviewer
+
+Le reviewer relit en humain et ne relance pas sa propre IA sur la PR.
+
+- Il se concentre sur ce que l'IA juge mal : l'intention, l'API publique, la rétro-compatibilité, la cohérence avec le reste du DS, l'accessibilité, les choix de design.
+- Il peut interroger une IA pour comprendre un passage, mais il ne colle pas sa sortie en commentaire.
+- Il assume chaque remarque : s'il ne saurait pas la défendre à l'oral, il ne la poste pas.
+- Il vérifie lui-même avant de commenter : il ne demande pas à l'auteur de « vérifier que… ».
+- Chaque commentaire dit ce qui est attendu : une proposition concrète ou une question explicite.
+- Un commentaire porte une seule idée, en une ou deux phrases.
+- Il poste tous ses commentaires en une fois.
+
+## Trois niveaux de commentaires
+
+Seul un commentaire bloquant empêche le merge, et il doit s'appuyer sur un bug réel ou une règle écrite.
+
+| Préfixe | Quand l'utiliser | Effet sur le merge |
+| --- | --- | --- |
+| `bloquant:` | Bug, régression, rupture d'API non documentée, non-respect d'AGENTS.md ou de la checklist de PR | À corriger avant le merge |
+| `suggestion:` | Une amélioration que le reviewer recommande | L'auteur décide, sans nouveau tour |
+| `détail:` | Préférence de style, nommage, micro-optimisation | Facultatif, aucune réponse attendue |
+
+Un commentaire sans préfixe vaut suggestion. Une préférence qui n'est écrite nulle part n'est jamais bloquante : si elle mérite de le devenir, elle passe par le créneau technique.
+
+## Deux tours maximum
+
+Au-delà de deux tours écrits, on se parle.
+
+1. Premier tour : le reviewer poste tout, l'auteur corrige les bloquants et répond aux suggestions.
+2. Deuxième tour : le reviewer vérifie uniquement les corrections demandées. Il n'ouvre pas de nouveau sujet, sauf bug introduit par la correction.
+3. S'il reste un désaccord : un appel de 10 minutes, puis une ligne dans la PR qui résume la décision.
+
+Ce qui sort du périmètre de la PR part dans un ticket Jira de suivi et ne retarde pas le merge.
+
+## Faire évoluer les règles
+
+Les règles changent pendant le créneau technique hebdomadaire, jamais dans la PR d'un collègue. Cette charte se modifie par PR, comme le reste du dépôt.
+
+- Chacun y apporte les remarques qui reviennent souvent, qu'elles viennent d'une IA ou d'un humain.
+- Pour chacune, l'équipe tranche : elle devient une règle de lint, une ligne dans AGENTS.md ou un point de checklist, ou bien on arrête de la faire.
+- La configuration de la review IA évolue au même endroit, par PR comme le reste du code.
