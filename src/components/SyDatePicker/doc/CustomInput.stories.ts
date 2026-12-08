@@ -3,7 +3,6 @@ import { mdiCalendar } from '@mdi/js'
 import { vMaska } from 'maska/vue'
 import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 import SyTextField from '@/components/Customs/SyTextField/SyTextField.vue'
-import { parseDate } from '@/composables/date/useDateFormatDayjs'
 import SyDatePicker from '../SyDatePicker.vue'
 import type { SyDatePickerProps } from '../types'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
@@ -41,7 +40,7 @@ export const CustomInputSyTextField: Story = {
 		customRules: [{
 			type: 'custom',
 			options: {
-				validate: (value: string | undefined) => parseDate(value, SHORT_DATE_FORMAT) !== null,
+				validate: (value: string | undefined) => /^(0[1-9]|[12]\d|3[01])-(0[1-9]|1[0-2])-\d{2}$/.test(value ?? ''),
 				message: 'Le format doit être JJ-MM-AA (ex: 25-12-26).',
 			},
 		}],
@@ -116,6 +115,7 @@ export const CustomInputSyTextField: Story = {
 								v-maska="mask"
 								v-bind="inputProps"
 								variant-style="underlined"
+								:disable-error-handling="true"
 								@update:model-value="value => updateTextValue(value ?? undefined)"
 								@focus="setFocused(true)"
 								@blur="setFocused(false)"
@@ -138,14 +138,13 @@ export const CustomInputSyTextField: Story = {
 					import { mdiCalendar } from '@mdi/js'
 					import { vMaska } from 'maska/vue'
 					import { ref } from 'vue'
-					import { parseDate } from '@cnamts/synapse'
 
 					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
 
 					const rules = [{
 						type: 'custom',
 						options: {
-							validate: (value) => parseDate(value, 'DD-MM-YY') !== null,
+							validate: (value) => /^(0[1-9]|[12]\\d|3[01])-(0[1-9]|1[0-2])-\\d{2}$/.test(value ?? ''),
 							message: 'Le format doit être JJ-MM-AA (ex: 25-12-26).',
 						},
 					}]
