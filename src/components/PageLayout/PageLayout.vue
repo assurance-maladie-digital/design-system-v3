@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import { mdiArrowLeft, mdiHome } from '@mdi/js'
 	import { computed } from 'vue'
-	import ameliProLogo from '@/components/LogoBrandSection/assets/ameli-pro.svg'
+	import logo from '@/components/LogoBrandSection/assets/ameli-pro.svg'
 	import phoneNumberImg from '@/assets/amelipro/img/numero_3608.svg'
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 	import FooterBar from '@/components/FooterBar/FooterBar.vue'
@@ -15,13 +15,15 @@
 	import type { PageLayoutHeaderInfos } from './types'
 
 	const props = withDefaults(defineProps<{
-		ameliproHeaderInfos?: PageLayoutHeaderInfos
+		headerInfos?: PageLayoutHeaderInfos
+		mainId?: string
 		version?: string
 		contentColor?: string
 		hideSkipLink?: boolean
 		locales?: DeepPartial<typeof defaultLocales>
 	}>(), {
-		ameliproHeaderInfos: undefined,
+		headerInfos: undefined,
+		mainId: 'main',
 		version: undefined,
 		contentColor: 'transparent',
 		hideSkipLink: false,
@@ -41,14 +43,14 @@
 		(e: 'footer-event', item: string): void
 	}>()
 
-	const serviceName = computed(() => props.ameliproHeaderInfos?.serviceName)
+	const serviceName = computed(() => props.headerInfos?.serviceName)
 
 	const homeLink = computed(() => {
-		const href = props.ameliproHeaderInfos?.homeHref
+		const href = props.headerInfos?.homeHref
 		return href ? { href } : undefined
 	})
 
-	const userSummary = computed(() => props.ameliproHeaderInfos?.userInformationSummaryInfos)
+	const userSummary = computed(() => props.headerInfos?.userInformationSummaryInfos)
 
 	// Le header n'a de place que pour le nom et deux lignes d'information.
 	const additionalInformation = computed(() => {
@@ -63,7 +65,7 @@
 		].filter(Boolean).slice(0, 2).join('\n')
 	})
 
-	const userMenuInfos = computed(() => props.ameliproHeaderInfos?.userMenuInfos)
+	const userMenuInfos = computed(() => props.headerInfos?.userMenuInfos)
 	const userMenuDetails = computed(() => userMenuInfos.value?.userMenuDetailsInfos)
 </script>
 
@@ -75,7 +77,7 @@
 	>
 		<SkipLink
 			v-if="!hideSkipLink"
-			target="#main"
+			:target="`#${mainId}`"
 			:label="locales.skipLinkLabel"
 		/>
 		<HeaderBar
@@ -87,7 +89,7 @@
 					<svg
 						width="22"
 						height="64"
-						fill="#0c419a"
+						fill="currentColor"
 						role="img"
 						focusable="false"
 						aria-hidden="true"
@@ -103,8 +105,8 @@
 						class="sy-page-layout__home-icon d-none d-sm-inline-flex mr-2"
 					/>
 					<img
-						:src="ameliProLogo"
-						:alt="locales.ameliProLogoAlt"
+						:src="logo"
+						:alt="locales.logoAlt"
 					>
 				</span>
 			</template>
@@ -198,7 +200,7 @@
 		</HeaderBar>
 
 		<VSheet
-			id="main"
+			:id="mainId"
 			tag="main"
 			tabindex="-1"
 			:color="contentColor"
@@ -229,8 +231,8 @@
 	width: 100%;
 }
 
-.sy-page-layout__home-icon {
-	color: #0c419a;
+.sy-page-layout__brand {
+	color: rgb(var(--v-theme-secondary));
 }
 
 @media screen and (width <= 599px) {

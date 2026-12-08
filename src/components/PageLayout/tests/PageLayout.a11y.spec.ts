@@ -30,12 +30,11 @@ function mountLayout(options: MountOptions = {}) {
 	})
 }
 
-const ameliproHeaderInfos = {
+const headerInfos = {
 	serviceName: 'PAM',
 	homeHref: '/',
 	userInformationSummaryInfos: {
 		userName: 'John Doe',
-		denomination: 'M',
 		categorieSpecialite: 'Endocrinologue',
 		nomCabinet: 'Polyclinique des nuages',
 		adresseLigne1: '69 rue du Nirvana',
@@ -62,7 +61,7 @@ describe('PageLayout – accessibility (axe)', () => {
 	it('n’a pas de violation axe en rendu complet', async () => {
 		const wrapper = mountLayout({
 			props: {
-				ameliproHeaderInfos,
+				headerInfos,
 			},
 			slots: { default: content },
 		})
@@ -79,7 +78,7 @@ describe('PageLayout – accessibility (axe)', () => {
 	})
 
 	it('n’a pas de violation axe avec le menu utilisateur ouvert', async () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos }, slots: { default: content } })
+		const wrapper = mountLayout({ props: { headerInfos }, slots: { default: content } })
 
 		await wrapper.get('.sy-user-menu-btn').trigger('click')
 		const menu = document.body.querySelector<HTMLElement>('.sy-page-layout__user-menu-details')
@@ -93,7 +92,7 @@ describe('PageLayout – accessibility (axe)', () => {
 	})
 
 	it('expose un seul titre de niveau 1, porté par serviceName', () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos: { serviceName: 'Nom du téléservice' } }, slots: { default: content } })
+		const wrapper = mountLayout({ props: { headerInfos: { serviceName: 'Nom du téléservice' } }, slots: { default: content } })
 
 		const headings = document.querySelectorAll('h1')
 		expect(headings).toHaveLength(1)
@@ -103,7 +102,7 @@ describe('PageLayout – accessibility (axe)', () => {
 
 	it('expose un seul repère main, header et footer', () => {
 		const wrapper = mountLayout({
-			props: { ameliproHeaderInfos },
+			props: { headerInfos },
 			slots: { default: content },
 		})
 
@@ -115,7 +114,7 @@ describe('PageLayout – accessibility (axe)', () => {
 
 	it('donne un nom accessible distinct à chaque <nav>', () => {
 		const wrapper = mountLayout({
-			props: { ameliproHeaderInfos },
+			props: { headerInfos },
 			slots: { default: content },
 		})
 

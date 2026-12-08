@@ -30,21 +30,20 @@ Seule la version de l'application est à fournir, avec la prop `version` : elle 
 
 # Informations de l'en-tête
 
-L'en-tête se remplit avec la prop `ameliproHeaderInfos`, au même format que l'objet `AmeliproHeaderInfos` des composants AmeliPro :
+L'en-tête se remplit avec la prop `headerInfos` (type `PageLayoutHeaderInfos`) :
 
 | Clé | Rôle |
 | --- | --- |
 | `serviceName` | Nom du téléservice, affiché dans le bandeau sous l'en-tête. C'est le titre de niveau 1 de la page. |
 | `homeHref` | URL du lien du logo vers l'accueil. |
-| `userInformationSummaryInfos` | Contenu du menu utilisateur fermé : `userName`, puis au plus deux lignes, prises dans cet ordre parmi les valeurs fournies : `nomCabinet` (ou `categorieSpecialite` à défaut), `adresseLigne1`, `adresseLigne2`. `denomination` et `profil` ne sont pas affichés. Sans cette clé, le menu utilisateur n'est pas affiché. |
+| `userInformationSummaryInfos` | Contenu du menu utilisateur fermé : `userName`, puis au plus deux lignes, prises dans cet ordre parmi les valeurs fournies : `nomCabinet` (ou `categorieSpecialite` à défaut), `adresseLigne1`, `adresseLigne2`. Sans cette clé, le menu utilisateur n'est pas affiché. |
 | `userMenuInfos` | Contenu du menu utilisateur ouvert : `userMenuDetailsInfos` (`userName`, `profil`, `rpps`, `adeli`, `email`) et `lastConnexion`. Chaque ligne n'est affichée que si sa valeur est fournie. |
-| `displayStructureWebComponent`, `displayServiceWebComponent`, `backoffice` | Acceptées pour pouvoir passer l'objet tel quel, mais sans effet : `PageLayout` ne gère ni menu structure, ni menu service, ni mode back-office. |
 
 <Source dark code={`
 <script setup lang="ts">
 	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
 
-	const ameliproHeaderInfos: PageLayoutHeaderInfos = {
+	const headerInfos: PageLayoutHeaderInfos = {
 		serviceName: 'PAM',
 		homeHref: '/',
 		userInformationSummaryInfos: {
@@ -63,7 +62,7 @@ L'en-tête se remplit avec la prop `ameliproHeaderInfos`, au même format que l'
 
 <template>
 	<PageLayout
-		:amelipro-header-infos="ameliproHeaderInfos"
+		:header-infos="headerInfos"
 		version="1.0.0"
 		@back="onBack"
 		@account="onAccount"
@@ -76,7 +75,7 @@ L'en-tête se remplit avec la prop `ameliproHeaderInfos`, au même format que l'
 
 # Bandeau du téléservice
 
-Quand `ameliproHeaderInfos.serviceName` est fourni, un bandeau affiche sous l'en-tête un bouton « Précédent » et le nom du téléservice. Le clic sur « Précédent » émet l'événement `back`.
+Quand `headerInfos.serviceName` est fourni, un bandeau affiche sous l'en-tête un bouton « Précédent » et le nom du téléservice. Le clic sur « Précédent » émet l'événement `back`.
 
 Sans `serviceName`, le bandeau n'est pas affiché : le titre de niveau 1 doit alors être fourni par le contenu de la page.
 
@@ -85,10 +84,10 @@ Sans `serviceName`, le bandeau n'est pas affiché : le titre de niveau 1 doit al
 # Menu utilisateur
 
 - Fermé, le bouton affiche le nom et les informations de `userInformationSummaryInfos`. Sur mobile, il passe automatiquement en mode icône.
-- Ouvert, le menu affiche les informations de `userMenuInfos` et deux boutons : « Mon compte », qui émet `account`, et « Déconnexion », qui émet `logout`.
+- Ouvert, le menu affiche les informations de `userMenuInfos` et deux boutons : « Mon compte », qui émet uniquement l'événement `account`, et « Déconnexion », qui émet uniquement l'événement `logout`. L'action associée (navigation, déconnexion) est à la charge de l'application.
 
 <Canvas of={PageLayoutStories.WithoutUserMenu} />
 
 # Accessibilité
 
-Le contenu du slot par défaut est rendu dans `<main id="main">`, ciblé par le lien d'évitement. Ne pas ajouter de `<main>` supplémentaire dans le slot. Voir l'onglet Accessibilité pour le détail.
+Le contenu du slot par défaut est rendu dans un `<main>`, ciblé par le lien d'évitement. Son identifiant est fourni par la prop `mainId` (`main` par défaut) : la changer si l'application utilise déjà cet identifiant. Ne pas ajouter de `<main>` supplémentaire dans le slot. Voir l'onglet Accessibilité pour le détail.

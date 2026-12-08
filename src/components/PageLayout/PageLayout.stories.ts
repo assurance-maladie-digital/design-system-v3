@@ -3,12 +3,11 @@ import { fn } from 'storybook/test'
 import PageLayout from './PageLayout.vue'
 import type { PageLayoutHeaderInfos } from './types'
 
-const ameliproHeaderInfos: PageLayoutHeaderInfos = {
+const headerInfos: PageLayoutHeaderInfos = {
 	serviceName: 'PAM',
 	homeHref: '/',
 	userInformationSummaryInfos: {
 		userName: 'John Doe',
-		denomination: 'M',
 		categorieSpecialite: 'Endocrinologue',
 		nomCabinet: 'Polyclinique des nuages',
 		adresseLigne1: '69 rue du Nirvana',
@@ -23,17 +22,13 @@ const ameliproHeaderInfos: PageLayoutHeaderInfos = {
 			email: 'mrJohnDoe@yahoo.fr',
 		},
 	},
-	displayStructureWebComponent: false,
-	displayServiceWebComponent: false,
-	backoffice: false,
 }
 
-const ameliproHeaderInfosCode = `{
+const headerInfosCode = `{
 		serviceName: 'PAM',
 		homeHref: '/',
 		userInformationSummaryInfos: {
 			userName: 'John Doe',
-			denomination: 'M',
 			categorieSpecialite: 'Endocrinologue',
 			nomCabinet: 'Polyclinique des nuages',
 			adresseLigne1: '69 rue du Nirvana',
@@ -48,9 +43,6 @@ const ameliproHeaderInfosCode = `{
 				email: 'mrJohnDoe@yahoo.fr',
 			},
 		},
-		displayStructureWebComponent: false,
-		displayServiceWebComponent: false,
-		backoffice: false,
 	}`
 
 const version = '0.0'
@@ -63,10 +55,15 @@ const meta = {
 		layout: 'fullscreen',
 	},
 	argTypes: {
-		'ameliproHeaderInfos': {
+		'headerInfos': {
 			control: 'object',
-			description: 'Informations de l\'en-tête au format `AmeliproHeaderInfos` : `serviceName` (bandeau et titre de niveau 1), `homeHref` (lien du logo), `userInformationSummaryInfos` (menu utilisateur fermé) et `userMenuInfos` (menu utilisateur ouvert). `displayStructureWebComponent`, `displayServiceWebComponent` et `backoffice` sont acceptées sans effet',
+			description: 'Informations de l\'en-tête : `serviceName` (bandeau et titre de niveau 1), `homeHref` (lien du logo), `userInformationSummaryInfos` (menu utilisateur fermé) et `userMenuInfos` (menu utilisateur ouvert)',
 			table: { category: 'props', type: { summary: 'PageLayoutHeaderInfos | undefined' } },
+		},
+		'mainId': {
+			control: 'text',
+			description: 'Identifiant du `<main>`, également utilisé comme cible du lien d\'évitement',
+			table: { category: 'props', type: { summary: 'string' }, defaultValue: { summary: 'main' } },
 		},
 		'version': {
 			control: 'text',
@@ -85,12 +82,12 @@ const meta = {
 		},
 		'locales': {
 			control: 'object',
-			description: 'Surcharge des libellés (`skipLinkLabel`, `backLabel`, `accountLabel`, `logoutLabel`, `rpps`, `adeli`, `email`, `lastConnexion`, `ameliProLogoAlt`, `phoneNumberAlt`)',
+			description: 'Surcharge des libellés (`skipLinkLabel`, `backLabel`, `accountLabel`, `logoutLabel`, `rpps`, `adeli`, `email`, `lastConnexion`, `logoAlt`, `phoneNumberAlt`)',
 			table: { category: 'props', type: { summary: 'DeepPartial<typeof locales>' } },
 		},
 		'default': {
 			control: false,
-			description: 'Contenu principal, rendu dans `<main id="main">`',
+			description: 'Contenu principal, rendu dans `<main>` (identifiant `mainId`)',
 			table: { category: 'slots', type: { summary: 'VNode' } },
 		},
 		'onAccount': {
@@ -133,7 +130,7 @@ export const Default: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:amelipro-header-infos="ameliproHeaderInfos"
+		:header-infos="headerInfos"
 		version="0.0"
 		@back="onBack"
 		@account="onAccount"
@@ -146,7 +143,7 @@ export const Default: Story = {
 				code: `<script setup lang="ts">
 	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
 
-	const ameliproHeaderInfos: PageLayoutHeaderInfos = ${ameliproHeaderInfosCode}
+	const headerInfos: PageLayoutHeaderInfos = ${headerInfosCode}
 
 	function onBack(): void {
 		// Retour à la page précédente
@@ -163,7 +160,7 @@ export const Default: Story = {
 			},
 		],
 	},
-	args: { ameliproHeaderInfos, version },
+	args: { headerInfos, version },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
@@ -178,7 +175,7 @@ export const WithoutUserMenu: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:amelipro-header-infos="{ serviceName: 'PAM', homeHref: '/' }"
+		:header-infos="{ serviceName: 'PAM', homeHref: '/' }"
 		version="0.0"
 		@back="onBack"
 	/>
@@ -196,7 +193,7 @@ export const WithoutUserMenu: Story = {
 			},
 		],
 	},
-	args: { ameliproHeaderInfos: { serviceName: 'PAM', homeHref: '/' }, version },
+	args: { headerInfos: { serviceName: 'PAM', homeHref: '/' }, version },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),
@@ -211,7 +208,7 @@ export const WithoutServiceName: Story = {
 				name: 'Template',
 				code: `<template>
 	<PageLayout
-		:amelipro-header-infos="ameliproHeaderInfos"
+		:header-infos="headerInfos"
 		version="0.0"
 		@account="onAccount"
 		@logout="onLogout"
@@ -225,7 +222,7 @@ export const WithoutServiceName: Story = {
 				code: `<script setup lang="ts">
 	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
 
-	const ameliproHeaderInfos: PageLayoutHeaderInfos = {
+	const headerInfos: PageLayoutHeaderInfos = {
 		homeHref: '/',
 		userInformationSummaryInfos: {
 			userName: 'John Doe',
@@ -251,7 +248,7 @@ export const WithoutServiceName: Story = {
 		],
 	},
 	args: {
-		ameliproHeaderInfos: {
+		headerInfos: {
 			homeHref: '/',
 			userInformationSummaryInfos: { userName: 'John Doe', categorieSpecialite: 'Endocrinologue' },
 			userMenuInfos: { userMenuDetailsInfos: { userName: 'Mr John Doe', email: 'mrJohnDoe@yahoo.fr' } },

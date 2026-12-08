@@ -2,12 +2,11 @@ import PageLayout from '../PageLayout.vue'
 import { h } from 'vue'
 
 const props = {
-	ameliproHeaderInfos: {
+	headerInfos: {
 		serviceName: 'PAM',
 		homeHref: '/',
 		userInformationSummaryInfos: {
 			userName: 'John Doe',
-			denomination: 'M',
 			categorieSpecialite: 'Endocrinologue',
 			nomCabinet: 'Polyclinique des nuages',
 			adresseLigne1: '69 rue du Nirvana',

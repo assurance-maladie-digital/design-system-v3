@@ -52,6 +52,18 @@ describe('PageLayout', () => {
 		expect(brand.find('img[alt="Logo de ameli-pro"]').exists()).toBe(true)
 	})
 
+	it('permet de surcharger le texte alternatif du logo via locales', () => {
+		const wrapper = mountLayout({ props: { locales: { logoAlt: 'Accueil ameli-pro' } } })
+
+		expect(wrapper.find('header .sy-page-layout__brand img').attributes('alt')).toBe('Accueil ameli-pro')
+	})
+
+	it('colore le séparateur du logo avec la couleur courante plutôt qu’une valeur en dur', () => {
+		const wrapper = mountLayout()
+
+		expect(wrapper.find('header .sy-page-layout__brand svg').attributes('fill')).toBe('currentColor')
+	})
+
 	it('affiche les liens AmeliPro du footer et le numéro 3608', () => {
 		const wrapper = mountLayout()
 
@@ -74,7 +86,7 @@ describe('PageLayout', () => {
 		expect(wrapper.find('footer').text()).not.toContain('Version')
 	})
 
-	it('ne rend pas le bandeau du téléservice sans ameliproHeaderInfos.serviceName', () => {
+	it('ne rend pas le bandeau du téléservice sans headerInfos.serviceName', () => {
 		const wrapper = mountLayout()
 
 		expect(wrapper.find('.sy-page-layout__service-bar').exists()).toBe(false)
@@ -82,7 +94,7 @@ describe('PageLayout', () => {
 	})
 
 	it('affiche serviceName en titre de niveau 1 dans le bandeau du header', () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos: { serviceName: 'Nom du téléservice' } } })
+		const wrapper = mountLayout({ props: { headerInfos: { serviceName: 'Nom du téléservice' } } })
 
 		const bar = wrapper.find('header .sy-page-layout__service-bar')
 		expect(bar.find('h1').text()).toBe('Nom du téléservice')
@@ -90,7 +102,7 @@ describe('PageLayout', () => {
 	})
 
 	it('émet back au clic sur « Précédent »', async () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos: { serviceName: 'Nom du téléservice' } } })
+		const wrapper = mountLayout({ props: { headerInfos: { serviceName: 'Nom du téléservice' } } })
 
 		const backBtn = wrapper.find('.sy-page-layout__service-bar button')
 		expect(backBtn.text()).toBe('Précédent')
@@ -100,30 +112,15 @@ describe('PageLayout', () => {
 	})
 
 	it('permet de surcharger le libellé du bouton retour via locales', () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos: { serviceName: 'Nom' }, locales: { backLabel: 'Retour' } } })
+		const wrapper = mountLayout({ props: { headerInfos: { serviceName: 'Nom' }, locales: { backLabel: 'Retour' } } })
 
 		expect(wrapper.find('.sy-page-layout__service-bar button').text()).toBe('Retour')
 	})
 
 	it('utilise homeHref comme lien du logo', () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos: { homeHref: '/accueil' } } })
+		const wrapper = mountLayout({ props: { headerInfos: { homeHref: '/accueil' } } })
 
 		expect(wrapper.find('header a.logo').attributes('href')).toBe('/accueil')
-	})
-
-	it('accepte les clés AmeliPro non supportées sans les rendre dans le DOM', () => {
-		const wrapper = mountLayout({
-			props: {
-				ameliproHeaderInfos: {
-					serviceName: 'PAM',
-					displayStructureWebComponent: true,
-					displayServiceWebComponent: true,
-					backoffice: true,
-				},
-			},
-		})
-
-		expect(wrapper.html()).not.toMatch(/display-?structure|display-?service|backoffice/i)
 	})
 
 	it('émet footer-event quand un lien du FooterBar est cliqué', async () => {
@@ -154,6 +151,13 @@ describe('PageLayout', () => {
 		expect(link.attributes('href')).toBe('#main')
 		expect(link.text()).toBe('Aller au contenu principal')
 		expect(wrapper.element.firstElementChild?.matches('nav.sy-skip-link-container')).toBe(true)
+	})
+
+	it('utilise mainId comme id du <main> et comme cible du SkipLink', () => {
+		const wrapper = mountLayout({ props: { mainId: 'contenu' } })
+
+		expect(wrapper.find('main').attributes('id')).toBe('contenu')
+		expect(wrapper.find('a.sy-skip-link').attributes('href')).toBe('#contenu')
 	})
 
 	it('ne rend pas de SkipLink avec hideSkipLink', () => {
@@ -195,12 +199,11 @@ describe('PageLayout', () => {
 	}, 30000)
 })
 
-const ameliproHeaderInfos = {
+const headerInfos = {
 	serviceName: 'PAM',
 	homeHref: '/',
 	userInformationSummaryInfos: {
 		userName: 'John Doe',
-		denomination: 'M',
 		categorieSpecialite: 'Endocrinologue',
 		nomCabinet: 'Polyclinique des nuages',
 		adresseLigne1: '69 rue du Nirvana',
@@ -215,9 +218,6 @@ const ameliproHeaderInfos = {
 			email: 'mrJohnDoe@yahoo.fr',
 		},
 	},
-	displayStructureWebComponent: false,
-	displayServiceWebComponent: false,
-	backoffice: false,
 }
 
 describe('PageLayout – menu utilisateur', () => {
@@ -226,20 +226,20 @@ describe('PageLayout – menu utilisateur', () => {
 	})
 
 	async function openMenu() {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos }, attachTo: document.body })
+		const wrapper = mountLayout({ props: { headerInfos }, attachTo: document.body })
 		await wrapper.get('.sy-user-menu-btn').trigger('click')
 		const menu = document.body.querySelector<HTMLElement>('.sy-page-layout__user-menu-details')
 		return { wrapper, menu }
 	}
 
 	it('ne rend pas de UserMenuBtn sans userInformationSummaryInfos', () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos: { serviceName: 'PAM' } } })
+		const wrapper = mountLayout({ props: { headerInfos: { serviceName: 'PAM' } } })
 
 		expect(wrapper.find('.user-menu-btn').exists()).toBe(false)
 	})
 
 	it('affiche le nom et les informations de userInformationSummaryInfos dans le bouton fermé', () => {
-		const wrapper = mountLayout({ props: { ameliproHeaderInfos } })
+		const wrapper = mountLayout({ props: { headerInfos } })
 
 		const btn = wrapper.get('header .user-menu-btn')
 		expect(btn.text()).toContain('John Doe')
@@ -248,7 +248,7 @@ describe('PageLayout – menu utilisateur', () => {
 
 	it('utilise categorieSpecialite à défaut de nomCabinet', () => {
 		const wrapper = mountLayout({
-			props: { ameliproHeaderInfos: { userInformationSummaryInfos: { userName: 'John Doe', categorieSpecialite: 'Endocrinologue', adresseLigne1: '69 rue du Nirvana' } } },
+			props: { headerInfos: { userInformationSummaryInfos: { userName: 'John Doe', categorieSpecialite: 'Endocrinologue', adresseLigne1: '69 rue du Nirvana' } } },
 		})
 
 		expect(wrapper.get('.user-menu-btn .subtitle').element.textContent).toBe('Endocrinologue\n69 rue du Nirvana')
@@ -256,7 +256,7 @@ describe('PageLayout – menu utilisateur', () => {
 
 	it('affiche les deux lignes d’adresse sans nomCabinet ni categorieSpecialite', () => {
 		const wrapper = mountLayout({
-			props: { ameliproHeaderInfos: { userInformationSummaryInfos: { userName: 'John Doe', denomination: 'M', profil: 'Médecin', adresseLigne1: '69 rue du Nirvana', adresseLigne2: '00 000 ESPACE' } } },
+			props: { headerInfos: { userInformationSummaryInfos: { userName: 'John Doe', adresseLigne1: '69 rue du Nirvana', adresseLigne2: '00 000 ESPACE' } } },
 		})
 
 		expect(wrapper.get('.user-menu-btn .subtitle').element.textContent).toBe('69 rue du Nirvana\n00 000 ESPACE')
@@ -264,7 +264,7 @@ describe('PageLayout – menu utilisateur', () => {
 
 	it('ignore les lignes absentes de userInformationSummaryInfos', () => {
 		const wrapper = mountLayout({
-			props: { ameliproHeaderInfos: { userInformationSummaryInfos: { userName: 'John Doe', adresseLigne1: '69 rue du Nirvana' } } },
+			props: { headerInfos: { userInformationSummaryInfos: { userName: 'John Doe', adresseLigne1: '69 rue du Nirvana' } } },
 		})
 
 		expect(wrapper.get('.user-menu-btn .subtitle').element.textContent).toBe('69 rue du Nirvana')
@@ -273,10 +273,10 @@ describe('PageLayout – menu utilisateur', () => {
 	it('affiche le menu quand userInformationSummaryInfos est fourni après le montage, et le retire ensuite', async () => {
 		const wrapper = mountLayout()
 
-		await wrapper.setProps({ ameliproHeaderInfos })
+		await wrapper.setProps({ headerInfos })
 		expect(wrapper.find('.user-menu-btn').exists()).toBe(true)
 
-		await wrapper.setProps({ ameliproHeaderInfos: undefined })
+		await wrapper.setProps({ headerInfos: undefined })
 		expect(wrapper.find('.user-menu-btn').exists()).toBe(false)
 	})
 
@@ -298,7 +298,7 @@ describe('PageLayout – menu utilisateur', () => {
 	it('affiche le profil quand il est fourni', async () => {
 		const wrapper = mountLayout({
 			props: {
-				ameliproHeaderInfos: {
+				headerInfos: {
 					userInformationSummaryInfos: { userName: 'John Doe' },
 					userMenuInfos: { userMenuDetailsInfos: { userName: 'Mr John Doe', profil: 'Médecin généraliste' } },
 				},
@@ -343,7 +343,7 @@ describe('PageLayout – menu utilisateur', () => {
 
 	it('permet de surcharger les libellés du menu via locales', async () => {
 		const wrapper = mountLayout({
-			props: { ameliproHeaderInfos, locales: { accountLabel: 'Mon profil', logoutLabel: 'Se déconnecter' } },
+			props: { headerInfos, locales: { accountLabel: 'Mon profil', logoutLabel: 'Se déconnecter' } },
 			attachTo: document.body,
 		})
 		await wrapper.get('.sy-user-menu-btn').trigger('click')

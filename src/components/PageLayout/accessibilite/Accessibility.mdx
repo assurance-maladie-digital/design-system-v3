@@ -19,15 +19,15 @@ import {
 		<CriteriaCard title="Structure de la page">
 			<ul>
 				<li><strong>Repères uniques</strong> : le composant rend un seul <code>header</code> (via <code>HeaderBar</code>), un seul <code>main</code> et un seul <code>footer</code> (via <code>FooterBar</code>)</li>
-				<li><strong>Contenu principal</strong> : le slot par défaut est rendu dans <code>&lt;main id="main"&gt;</code></li>
-				<li><strong>Titre de niveau 1</strong> : la prop <code>ameliproHeaderInfos.serviceName</code> est rendue en <code>h1</code> dans le bandeau du téléservice</li>
-				<li><strong>Images</strong> : le logo amelipro et le numéro 3608 ont une alternative textuelle ; l'icône maison et le séparateur sont décoratifs</li>
+				<li><strong>Contenu principal</strong> : le slot par défaut est rendu dans <code>&lt;main&gt;</code>, dont l'identifiant est fourni par la prop <code>mainId</code> (<code>main</code> par défaut)</li>
+				<li><strong>Titre de niveau 1</strong> : la prop <code>headerInfos.serviceName</code> est rendue en <code>h1</code> dans le bandeau du téléservice</li>
+				<li><strong>Images</strong> : le logo du header et le numéro 3608 ont une alternative textuelle ; l'icône maison et le séparateur sont décoratifs</li>
 			</ul>
 		</CriteriaCard>
 
 		<CriteriaCard title="Lien d'évitement (RGAA 12.7)">
 			<ul>
-				<li>Un <code>SkipLink</code> est rendu en premier dans l'ordre de tabulation et cible <code>#main</code></li>
+				<li>Un <code>SkipLink</code> est rendu en premier dans l'ordre de tabulation et cible le <code>main</code> via <code>mainId</code></li>
 				<li>Le <code>main</code> porte <code>tabindex="-1"</code> : l'activation du lien y déplace le focus</li>
 				<li>Le libellé est personnalisable via la prop <code>locales</code> (<code>skipLinkLabel</code>)</li>
 			</ul>
@@ -45,7 +45,7 @@ import {
 		<ul>
 			<li>Ne pas ajouter de <code>&lt;main&gt;</code> ni de <code>role="main"</code> dans le slot par défaut</li>
 			<li>Ne pas désactiver le lien d'évitement (<code>hideSkipLink</code>) sauf si la page en fournit déjà un</li>
-			<li>Garder un seul titre de niveau 1 par page : avec <code>ameliproHeaderInfos.serviceName</code>, ne pas ajouter de <code>h1</code> dans le contenu ; sans <code>ameliproHeaderInfos.serviceName</code>, en fournir un dans le contenu</li>
+			<li>Garder un seul titre de niveau 1 par page : avec <code>headerInfos.serviceName</code>, ne pas ajouter de <code>h1</code> dans le contenu ; sans <code>headerInfos.serviceName</code>, en fournir un dans le contenu</li>
 		</ul>
 	</BestPracticesSection>
 </AccessibilityGuideLayout>
