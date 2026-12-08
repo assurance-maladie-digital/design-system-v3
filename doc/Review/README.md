@@ -87,10 +87,11 @@ Ce qui sort du périmètre de la PR part dans un ticket Jira de suivi et ne reta
 
 ### Quand plusieurs personnes relisent
 
-- Une PR a un reviewer principal, qui porte les deux tours et approuve.
-- Les autres reviewers postent pendant le premier tour. Il se ferme quand l'auteur annonce dans la PR qu'il prend les retours.
-- Passé ce moment, un nouveau reviewer ne signale que du bloquant. Le reste part dans un ticket de suivi ou au créneau technique.
+- Tous les reviewers postent pendant le premier tour. Il se ferme quand l'auteur annonce dans la PR qu'il prend les retours.
+- Au deuxième tour, chaque reviewer vérifie uniquement les corrections qu'il a demandées.
+- Passé le premier tour, un nouveau reviewer ne signale que du bloquant. Le reste part dans un ticket de suivi ou au créneau technique.
 - Deux reviewers en désaccord tranchent entre eux, pas à travers l'auteur.
+- Deux approbations sont préférables, une seule peut suffire.
 
 ## Faire évoluer les règles
 
