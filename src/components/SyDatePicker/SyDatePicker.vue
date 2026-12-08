@@ -65,7 +65,6 @@
 		'menu'(slotProps: SyDatePickerMenuSlotProps): void
 		'header'(slotProps: SyDatePickerHeaderSlotProps): void
 		'footer'(): void
-		'default'(): void
 		'prepend'(): void
 		'append'(): void
 		'prepend-inner'(): void

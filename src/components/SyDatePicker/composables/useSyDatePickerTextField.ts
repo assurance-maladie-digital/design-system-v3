@@ -7,7 +7,7 @@ import type {
 } from '../types'
 
 /** Slots of the root component forwarded to the text input */
-const TEXT_FIELD_SLOT_NAMES = new Set(['default', 'prepend', 'append', 'prepend-inner', 'append-inner', 'details'])
+const TEXT_FIELD_SLOT_NAMES = new Set(['prepend', 'append', 'prepend-inner', 'append-inner', 'details'])
 
 /** Validation state exposed by `useDatePickerValidation` */
 interface SyDatePickerValidationState {
