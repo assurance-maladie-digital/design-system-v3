@@ -1,0 +1,10 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks'
+import charte from './README.md?raw'
+
+<Meta title="Équipe DS/Charte review et IA" />
+
+{/* Page affichée dans le Storybook local seulement (voir .storybook/main.ts). Le texte vient de doc/Review/README.md : c'est ce fichier qu'il faut modifier. */}
+
+<Markdown>
+	{charte.replaceAll('](../../', '](https://github.com/assurance-maladie-digital/design-system-v3/blob/dev/')}
+</Markdown>
