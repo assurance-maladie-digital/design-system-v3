@@ -32,7 +32,6 @@
 **Général**
 
 - [ ] PR bien nommée (Composant : descriptif), pointe vers la bonne branche, issue liée
-- [ ] Passe IA faite par l'auteur avec la skill `review`, avant l'ouverture de la PR (voir `doc/Review/README.md`)
 - [ ] Maquettes respectées (équipe design informée si évolution) et design tokens utilisés
 - [ ] Aucun impact sur les usages existants, responsive vérifié
 - [ ] Deploy + SKSN checks OK
