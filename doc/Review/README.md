@@ -16,6 +16,8 @@ L'IA reste la bienvenue. On cadre seulement le moment où elle intervient et le 
 
 Le principe qui guide toutes les règles : l'IA propose, un humain décide et signe.
 
+Cette charte s'adresse à l'équipe du design system. Pour une PR venue d'une équipe projet, le reviewer applique sa part (relecture humaine, préfixes, deux tours) et fait lui-même la passe IA si l'auteur ne l'a pas faite.
+
 ## Avant la PR : l'auteur
 
 La passe IA a lieu une seule fois, avant l'ouverture de la PR, et c'est l'auteur qui la fait.
@@ -110,7 +112,7 @@ Au-delà de deux tours écrits, on se parle.
 2. Deuxième tour : le reviewer vérifie uniquement les corrections demandées. Il n'ouvre pas de nouveau sujet, sauf bug introduit par la correction.
 3. S'il reste un désaccord : un appel de 10 minutes, puis une ligne dans la PR qui résume la décision.
 
-Ce qui sort du périmètre de la PR part dans un ticket Jira de suivi et ne retarde pas le merge.
+Ce qui sort du périmètre de la PR part dans un ticket de suivi et ne retarde pas le merge.
 
 ### Quand plusieurs personnes relisent
 
