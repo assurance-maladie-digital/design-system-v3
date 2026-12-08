@@ -47,9 +47,14 @@ Il n'est pas nécessaire de lire la skill pour s'en servir. Elle classe ses rema
 
 ### Quand la passe IA ne s'applique pas
 
-La passe IA est obligatoire dès que la PR modifie un fichier de `src/` (composants, stories, documentation `.mdx` et libellés compris) ou la configuration du build (`vite.config.ts`, `package.json`, fichiers `tsconfig`). Elle ne s'applique pas :
+La passe IA est obligatoire dès que la PR peut changer ce que reçoivent les projets :
 
-- aux PR qui ne touchent ni `src/` ni la configuration du build : documentation interne de `doc/`, CI, gabarits GitHub ;
+- un fichier de `src/`, stories, documentation `.mdx` et libellés compris ;
+- tout fichier qui joue sur le paquet publié : `package.json`, `vite.config.ts`, les `tsconfig`, `pnpm-workspace.yaml`, le dossier `patches/`. Une montée de dépendance faite à la main en fait partie.
+
+Elle ne s'applique pas :
+
+- aux PR qui ne touchent rien de cela : documentation interne de `doc/`, CI, gabarits GitHub ;
 - aux PR ouvertes par Renovate, sauf montée de version majeure.
 
 Un hotfix garde la passe IA. Sa review se fait en un seul tour, rapidement, et ne traite que les bloquants.
