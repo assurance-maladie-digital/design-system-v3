@@ -85,6 +85,13 @@ Au-delà de deux tours écrits, on se parle.
 
 Ce qui sort du périmètre de la PR part dans un ticket Jira de suivi et ne retarde pas le merge.
 
+### Quand plusieurs personnes relisent
+
+- Une PR a un reviewer principal, qui porte les deux tours et approuve.
+- Les autres reviewers postent pendant le premier tour. Il se ferme quand l'auteur annonce dans la PR qu'il prend les retours.
+- Passé ce moment, un nouveau reviewer ne signale que du bloquant. Le reste part dans un ticket de suivi ou au créneau technique.
+- Deux reviewers en désaccord tranchent entre eux, pas à travers l'auteur.
+
 ## Faire évoluer les règles
 
 Les règles changent pendant le créneau technique hebdomadaire, jamais dans la PR d'un collègue. Cette charte se modifie par PR, comme le reste du dépôt.
