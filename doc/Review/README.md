@@ -45,6 +45,15 @@ Il n'est pas nécessaire de lire la skill pour s'en servir. Elle classe ses rema
 | `medium` | `suggestion:` |
 | `low` | `détail:` |
 
+### Quand la passe IA ne s'applique pas
+
+La passe IA est obligatoire dès que la PR modifie un fichier de `src/` (composants, stories, documentation `.mdx` et libellés compris) ou la configuration du build (`vite.config.ts`, `package.json`, fichiers `tsconfig`). Elle ne s'applique pas :
+
+- aux PR qui ne touchent ni `src/` ni la configuration du build : documentation interne de `doc/`, CI, gabarits GitHub ;
+- aux PR ouvertes par Renovate, sauf montée de version majeure.
+
+Un hotfix garde la passe IA. Sa review se fait en un seul tour, rapidement, et ne traite que les bloquants.
+
 ## Pendant la review : le reviewer
 
 Le reviewer relit en humain et ne relance pas sa propre IA sur la PR.
