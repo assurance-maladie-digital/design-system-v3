@@ -1,9 +1,8 @@
 <script setup lang="ts">
-	import { mdiArrowLeft, mdiHome } from '@mdi/js'
+	import { mdiArrowLeft } from '@mdi/js'
 	import { computed } from 'vue'
 	import logo from '@/components/LogoBrandSection/assets/ameli-pro.svg'
 	import phoneNumberImg from '@/assets/amelipro/img/numero_3608.svg'
-	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 	import FooterBar from '@/components/FooterBar/FooterBar.vue'
 	import HeaderBar from '@/components/HeaderBar/HeaderBar.vue'
 	import SkipLink from '@/components/SkipLink/SkipLink.vue'
@@ -99,11 +98,6 @@
 					>
 						<path d="M14.3 49.3c-.2 0-.4-.2-.4-.4V14.2c0-.2.2-.4.4-.4.3 0 .5.2.5.4v34.7c0 .2-.2.4-.5.4Z" />
 					</svg>
-					<SyIcon
-						:icon="mdiHome"
-						decorative
-						class="sy-page-layout__home-icon d-none d-sm-inline-flex mr-2"
-					/>
 					<img
 						:src="logo"
 						:alt="locales.logoAlt"

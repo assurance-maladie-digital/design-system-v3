@@ -41,13 +41,11 @@ describe('PageLayout', () => {
 		expect(wrapper.classes()).toContain('theme-ap')
 	})
 
-	it('affiche le logo amelipro précédé d’une icône maison décorative dans le header', () => {
+	it('affiche le logo amelipro sans icône maison dans le header', () => {
 		const wrapper = mountLayout()
 
 		const brand = wrapper.find('header .sy-page-layout__brand')
-		const icon = brand.find('.sy-page-layout__home-icon')
-		expect(icon.exists()).toBe(true)
-		expect(icon.attributes('aria-hidden')).toBe('true')
+		expect(brand.find('.v-icon').exists()).toBe(false)
 		expect(brand.find('img[alt="Logo de ameli-pro"]').exists()).toBe(true)
 	})
 
