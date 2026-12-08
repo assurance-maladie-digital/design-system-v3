@@ -2,9 +2,9 @@
 
 ## En bref
 
-- L'auteur fait la passe IA, une seule fois, avant d'ouvrir la PR.
+- L'auteur fait la passe IA, une seule fois, avant d'ouvrir la PR, dès que celle-ci peut changer ce que reçoivent les projets.
 - Le reviewer relit en humain, vérifie lui-même et assume chaque remarque.
-- Chaque commentaire porte un préfixe : `bloquant:`, `suggestion:` ou `détail:`. Seul un bloquant empêche le merge.
+- Chaque commentaire porte un préfixe : `bloquant:`, `suggestion:` ou `détail:`. Seul un bloquant empêche le merge : sans bloquant, le reviewer approuve dès le premier tour.
 - Deux tours écrits maximum, puis on s'appelle dix minutes.
 - Les règles évoluent pendant le créneau technique hebdomadaire.
 
@@ -25,7 +25,7 @@ La passe IA a lieu une seule fois, avant l'ouverture de la PR, et c'est l'auteur
 - L'auteur lance la review IA avec la configuration partagée, versionnée dans le dépôt : la skill [`review`](../../.agents/skills/review/SKILL.md), référencée dans [AGENTS.md](../../AGENTS.md).
 - Il traite les remarques pertinentes et écarte les autres, sans avoir à s'en justifier.
 - Il a relu, compris et testé le code avant d'ouvrir la PR, qu'il soit généré ou non : il doit pouvoir expliquer chaque ligne.
-- Il ouvre la PR avec la checklist remplie, dont la case « Passe IA faite », et une description courte, qui suit le [gabarit de PR](../../.github/PULL_REQUEST_TEMPLATE.md) et dit ce qui est volontairement laissé de côté.
+- Il ouvre la PR avec la checklist remplie et une description courte, qui suit le [gabarit de PR](../../.github/PULL_REQUEST_TEMPLATE.md) et dit ce qui est volontairement laissé de côté.
 - Si la description est générée, il la relit et la raccourcit. Un texte que l'auteur n'a pas lu, personne n'a à le lire.
 - Une PR vise un seul sujet. Si elle grossit, on la découpe.
 - Pour un changement conséquent (API publique, nouveau composant), 15 minutes de cadrage à deux précèdent le code.
@@ -36,16 +36,17 @@ La passe IA a lieu une seule fois, avant l'ouverture de la PR, et c'est l'auteur
 1. Se placer sur sa branche, à jour avec `dev`, tous les changements commités.
 2. Ouvrir son assistant IA à la racine du dépôt. La skill `review` est chargée automatiquement par Claude Code, opencode et Windsurf ; pour les autres outils, voir [AGENTS.md](../../AGENTS.md) §2.
 3. Demander : « Fais une review de ma branche par rapport à `dev` avec la skill review. »
-4. Lire le résultat en entier, corriger ce qui est pertinent, écarter le reste.
+4. Lire le résultat en entier avant de corriger quoi que ce soit.
 5. Ouvrir la PR seulement après, et cocher la case « Passe IA faite » du gabarit de PR.
 
-Il n'est pas nécessaire de lire la skill pour s'en servir. Elle classe ses remarques par sévérité, en anglais. Correspondance avec les niveaux de cette charte :
+Il n'est pas nécessaire de lire la skill pour s'en servir. Elle classe ses remarques par sévérité, en anglais :
 
-| Sévérité de la skill | Niveau de la charte |
+| Sévérité de la skill | Ce que l'auteur en fait |
 | --- | --- |
-| `critical`, `high` | `bloquant:` s'il s'agit d'un bug réel ou d'une règle écrite |
-| `medium` | `suggestion:` |
-| `low` | `détail:` |
+| `critical`, `high` | À corriger avant d'ouvrir la PR, sauf faux positif |
+| `medium`, `low` | À son appréciation |
+
+Ces sévérités ne sont pas les préfixes de review : `bloquant:`, `suggestion:` et `détail:` servent aux commentaires du reviewer.
 
 ### Quand la passe IA ne s'applique pas
 
@@ -129,3 +130,5 @@ Les règles changent pendant le créneau technique hebdomadaire, jamais dans la 
 - Chacun y apporte les remarques qui reviennent souvent, qu'elles viennent d'une IA ou d'un humain.
 - Pour chacune, l'équipe tranche : elle devient une règle de lint, une ligne dans AGENTS.md ou un point de checklist, ou bien on arrête de la faire.
 - La configuration de la review IA évolue au même endroit, par PR comme le reste du code.
+
+On fait le point sur cette charte au créneau technique, un mois après son adoption.
