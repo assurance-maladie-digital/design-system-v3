@@ -130,5 +130,3 @@ Les règles changent pendant le créneau technique hebdomadaire, jamais dans la 
 - Chacun y apporte les remarques qui reviennent souvent, qu'elles viennent d'une IA ou d'un humain.
 - Pour chacune, l'équipe tranche : elle devient une règle de lint, une ligne dans AGENTS.md ou un point de checklist, ou bien on arrête de la faire.
 - La configuration de la review IA évolue au même endroit, par PR comme le reste du code.
-
-On fait le point sur cette charte au créneau technique, un mois après son adoption.
