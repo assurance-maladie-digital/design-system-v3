@@ -1,4 +1,4 @@
-# Charte review et IA — Synapse
+# Charte review et IA
 
 ## En bref
 
