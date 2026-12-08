@@ -1,9 +1,16 @@
 # Charte review et IA — Synapse
 
+## En bref
+
+- L'auteur fait la passe IA, une seule fois, avant d'ouvrir la PR.
+- Le reviewer relit en humain, vérifie lui-même et assume chaque remarque.
+- Chaque commentaire porte un préfixe : `bloquant:`, `suggestion:` ou `détail:`. Seul un bloquant empêche le merge.
+- Deux tours écrits maximum, puis on s'appelle dix minutes.
+- Les règles évoluent pendant le créneau technique hebdomadaire.
 
 ## Pourquoi cette charte
 
-Une PR doit avoir une ligne d'arrivée connue de tous : c'est ce que cette charte fixe. Aujourd'hui, chacun relance sa propre IA sur les PR des autres. Chaque passe trouve de nouvelles remarques, les reviews s'allongent et on se parle moins.
+Une PR doit avoir une ligne d'arrivée connue de tous : c'est ce que cette charte fixe. Sans règle commune, chacun relance sa propre IA sur les PR des autres : chaque passe trouve de nouvelles remarques, les reviews s'allongent et on se parle moins.
 
 L'IA reste la bienvenue. On cadre seulement le moment où elle intervient et le poids de ce qu'elle produit.
 
@@ -59,6 +66,12 @@ Seul un commentaire bloquant empêche le merge, et il doit s'appuyer sur un bug 
 | `bloquant:` | Bug, régression, rupture d'API non documentée, non-respect d'AGENTS.md ou de la checklist de PR | À corriger avant le merge |
 | `suggestion:` | Une amélioration que le reviewer recommande | L'auteur décide, sans nouveau tour |
 | `détail:` | Préférence de style, nommage, micro-optimisation | Facultatif, aucune réponse attendue |
+
+Exemples :
+
+- `bloquant:` la prop `closable` est supprimée sans fichier dans `dev/ReleasesAlerts/` : c'est un changement cassant non documenté.
+- `suggestion:` ce `watch` recalcule une valeur dérivée, un `computed` suffirait.
+- `détail:` je nommerais cette variable `isOpen` plutôt que `open`.
 
 Un commentaire sans préfixe vaut suggestion. Une préférence qui n'est écrite nulle part n'est jamais bloquante : si elle mérite de le devenir, elle passe par le créneau technique.
 
