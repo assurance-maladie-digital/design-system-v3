@@ -41,18 +41,6 @@ function mountLayout(options: MountOptions = {}) {
 }
 
 describe('PageLayout', () => {
-	it('force le thème AmeliPro (ap)', () => {
-		const wrapper = mountLayout()
-
-		expect(wrapper.find('.v-theme--ap').exists()).toBe(true)
-	})
-
-	it('applique la classe theme-ap pour les variables CSS AmeliPro du Design System', () => {
-		const wrapper = mountLayout()
-
-		expect(wrapper.classes()).toContain('theme-ap')
-	})
-
 	it('affiche le logo amelipro sans icône maison dans le header', () => {
 		const wrapper = mountLayout()
 

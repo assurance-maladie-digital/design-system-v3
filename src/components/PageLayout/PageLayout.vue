@@ -88,11 +88,7 @@
 </script>
 
 <template>
-	<VThemeProvider
-		theme="ap"
-		with-background
-		class="sy-page-layout theme-ap d-flex flex-column"
-	>
+	<div class="sy-page-layout d-flex flex-column">
 		<SkipLink
 			v-if="!hideSkipLink"
 			:target="`#${mainId}`"
@@ -237,7 +233,7 @@
 				</li>
 			</template>
 		</FooterBar>
-	</VThemeProvider>
+	</div>
 </template>
 
 <style lang="scss" scoped>
