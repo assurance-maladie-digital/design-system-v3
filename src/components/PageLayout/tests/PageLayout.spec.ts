@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { createVuetifyInstance } from '@/vuetifyConfig'
 import PageLayout from '../PageLayout.vue'
@@ -320,22 +319,20 @@ describe('PageLayout – menu utilisateur', () => {
 	})
 
 	it('émet account au clic sur « Mon compte »', async () => {
-		const { wrapper, menu } = await openMenu()
+		const { wrapper } = await openMenu()
 
-		const btn = [...menu!.querySelectorAll<HTMLElement>('button')].find(b => b.textContent?.trim() === 'Mon compte')
-		btn?.click()
-		await nextTick()
+		const btn = wrapper.findAllComponents({ name: 'VBtn' }).find(b => b.text() === 'Mon compte')
+		await btn?.trigger('click')
 
 		expect(wrapper.emitted('account')).toHaveLength(1)
 		wrapper.unmount()
 	})
 
 	it('émet logout au clic sur « Déconnexion »', async () => {
-		const { wrapper, menu } = await openMenu()
+		const { wrapper } = await openMenu()
 
-		const btn = [...menu!.querySelectorAll<HTMLElement>('button')].find(b => b.textContent?.trim() === 'Déconnexion')
-		btn?.click()
-		await nextTick()
+		const btn = wrapper.findAllComponents({ name: 'VBtn' }).find(b => b.text() === 'Déconnexion')
+		await btn?.trigger('click')
 
 		expect(wrapper.emitted('logout')).toHaveLength(1)
 		wrapper.unmount()
