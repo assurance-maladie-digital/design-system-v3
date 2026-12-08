@@ -22,6 +22,22 @@ La passe IA a lieu une seule fois, avant l'ouverture de la PR, et c'est l'auteur
 - Pour un changement conséquent (API publique, nouveau composant), 15 minutes de cadrage à deux précèdent le code.
 - API publique, tokens et dépréciations restent des décisions humaines : l'IA peut en proposer, elle ne les tranche pas.
 
+### Lancer la passe IA
+
+1. Se placer sur sa branche, à jour avec `dev`, tous les changements commités.
+2. Ouvrir son assistant IA à la racine du dépôt. La skill `review` est chargée automatiquement par Claude Code, opencode et Windsurf ; pour les autres outils, voir [AGENTS.md](../AGENTS.md) §2.
+3. Demander : « Fais une review de ma branche par rapport à `dev` avec la skill review. »
+4. Lire le résultat en entier, corriger ce qui est pertinent, écarter le reste.
+5. Ouvrir la PR seulement après.
+
+Il n'est pas nécessaire de lire la skill pour s'en servir. Elle classe ses remarques par sévérité, en anglais. Correspondance avec les niveaux de cette charte :
+
+| Sévérité de la skill | Niveau de la charte |
+| --- | --- |
+| `critical`, `high` | `bloquant:` s'il s'agit d'un bug réel ou d'une règle écrite |
+| `medium` | `suggestion:` |
+| `low` | `détail:` |
+
 ## Pendant la review : le reviewer
 
 Le reviewer relit en humain et ne relance pas sa propre IA sur la PR.
