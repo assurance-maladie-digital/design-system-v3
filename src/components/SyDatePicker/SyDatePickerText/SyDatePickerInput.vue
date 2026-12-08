@@ -2,6 +2,7 @@
 	import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 	import SyTextField from '@/components/Customs/SyTextField/SyTextField.vue'
 	import { mdiCalendar } from '@mdi/js'
+	import { DEFAULT_LOCALE } from '@/constants/locales'
 	import { vMaska } from 'maska/vue'
 	import { computed, inject, ref, toRef, useId, useSlots, type ComputedRef } from 'vue'
 	import { locales as defaultLocales } from '../locales'
@@ -32,7 +33,7 @@
 		textValue: undefined,
 		inputFormat: 'DD/MM/YYYY',
 		separator: ' - ',
-		locale: 'fr-FR',
+		locale: DEFAULT_LOCALE,
 		errorMessages: null,
 		warningMessages: null,
 		successMessages: null,

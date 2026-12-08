@@ -102,6 +102,15 @@ const meta: Meta<typeof SyDatePicker> = {
 				category: 'props',
 			},
 		},
+		'locale': {
+			description: 'Langue (tag IETF, ex. `fr-FR`, `en-US`) utilisée pour le formatage et le parsing des dates (dayjs/Intl). La langue du navigateur n’est pas détectée : le rendu est identique en SSR et côté client. Passez la langue de l’utilisateur explicitement depuis votre application si elle diffère du défaut.',
+			control: 'text',
+			table: {
+				type: { summary: 'string' },
+				defaultValue: { summary: 'fr-FR' },
+				category: 'props',
+			},
+		},
 		...getValidationDocumentation('base'),
 		'input': {
 			description: 'Slot de remplacement du champ de saisie. Il reçoit le contexte de validation, le texte du champ et le bouton d’ouverture du sélecteur visuel pour conserver le comportement sans réécrire l’intégralité du composant.',
@@ -1237,6 +1246,49 @@ export const CustomRangeSeparator: Story = {
 						label="Période"
 						separator=" au "
 						help-text="Format JJ/MM/AAAA au JJ/MM/AAAA"
+					/>
+				</template>`,
+			},
+		],
+	},
+}
+
+export const CustomLocale: Story = {
+	args: {
+		label: 'Start date',
+		modelValue: new Date(2025, 10, 11),
+		locale: 'en-US',
+	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<SyDatePicker
+						v-model="selectedDate"
+						label="Start date"
+						locale="en-US"
 					/>
 				</template>`,
 			},

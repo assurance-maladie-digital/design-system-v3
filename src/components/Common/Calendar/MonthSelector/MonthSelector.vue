@@ -1,24 +1,38 @@
 <script setup lang="ts">
-	import { onMounted, onUnmounted, useTemplateRef, inject } from 'vue'
+	import { computed, inject, onMounted, onUnmounted, useTemplateRef } from 'vue'
 	import { useMonthGrid } from './useMonthGrid'
+	import { DEFAULT_LOCALE } from '@/constants/locales'
 	import { calendarLocalesKey } from '../locales'
 
-	const props = defineProps<{
-		modelValue: number | undefined
-	}>()
+	const props = withDefaults(defineProps<{
+		modelValue?: number | undefined
+		locale?: string
+	}>(), {
+		modelValue: undefined,
+		locale: undefined,
+	})
 
 	const emits = defineEmits<{
 		(event: 'update:modelValue', value: number): void
 	}>()
 
+	const locales = inject(calendarLocalesKey)!
+
+	// Legacy default kept for MonthPicker (browser language, guarded for SSR).
+	// SyDatePicker always passes `locale` explicitly, so it never relies on this branch.
+	const locale = computed(() => props.locale
+		?? (typeof navigator === 'undefined'
+			? DEFAULT_LOCALE
+			: navigator.language || DEFAULT_LOCALE))
+
 	function getMonthName(monthIndex: number): string {
-		return Intl.DateTimeFormat(navigator.language, { month: 'long' }).format(
+		return Intl.DateTimeFormat(locale.value, { month: 'long' }).format(
 			new Date(0, monthIndex - 1),
 		)
 	}
 
 	function getMonthShortName(monthIndex: number): string {
-		return Intl.DateTimeFormat(navigator.language, { month: 'short' }).format(
+		return Intl.DateTimeFormat(locale.value, { month: 'short' }).format(
 			new Date(0, monthIndex - 1),
 		)
 	}
@@ -55,9 +69,6 @@
 	onUnmounted(() => {
 		clearTimeout(focusTimeout)
 	})
-
-	const locales = inject(calendarLocalesKey)!
-
 </script>
 
 <template>

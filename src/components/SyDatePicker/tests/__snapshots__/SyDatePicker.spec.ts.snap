@@ -8,25 +8,25 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
         Sélectionner une date
       </div>
       <div
-        aria-label="Saturday, December 12, 2026"
+        aria-label="samedi 12 décembre 2026"
         class="
           sy-date-picker-header__label
           visual-picker-header__date
         "
         id="v-7-title"
       >
-        Saturday, December 12, 2026
+        samedi 12 décembre 2026
       </div>
       <div class="sy-date-picker-header__controls">
         <div class="sy-date-picker-header__selector">
           <button
-            aria-label="Sélectionner un mois, le mois sélectionné est Dec."
+            aria-label="Sélectionner un mois, le mois sélectionné est déc."
             aria-pressed="false"
             class="visual-picker-month-btn"
-            title="Sélectionner un mois, le mois sélectionné est Dec."
+            title="Sélectionner un mois, le mois sélectionné est déc."
             type="button"
           >
-            Dec.
+            déc.
             <i
               aria-hidden="true"
               class="
@@ -127,7 +127,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
         <div class="sy-calendar__table-wrapper">
           <table
             aria-describedby="sy-calendar-instructions-v-9"
-            aria-label="December 2026"
+            aria-label="décembre 2026"
             class="sy-calendar"
             role="grid"
           >
@@ -135,42 +135,42 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
               <tr class="sy-calendar__weekdays">
                 <th scope="col">
                   <div aria-hidden="true">
+                    L
+                  </div>
+                  <div class="d-sr-only">
+                    lundi
+                  </div>
+                </th>
+                <th scope="col">
+                  <div aria-hidden="true">
                     M
                   </div>
                   <div class="d-sr-only">
-                    Monday
+                    mardi
                   </div>
                 </th>
                 <th scope="col">
                   <div aria-hidden="true">
-                    T
+                    M
                   </div>
                   <div class="d-sr-only">
-                    Tuesday
+                    mercredi
                   </div>
                 </th>
                 <th scope="col">
                   <div aria-hidden="true">
-                    W
+                    J
                   </div>
                   <div class="d-sr-only">
-                    Wednesday
+                    jeudi
                   </div>
                 </th>
                 <th scope="col">
                   <div aria-hidden="true">
-                    T
+                    V
                   </div>
                   <div class="d-sr-only">
-                    Thursday
-                  </div>
-                </th>
-                <th scope="col">
-                  <div aria-hidden="true">
-                    F
-                  </div>
-                  <div class="d-sr-only">
-                    Friday
+                    vendredi
                   </div>
                 </th>
                 <th scope="col">
@@ -178,15 +178,15 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                     S
                   </div>
                   <div class="d-sr-only">
-                    Saturday
+                    samedi
                   </div>
                 </th>
                 <th scope="col">
                   <div aria-hidden="true">
-                    S
+                    D
                   </div>
                   <div class="d-sr-only">
-                    Sunday
+                    dimanche
                   </div>
                 </th>
               </tr>
@@ -194,7 +194,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
             <tbody data-month="2026-12">
               <tr class="sy-calendar__week">
                 <td
-                  aria-label="Monday, November 30, 2026"
+                  aria-label="lundi 30 novembre 2026"
                   class="
                     day-2026-11-30
                     sy-calendar__day
@@ -210,7 +210,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                 </td>
                 <td
                   aria-current="date"
-                  aria-label="Tuesday, December 1, 2026"
+                  aria-label="mardi 1 décembre 2026"
                   class="
                     day-2026-12-01
                     sy-calendar__day
@@ -225,7 +225,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Wednesday, December 2, 2026"
+                  aria-label="mercredi 2 décembre 2026"
                   class="
                     day-2026-12-02
                     sy-calendar__day
@@ -239,7 +239,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Thursday, December 3, 2026"
+                  aria-label="jeudi 3 décembre 2026"
                   class="
                     day-2026-12-03
                     sy-calendar__day
@@ -253,7 +253,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Friday, December 4, 2026"
+                  aria-label="vendredi 4 décembre 2026"
                   class="
                     day-2026-12-04
                     sy-calendar__day
@@ -267,7 +267,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Saturday, December 5, 2026"
+                  aria-label="samedi 5 décembre 2026"
                   class="
                     day-2026-12-05
                     sy-calendar__day
@@ -282,7 +282,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Sunday, December 6, 2026"
+                  aria-label="dimanche 6 décembre 2026"
                   class="
                     day-2026-12-06
                     sy-calendar__day
@@ -299,7 +299,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
               </tr>
               <tr class="sy-calendar__week">
                 <td
-                  aria-label="Monday, December 7, 2026"
+                  aria-label="lundi 7 décembre 2026"
                   class="
                     day-2026-12-07
                     sy-calendar__day
@@ -313,7 +313,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Tuesday, December 8, 2026"
+                  aria-label="mardi 8 décembre 2026"
                   class="
                     day-2026-12-08
                     sy-calendar__day
@@ -327,7 +327,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Wednesday, December 9, 2026"
+                  aria-label="mercredi 9 décembre 2026"
                   class="
                     day-2026-12-09
                     sy-calendar__day
@@ -341,7 +341,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Thursday, December 10, 2026"
+                  aria-label="jeudi 10 décembre 2026"
                   class="
                     day-2026-12-10
                     sy-calendar__day
@@ -355,7 +355,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Friday, December 11, 2026"
+                  aria-label="vendredi 11 décembre 2026"
                   class="
                     day-2026-12-11
                     sy-calendar__day
@@ -369,7 +369,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Saturday, December 12, 2026"
+                  aria-label="samedi 12 décembre 2026"
                   aria-selected="true"
                   class="
                     day-2026-12-12
@@ -386,7 +386,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Sunday, December 13, 2026"
+                  aria-label="dimanche 13 décembre 2026"
                   class="
                     day-2026-12-13
                     sy-calendar__day
@@ -403,7 +403,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
               </tr>
               <tr class="sy-calendar__week">
                 <td
-                  aria-label="Monday, December 14, 2026"
+                  aria-label="lundi 14 décembre 2026"
                   class="
                     day-2026-12-14
                     sy-calendar__day
@@ -417,7 +417,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Tuesday, December 15, 2026"
+                  aria-label="mardi 15 décembre 2026"
                   class="
                     day-2026-12-15
                     sy-calendar__day
@@ -431,7 +431,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Wednesday, December 16, 2026"
+                  aria-label="mercredi 16 décembre 2026"
                   class="
                     day-2026-12-16
                     sy-calendar__day
@@ -445,7 +445,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Thursday, December 17, 2026"
+                  aria-label="jeudi 17 décembre 2026"
                   class="
                     day-2026-12-17
                     sy-calendar__day
@@ -459,7 +459,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Friday, December 18, 2026"
+                  aria-label="vendredi 18 décembre 2026"
                   class="
                     day-2026-12-18
                     sy-calendar__day
@@ -473,7 +473,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Saturday, December 19, 2026"
+                  aria-label="samedi 19 décembre 2026"
                   class="
                     day-2026-12-19
                     sy-calendar__day
@@ -488,7 +488,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Sunday, December 20, 2026"
+                  aria-label="dimanche 20 décembre 2026"
                   class="
                     day-2026-12-20
                     sy-calendar__day
@@ -505,7 +505,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
               </tr>
               <tr class="sy-calendar__week">
                 <td
-                  aria-label="Monday, December 21, 2026"
+                  aria-label="lundi 21 décembre 2026"
                   class="
                     day-2026-12-21
                     sy-calendar__day
@@ -519,7 +519,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Tuesday, December 22, 2026"
+                  aria-label="mardi 22 décembre 2026"
                   class="
                     day-2026-12-22
                     sy-calendar__day
@@ -533,7 +533,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Wednesday, December 23, 2026"
+                  aria-label="mercredi 23 décembre 2026"
                   class="
                     day-2026-12-23
                     sy-calendar__day
@@ -547,7 +547,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Thursday, December 24, 2026"
+                  aria-label="jeudi 24 décembre 2026"
                   class="
                     day-2026-12-24
                     sy-calendar__day
@@ -561,7 +561,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Friday, December 25, 2026"
+                  aria-label="vendredi 25 décembre 2026"
                   class="
                     day-2026-12-25
                     sy-calendar__day
@@ -575,7 +575,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Saturday, December 26, 2026"
+                  aria-label="samedi 26 décembre 2026"
                   class="
                     day-2026-12-26
                     sy-calendar__day
@@ -590,7 +590,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Sunday, December 27, 2026"
+                  aria-label="dimanche 27 décembre 2026"
                   class="
                     day-2026-12-27
                     sy-calendar__day
@@ -607,7 +607,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
               </tr>
               <tr class="sy-calendar__week">
                 <td
-                  aria-label="Monday, December 28, 2026"
+                  aria-label="lundi 28 décembre 2026"
                   class="
                     day-2026-12-28
                     sy-calendar__day
@@ -621,7 +621,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Tuesday, December 29, 2026"
+                  aria-label="mardi 29 décembre 2026"
                   class="
                     day-2026-12-29
                     sy-calendar__day
@@ -635,7 +635,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Wednesday, December 30, 2026"
+                  aria-label="mercredi 30 décembre 2026"
                   class="
                     day-2026-12-30
                     sy-calendar__day
@@ -649,7 +649,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Thursday, December 31, 2026"
+                  aria-label="jeudi 31 décembre 2026"
                   class="
                     day-2026-12-31
                     sy-calendar__day
@@ -663,7 +663,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Friday, January 1, 2027"
+                  aria-label="vendredi 1 janvier 2027"
                   class="
                     day-2027-01-01
                     sy-calendar__day
@@ -678,7 +678,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Saturday, January 2, 2027"
+                  aria-label="samedi 2 janvier 2027"
                   class="
                     day-2027-01-02
                     sy-calendar__day
@@ -694,7 +694,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Sunday, January 3, 2027"
+                  aria-label="dimanche 3 janvier 2027"
                   class="
                     day-2027-01-03
                     sy-calendar__day
@@ -712,7 +712,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
               </tr>
               <tr class="sy-calendar__week">
                 <td
-                  aria-label="Monday, January 4, 2027"
+                  aria-label="lundi 4 janvier 2027"
                   class="
                     day-2027-01-04
                     sy-calendar__day
@@ -727,7 +727,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Tuesday, January 5, 2027"
+                  aria-label="mardi 5 janvier 2027"
                   class="
                     day-2027-01-05
                     sy-calendar__day
@@ -742,7 +742,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Wednesday, January 6, 2027"
+                  aria-label="mercredi 6 janvier 2027"
                   class="
                     day-2027-01-06
                     sy-calendar__day
@@ -757,7 +757,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Thursday, January 7, 2027"
+                  aria-label="jeudi 7 janvier 2027"
                   class="
                     day-2027-01-07
                     sy-calendar__day
@@ -772,7 +772,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Friday, January 8, 2027"
+                  aria-label="vendredi 8 janvier 2027"
                   class="
                     day-2027-01-08
                     sy-calendar__day
@@ -787,7 +787,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Saturday, January 9, 2027"
+                  aria-label="samedi 9 janvier 2027"
                   class="
                     day-2027-01-09
                     sy-calendar__day
@@ -803,7 +803,7 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
                   </div>
                 </td>
                 <td
-                  aria-label="Sunday, January 10, 2027"
+                  aria-label="dimanche 10 janvier 2027"
                   class="
                     day-2027-01-10
                     sy-calendar__day

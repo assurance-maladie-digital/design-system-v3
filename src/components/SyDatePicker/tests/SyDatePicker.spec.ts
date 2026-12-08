@@ -141,13 +141,13 @@ describe('SyDatePicker', () => {
 		await openMenu(wrapper)
 
 		const monthBtn = document.body.querySelector('.visual-picker-month-btn') as HTMLElement
-		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, le mois sélectionné est Dec.')
+		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, le mois sélectionné est déc.')
 
 		const nextMonthBtn = document.body.querySelector('.sy-date-picker-header__nav--next') as HTMLElement
 		nextMonthBtn.click()
 		await nextTick()
 
-		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, nous sommes actuellement en Jan.')
+		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, nous sommes actuellement en janv')
 
 		wrapper.unmount()
 	})
@@ -372,7 +372,7 @@ describe('SyDatePicker', () => {
 			const menuEl = document.body.querySelector('.sy-date-picker-menu') as HTMLElement
 			expect(menuEl.querySelector('.sy-date-picker-header__nav--prev')).toBeTruthy()
 			expect(menuEl.querySelector('.sy-date-picker-header__nav--next')).toBeTruthy()
-			expect(menuEl.querySelector('.sy-date-picker-header__label')?.textContent).toContain(new Intl.DateTimeFormat(navigator.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
+			expect(menuEl.querySelector('.sy-date-picker-header__label')?.textContent).toContain(new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
 
 			await (menuEl.querySelector('.sy-date-picker-header__nav--next') as HTMLElement).click()
 			expect(wrapper.findComponent({ name: 'Calendar' }).find('tbody').attributes('data-month')).toBe('2026-10')
@@ -535,7 +535,7 @@ describe('SyDatePicker', () => {
 			await openMenu(wrapper)
 
 			const headerDate = wrapper.findComponent(SyDatePickerHeader).find('.visual-picker-header__date')
-			expect(headerDate.text()).toBe(new Intl.DateTimeFormat(navigator.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
+			expect(headerDate.text()).toBe(new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
 
 			const monthPillButton = wrapper.findComponent(SyDatePickerHeader).find('.visual-picker-month-btn')
 			await monthPillButton.trigger('click')
@@ -543,11 +543,11 @@ describe('SyDatePicker', () => {
 			const monthButton = wrapper.findComponent({ name: 'MonthSelector' }).find('.month-11')
 			await monthButton.trigger('click')
 
-			expect(headerDate.text()).toBe(new Intl.DateTimeFormat(navigator.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
+			expect(headerDate.text()).toBe(new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
 
 			await wrapper.setProps({ modelValue: new Date(2026, 10, 5) })
 
-			expect(headerDate.text()).toBe(new Intl.DateTimeFormat(navigator.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 10, 5)))
+			expect(headerDate.text()).toBe(new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 10, 5)))
 
 			wrapper.unmount()
 		})
@@ -615,7 +615,7 @@ describe('SyDatePicker', () => {
 			await monthPillButton.trigger('click')
 
 			expect(wrapper.findComponent({ name: 'MonthSelector' }).isVisible()).toBeTruthy()
-			expect(wrapper.findComponent(SyDatePickerHeader).find('.visual-picker-header__date').text()).toBe(new Intl.DateTimeFormat(navigator.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
+			expect(wrapper.findComponent(SyDatePickerHeader).find('.visual-picker-header__date').text()).toBe(new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
 
 			const monthButton = wrapper.findComponent({ name: 'MonthSelector' }).find('.month-11')
 			await monthButton.trigger('click')
@@ -643,7 +643,7 @@ describe('SyDatePicker', () => {
 			await yearPillButton.trigger('click')
 
 			expect(wrapper.findComponent({ name: 'YearSelector' }).isVisible()).toBeTruthy()
-			expect(wrapper.findComponent(SyDatePickerHeader).find('.visual-picker-header__date').text()).toBe(new Intl.DateTimeFormat(navigator.language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
+			expect(wrapper.findComponent(SyDatePickerHeader).find('.visual-picker-header__date').text()).toBe(new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 8, 4)))
 
 			const yearButton = wrapper.findComponent({ name: 'YearSelector' }).find('.year-2030')
 			await yearButton.trigger('click')

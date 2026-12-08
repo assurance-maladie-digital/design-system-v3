@@ -67,6 +67,53 @@ describe('SyDatePicker props integration', () => {
 		wrapper.unmount()
 	})
 
+	it.each([
+		['explicit prop', 'en-US', 'en-US'],
+		['design system default', undefined, 'fr-FR'],
+	])('exposes the runtime locale in the input slot props (%s)', (_, localeProp, expectedLocale) => {
+		const wrapper = mount(SyDatePicker, {
+			props: {
+				label: 'Date',
+				...(localeProp ? { locale: localeProp } : {}),
+			},
+			slots: {
+				// A custom input field receives the runtime locale through inputProps
+				input: '<template #input="props"><span class="locale-probe">{{ props.inputProps.locale }}</span></template>',
+			},
+		})
+
+		expect(wrapper.find('.locale-probe').text()).toBe(expectedLocale)
+
+		wrapper.unmount()
+	})
+
+	it('renders the months panel in the language of the locale prop', async () => {
+		vi.useFakeTimers()
+		vi.setSystemTime(new Date(2025, 8, 1))
+		const wrapper = mount(SyDatePicker, {
+			props: {
+				label: 'Date',
+				locale: 'en-US',
+			},
+			attachTo: document.body,
+		})
+
+		await nextTick()
+		await nextTick()
+		await wrapper.find('.sy-date-picker-input__toggle-btn').trigger('click')
+		await nextTick()
+
+		const monthBtn = wrapper.findComponent({ name: 'SyDatePickerHeader' }).find('.visual-picker-month-btn')
+		await monthBtn.trigger('click')
+		await nextTick()
+
+		const monthSelector = wrapper.findComponent({ name: 'MonthSelector' })
+		expect(monthSelector.find('.month-1').text()).toBe('Jan')
+		expect(monthSelector.find('.month-1').attributes('aria-label')).toBe('January')
+
+		wrapper.unmount()
+	})
+
 	it.each(['single', 'multiple', 'range'] as const)('prevents selecting disabled dates visually in $mode mode', async (mode) => {
 		vi.useFakeTimers()
 		vi.setSystemTime(new Date(2025, 8, 1))

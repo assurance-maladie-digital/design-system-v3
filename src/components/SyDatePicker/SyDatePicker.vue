@@ -41,11 +41,7 @@
 	/** Locales of the component: defaults merged with the consumer's `locales` prop overrides */
 	const locales = useLocales(defaultLocales, () => props.locales)
 
-	/** Runtime locale (dayjs formatting/parsing), from the browser language with the component fallback */
-	const locale = computed(() => typeof navigator === 'undefined'
-		? locales.value.fallbackLocale
-		: navigator.language ?? locales.value.fallbackLocale,
-	)
+	const locale = computed(() => props.locale ?? locales.value.fallbackLocale)
 
 	provide(calendarLocalesKey, locales)
 

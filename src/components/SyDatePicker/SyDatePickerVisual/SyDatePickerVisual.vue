@@ -174,6 +174,7 @@
 						<MonthSelector
 							v-else-if="view === 'months'"
 							:model-value="visibleMonthIndex"
+							:locale="props.locale"
 							@update:model-value="onMonthSelected"
 						/>
 						<Calendar

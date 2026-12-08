@@ -25,6 +25,7 @@ export type SyDatePickerProps
 			separator?: string
 			displayAsterisk?: boolean
 			locales?: DeepPartial<typeof defaultLocales>
+			locale?: string
 			disabled?: boolean
 			readonly?: boolean
 		}

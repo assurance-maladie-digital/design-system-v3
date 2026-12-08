@@ -1,5 +1,7 @@
+import { DEFAULT_LOCALE } from '@/constants/locales'
+
 export const locales = {
-	fallbackLocale: 'fr-FR',
+	fallbackLocale: DEFAULT_LOCALE,
 	calendarInstructions: 'Utilisez les flèches pour naviguer, Espace pour sélectionner.',
 	rangeSelected: (start: string, end: string): string => `Plage sélectionnée du ${start} au ${end}`,
 	rangeStartLabel: (day: { day: number, dayName: string }): string => `Début de la plage sélectionnée, ${day.day} ${day.dayName}`,

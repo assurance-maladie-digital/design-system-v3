@@ -76,6 +76,14 @@ La prop `separator` définit le séparateur utilisé entre les dates en mode `ra
 
 <Canvas of={SyDatePickerStories.CustomRangeSeparator} />
 
+## Langue
+
+La prop `locale` (tag IETF, ex. `fr-FR`, `en-US`) fixe la langue utilisée pour le formatage et le parsing des dates (dayjs) ainsi que pour les libellés du sélecteur visuel (mois via Intl). Par défaut, le composant utilise la locale du design system (`fr-FR`).
+
+La langue du navigateur n'est **pas** détectée : le rendu est identique côté serveur (SSR) et côté client. Pour adapter la langue à l'utilisateur, passez-la explicitement depuis votre application (`navigator.language`, préférences du compte…), comme avec toute locale de librairie de composants.
+
+<Canvas of={SyDatePickerStories.CustomLocale} />
+
 ## Slots personnalisés
 
 Le composant expose plusieurs slots pour personnaliser le champ et la modale sans réécrire l’intégralité du comportement.

@@ -27,9 +27,9 @@
 	const rootElement = ref<HTMLElement>()
 
 	const locales = useLocales(defaultLocales, () => props.locales)
-	const locale = (): string => props.locale ?? (typeof navigator === 'undefined'
-		? locales.value.fallbackLocale
-		: navigator.language ?? locales.value.fallbackLocale)
+	// No browser detection: the locale is the host's decision (prop), else the
+	// design system default — SSR and client renders stay identical.
+	const locale = (): string => props.locale ?? locales.value.fallbackLocale
 
 	const {
 		focusedDay,
