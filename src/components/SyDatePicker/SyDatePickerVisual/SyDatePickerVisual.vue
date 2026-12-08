@@ -158,8 +158,6 @@
 								:model-value="headerDate"
 								:displayed-month="currentMonth"
 								:title-id="`${id}-title`"
-								:min-year
-								:max-year
 								:locale="props.locale"
 								@previous-month="previousMonth"
 								@next-month="nextMonth"

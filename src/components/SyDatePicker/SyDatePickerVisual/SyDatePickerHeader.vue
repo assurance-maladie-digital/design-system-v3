@@ -9,8 +9,6 @@
 		/** Month currently displayed by the calendar; always provided by the parent */
 		displayedMonth: Date
 		view: PickerView
-		minYear: number
-		maxYear: number
 		locale: string
 		/** Id of the header date label, targeted by the dialog `aria-labelledby` */
 		titleId?: string
@@ -52,8 +50,6 @@
 	const yearLabel = computed(() => parsedYear.value)
 
 	const monthBtnAriaLabel = computed(() => {
-		// Same semantics as the year button: Selected variant when the displayed
-		// month is the one of the reference date (selection, or today by default)
 		const isSelectedMonth = props.modelValue instanceof Date
 			&& props.modelValue.getMonth() === parsedMonth.value - 1
 			&& props.modelValue.getFullYear() === parsedYear.value
@@ -63,9 +59,10 @@
 	})
 
 	const yearBtnAriaLabel = computed(() => {
-		const year = parsedYear.value
-		return year >= props.minYear && year <= props.maxYear
-			? locales.value.yearBtnLabelSelected(String(year))
+		const isSelectedYear = props.modelValue instanceof Date
+			&& props.modelValue.getFullYear() === parsedYear.value
+		return isSelectedYear
+			? locales.value.yearBtnLabelSelected(String(parsedYear.value))
 			: locales.value.yearBtnLabelUnselected(String(new Date().getFullYear()))
 	})
 
