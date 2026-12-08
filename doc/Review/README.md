@@ -75,6 +75,19 @@ Exemples :
 
 Un commentaire sans préfixe vaut suggestion. Une préférence qui n'est écrite nulle part n'est jamais bloquante : si elle mérite de le devenir, elle passe par le créneau technique.
 
+### Approuver et répondre aux suggestions
+
+Sans bloquant, le reviewer approuve dès le premier tour, même s'il a laissé des suggestions. L'auteur répond à chacune, au moins d'un mot, mais cette réponse ne conditionne pas le merge.
+
+| Réponse de l'auteur | Ce qu'elle veut dire |
+| --- | --- |
+| « Pris » | La suggestion est appliquée dans cette PR. |
+| « Ticket » + lien | Pertinente mais hors périmètre : un ticket de suivi est créé. |
+| « Pas retenu » + une phrase | L'auteur garde son choix et dit pourquoi. |
+| « Créneau technique » | Le sujet dépasse la PR : on en parle en équipe. |
+
+Un `détail:` n'appelle aucune réponse. Une suggestion à laquelle le reviewer tient vraiment n'est pas une suggestion : soit elle repose sur un bug ou une règle écrite et c'est un bloquant, soit elle passe par le créneau technique.
+
 ## Deux tours maximum
 
 Au-delà de deux tours écrits, on se parle.
