@@ -194,7 +194,7 @@ export const WithoutServiceName: Story = {
 				code: `<template>
 	<PageLayout
 		:header-infos="headerInfos"
-		:footer-infos="{ version: '0.1.0-SNAPSHOT' }"
+		:footer-infos="footerInfos"
 		@account="onAccount"
 		@logout="onLogout"
 	>
@@ -205,21 +205,11 @@ export const WithoutServiceName: Story = {
 			{
 				name: 'Script',
 				code: `<script setup lang="ts">
-	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
+	import { PageLayout, type PageLayoutFooterInfos, type PageLayoutHeaderInfos } from '@cnamts/synapse'
 
-	const headerInfos: PageLayoutHeaderInfos = {
-		homeHref: '/',
-		userInformationSummaryInfos: {
-			userName: 'John Doe',
-			categorieSpecialite: 'Endocrinologue',
-		},
-		userMenuInfos: {
-			userMenuDetailsInfos: {
-				userName: 'Mr John Doe',
-				email: 'mrJohnDoe@yahoo.fr',
-			},
-		},
-	}
+	const headerInfos: PageLayoutHeaderInfos = ${headerInfosCode.replace('serviceName: \'PAM\'', 'serviceName: \'\'')}
+
+	const footerInfos: PageLayoutFooterInfos = ${footerInfosCode}
 
 	function onAccount(): void {
 		// Ouvrir le compte utilisateur
@@ -232,14 +222,7 @@ export const WithoutServiceName: Story = {
 			},
 		],
 	},
-	args: {
-		headerInfos: {
-			homeHref: '/',
-			userInformationSummaryInfos: { userName: 'John Doe', categorieSpecialite: 'Endocrinologue' },
-			userMenuInfos: { userMenuDetailsInfos: { userName: 'Mr John Doe', email: 'mrJohnDoe@yahoo.fr' } },
-		},
-		footerInfos: { version: '0.1.0-SNAPSHOT' },
-	},
+	args: { headerInfos: { ...headerInfos, serviceName: '' }, footerInfos },
 	render: args => ({
 		components: { PageLayout },
 		setup: () => ({ args }),

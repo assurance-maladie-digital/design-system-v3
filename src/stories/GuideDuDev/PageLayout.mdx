@@ -20,7 +20,7 @@ Le détail des props est dans la [documentation du composant](/docs/composants-l
 
 ### 1. Déclarer les routes du pied de page
 
-Le lien d'accessibilité pointe vers la route nommée `a11yStatement`, et le lien « Plan du site » vers la route nommée `sitemap`. Une route absente fait échouer le rendu de toute la page.
+Le lien d'accessibilité pointe vers la route nommée `a11yStatement`, et le lien « Plan du site » vers la route nommée `sitemap`. La route de chaque lien affiché doit exister : sinon, le rendu de toute la page échoue.
 
 <Source dark code={`
 import { createRouter, createWebHistory } from 'vue-router'
@@ -107,7 +107,7 @@ Les URL des liens du pied de page sont propres à chaque téléservice : renseig
 | À faire | À éviter |
 | --- | --- |
 | Laisser le lien d'accessibilité affiché et déclarer la route `a11yStatement`. | Utiliser `noA11y` : le lien vers la déclaration d'accessibilité est obligatoire. |
-| Renseigner `a11yCompliance` avec le niveau réel de la déclaration d'accessibilité du téléservice. | Laisser la valeur par défaut (`non-conforme`) ou indiquer un niveau non audité. |
+| Renseigner `a11yCompliance` avec le niveau réel de la déclaration d'accessibilité du téléservice. | Laisser la valeur par défaut sans vérifier la déclaration, ou indiquer un niveau non audité. |
 | Fournir les liens du téléservice via `footerInfos` (`legalNoticeHref`, `cguHref`…). | Ajouter des liens à la main autour du composant. |
 | Réserver `backOffice` aux applications internes. | Activer `backOffice` sur un téléservice : il masque tous les liens, y compris l'accessibilité. |
 
