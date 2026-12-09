@@ -193,7 +193,7 @@
 	align-items: center;
 	justify-content: flex-start;
 	width: 100%;
-	padding-left: 20px;
+	padding-inline: 24px 12px;
 	margin-bottom: 1rem;
 	font-size: var(--v-typography-h3-font-size, 1.5rem);
 	font-weight: var(--v-typography-h3-font-weight, 700);
