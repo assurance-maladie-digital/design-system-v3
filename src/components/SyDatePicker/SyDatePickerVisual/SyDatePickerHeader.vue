@@ -23,30 +23,30 @@
 		(e: 'nextMonth'): void
 	}>()
 
-	const formatter = Intl.DateTimeFormat(props.locale, { month: 'short' })
-	const formatShortMonth = (date: Date): string => {
-		const value = formatter.format(date)
-		return value.length >= 4 ? value.slice(0, 4) : value.padEnd(4, '.')
-	}
-	const fullDateFormatter = Intl.DateTimeFormat(props.locale, {
+	// Formatters are computed so a runtime `locale` change rebuilds them (computed memoizes per locale)
+	const monthFormatter = computed(() => Intl.DateTimeFormat(props.locale, { month: 'short' }))
+	const fullDateFormatter = computed(() => Intl.DateTimeFormat(props.locale, {
 		weekday: 'long',
 		day: 'numeric',
 		month: 'long',
 		year: 'numeric',
-	})
+	}))
 	const locales = inject(calendarLocalesKey)!
 
 	const localeDate = computed(() => {
 		if (!(props.modelValue instanceof Date) || Number.isNaN(props.modelValue.getTime())) {
-			return fullDateFormatter.format(new Date())
+			return fullDateFormatter.value.format(new Date())
 		}
-		return fullDateFormatter.format(props.modelValue)
+		return fullDateFormatter.value.format(props.modelValue)
 	})
 
 	const parsedMonth = computed(() => props.displayedMonth.getMonth() + 1)
 	const parsedYear = computed(() => props.displayedMonth.getFullYear())
 
-	const monthLabel = computed(() => formatShortMonth(new Date(2000, parsedMonth.value - 1)))
+	const monthLabel = computed(() => {
+		const value = monthFormatter.value.format(new Date(2000, parsedMonth.value - 1))
+		return value.length >= 4 ? value.slice(0, 4) : value.padEnd(4, '.')
+	})
 	const yearLabel = computed(() => parsedYear.value)
 
 	const monthBtnAriaLabel = computed(() => {

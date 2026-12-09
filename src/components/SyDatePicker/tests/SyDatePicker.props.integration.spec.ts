@@ -114,6 +114,35 @@ describe('SyDatePicker props integration', () => {
 		wrapper.unmount()
 	})
 
+	it('updates the header labels when the locale prop changes at runtime', async () => {
+		const wrapper = mount(SyDatePicker, {
+			props: {
+				label: 'Date',
+				locale: 'fr-FR',
+				modelValue: new Date(2026, 0, 15),
+			},
+			attachTo: document.body,
+		})
+
+		await nextTick()
+		await nextTick()
+		await wrapper.find('.sy-date-picker-input__toggle-btn').trigger('click')
+		await nextTick()
+
+		const header = () => wrapper.findComponent({ name: 'SyDatePickerHeader' })
+		expect(header().find('.visual-picker-year-btn').text()).toContain('2026')
+		expect(header().find('.visual-picker-month-btn').text()).toContain('janv')
+
+		await wrapper.setProps({ locale: 'en-US' })
+		await nextTick()
+
+		expect(header().find('.visual-picker-month-btn').text()).toContain('Jan')
+		// The dialog title (full date) follows the locale too
+		expect(header().find('.sy-date-picker-header__label').text()).toContain('2026')
+
+		wrapper.unmount()
+	})
+
 	it.each(['single', 'multiple', 'range'] as const)('prevents selecting disabled dates visually in $mode mode', async (mode) => {
 		vi.useFakeTimers()
 		vi.setSystemTime(new Date(2025, 8, 1))

@@ -1254,49 +1254,6 @@ export const CustomRangeSeparator: Story = {
 	},
 }
 
-export const CustomLocale: Story = {
-	args: {
-		label: 'Start date',
-		modelValue: new Date(2025, 10, 11),
-		locale: 'en-US',
-	},
-	render: args => ({
-		components: { SyDatePicker },
-		setup() {
-			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
-			watch(
-				() => args.modelValue,
-				(nextValue) => {
-					value.value = nextValue as Date | undefined
-				},
-				{ immediate: true },
-			)
-			return { args, value }
-		},
-		template: `
-			<SyDatePicker
-				v-bind="args"
-				v-model="value"
-			/>
-		`,
-	}),
-	parameters: {
-		sourceCode: [
-			{
-				name: 'Template',
-				code: `
-				<template>
-					<SyDatePicker
-						v-model="selectedDate"
-						label="Start date"
-						locale="en-US"
-					/>
-				</template>`,
-			},
-		],
-	},
-}
-
 export const Multiple: Story = {
 	args: {
 		'label': 'Dates de rendez-vous',

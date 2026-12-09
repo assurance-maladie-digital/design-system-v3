@@ -2,6 +2,7 @@ import { Meta, Story, Canvas, Controls, Source } from '@storybook/addon-docs/blo
 import * as SyDatePickerStories from './SyDatePicker.stories.ts'
 import * as SyDatePickerSlotsStories from './Slots.stories.ts'
 import * as SyDatePickerCustomInputStories from './CustomInput.stories.ts'
+import * as SyDatePickerLocalesStories from './Locales.stories.ts'
 import SyDatePicker from '../SyDatePicker.vue'
 
 <Meta title="Labs/SyDatePicker" component={SyDatePicker} />
@@ -84,7 +85,7 @@ La saisie et l'affichage des dates dans le champ ne dépend d'aucune locale dayj
 
 La langue du navigateur n'est **pas** détectée : le rendu est identique côté serveur (SSR) et côté client. Pour adapter la langue à l'utilisateur, passez-la explicitement depuis votre application (`navigator.language`, préférences du compte…), comme avec toute locale de librairie de composants.
 
-<Canvas of={SyDatePickerStories.CustomLocale} />
+<Canvas of={SyDatePickerLocalesStories.English} />
 
 ## Slots personnalisés
 
