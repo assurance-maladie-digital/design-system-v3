@@ -197,6 +197,8 @@ const preview: Preview = {
 						'Migration', ['Depuis Bridge (Vue3)', 'Depuis Vue2', 'Breaking changes'],
 						'Équivalence des composants', ['Portail Agent', 'Amelipro'],
 					],
+					// Rubrique interne, visible dans le Storybook local seulement : toujours en dernier.
+					'Équipe DS',
 				],
 			},
 		},

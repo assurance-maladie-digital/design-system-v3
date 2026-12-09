@@ -244,6 +244,7 @@ Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les
 | Changements de contrat | Tout changement de contrat **cassant** — qui oblige le projet consommateur à modifier son code ou son usage (props/événements/slots, exports, comportement observable) — doit être documenté dans un fichier dédié, `dev/ReleasesAlerts/vX.X.X/<Composant>/<changement>.md`, **avant la fin de la PR**. | [ReleasesAlerts](dev/ReleasesAlerts/README.md) |
 | Directives Vue | Directives a11y à privilégier (cf. §7). | [Directives](doc/Directives/README.md) |
 | Scripts / Utils | Outillage et utilitaires publics. | [Scripts](doc/Scripts/README.md) · [Utils](doc/Utils/README.md) |
+| Review | Charte review et IA : une seule passe IA, faite par l'auteur avant la PR ; commentaires préfixés `bloquant:`, `suggestion:` ou `détail:` ; deux tours écrits maximum. | [Review](doc/Review/README.md) |
 
 ---
 

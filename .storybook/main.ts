@@ -11,6 +11,8 @@ const showFigmaPanel = isDev
 
 // Outils réservés au Storybook local, non publiés.
 const devOnlyComponents = ['ComponentStatusTable']
+// Documentation interne de l'équipe (doc/), affichée dans le Storybook local seulement.
+const devOnlyDocs = ['../doc/**/*.mdx']
 
 const stories = [
 	// Tous les dossiers de src/ sauf components/
@@ -24,6 +26,7 @@ const stories = [
 
 if (isDev) {
 	stories.push(
+		...devOnlyDocs,
 		...devOnlyComponents.flatMap(name => [
 			`../src/components/${name}/**/*.mdx`,
 			`../src/components/${name}/**/*.stories.@(js|jsx|mjs|ts|tsx)`,
