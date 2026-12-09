@@ -1,13 +1,13 @@
 <!-- Titre de la PR : « Composant : descriptif », par exemple « SyAlert : corriger le focus à la fermeture ». -->
 
-## Pourquoi
+## Contexte
 
 <!--
   Le problème ou le besoin, en deux ou trois phrases.
   Liez l'issue concernée si elle existe : « Fixes #123 ».
 -->
 
-## Quoi
+## Changements
 
 <!--
   Ce que fait la PR et les choix techniques importants.
