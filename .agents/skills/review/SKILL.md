@@ -55,6 +55,20 @@ For a local-only review, state that the result covers the local source ref and c
 
 Before concluding that all review remarks are fixed, re-check the exact source SHA, the base relationship, every requested file/line, and every claimed command result. A clean local build or generated `dist/` directory does not prove that the PR description, review comments, or CI state are up to date.
 
+### 3. Verify behavioral findings by execution, not by reading
+
+Findings come in two kinds, with different verification bars:
+
+- **Structural findings** — dead code, missing export, ghost slot documented but undeclared, hardcoded string, missing release alert file — can be `verified` by reading the code, greps, and type/build checks: the claim is about the static state of the code.
+- **Behavioral findings** — a wrong state transition, a broken reactivity chain, a double event emission, a race condition, a visible jump — claim a **runtime consequence**. Reading the call chain is **not** verification: Vue reactivity routinely defeats static chains. `watch` compares with `Object.is`, so a computed that re-evaluates but returns the same reference does **not** retrigger it; computed chains may preserve or clone references; watcher flush timing changes when a side effect lands. The single most common false positive in a static review of Vue code is exactly this: a chain that "would fire" but never does (or fires harmlessly).
+
+For every behavioral finding, do one of:
+
+1. **Reproduce it** with a minimal executable check — a temporary spec run with `pnpm vitest run <file>`, or a scripted Storybook scenario — then report `verified` and describe the reproduction in one line;
+2. **Report it as `plausible`**, explicitly stating it was not reproduced, and give the exact reproduction steps so the author (or a follow-up pass) can run them.
+
+Never label a behavioral finding `verified` on the basis of a static reading alone — a chain read labeled "verified" is a false positive waiting to happen. When several behavioral findings share a severity, spend the repro effort on the most severe first. A repro that **passes** is a result too: report that the suspected defect does not reproduce, and when the scenario is worth pinning, keep the test as a regression test of the correct behavior instead of deleting it.
+
 ## Review Criteria
 
 ### Scope and maintainability
@@ -130,6 +144,6 @@ For every finding, state:
 - Exact file and line.
 - The observable consequence.
 - The smallest practical correction.
-- Verification status: `verified` from the reviewed commit, `not verifiable` from the available checkout or tools, or `blocked` by the environment or an external service.
+- Verification status: `verified` (observed from the reviewed commit — for a behavioral finding, this means executed and reproduced, with the reproduction described), `plausible` (static analysis only, not reproduced — reproduction steps included), `not verifiable` from the available checkout or tools, or `blocked` by the environment or an external service. A status of `verified` must always say **how** it was verified (test run, command, repro) — "the call chain was read" is never a sufficient how for a behavioral claim.
 
 When invoking framework, Vuetify, RGAA, or Vue guidance, cite the relevant official documentation, issue, or project documentation — for accessibility findings, cite the RGAA criterion (e.g. "RGAA 7.1") and, when the companion skill was unavailable, say which criteria could not be applied. If no issues are found, say so and mention any remaining test gaps or residual risk.
