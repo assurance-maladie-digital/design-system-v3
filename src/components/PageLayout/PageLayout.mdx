@@ -9,6 +9,8 @@ import * as PageLayoutStories from './PageLayout.stories';
   <p>Le composant `PageLayout` assemble la structure d'une page AmeliPro : le lien d'évitement, l'en-tête avec le logo amelipro et le menu utilisateur, le bandeau du téléservice, le contenu principal et le pied de page. Toutes les zones occupent la pleine largeur de la page.</p>
 </div>
 
+Ce composant est partagé par plusieurs téléservices : suivre le guide [Utiliser PageLayout](/docs/guide-du-dev-layout-utiliser-pagelayout--docs) pour une utilisation conforme et identique partout.
+
 <Canvas of={PageLayoutStories.Default} />
 
 # API
@@ -64,7 +66,7 @@ Il se remplit avec la prop `headerInfos` (type `PageLayoutHeaderInfos`) :
 
 # Informations du pied de page
 
-Le pied de page, rendu par le [FooterBar](/?path=/docs/composants-structure-footerbar--docs), affiche toujours le numéro 3608. Ses liens et sa version se règlent avec la prop `footerInfos` (type `PageLayoutFooterInfos`). Les liens apparaissent dans l'ordre du tableau :
+Le pied de page, rendu par le [FooterBar](/docs/composants-structure-footerbar--docs), affiche toujours le numéro 3608. Ses liens et sa version se règlent avec la prop `footerInfos` (type `PageLayoutFooterInfos`). Les liens apparaissent dans l'ordre du tableau :
 
 | Clé | Rôle |
 | --- | --- |

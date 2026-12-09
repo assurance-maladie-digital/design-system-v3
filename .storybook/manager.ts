@@ -53,6 +53,7 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 		'composants-données-accordion--with-custom-content',
 		'composants-layout-pagecontainer--with-header-and-footer',
 		'guide-du-dev-équivalence-des-composants-amelipro--docs',
+		'guide-du-dev-layout-utiliser-pagelayout',
 	],
 
 	pa: [
@@ -60,6 +61,7 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 		'composants-boutons-usermenubtn--with-ps-info',
 		'composants-données-accordion--with-custom-content',
 		'composants-layout-pagecontainer--with-header-and-footer',
+		'guide-du-dev-layout-utiliser-pagelayout',
 	],
 
 	ap: [

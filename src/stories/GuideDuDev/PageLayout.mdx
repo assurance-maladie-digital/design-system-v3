@@ -1,0 +1,142 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+import '../styles/shared.css';
+
+<Meta title="Guide Du Dev/Layout/Utiliser PageLayout" />
+
+<div className="header">
+  <h1>Utiliser PageLayout</h1>
+  <p>Le composant `PageLayout` est partagé par plusieurs téléservices AmeliPro. Ce guide donne les règles à suivre pour que chaque téléservice l'utilise de la même façon et reste conforme au RGAA.</p>
+</div>
+
+## En bref
+
+`PageLayout` fournit toute la structure de la page : le lien d'évitement, l'en-tête avec le menu utilisateur, le bandeau du téléservice, le contenu principal (`<main>`) et le pied de page.
+
+Il s'utilise **une seule fois par application**, à la racine, autour du `<RouterView />`. Les pages du téléservice ne contiennent que leur propre contenu.
+
+Le détail des props est dans la [documentation du composant](/docs/composants-layout-pagelayout--docs).
+
+## Démarrage rapide
+
+### 1. Déclarer les routes du pied de page
+
+Le lien d'accessibilité pointe vers la route nommée `a11yStatement`, et le lien « Plan du site » vers la route nommée `sitemap`. Une route absente fait échouer le rendu de toute la page.
+
+<Source dark code={`
+import { createRouter, createWebHistory } from 'vue-router'
+
+export const router = createRouter({
+	history: createWebHistory(),
+	routes: [
+		// Obligatoire : le lien d'accessibilité est toujours affiché
+		{ path: '/accessibilite', name: 'a11yStatement', component: () => import('./views/A11yStatement.vue') },
+		// Seulement si le pied de page affiche le plan du site (noSiteMap: false)
+		{ path: '/plan-du-site', name: 'sitemap', component: () => import('./views/Sitemap.vue') },
+	],
+})
+`} />
+
+### 2. Placer PageLayout dans App.vue
+
+Les URL des liens du pied de page sont propres à chaque téléservice : renseigner celles du vôtre.
+
+<Source dark code={`
+<script setup lang="ts">
+	import { computed } from 'vue'
+	import { useRouter } from 'vue-router'
+	import { PageLayout, type PageLayoutFooterInfos, type PageLayoutHeaderInfos } from '@cnamts/synapse'
+	import { useUser } from './composables/useUser'
+
+	const router = useRouter()
+	const { user, logout } = useUser()
+
+	// computed : l'en-tête suit les données de l'utilisateur connecté
+	const headerInfos = computed<PageLayoutHeaderInfos>(() => ({
+		serviceName: 'Nom du téléservice',
+		homeHref: '/',
+		userInformationSummaryInfos: user.value
+			? { userName: user.value.fullName, categorieSpecialite: user.value.specialite }
+			: undefined,
+		userMenuInfos: {
+			lastConnexion: user.value?.lastConnexion,
+			userMenuDetailsInfos: { userName: user.value?.fullName, rpps: user.value?.rpps },
+		},
+	}))
+
+	const footerInfos: PageLayoutFooterInfos = {
+		version: '1.0.0',
+		a11yCompliance: 'partiellement-conforme',
+		legalNoticeHref: 'https://exemple.ameli.fr/mentions-legales',
+		cguHref: 'https://exemple.ameli.fr/cgu',
+	}
+</script>
+
+<template>
+	<PageLayout
+		:header-infos="headerInfos"
+		:footer-infos="footerInfos"
+		@back="router.back()"
+		@account="router.push({ name: 'account' })"
+		@logout="logout"
+	>
+		<RouterView />
+	</PageLayout>
+</template>
+`} />
+
+## Les règles à respecter
+
+### Structure de la page
+
+| À faire | À éviter |
+| --- | --- |
+| Un seul `PageLayout`, à la racine de l'application. | Placer un `PageLayout` dans chaque page, ou en imbriquer deux. |
+| Mettre le contenu des pages directement dans le slot. | Ajouter un `<main>`, `<header>`, `<footer>` ou `role="main"` dans le slot : ils existent déjà. |
+| Garder le lien d'évitement. | Utiliser `hideSkipLink`, sauf si l'application en fournit déjà un. |
+| Changer `mainId` si l'identifiant `main` est déjà pris dans la page. | Donner le même identifiant à un autre élément. |
+
+### Titre de la page
+
+| À faire | À éviter |
+| --- | --- |
+| Renseigner `headerInfos.serviceName` avec le nom du téléservice : il devient le titre de niveau 1. | Ajouter un autre `<h1>` dans les pages quand `serviceName` est renseigné. |
+| Sans `serviceName`, mettre un `<h1>` unique dans chaque page. | Laisser une page sans titre de niveau 1. |
+
+### Pied de page
+
+| À faire | À éviter |
+| --- | --- |
+| Laisser le lien d'accessibilité affiché et déclarer la route `a11yStatement`. | Utiliser `noA11y` : le lien vers la déclaration d'accessibilité est obligatoire. |
+| Renseigner `a11yCompliance` avec le niveau réel de la déclaration d'accessibilité du téléservice. | Laisser la valeur par défaut (`non-conforme`) ou indiquer un niveau non audité. |
+| Fournir les liens du téléservice via `footerInfos` (`legalNoticeHref`, `cguHref`…). | Ajouter des liens à la main autour du composant. |
+| Réserver `backOffice` aux applications internes. | Activer `backOffice` sur un téléservice : il masque tous les liens, y compris l'accessibilité. |
+
+### Menu utilisateur et événements
+
+| À faire | À éviter |
+| --- | --- |
+| Écouter `back`, `account` et `logout` : le composant émet l'événement, l'application fait l'action. | Laisser un événement sans écouteur : le bouton ne fait rien. |
+| Fournir les dates déjà formatées (`lastConnexion`). | Passer une date brute ou un objet `Date`. |
+
+### Libellés
+
+| À faire | À éviter |
+| --- | --- |
+| Garder les libellés par défaut. Utiliser `locales` seulement pour un besoin réel (voir la page [Localisation](/docs/guide-du-dev-démarrage-localisation--docs)). | Changer le sens d'un libellé, ou vider un texte alternatif (`logoAlt`, `phoneNumberAlt`). |
+
+## Checklist avant la mise en production
+
+- La route `a11yStatement` existe et affiche la déclaration d'accessibilité du téléservice.
+- `a11yCompliance` correspond au niveau de cette déclaration.
+- La route `sitemap` existe si `noSiteMap` vaut `false`.
+- Chaque page a un seul titre de niveau 1 : `serviceName`, ou un `<h1>` dans la page.
+- Le slot ne contient ni `<main>`, ni `<header>`, ni `<footer>`.
+- Le lien d'évitement est présent et amène le focus sur le contenu principal.
+- Les événements `back`, `account` et `logout` sont branchés.
+- Les liens du pied de page pointent vers les pages du téléservice.
+- La version affichée est celle de l'application déployée.
+
+## Pour aller plus loin
+
+- [Documentation du composant PageLayout](/docs/composants-layout-pagelayout--docs)
+- [Accessibilité de PageLayout](/docs/composants-layout-pagelayout--accessibility)
