@@ -147,11 +147,24 @@
 
 	const generatedId = ref(`custom-btn-select-${useId()}`)
 
+	// Deux instances sur une même page ne doivent pas partager l'id du menu ni de ses
+	// options : aria-controls et aria-activedescendant deviendraient ambigus pour les
+	// aides techniques.
+	const uniqueMenuId = computed(() => props.menuId === 'custom-btn-select-menu' ? `${generatedId.value}-menu` : props.menuId)
+
 	function getSelectedValue() {
 		if (!selectedItem.value) return undefined
 		if (typeof selectedItem.value === 'string') return selectedItem.value
 		return selectedItem.value[props.textKey] as string
 	}
+
+	// Index de l'option sélectionnée dans la liste : permet de référencer son id via
+	// aria-activedescendant sans le recalculer depuis le libellé.
+	const selectedItemIndex = computed(() => {
+		const selectedText = getSelectedValue()
+		if (!selectedText) return -1
+		return formattedItems.value.findIndex(item => slugify(item[props.textKey] as string) === slugify(selectedText))
+	})
 
 	const content = ref<HTMLElement | null>(null)
 	const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -180,7 +193,7 @@
 		class="sy-user-menu-btn-ctn d-inline-block"
 	>
 		<VMenu
-			:id="$props.menuId"
+			:id="uniqueMenuId"
 			v-model="isOpen"
 			class="sy-user-menu"
 			:disabled="!hasListContent"
@@ -281,11 +294,11 @@
 						role="menu"
 						v-bind="props.options['list']"
 						:aria-labelledby="generatedId"
-						:aria-activedescendant="getSelectedValue() ? `item-${slugify(getSelectedValue()!)}` : undefined"
+						:aria-activedescendant="selectedItemIndex >= 0 ? `${uniqueMenuId}-item-${selectedItemIndex}` : undefined"
 					>
 						<VListItem
 							v-for="(item, index) in formattedItems"
-							:id="`item-${slugify(item[props.textKey] as string)}`"
+							:id="`${uniqueMenuId}-item-${index}`"
 							:key="index"
 							tag="li"
 							:class="`text-${props?.options['list']?.textColor}`"
