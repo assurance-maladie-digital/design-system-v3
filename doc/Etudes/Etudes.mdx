@@ -1,0 +1,15 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks'
+import etudes from '../../dev/Etudes/README.md?raw'
+
+<Meta title="Équipe DS/Études" />
+
+{/* Page affichée dans le Storybook local seulement (voir .storybook/main.ts). Le texte vient de dev/Etudes/README.md : c'est ce fichier qu'il faut modifier. */}
+
+{/* Storybook limite la hauteur des blocs de code : on lève la limite pour montrer le gabarit en entier. */}
+<style>
+	{`.docblock-source pre { max-height: none !important; }`}
+</style>
+
+<Markdown>
+	{etudes}
+</Markdown>
