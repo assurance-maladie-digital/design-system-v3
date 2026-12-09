@@ -7,6 +7,18 @@ description: "Use when reviewing code, pull requests, diffs, or changes in this 
 
 Review changes from a factual, user-impact perspective. Report findings first, ordered by severity, and ground every finding in the changed code or a verified behavior. Do not present assumptions as facts.
 
+## Companion Skills
+
+This review does not stand alone: it builds on other repository skills. Load them via the skill-invocation mechanism of your tool (Skill tool for Claude, equivalent for other agents) **before** applying the corresponding criteria. Do not restate or paraphrase their content in the review — apply it.
+
+- `vue-best-practices` — load as soon as the diff touches `.vue` files, composables, Vue Router, or Pinia code. Its reactivity, props/emits, and SSR rules are the reference for the "Vue state and reactivity" criteria below.
+- `rgaa` — load when the diff touches markup, templates, or accessibility-relevant attributes (ARIA, labels, focus, contrast, keyboard). Use its 13 thematic criteria to assess the changed code, with these adjustments:
+  - Do **not** run its full audit workflow: no C/NC/NA compliance report, no exported report file. Report only the violations that apply to the changed code, each as a review finding citing the RGAA criterion number.
+  - Do not flag criteria that are out of scope for the diff; the review covers the change, not the whole component history.
+- `antfu` — load for TypeScript/JavaScript convention checks on changed `.ts` files (code organization, type separation, explicit return types, runtime-environment indicators). Repository conventions (`CLAUDE.md` §7 and §11, test and Git hook rules) take precedence over antfu preferences where they conflict.
+
+If a companion skill is unavailable in the current tool, fall back to the criteria in this file plus the project's `CLAUDE.md`/`AGENTS.md`, and state so explicitly in the review output.
+
 ## Review Workflow
 
 ### 0. Lock the review target before reviewing code
@@ -26,16 +38,18 @@ For a local-only review, state that the result covers the local source ref and c
 
 ### 1. Inspect and verify
 
-1. Understand the intended change and inspect the relevant diff, implementation, and focused tests.
-2. Turn every claim from the author, checker, or previous review into a concrete verification command or test. Verify generated artifacts from the exact reviewed commit, not from an unrelated or stale build directory.
-3. Check existing components, composables, directives, and utilities before recommending new duplicated logic.
-4. Check contract/documentation obligations, including release notes, package exports, generated DTS files, and published package contents when applicable.
-5. Distinguish clearly between:
+1. Identify which companion skills the diff requires (see "Companion Skills") and load them before judging the code.
+2. Understand the intended change and inspect the relevant diff, implementation, and focused tests.
+3. Turn every claim from the author, checker, or previous review into a concrete verification command or test. Verify generated artifacts from the exact reviewed commit, not from an unrelated or stale build directory.
+4. Check existing components, composables, directives, and utilities before recommending new duplicated logic.
+5. Check contract/documentation obligations, including release notes, package exports, generated DTS files, and published package contents when applicable.
+6. Cross-check the documented API against the actual contract of every public component in the diff (see "Documentation contract" below): read the component's `*.mdx` side by side with its `defineSlots`/`defineProps`/`defineEmits` and the stories it references — do not review the implementation and the stories without reading the doc, and vice versa.
+7. Distinguish clearly between:
    - verified fixed;
    - verified still broken;
    - not verifiable from the available checkout or tools;
    - blocked by the environment or an external service.
-6. Report only actionable regressions, risks, or missing coverage. Do not request unrelated refactors.
+8. Report only actionable regressions, risks, or missing coverage. Do not request unrelated refactors.
 
 ### 2. Final consistency gate
 
@@ -53,26 +67,60 @@ Before concluding that all review remarks are fixed, re-check the exact source S
 
 ### Vue state and reactivity
 
-- State stays as close as possible to the component that uses it.
-- Each state value has a single source of truth and a single mutation owner; it is lifted or shared only when several consumers genuinely need it.
-- Derived values use `computed`; watchers are reserved for side effects.
-- The change does not introduce cascading watchers, synchronization flags, arbitrary timers, or direct DOM access where Vue props, emits, models, refs, or directives provide the appropriate mechanism.
-- Reusable, stateful, or side-effect-heavy logic belongs in a focused, typed composable.
+Judged against the `vue-best-practices` skill once loaded; the bullets below add only Synapse-specific rules:
+
+- State stays as close as possible to the component that uses it, with a single source of truth and a single mutation owner; it is lifted or shared only when several consumers genuinely need it.
+- Reusable, stateful, or side-effect-heavy logic belongs in a focused, typed composable that preserves reactivity end to end (`MaybeRefOrGetter` inputs, `computed` outputs — see `CLAUDE.md` §6).
 
 ### API and security
 
 - Public props, emits, slots, exports, and types remain backward-compatible, or the breaking change is explicit and documented.
-- A contract change that is breaking for the consumer (props, emits, slots, exports, or observable behavior that forces the consumer to modify its code or usage) is documented in its own file under `dev/ReleasesAlerts/vX.X.X/<Component>/` before the PR is completed (see `dev/ReleasesAlerts/README.md`). Flag a missing release alert only when the change is breaking; do not report one for non-breaking adjustments, even when they are consumer-visible.
+- A change that is breaking for the consumer is documented in its own file under `dev/ReleasesAlerts/vX.X.X/<Component>/` before the PR is completed (see `dev/ReleasesAlerts/README.md`). "Breaking" means a consumer who does nothing suffers a break: compile/type error, runtime error, failing test (DOM snapshot diffs excluded, see below), visual snapshot diff, or a documented usage that stops working — typically renamed/removed props, emits, slots, exports or types, and changed accessible names or roles. An HTML structure change (internal markup, classes, targetable selectors) is **not** breaking on its own, even when it diffs the consumer's DOM snapshots: never flag it. Flag a missing release alert only for such changes; do not report one for bug fixes, accessibility fixes, or visual changes that do not break any of the above, even when they are consumer-visible — those are communicated through the commit message and the generated `CHANGELOG.md`. Release alert files follow the README template: ~15 lines max, only what breaks and what to do — flag files that explain the rationale or history instead. **Exception — lab components**: components exported from `@cnamts/synapse/lab` are experimental and not part of the stable public contract; breaking changes to them (renamed/removed props, locale keys, signatures, exports) do **not** require a release alert file — the commit message and `CHANGELOG.md` suffice. Never flag one for a lab component.
 - New public props are typed, documented, and represented in stories.
 - New code does not introduce `any`; type assertions are limited to justified interoperability cases.
 - User-controlled content is not rendered with `v-html` unless it is static or demonstrably sanitized, and inputs are validated before entering component state.
+
+### Documentation contract
+
+The component's `*.mdx` is part of its public API: a divergence between the doc and the contract silently misleads consumers (a `<template #slot>` bound on a documented-but-nonexistent slot does nothing, with no error). For every public component touched by the diff:
+
+- Anything documented in the stories' `argTypes` needs **no additional documentation in the `*.mdx`**: an `argTypes` entry (with a `description`, `table`, or `control` entry) counts as full documentation on its own — for props (CLAUDE.md §6 "toute nouvelle prop publique doit être documentée"), slots, or emitted events. Do not flag a missing mdx section for what `argTypes` already covers. Still enforce: **no ghost slot or prop documented but not declared**, and **none missing** (documented in neither the mdx nor the argTypes).
+- Documented slot props match what the component actually binds to the slot (`v-bind="..."` in the template), and documented types match the declared ones.
+- Every story referenced by a `Canvas` in the `.mdx` exists in the imported stories file, and demonstrates what the surrounding section claims.
+- Every documented prop is illustrated in stories, and each story file has at least the standard-usage and error/empty cases required by `CLAUDE.md` §6.
 
 ### Testing and accessibility
 
 - Each bug fix has a regression test that reproduces the failure through public behavior.
 - Tests exercise props, slots, user interactions, rendered DOM, and emitted events rather than internal component state.
-- Markup changes include relevant accessibility coverage and preserve semantic HTML, labels, contrast, and keyboard navigation.
+- Markup changes include relevant accessibility coverage and are assessed against the applicable RGAA criteria from the `rgaa` skill; violations are reported as findings with their criterion number (no full compliance report).
 - Visual changes are manually checked before baseline updates; visual baselines generated under WSL must not be committed.
+
+## What Stays With the Reviewer
+
+Automated checks and companion skills do not cover everything. The reviewer owns the three areas below and must report on each explicitly.
+
+### Accessibility beyond static analysis
+
+`vitest-axe` and the RGAA criteria assess the rendered markup, not its actual use. For every markup or interaction change, the reviewer verifies — or explicitly reports as unverified:
+
+- keyboard navigation: tab order through the changed elements, arrow-key behavior in composite widgets (listbox, tabs, menus), `Escape` closing overlays, focus restoration on close;
+- screen reader restitution: accessible names announced, state changes announced (`aria-expanded`, live regions), no duplicated or silent labels.
+
+If no `*.a11y.spec.ts` nor manual check covered them, say so in the review output instead of implying compliance.
+
+### Requested verifications
+
+Every verification explicitly requested — checklist item in the PR description, review comment, previous finding, claimed fix — is tracked individually: re-check each one at the final consistency gate and report its status (fixed / still broken / not verifiable). A review that ends with requested items unaddressed is not complete.
+
+### Filtering findings
+
+Before reporting, filter the findings list; a review that nitpicks buries the real issues:
+
+- drop style preferences already enforced by ESLint/Stylelint;
+- drop hypothetical issues with no observable consequence in the changed code;
+- merge duplicates or overlapping findings into one;
+- keep only findings that meet the Findings Format bar: a consequence, a correction, a verification status.
 
 ## Findings Format
 
@@ -84,4 +132,4 @@ For every finding, state:
 - The smallest practical correction.
 - Verification status: `verified` from the reviewed commit, `not verifiable` from the available checkout or tools, or `blocked` by the environment or an external service.
 
-When invoking framework, Vuetify, RGAA, or Vue guidance, cite the relevant official documentation, issue, or project documentation. If no issues are found, say so and mention any remaining test gaps or residual risk.
+When invoking framework, Vuetify, RGAA, or Vue guidance, cite the relevant official documentation, issue, or project documentation — for accessibility findings, cite the RGAA criterion (e.g. "RGAA 7.1") and, when the companion skill was unavailable, say which criteria could not be applied. If no issues are found, say so and mention any remaining test gaps or residual risk.
