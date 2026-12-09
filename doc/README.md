@@ -116,3 +116,16 @@ Dépendances déclarées par `@cnamts/synapse` et paquets à installer côté pr
 | [Patches pnpm](./Dependances/README.md#patches-appliqués-via-pnpm) | Patch Vuetify (fix SCSS `@use`), patch undici orphelin — contenu, justification, procédure de mise à jour |
 
 ---
+
+### 🔍 [Review](./Review/README.md)
+
+Charte review et IA : les règles de review de l'équipe.
+
+| Sujet | Contenu |
+|---|---|
+| [Avant la PR](./Review/README.md#avant-la-pr--lauteur) | Ce que fait l'auteur, et comment lancer la passe IA avec la skill `review` |
+| [Pendant la review](./Review/README.md#pendant-la-review--le-reviewer) | Ce que fait le reviewer |
+| [Niveaux de commentaires](./Review/README.md#trois-niveaux-de-commentaires) | `bloquant:`, `suggestion:`, `détail:` et leur effet sur le merge |
+| [Deux tours maximum](./Review/README.md#deux-tours-maximum) | Déroulé des tours et sortie par un appel |
+
+---

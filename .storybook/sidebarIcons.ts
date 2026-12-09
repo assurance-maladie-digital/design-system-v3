@@ -1,6 +1,7 @@
 import React from 'react'
 import type { API_HashEntry } from 'storybook/internal/types'
 import {
+	mdiAccountGroupOutline,
 	mdiBookOpenPageVariantOutline,
 	mdiFlaskOutline,
 	mdiHumanHandsup,
@@ -21,6 +22,7 @@ const ROOT_ICONS: Record<string, string> = {
 	'Labs': mdiFlaskOutline,
 	'Templates': mdiViewDashboardOutline,
 	'Guide Du Dev': mdiBookOpenPageVariantOutline,
+	'Équipe DS': mdiAccountGroupOutline,
 }
 
 export const renderSidebarLabel = (item: API_HashEntry) => {

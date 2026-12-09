@@ -2,7 +2,7 @@
 import { mount, shallowMount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
-import { defineComponent, nextTick } from 'vue'
+import { defineComponent, nextTick, ref } from 'vue'
 import { VCard } from 'vuetify/components'
 import DialogBox from '../DialogBox.vue'
 import { locales } from '../locales'
@@ -733,6 +733,128 @@ describe('DialogBox', () => {
 		// Une région doit toujours avoir un nom accessible (repli sur la locale)
 		expect(region.attributes('aria-label')).toBe(locales.scrollableContent)
 		expect(region.attributes('aria-label')).toBeTruthy()
+
+		wrapper.unmount()
+	})
+
+	it('does not transmit the scrollable prop to the underlying VDialog', () => {
+		const wrapper = mount(DialogBox, {
+			props: {
+				...defaultProps,
+				scrollable: true,
+			},
+			attachTo: document.body,
+		})
+
+		// `scrollable` est une prop propre à DialogBox : elle ne doit jamais atteindre le VDialog
+		// (ni comme attr transmis, ni comme prop bindée) — le composant rend sa propre région
+		// scrollable à la place.
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect(vDialog.exists()).toBe(true)
+
+		expect(document.querySelector('.v-dialog--scrollable')).toBeNull()
+
+		// Le rendu propre du composant reste en place
+		expect(wrapper.getComponent(VCard).classes()).toContain('sy-dialog-box--scrollable')
+
+		wrapper.unmount()
+	})
+
+	it('strips a consumer-provided retain-focus attr so the VDialog keeps retainFocus false', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps },
+			attrs: {
+				'retain-focus': true,
+			},
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect(vDialog.exists()).toBe(true)
+
+		// La valeur consommateur ne doit pas prévaloir : le piège à focus natif de Vuetify
+		// reste désactivé
+		expect((vDialog.vm as { retainFocus?: boolean }).retainFocus).toBe(false)
+
+		wrapper.unmount()
+	})
+
+	it('applies the consumer scrim value to the VDialog', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps, scrim: 'red' },
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe('red')
+
+		wrapper.unmount()
+	})
+
+	it('applies the consumer scrim value over the draggable transparent default', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps, draggable: true, scrim: 'red' },
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe('red')
+
+		wrapper.unmount()
+	})
+
+	it('defaults the scrim to true, and to transparent when draggable', () => {
+		const wrapper = mount(DialogBox, {
+			props: { ...defaultProps },
+			attachTo: document.body,
+		})
+
+		let vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe(true)
+
+		wrapper.unmount()
+
+		const draggableWrapper = mount(DialogBox, {
+			props: { ...defaultProps, draggable: true },
+			attachTo: document.body,
+		})
+
+		vDialog = draggableWrapper.findComponent({ name: 'VDialog' })
+		expect((vDialog.vm as { scrim?: boolean | string }).scrim).toBe('transparent')
+
+		draggableWrapper.unmount()
+	})
+
+	it('transmits an attr added after an initial mount without any attrs', async () => {
+		// Monté via un parent qui binde dynamiquement un objet d'attrs vide au premier rendu :
+		// le composant doit réagir quand une clé apparaît ensuite dans $attrs.
+		const extraAttrs = ref<Record<string, unknown>>({})
+		const Parent = defineComponent({
+			components: { DialogBox },
+			setup: () => ({
+				modelValue: ref(true),
+				extraAttrs,
+			}),
+			template: `<DialogBox
+				v-model="modelValue"
+				title="Test title"
+				v-bind="extraAttrs"
+			/>`,
+		})
+
+		const wrapper = mount(Parent, {
+			attachTo: document.body,
+		})
+
+		const vDialog = wrapper.findComponent({ name: 'VDialog' })
+		expect(vDialog.exists()).toBe(true)
+		// Le contenu de l'overlay est téléporté : interroger le document rendu, pas le wrapper
+		expect(document.querySelector('.v-dialog--fullscreen')).toBeNull()
+
+		extraAttrs.value = { fullscreen: true }
+		await nextTick()
+
+		expect(document.querySelector('.v-dialog--fullscreen')).not.toBeNull()
 
 		wrapper.unmount()
 	})
