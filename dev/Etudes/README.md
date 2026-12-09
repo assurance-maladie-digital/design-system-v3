@@ -27,23 +27,13 @@ Copiez ce gabarit dans un nouveau fichier Markdown.
 
 <!-- Ce que l'auteur propose et l'arbitrage retenu. Écrit par l'auteur, pas généré. -->
 
-## Ce qui a été vérifié
+## Impacts
 
-- [ ] Problème reproduit par l'auteur (story ou reproduction minimale : lien)
-- [ ] Code cité relu dans le dépôt
-- [ ] Sources externes ouvertes et lues (liens)
-
-## Ce qui n'a pas été vérifié
-
-<!-- Hypothèses, pistes non testées. -->
-
-## Détail
-
-<!-- L'exploration, générée ou non. Une page maximum : le reste va en annexe ou ne s'écrit pas. -->
+<!-- Ce que la recommandation change : composants touchés, projets consommateurs (changement cassant ou non), accessibilité, documentation. Écrire « aucun » plutôt que laisser vide. -->
 ```
 
 ## Avant de demander la relecture
 
 - L'auteur a relu son étude en entier et l'a raccourcie. Un texte que l'auteur n'a pas lu, personne n'a à le lire.
 - « En bref » et « Recommandation » sont de sa main.
-- Ce qui n'a pas été vérifié est dit, pas masqué.
+- Les impacts sont listés, même quand il n'y en a aucun.
