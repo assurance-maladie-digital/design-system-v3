@@ -279,8 +279,4 @@
 .sy-page-layout__main:focus {
 	outline: none;
 }
-
-.sy-page-layout :deep(footer.vd-footer-bar .vd-footer-bar-links li.version) {
-	color: rgba(var(--v-theme-on-disabled-variant), 0.4);
-}
 </style>

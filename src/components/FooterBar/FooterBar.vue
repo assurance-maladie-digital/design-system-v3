@@ -380,10 +380,6 @@ a {
 	.vd-footer-bar-links li,
 	.vd-footer-bar-links a {
 		color: rgb(var(--v-theme-on-primary));
-
-		&.version {
-			color: rgb(var(--v-theme-surface));
-		}
 	}
 
 	// Ring de focus des liens en on-primary sur le footer sombre

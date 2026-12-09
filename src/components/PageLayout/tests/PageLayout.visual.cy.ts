@@ -73,11 +73,11 @@ describe('PageLayout - Visual regression tests', () => {
 		cy.matchImageSnapshot('page-layout-user-menu-open', cy.get('.sy-page-layout__user-menu-details'))
 	})
 
-	it('displays the footer version with the on-disabled-variant color at 40% opacity', () => {
+	it('displays the footer version with the same color as the footer links', () => {
 		cy.viewport(1280, 800)
 		mountLayout()
 
-		cy.get('.vd-footer-bar .version').should('have.css', 'color', 'rgba(255, 255, 255, 0.4)')
+		cy.get('.vd-footer-bar .version').should('have.css', 'color', 'rgb(255, 255, 255)')
 	})
 
 	it('fits header, content and footer within 320px (reflow)', () => {
