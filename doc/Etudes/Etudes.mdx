@@ -1,15 +1,27 @@
-import { Markdown, Meta } from '@storybook/addon-docs/blocks'
+import { AnchorMdx, CodeOrSourceMdx, HeadersMdx, Markdown, Meta, Source } from '@storybook/addon-docs/blocks'
 import etudes from '../../dev/Etudes/README.md?raw'
 
 <Meta title="Équipe DS/Études" />
 
 {/* Page affichée dans le Storybook local seulement (voir .storybook/main.ts). Le texte vient de dev/Etudes/README.md : c'est ce fichier qu'il faut modifier. */}
 
+{/* Les blocs de code du Markdown sont rendus avec le bloc Source en sombre, comme dans les pages des composants. */}
+export const DarkCode = ({ children }) => (
+	<Source
+		dark
+		language={children?.props?.className?.replace(/^lang(uage)?-/, '')}
+		code={String(children?.props?.children ?? '').trimEnd()}
+	/>
+)
+
+{/* Passer `overrides` remplace ceux du bloc Markdown : on les redonne (code, a, titres) en plus de `pre`. */}
+export const overrides = { code: CodeOrSourceMdx, a: AnchorMdx, ...HeadersMdx, pre: DarkCode }
+
 {/* Storybook limite la hauteur des blocs de code : on lève la limite pour montrer le gabarit en entier. */}
 <style>
 	{`.docblock-source pre { max-height: none !important; }`}
 </style>
 
-<Markdown>
+<Markdown options={{ overrides }}>
 	{etudes}
 </Markdown>
