@@ -5,8 +5,10 @@
 //   - withDefaults(...) : valeur par défaut de chaque prop
 //   - defineModel(...)  : modèles nommés (burgerMenu, complete, modelValue…)
 //
-// Imbrications : pour chaque composant, tous les .vue de son arborescence sont
-// scannés. Une arête A -> B est qualifiée selon la preuve détectée :
+// Imbrications : pour chaque composant, le sous-arbre de fichiers atteint
+// depuis le fichier racine exporté via le graphe d'imports est scanné
+// (les .vue du dossier jamais importés, ex. démos de stories, sont exclus).
+// Une arête A -> B est qualifiée selon la preuve détectée :
 //   "import + template" | "import seul" | "template seul".
 //
 // Usage : node scripts/component-graph.mjs [--debug]
@@ -223,25 +225,31 @@ const vuetifyUsers = new Map() // API Vuetify -> composants DS
 const vuetifyFlags = new Map() // API Vuetify -> flags agrégés (tous utilisateurs)
 for (const c of components) {
 	c.sharedChildren = new Set()
-	const seen = new Set(ownedBy.get(c.name))
-	const queue = [...seen]
+	// sous-arbre d'implémentation : BFS depuis le seul fichier racine exporté.
+	// Les .vue d'un autre composant public ne sont pas traversés ; les fichiers
+	// possédés mais jamais atteints (démos de stories, ex. SyIconAccessibility)
+	// n'entrent pas dans le relevé : leurs imports ne sont pas des dépendances.
+	const seen = new Set([c.file])
+	const queue = [c.file]
 	while (queue.length) {
 		const f = queue.shift()
 		for (const t of importGraph.get(f) ?? []) {
 			if (seen.has(t)) continue
+			const owner = t.endsWith('.vue') ? ownerOf(t) : null
+			if (owner && owner !== c.name) continue
 			seen.add(t)
-			if (t.endsWith('.vue')) {
-				if (ownerOf(t)) continue // possédé par c ou un autre composant public
+			if (t.endsWith('.vue') && !owner) {
 				c.sharedChildren.add(t)
 				if (!sharedUse.has(t)) sharedUse.set(t, new Set())
 				sharedUse.get(t).add(c.name)
 			}
-			// les fichiers partagés sont traversés : leur sous-graphe peut
-			// rattacher d'autres .vue (ex. SyTableFilter -> getFilterComponent
+			// les fichiers partagés et possédés sont traversés : leur sous-graphe
+			// peut rattacher d'autres .vue (ex. SyTableFilter -> getFilterComponent
 			// -> import() dynamiques des filtres)
 			queue.push(t)
 		}
 	}
+	c.implFiles = seen // fichiers du composant utilisés par l'implémentation
 	// API Vuetify : relevée sur tout le sous-arbre atteint (possédés, fichiers
 	// partagés, .ts transitifs) ; les fichiers d'un autre composant public sont
 	// exclus : leur usage relève de leur propre ligne.
@@ -527,7 +535,8 @@ let md = `# Cartographie des composants du Design System
 - **Types** : les types sont repris du code source ; les références non résolues apparaissent telles
   quelles. Les props héritées d'interfaces étendues (FieldValidationProps…) sont aplaties dans la liste.
 - **Couverture** : les contrats sont lus sur le fichier exporté seul ; les dépendances sont agrégées
-  sur tous les .vue de l'arborescence du composant (sous-composants inclus).
+  sur le sous-arbre de fichiers atteint depuis la racine via les imports (sous-composants inclus ;
+  les .vue du dossier jamais importés, ex. démos de stories, sont exclus).
 - **Diagrammes** : dans les classDiagrams, « +prop? » = prop optionnelle ; « +nom~model~ » = v-model
   (defineModel) ; les signatures complètes (type, requis, défaut) sont dans les tables sous chaque diagramme.
 - **Dépréciés** : un composant exposant une story DeprecationNotice est marqué « (déprécié → remplaçant) »

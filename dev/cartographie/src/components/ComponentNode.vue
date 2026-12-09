@@ -24,6 +24,14 @@ defineProps<{ data: NodeData }>()
 			<span class="cat" :style="{ color: data.stroke }">{{ data.comp.category }}</span>
 			<span class="badge">{{ data.comp.props.length }} props</span>
 			<span
+				v-if="data.comp.deps.length + data.comp.dependants.length"
+				class="badge links"
+				:class="{ hub: data.comp.deps.length + data.comp.dependants.length >= 5 }"
+				:title="`${data.comp.dependants.length} composant${data.comp.dependants.length > 1 ? 's' : ''} l'utilise${data.comp.dependants.length > 1 ? 'nt' : ''}, ${data.comp.deps.length} dépendance${data.comp.deps.length > 1 ? 's' : ''}`"
+			>
+				&larr;{{ data.comp.dependants.length }} &rarr;{{ data.comp.deps.length }}
+			</span>
+			<span
 				v-if="data.impactedBy.length"
 				class="badge impacted"
 				:title="`Dépend de ${data.impactedBy.join(', ')} (déprécié${data.impactedBy.length > 1 ? 's' : ''})`"

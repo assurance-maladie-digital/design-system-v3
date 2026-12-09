@@ -43,7 +43,9 @@ export function buildElements(
 	activeCats: Set<string>,
 	decisions: Decision[] = [],
 	onlyDeprecated: boolean = false,
+	propFilter: string = '',
 ): { nodes: FlowNode[], edges: FlowEdge[] } {
+	const propQuery = propFilter.trim().toLowerCase()
 	// applique les décisions : deprecated + remplacement éventuel
 	const decided = new Map<string, { into?: string }>()
 	const mergedInto = new Map<string, string>() // source fusionnée -> cible
@@ -71,7 +73,8 @@ export function buildElements(
 	const visible = components.filter(c =>
 		activeCats.has(c.category)
 		&& !removed.has(c.name)
-		&& (!onlyDeprecated || c.deprecated),
+		&& (!onlyDeprecated || c.deprecated)
+		&& (!propQuery || c.props.some(p => p.name.toLowerCase().includes(propQuery))),
 	)
 	const visibleNames = new Set(visible.map(c => c.name))
 

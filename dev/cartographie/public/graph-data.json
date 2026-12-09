@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-07T15:46:27.644Z",
+	"generatedAt": "2026-12-09T08:16:05.218Z",
 	"categories": [
 		"Structure",
 		"Layout",
@@ -4808,26 +4808,6 @@
 				{
 					"name": "VForm",
 					"barrel": false,
-					"api": false
-				},
-				{
-					"name": "VCheckbox",
-					"barrel": true,
-					"api": false
-				},
-				{
-					"name": "VTextField",
-					"barrel": true,
-					"api": false
-				},
-				{
-					"name": "VTextarea",
-					"barrel": true,
-					"api": false
-				},
-				{
-					"name": "VSelect",
-					"barrel": true,
 					"api": false
 				}
 			],

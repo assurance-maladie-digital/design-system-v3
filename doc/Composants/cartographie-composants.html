@@ -39,7 +39,8 @@ import détecté : enregistrement global ou résolution indirecte).</li>
 <li><strong>Types</strong> : les types sont repris du code source ; les références non résolues apparaissent telles
 quelles. Les props héritées d&#39;interfaces étendues (FieldValidationProps…) sont aplaties dans la liste.</li>
 <li><strong>Couverture</strong> : les contrats sont lus sur le fichier exporté seul ; les dépendances sont agrégées
-sur tous les .vue de l&#39;arborescence du composant (sous-composants inclus).</li>
+sur le sous-arbre de fichiers atteint depuis la racine via les imports (sous-composants inclus ;
+les .vue du dossier jamais importés, ex. démos de stories, sont exclus).</li>
 <li><strong>Diagrammes</strong> : dans les classDiagrams, « +prop? » = prop optionnelle ; « +nom<del>model</del> » = v-model
 (defineModel) ; les signatures complètes (type, requis, défaut) sont dans les tables sous chaque diagramme.</li>
 <li><strong>Dépréciés</strong> : un composant exposant une story DeprecationNotice est marqué « (déprécié → remplaçant) »
@@ -10974,7 +10975,7 @@ flowchart TD
 </tr>
 <tr>
 <td>SyForm</td>
-<td><span style="color:#b00020;font-weight:600">VCheckbox</span>, <span style="color:#2e7d32;font-weight:600">VForm</span>, <span style="color:#b00020;font-weight:600">VSelect</span>, <span style="color:#b00020;font-weight:600">VTextarea</span>, <span style="color:#b00020;font-weight:600">VTextField</span></td>
+<td><span style="color:#2e7d32;font-weight:600">VForm</span></td>
 </tr>
 <tr>
 <td>SyRadioGroup</td>
@@ -11121,10 +11122,6 @@ flowchart TD
 <td>HeaderToolbar, SyNavList, SySelect</td>
 </tr>
 <tr>
-<td><span style="color:#b00020;font-weight:600">VCheckbox</span></td>
-<td>SyCheckbox, SyForm</td>
-</tr>
-<tr>
 <td><span style="color:#b00020;font-weight:600">VDataTableServer</span></td>
 <td>SyServerTable, SyTable</td>
 </tr>
@@ -11153,14 +11150,6 @@ flowchart TD
 <td>CookiesInformation, SyRadioGroup</td>
 </tr>
 <tr>
-<td><span style="color:#b00020;font-weight:600">VTextarea</span></td>
-<td>SyForm, SyTextArea</td>
-</tr>
-<tr>
-<td><span style="color:#b00020;font-weight:600">VTextField</span></td>
-<td>SyForm, SySelect</td>
-</tr>
-<tr>
 <td><span style="color:#1565c0;font-weight:600">useLocale</span></td>
 <td>PaginatedTable</td>
 </tr>
@@ -11181,6 +11170,10 @@ flowchart TD
 <td>DiacriticPicker</td>
 </tr>
 <tr>
+<td><span style="color:#2e7d32;font-weight:600">VCheckbox</span></td>
+<td>SyCheckbox</td>
+</tr>
+<tr>
 <td><span style="color:#b00020;font-weight:600">VChip</span></td>
 <td>SySelect</td>
 </tr>
@@ -11193,10 +11186,6 @@ flowchart TD
 <td>FilterSideBar</td>
 </tr>
 <tr>
-<td><span style="color:#b00020;font-weight:600">VSelect</span></td>
-<td>SyForm</td>
-</tr>
-<tr>
 <td><span style="color:#b00020;font-weight:600">VSheet</span></td>
 <td>HeaderNavigationBar</td>
 </tr>
@@ -11207,6 +11196,14 @@ flowchart TD
 <tr>
 <td><span style="color:#b00020;font-weight:600">VSpacer</span></td>
 <td>DatePicker</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VTextarea</span></td>
+<td>SyTextArea</td>
+</tr>
+<tr>
+<td><span style="color:#b00020;font-weight:600">VTextField</span></td>
+<td>SySelect</td>
 </tr>
 <tr>
 <td><span style="color:#b00020;font-weight:600">VThemeProvider</span></td>

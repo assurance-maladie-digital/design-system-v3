@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
-import { VueFlow, useVueFlow } from '@vue-flow/core'
+import { MarkerType, VueFlow, useVueFlow } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
@@ -23,9 +23,11 @@ const baseEdges = ref<FlowEdge[]>([])
 
 const showProps = ref(false)
 const onlyDeprecated = ref(false)
+const propFilter = ref('')
 const activeCats = ref<Set<string>>(new Set())
 const query = ref('')
 const selected = ref<ComponentInfo | null>(null)
+const hovered = ref<string | null>(null)
 const decisions = ref<Decision[]>([])
 
 // persistance locale du scénario v2
@@ -81,13 +83,15 @@ onMounted(async () => {
 
 function rebuild(): void {
 	if (!graphData.value) return
-	const { nodes, edges } = buildElements(graphData.value, showProps.value, activeCats.value, decisions.value, onlyDeprecated.value)
+	const { nodes, edges } = buildElements(graphData.value, showProps.value, activeCats.value, decisions.value, onlyDeprecated.value, propFilter.value)
 	baseNodes.value = nodes
 	baseEdges.value = edges
+	const propQuery = propFilter.value.trim().toLowerCase()
 	if (
 		selected.value
 		&& (!activeCats.value.has(selected.value.category)
-			|| (onlyDeprecated.value && !selected.value.deprecated))
+			|| (onlyDeprecated.value && !selected.value.deprecated)
+			|| (propQuery && !selected.value.props.some(p => p.name.toLowerCase().includes(propQuery))))
 	) selected.value = null
 }
 
@@ -97,12 +101,19 @@ const compByName = computed(() => {
 	return m
 })
 
-// voisinage du nœud sélectionné : lui + ses cibles + ses dépendants
+// nœud focalisé : sélection prioritaire, survol sinon
+const focusComp = computed<ComponentInfo | null>(() => {
+	if (hovered.value) return compByName.value.get(hovered.value) ?? null
+	return selected.value
+})
+const focusName = computed(() => focusComp.value?.name ?? null)
+
+// voisinage du nœud focalisé : lui + ses cibles + ses dépendants
 const neighborhood = computed<Set<string> | null>(() => {
-	if (!selected.value) return null
-	const s = new Set<string>([selected.value.name])
-	for (const d of selected.value.deps) s.add(d.target)
-	for (const d of selected.value.dependants) s.add(d)
+	if (!focusComp.value) return null
+	const s = new Set<string>([focusComp.value.name])
+	for (const d of focusComp.value.deps) s.add(d.target)
+	for (const d of focusComp.value.dependants) s.add(d)
 	return s
 })
 
@@ -140,10 +151,23 @@ const nodes = computed<FlowNode[]>(() => baseNodes.value.map((n): FlowNode => {
 	}
 }))
 
+// couleurs des liens du nœud focalisé
+const EDGE_OUT = '#7aaef5' // le nœud dépend de la cible (flèche sortante)
+const EDGE_IN = '#f4a15d' // la cible dépend du nœud (flèche entrante)
+
 const edges = computed<FlowEdge[]>(() => baseEdges.value.map((e): FlowEdge => {
-	const dimmed = neighborhood.value !== null
-		&& !(e.source === selected.value?.name || e.target === selected.value?.name)
-	return { ...e, class: dimmed ? 'dimmed' : '' }
+	if (!focusName.value) return { ...e, class: '' }
+	const isOut = e.source === focusName.value
+	const isIn = e.target === focusName.value
+	if (!isOut && !isIn) return { ...e, class: 'dimmed' }
+	const color = isOut ? EDGE_OUT : EDGE_IN
+	const w = (e.style?.strokeWidth as number | undefined) ?? 1.5
+	return {
+		...e,
+		class: isOut ? 'edge-out' : 'edge-in',
+		style: { ...e.style, stroke: color, strokeWidth: w + 1 },
+		markerEnd: { type: MarkerType.ArrowClosed, color },
+	}
 }))
 
 // réduction de composants dans le scénario : chaque décision
@@ -163,6 +187,20 @@ const catCounts = computed(() => {
 	}
 	return counts
 })
+
+const allPropNames = computed<string[]>(() => {
+	const names = new Set<string>()
+	for (const c of graphData.value?.components ?? []) {
+		for (const p of c.props) names.add(p.name)
+	}
+	return [...names].sort((a, b) => a.localeCompare(b))
+})
+
+async function onPropFilter(): Promise<void> {
+	rebuild()
+	await nextTick()
+	fitView({ duration: 300 })
+}
 
 async function onToggleDeprecated(): Promise<void> {
 	rebuild()
@@ -193,6 +231,15 @@ function allCats(): void {
 function onNodeClick({ node }: NodeMouseEvent): void {
 	if (isGroupNode(node.id)) return
 	selected.value = (node.data as NodeData).comp
+}
+
+function onNodeEnter({ node }: NodeMouseEvent): void {
+	if (isGroupNode(node.id)) return
+	hovered.value = node.id
+}
+
+function onNodeLeave(): void {
+	hovered.value = null
 }
 
 function onPaneClick(): void {
@@ -274,6 +321,21 @@ function miniMapColor(node: FlowNode): string {
 				</div>
 			</div>
 
+			<div class="field">
+				<label for="prop-filter">Filtrer par prop</label>
+				<input
+					id="prop-filter"
+					v-model="propFilter"
+					type="search"
+					list="prop-names"
+					placeholder="ex. hint"
+					@input="onPropFilter"
+				>
+				<datalist id="prop-names">
+					<option v-for="n in allPropNames" :key="n" :value="n" />
+				</datalist>
+			</div>
+
 			<label class="toggle">
 				<input v-model="showProps" type="checkbox" @change="rebuild">
 				Afficher les props dans les nœuds
@@ -296,6 +358,8 @@ function miniMapColor(node: FlowNode): string {
 				<div><span class="edge" /> import + template</div>
 				<div><span class="edge dashed" /> import seul</div>
 				<div><span class="edge thick" /> template seul</div>
+				<div><span class="edge out" /> dépend de (au survol/clic)</div>
+				<div><span class="edge in" /> utilisé par (au survol/clic)</div>
 			</div>
 
 		</aside>
@@ -312,6 +376,8 @@ function miniMapColor(node: FlowNode): string {
 				:delete-key-code="null"
 				elevate-edges-on-select
 				@node-click="onNodeClick"
+				@node-mouse-enter="onNodeEnter"
+				@node-mouse-leave="onNodeLeave"
 				@pane-click="onPaneClick"
 			>
 				<Background :gap="24" />

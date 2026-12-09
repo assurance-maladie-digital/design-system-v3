@@ -17,7 +17,8 @@
 - **Types** : les types sont repris du code source ; les références non résolues apparaissent telles
   quelles. Les props héritées d'interfaces étendues (FieldValidationProps…) sont aplaties dans la liste.
 - **Couverture** : les contrats sont lus sur le fichier exporté seul ; les dépendances sont agrégées
-  sur tous les .vue de l'arborescence du composant (sous-composants inclus).
+  sur le sous-arbre de fichiers atteint depuis la racine via les imports (sous-composants inclus ;
+  les .vue du dossier jamais importés, ex. démos de stories, sont exclus).
 - **Diagrammes** : dans les classDiagrams, « +prop? » = prop optionnelle ; « +nom~model~ » = v-model
   (defineModel) ; les signatures complètes (type, requis, défaut) sont dans les tables sous chaque diagramme.
 - **Dépréciés** : un composant exposant une story DeprecationNotice est marqué « (déprécié → remplaçant) »
@@ -3804,7 +3805,7 @@ Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visi
 | SyAutocomplete | <span style="color:#1565c0;font-weight:600">ValidationRule</span> |
 | SyCheckbox | <span style="color:#2e7d32;font-weight:600">VCheckbox</span> |
 | SyCheckBoxGroup | <span style="color:#b00020;font-weight:600">VMessages</span> |
-| SyForm | <span style="color:#b00020;font-weight:600">VCheckbox</span>, <span style="color:#2e7d32;font-weight:600">VForm</span>, <span style="color:#b00020;font-weight:600">VSelect</span>, <span style="color:#b00020;font-weight:600">VTextarea</span>, <span style="color:#b00020;font-weight:600">VTextField</span> |
+| SyForm | <span style="color:#2e7d32;font-weight:600">VForm</span> |
 | SyRadioGroup | <span style="color:#2e7d32;font-weight:600">VMessages</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span>, <span style="color:#2e7d32;font-weight:600">VRadioGroup</span> |
 | DiacriticPicker | <span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VCard</span>, <span style="color:#b00020;font-weight:600">VCardText</span>, <span style="color:#b00020;font-weight:600">VCardTitle</span>, <span style="color:#b00020;font-weight:600">VDialog</span> |
 | FileUpload | <span style="color:#1565c0;font-weight:600">useTheme</span> |
@@ -3842,7 +3843,6 @@ Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visi
 | <span style="color:#1565c0;font-weight:600">IconValue</span> | SyIcon, SyIconButton, SyNavList |
 | <span style="color:#b00020;font-weight:600">VDataTable</span> | PaginatedTable, SyServerTable, SyTable |
 | <span style="color:#b00020;font-weight:600">VList</span> | HeaderToolbar, SyNavList, SySelect |
-| <span style="color:#b00020;font-weight:600">VCheckbox</span> | SyCheckbox, SyForm |
 | <span style="color:#b00020;font-weight:600">VDataTableServer</span> | SyServerTable, SyTable |
 | <span style="color:#b00020;font-weight:600">VDatePicker</span> | ComplexDatePicker, DatePicker |
 | <span style="color:#b00020;font-weight:600">VDialog</span> | DiacriticPicker, DialogBox |
@@ -3850,20 +3850,20 @@ Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visi
 | <span style="color:#b00020;font-weight:600">VIcon</span> | DatePicker, SyAlert |
 | <span style="color:#b00020;font-weight:600">VMessages</span> | SyCheckBoxGroup, SyRadioGroup |
 | <span style="color:#2e7d32;font-weight:600">VRadioGroup</span> | CookiesInformation, SyRadioGroup |
-| <span style="color:#b00020;font-weight:600">VTextarea</span> | SyForm, SyTextArea |
-| <span style="color:#b00020;font-weight:600">VTextField</span> | SyForm, SySelect |
 | <span style="color:#1565c0;font-weight:600">useLocale</span> | PaginatedTable |
 | <span style="color:#1565c0;font-weight:600">usePagination</span> | PaginatedTable |
 | <span style="color:#b00020;font-weight:600">VCard</span> | DiacriticPicker |
 | <span style="color:#b00020;font-weight:600">VCardText</span> | DiacriticPicker |
 | <span style="color:#b00020;font-weight:600">VCardTitle</span> | DiacriticPicker |
+| <span style="color:#2e7d32;font-weight:600">VCheckbox</span> | SyCheckbox |
 | <span style="color:#b00020;font-weight:600">VChip</span> | SySelect |
 | <span style="color:#b00020;font-weight:600">VMenu</span> | HeaderToolbar |
 | <span style="color:#2e7d32;font-weight:600">VNavigationDrawer</span> | FilterSideBar |
-| <span style="color:#b00020;font-weight:600">VSelect</span> | SyForm |
 | <span style="color:#b00020;font-weight:600">VSheet</span> | HeaderNavigationBar |
 | <span style="color:#2e7d32;font-weight:600">VSkeletonLoader</span> | HeaderLoading |
 | <span style="color:#b00020;font-weight:600">VSpacer</span> | DatePicker |
+| <span style="color:#b00020;font-weight:600">VTextarea</span> | SyTextArea |
+| <span style="color:#b00020;font-weight:600">VTextField</span> | SySelect |
 | <span style="color:#b00020;font-weight:600">VThemeProvider</span> | SubHeader |
 | <span style="color:#b00020;font-weight:600">VTooltip</span> | SySelect |
 

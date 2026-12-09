@@ -115,6 +115,8 @@ body {
 .legend .edge { width: 28px; border-top: 2px solid #555; }
 .legend .edge.dashed { border-top-style: dashed; }
 .legend .edge.thick { border-top-width: 4px; }
+.legend .edge.out { border-top-color: #7aaef5; }
+.legend .edge.in { border-top-color: #f4a15d; }
 
 .stats {
 	font-size: .72rem;
@@ -160,6 +162,19 @@ body {
 .cnode-meta .cat { font-size: .68rem; font-weight: 600; }
 .cnode-meta .badge { font-size: .65rem; color: #555; }
 
+.cnode-meta .badge.links {
+	font-weight: 600;
+	border-radius: 4px;
+	padding: 0 .25rem;
+	background: rgb(0 0 0 / 8%);
+}
+
+.cnode-meta .badge.links.hub {
+	background: #f9a825;
+	color: #1b1b1b;
+	font-weight: 700;
+}
+
 .cnode-props {
 	list-style: none;
 	margin: .35rem 0 0;
@@ -191,10 +206,14 @@ body {
 
 .vue-flow__edge.dimmed { opacity: .08; }
 
-.vue-flow__edge-path { stroke: #5c6577; }
+.vue-flow__edge-path { stroke: #6d7890; }
 .vue-flow__edge:hover .vue-flow__edge-path,
 .vue-flow__edge.selected .vue-flow__edge-path { stroke: #9aa5ba; }
-.vue-flow__arrowhead polyline { stroke: #5c6577; fill: #5c6577; }
+.vue-flow__arrowhead polyline { stroke: #6d7890; fill: #6d7890; }
+
+/* liens du noeud focalise (survol ou selection) : eclaircissement au survol */
+.vue-flow__edge.edge-out:hover .vue-flow__edge-path { stroke: #a8c7f8; }
+.vue-flow__edge.edge-in:hover .vue-flow__edge-path { stroke: #f8bd8b; }
 
 /* ---------- cadres de groupe par catégorie ---------- */
 .cat-group {
