@@ -85,9 +85,7 @@ const meta: Meta<typeof SyDatePicker> = {
 	monthSelectorLabel?: string,
 	yearSelectorLabel?: string,
 	yearBtnLabelSelected?: (selectedYear: string) => string,
-	yearBtnLabelUnselected?: (selectedYear: string) => string,
-	monthBtnLabelSelected?: (selectedMonth: string) => string,
-	monthBtnLabelUnselected?: (selectedMonth: string) => string,
+	monthBtnLabelSelected?: (selectedMonth: string, abbrMonth: string) => string,
 	previousMonthBtnLabel?: string,
 	nextMonthBtnLabel?: string,
 	btnLabel?: string,
@@ -206,7 +204,7 @@ const meta: Meta<typeof SyDatePicker> = {
 		},
 		// Slot dynamique (day-YYYY-MM-DD) : la clé template-literal n'est pas préservée par ArgTypes, d'où le cast
 		...({
-			'`day-${date}"`': {
+			'`day-${date}`': {
 				description: 'Slot spécifique à une date donnée au format day-YYYY-MM-DD, utile pour mettre en avant un jour particulier (ex. : day-2025-10-15). Reçoit les mêmes props que le slot day.',
 				control: false,
 				table: {
