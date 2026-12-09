@@ -46,6 +46,7 @@
 			hideDetails?: boolean
 			width?: string
 			multiple?: boolean
+			defaultOptionValue?: string | number | boolean | null
 			chips?: boolean
 			helpText?: string
 			allowHtml?: boolean
@@ -78,6 +79,7 @@
 			hideDetails: false,
 			width: 'undefined',
 			multiple: false,
+			defaultOptionValue: undefined,
 			chips: false,
 			helpText: '',
 			allowHtml: false,
@@ -565,18 +567,12 @@
 		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
 	})
 
-	// Placeholder option such as "-choisir-" or "- Veuillez sélectionner -": the whole label must be
-	// delimited by dashes, so a regular label that merely contains these words stays selectable
-	// (e.g. "JDD 02 - Tout sélectionner", "Pré-choisir les cibles").
-	const DEFAULT_OPTION_PATTERN = /^-.*(?:choisir|sélectionner).*-$/
-
+	// The default option ("-choisir-" for example) is the item whose value is `defaultOptionValue`.
+	// It is declared by the consumer: a label never makes an item a default option (#2889).
 	const isDefaultOption = (item: ItemType | string | number | boolean) => {
-		// Normalize string/number items to objects for consistent access
-		const itemObj = typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean'
-			? { [props.textKey]: item, [props.valueKey]: item }
-			: item
-		const itemText = itemObj[props.textKey]
-		return typeof itemText === 'string' && DEFAULT_OPTION_PATTERN.test(itemText.trim())
+		if (props.defaultOptionValue === undefined) return false
+		const itemValue = typeof item === 'object' ? item[props.valueKey] : item
+		return itemValue === props.defaultOptionValue
 	}
 
 	// Function to check if an item is selected

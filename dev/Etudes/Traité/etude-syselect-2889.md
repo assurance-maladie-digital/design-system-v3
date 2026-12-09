@@ -19,7 +19,7 @@ C’est un bug du composant. L’usage décrit dans l’issue est normal : une l
 
 ## Comportement attendu
 
-Toutes les options passées dans `items` sont sélectionnables, quel que soit leur libellé. Seul un placeholder explicite, comme `-choisir-`, garde le comportement d’option par défaut.
+Toutes les options passées dans `items` sont sélectionnables, quel que soit leur libellé. Seule une option déclarée explicitement par le consommateur, comme `-choisir-`, garde le comportement d’option par défaut.
 
 ## Analyse du code
 
@@ -45,54 +45,57 @@ Reproduction sur `dev` (contenant la 1.2.2), avec les libellés de l’issue :
 
 En sélection multiple, seules 2 cases à cocher s’affichent sur 4 options, et le champ vide affiche « JDD 02 - Tout sélectionner ».
 
-**Cause identifiée :** la détection teste la présence des mots dans le libellé, et non la forme d’un placeholder.
+**Cause identifiée :** le composant devine l'option par défaut d'après son libellé. Or les libellés viennent des données : aucune règle sur le texte ne peut distinguer à coup sûr un placeholder d'une option normale.
+
+Un premier correctif restreignait la détection aux libellés délimités par des tirets (`/^-.*(?:choisir|sélectionner).*-$/`). Il a été écarté en review :
+
+- il changeait le comportement des placeholders à tiret unique (`-choisir`, `- Sélectionner une valeur`), reconnus jusqu'ici ;
+- il gardait la cause structurelle : un libellé saisi comme `- Pré-choisir -` restait bloqué.
 
 ## Correctif
 
-Une option n’est traitée comme option par défaut que si son libellé entier est délimité par des tirets et contient `choisir` ou `sélectionner` :
+La détection d'après le libellé est supprimée. L'option par défaut est déclarée par le consommateur, par sa valeur, avec la nouvelle prop `defaultOptionValue` :
 
-```ts
-const DEFAULT_OPTION_PATTERN = /^-.*(?:choisir|sélectionner).*-$/
+```vue
+<SySelect
+  v-model="value"
+  :items="[{ text: '-choisir-', value: null }, ...items]"
+  :default-option-value="null"
+/>
 ```
 
-Le motif est appliqué au libellé sans les espaces de début et de fin.
-
-| Libellé | Avant | Après |
-|---|---|---|
-| `-choisir-`, `- Veuillez sélectionner -`, `-- choisir --` | option par défaut | option par défaut |
-| `JDD 02 - Tout sélectionner`, `Pré-choisir les cibles` | option par défaut | option normale |
-| `-Choisir-` (majuscule) | option normale | option normale |
+- Sans `defaultOptionValue`, toutes les options sont sélectionnables, quel que soit leur libellé.
+- Avec `defaultOptionValue`, l'option dont la valeur est égale garde le comportement d'option par défaut (non sélectionnable en simple ; en multiple, sans case à cocher, vide la sélection et s'affiche quand rien n'est sélectionné).
+- La prop fonctionne aussi avec des items de type chaîne : la valeur est alors la chaîne elle-même.
 
 ## Fichiers concernés
 
 | Fichier | Modification |
 |---|---|
-| `src/components/Customs/Selects/SySelect/SySelect.vue` | `isDefaultOption` ne reconnaît plus qu’un libellé délimité par des tirets. |
-| `src/components/Customs/Selects/SySelect/tests/SySelect.spec.ts` | Tests de régression avec les libellés de l’issue : sélection simple au clic, à Entrée et à Espace ; sélection multiple complétée au lieu d’être vidée, avec les cases à cocher affichées ; placeholder `-choisir-` toujours non sélectionnable. |
+| `src/components/Customs/Selects/SySelect/SySelect.vue` | Nouvelle prop `defaultOptionValue` ; `isDefaultOption` compare la valeur de l'item à cette prop au lieu d'analyser le libellé. |
+| `src/components/Customs/Selects/SySelect/tests/SySelect.spec.ts` | Tests de régression : options sélectionnables quel que soit leur libellé (clic, Entrée, Espace, multiple) ; aucune option par défaut sans la prop ; option par défaut reconnue par sa valeur, y compris pour des items chaînes. |
+| `SySelect.stories.ts`, `SySelect.mdx`, `accessibilite/Accessibility.mdx` | Documentation de la prop et story `DefaultOption`. |
+| `src/components/Tables/common/types.ts`, `common/filters/SelectFilter.vue` | Option de colonne `filterDefaultOptionValue`, transmise à `defaultOptionValue` de SySelect par le filtre select des tableaux. |
+| `src/components/Tables/common/filters/tests/SelectFilter.spec.ts`, `SyTable.mdx`, `SyServerTable.mdx` | Tests et documentation de `filterDefaultOptionValue`. |
+| `dev/ReleasesAlerts/v1.2.3/SySelect/option-par-defaut-declaree.md` | Note de changement cassant. |
 
 ## Vérifications
 
-- Les tests de régression échouent avec l’ancienne détection (5 tests) et passent avec le correctif.
-- Les tests de `SySelect` passent (195 tests), ainsi qu’ESLint et `vue-tsc`.
-- Les tests des composants construits sur `SySelect` passent (Tables, PhoneField, UploadWorkflow, RatingPicker, PaginatedTable : 737 tests).
-- Le markup n’est pas modifié : la suite axe n’a pas été relancée.
+- Les tests de régression échouent avec l'ancienne détection et passent avec le correctif.
+- Les tests de `SySelect` passent, ainsi qu'ESLint et `vue-tsc`.
 
 ## Décisions
 
-- La règle reste sensible à la casse, comme avant. Le `/i` proposé dans l’issue (`/^-\s*(choisir|sélectionner)\s*-$/i`) rendrait non sélectionnable `-Choisir-`, qui l’est aujourd’hui.
-- Les placeholders entourés de tirets avec du texte autour du mot (`- Veuillez sélectionner -`) restent reconnus : le motif de l’issue, limité à `-choisir-` / `-sélectionner-`, aurait changé leur comportement.
-- Aucune note ReleasesAlerts : aucun placeholder reconnu aujourd’hui ne change de comportement, seuls des libellés bloqués à tort redeviennent sélectionnables.
+- **Déclaration par la valeur (prop du composant)** plutôt qu'une propriété sur l'item : elle fonctionne avec des items de type chaîne et n'ajoute pas de clé réservée dans les données métier.
+- **Changement cassant assumé** : un consommateur qui comptait sur `-choisir-` doit ajouter `defaultOptionValue`. Note dans `dev/ReleasesAlerts/v1.2.3/SySelect/`.
 
 ## Autres composants
 
 - **Selects du DS :** la détection n’existe que dans `SySelect.vue`. `SyAutocomplete`, `SyInputSelect` et `SelectBtnField` n’en ont pas. `SyAutocomplete` réutilise la navigation clavier de `SySelect` (`useSySelectKeyboard`), qui ne contient pas cette détection.
-- **SyAutocomplete, vérifié avec les libellés de l’issue :** en sélection simple, « JDD 02 - Tout sélectionner » est sélectionné. En sélection multiple, l’option s’ajoute à la sélection et chaque option a sa case à cocher. Même `-choisir-` y est une option normale : `SyAutocomplete` n’a pas d’option par défaut. Aucune modification n’est nécessaire.
-- **Composants construits sur `SySelect` :** ils bénéficient du correctif sans autre modification. Ce sont le filtre select des tableaux (`SelectFilter`), les paginations (`SyTablePagination`, `PaginatedTable/Pagination`), `PhoneField`, `UploadWorkflow` et `NumberPicker`.
-
-## Hors périmètre
-
-Une option par défaut déclarée explicitement (propriété de l’item ou prop du composant), à la place de la détection d’après le libellé, comme le propose l’issue. Ce serait un changement cassant pour les consommateurs qui comptent sur `-choisir-` : à traiter séparément, avec une note ReleasesAlerts.
+- **SyAutocomplete, vérifié avec les libellés de l’issue :** en sélection simple, « JDD 02 - Tout sélectionner » est sélectionné. En sélection multiple, l’option s’ajoute à la sélection et chaque option a sa case à cocher. `-choisir-` y est une option normale : `SyAutocomplete` n’a pas d’option par défaut. Aucune modification n’est nécessaire.
+- **Filtre select des tableaux (`SelectFilter`) :** il transmet à `SySelect` les `filterOptions` fournies par le consommateur. Pour qu'un consommateur puisse garder une option `-choisir-` dans un filtre, la colonne accepte `filterDefaultOptionValue`, transmise à `defaultOptionValue`.
+- **Autres composants construits sur `SySelect` :** les paginations (`SyTablePagination`, `PaginatedTable/Pagination`), `PhoneField`, `UploadWorkflow` et `NumberPicker` construisent eux-mêmes leurs items, sans option `-choisir-` : ils ne sont pas concernés.
 
 ## Statut
 
-Le correctif est implémenté dans `SySelect.vue` et couvert par des tests unitaires ciblés, sur la branche `fix/sy-select-default-option-label`.
+Le correctif (prop `defaultOptionValue`) est implémenté dans `SySelect.vue` et couvert par des tests unitaires ciblés, sur la branche `fix/sy-select-default-option-label`.

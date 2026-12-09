@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import { VList } from 'vuetify/components'
 
 import SelectFilter from '../SelectFilter.vue'
 import SySelect from '@/components/Customs/Selects/SySelect/SySelect.vue'
@@ -201,6 +203,59 @@ describe('SelectFilter.vue', () => {
 		expect(emittedFilters[0]?.type).toBe('select')
 		// Restaurer Date.now
 		global.Date.now = originalDateNow
+	})
+
+	describe('default option declared with filterDefaultOptionValue (#2889)', () => {
+		const selectHeader = (extra: Record<string, unknown> = {}) => ({
+			title: 'Statut',
+			key: 'status',
+			multiple: true,
+			filterOptions: [
+				{ text: '-choisir-', value: null },
+				{ text: 'Actif', value: 'active' },
+				{ text: 'Inactif', value: 'inactive' },
+			],
+			...extra,
+		})
+
+		const openFilter = async (header: Record<string, unknown>) => {
+			const filterWrapper = mount(SelectFilter, {
+				props: {
+					header,
+					filters: [{ key: 'status', value: ['active'], type: 'select' as FilterType }],
+					filterValue: ['active'],
+				},
+				attachTo: document.body,
+			})
+			await filterWrapper.find('.v-field').trigger('click')
+			await nextTick()
+			return filterWrapper
+		}
+
+		it('clears the filter when the declared default option is clicked', async () => {
+			const filterWrapper = await openFilter(selectHeader({ filterDefaultOptionValue: null }))
+
+			// Pas de case à cocher pour l'option par défaut
+			expect(filterWrapper.findComponent(VList).findAll('.sy-select-grid__cell--checkbox')).toHaveLength(2)
+
+			await filterWrapper.findComponent(VList).findAll('.v-list-item')[0]!.trigger('click')
+
+			expect(filterWrapper.emitted('update:filters')?.[0]).toEqual([[]])
+
+			filterWrapper.unmount()
+		})
+
+		it('treats every option as a regular option without filterDefaultOptionValue', async () => {
+			const filterWrapper = await openFilter(selectHeader())
+
+			expect(filterWrapper.findComponent(VList).findAll('.sy-select-grid__cell--checkbox')).toHaveLength(3)
+
+			await filterWrapper.findComponent(VList).findAll('.v-list-item')[0]!.trigger('click')
+
+			expect(filterWrapper.emitted('update:filters')?.[0]).toEqual([[{ key: 'status', value: ['active', null], type: 'select' }]])
+
+			filterWrapper.unmount()
+		})
 	})
 
 	describe('filterOptions – removed default option', () => {

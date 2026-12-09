@@ -192,6 +192,7 @@
 			v-model="modelValue"
 			:label="props.header.title || ''"
 			:items="filterOptions"
+			:default-option-value="props.header.filterDefaultOptionValue"
 			:clearable="showClearButton"
 			:density="inputConfig?.density ?? density"
 			:hide-details="inputConfig?.hideDetails ?? hideDetails"

@@ -31,6 +31,14 @@ Il est basé sur un `v-textfield`.</p>
 	Les autres balises sont retirées en gardant leur texte ; <code>script</code>, <code>style</code>, <code>iframe</code>, etc. sont supprimées avec leur contenu.
 </p>
 
+<p>
+	<b>Option par défaut :</b> la prop <code>defaultOptionValue</code> désigne, par sa valeur, une option du type <code>-choisir-</code>.
+	Cette option ne peut pas être sélectionnée ; en sélection multiple, elle vide la sélection et son libellé s'affiche quand rien n'est sélectionné.
+	Sans cette prop, toutes les options sont sélectionnables : le libellé d'une option ne la rend jamais option par défaut.
+</p>
+
+<Canvas of={SySelectStories.DefaultOption} />
+
 # Exemple d'utilisation
 
 <Source dark code={`

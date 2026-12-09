@@ -60,6 +60,15 @@ const meta: Meta<typeof SySelect> = {
 			control: 'boolean',
 			description: 'Permet la sélection multiple d\'options',
 		},
+		defaultOptionValue: {
+			control: 'text',
+			description: 'Valeur de l\'option par défaut (par exemple `null` pour un item `{ text: \'-choisir-\', value: null }`). Cette option ne peut pas être sélectionnée ; en sélection multiple, elle n\'a pas de case à cocher, elle vide la sélection et son libellé s\'affiche dans le champ quand rien n\'est sélectionné. Sans cette prop, toutes les options sont sélectionnables, quel que soit leur libellé.',
+			table: {
+				type: { summary: 'string | number | boolean | null' },
+				defaultValue: { summary: 'undefined' },
+				category: 'props',
+			},
+		},
 		chips: {
 			control: 'boolean',
 			description: 'Affiche les options sélectionnées sous forme de chips',
@@ -762,6 +771,85 @@ const options = [
 			components: { SySelect },
 			setup() {
 				const selectedOptions = ref(null)
+
+				return { args, selectedOptions }
+			},
+			template: `
+				<div class="pa-4">
+					<SySelect
+						v-model="selectedOptions"
+						v-bind="args"
+					/>
+					<div class="mt-4">
+						Options sélectionnées: {{ selectedOptions }}
+					</div>
+				</div>
+			`,
+		}
+	},
+}
+
+export const DefaultOption: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story: 'Option par défaut déclarée avec `defaultOptionValue`. Ici l\'option « -choisir- » a la valeur `null` : elle vide la sélection et s\'affiche dans le champ quand rien n\'est sélectionné. L\'option « Tout sélectionner » reste une option normale : le libellé ne compte pas, seule la valeur désigne l\'option par défaut.',
+			},
+		},
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+<template>
+  <SySelect
+    v-model="selectedOptions"
+    :items="options"
+    :default-option-value="null"
+    label="Jeux de données"
+    multiple
+  />
+  <div class="mt-4">
+    Options sélectionnées: {{ selectedOptions }}
+  </div>
+</template>
+        `,
+			},
+			{
+				name: 'Script',
+				code: `
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SySelect } from '@cnamts/synapse'
+
+const selectedOptions = ref([])
+const options = [
+  { text: '-choisir-', value: null },
+  { text: 'JDD 01 - Paramètres', value: 'jdd01' },
+  { text: 'JDD 02 - Tout sélectionner', value: 'jdd02' },
+  { text: 'JDD 03 - Cibles', value: 'jdd03' },
+]
+</script>
+        `,
+			},
+		],
+	},
+	args: {
+		'items': [
+			{ text: '-choisir-', value: null },
+			{ text: 'JDD 01 - Paramètres', value: 'jdd01' },
+			{ text: 'JDD 02 - Tout sélectionner', value: 'jdd02' },
+			{ text: 'JDD 03 - Cibles', value: 'jdd03' },
+		],
+		'defaultOptionValue': null,
+		'label': 'Jeux de données',
+		'multiple': true,
+		'onUpdate:modelValue': fn(),
+	},
+	render: (args) => {
+		return {
+			components: { SySelect },
+			setup() {
+				const selectedOptions = ref([])
 
 				return { args, selectedOptions }
 			},

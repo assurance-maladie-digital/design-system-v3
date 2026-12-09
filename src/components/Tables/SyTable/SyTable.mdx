@@ -82,6 +82,26 @@ const filterInputConfig = {
 />
 `}/>
 
+Un filtre select (`filterType: 'select'`) peut avoir une option par défaut, du type `-choisir-` : déclarez sa valeur avec `filterDefaultOptionValue` dans la colonne. Cette option n'est pas sélectionnable ; en sélection multiple, elle vide le filtre. Sans `filterDefaultOptionValue`, toutes les options de `filterOptions` sont sélectionnables, quel que soit leur libellé.
+
+<Source dark code={`
+const headers = [
+  {
+    title: 'Statut',
+    key: 'status',
+    filterable: true,
+    filterType: 'select',
+    multiple: true,
+    filterOptions: [
+      { text: '-choisir-', value: null },
+      { text: 'Actif', value: 'active' },
+      { text: 'Inactif', value: 'inactive' },
+    ],
+    filterDefaultOptionValue: null,
+  },
+]
+`}/>
+
 `maxlength` limite la saisie dans le champ ; les contraintes métier restent à valider côté application et côté serveur. Voir d'autres exemples de filtres dans les stories.
 
 ### Resize des colonnes
