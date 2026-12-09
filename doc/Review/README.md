@@ -72,6 +72,7 @@ Le reviewer relit en humain et ne relance pas sa propre IA sur la PR.
 - Il vérifie lui-même avant de commenter : il ne demande pas à l'auteur de « vérifier que… ».
 - Chaque commentaire dit ce qui est attendu : une proposition concrète ou une question explicite.
 - Un commentaire porte une seule idée, en une ou deux phrases.
+- Une demande de correction se pose en commentaire GitHub sur les lignes concernées, dans l'onglet « Files changed », et non dans un commentaire général de la PR : elle reste ainsi rattachée au code et l'auteur peut la marquer comme résolue.
 - Il poste tous ses commentaires en une fois.
 
 ## Trois niveaux de commentaires
