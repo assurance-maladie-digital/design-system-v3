@@ -48,24 +48,18 @@ const headerInfosCode = `{
 const footerInfos: PageLayoutFooterInfos = {
 	version: '0.1.0-SNAPSHOT',
 	a11yCompliance: 'non-conforme',
-	noSiteMap: true,
-	aboutHref: '/inscription/#/apropos',
 	configurationHref: '/inscription/#/aide?scroll=configuration',
 	legalNoticeHref: '/inscription/#/mentionslegales',
 	cguHref: '/inscription/#/cgu',
-	noA11y: true,
 	backOffice: false,
 }
 
 const footerInfosCode = `{
 		version: '0.1.0-SNAPSHOT',
 		a11yCompliance: 'non-conforme',
-		noSiteMap: true,
-		aboutHref: '/inscription/#/apropos',
 		configurationHref: '/inscription/#/aide?scroll=configuration',
 		legalNoticeHref: '/inscription/#/mentionslegales',
 		cguHref: '/inscription/#/cgu',
-		noA11y: true,
 		backOffice: false,
 	}`
 

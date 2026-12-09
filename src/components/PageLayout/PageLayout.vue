@@ -185,7 +185,7 @@
 					<div class="d-flex align-center">
 						<VBtn
 							variant="text"
-							color="white"
+							color="on-primary"
 							class="sy-page-layout__back-btn text-none px-2"
 							:prepend-icon="mdiArrowLeft"
 							@click="emit('back')"
@@ -194,7 +194,7 @@
 						</VBtn>
 						<VDivider
 							vertical
-							color="white"
+							color="on-primary"
 							class="sy-page-layout__service-bar-divider mx-4"
 						/>
 					</div>
@@ -237,6 +237,8 @@
 </template>
 
 <style lang="scss" scoped>
+@use '@/assets/overrides/breakpoints' as bp;
+
 .sy-page-layout {
 	min-height: 100vh;
 	width: 100%;
@@ -246,7 +248,7 @@
 	color: rgb(var(--v-theme-secondary));
 }
 
-@media screen and (width <= 599px) {
+@media #{bp.$down-xs} {
 	.sy-page-layout__brand img {
 		height: 48px;
 		width: auto;

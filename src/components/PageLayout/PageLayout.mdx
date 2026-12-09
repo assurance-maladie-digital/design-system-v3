@@ -15,13 +15,11 @@ import * as PageLayoutStories from './PageLayout.stories';
 
 <Controls of={PageLayoutStories.Default} />
 
-# En-tête fixe
-
-L'en-tête affiche le logo de l'Assurance Maladie et le logo amelipro. Son contenu se règle avec la prop `headerInfos`, le pied de page avec la prop `footerInfos`.
-
 # Informations de l'en-tête
 
-L'en-tête se remplit avec la prop `headerInfos` (type `PageLayoutHeaderInfos`) :
+L'en-tête affiche le logo de l'Assurance Maladie et le logo amelipro. Il reste fixé en haut de la fenêtre au défilement, avec le bandeau du téléservice.
+
+Il se remplit avec la prop `headerInfos` (type `PageLayoutHeaderInfos`) :
 
 | Clé | Rôle |
 | --- | --- |
@@ -89,12 +87,9 @@ Les routes nommées `sitemap` et `a11yStatement` doivent exister dans le routeur
 	const footerInfos: PageLayoutFooterInfos = {
 		version: '0.1.0-SNAPSHOT',
 		a11yCompliance: 'non-conforme',
-		noSiteMap: true,
-		aboutHref: '/inscription/#/apropos',
 		configurationHref: '/inscription/#/aide?scroll=configuration',
 		legalNoticeHref: '/inscription/#/mentionslegales',
 		cguHref: '/inscription/#/cgu',
-		noA11y: true,
 		backOffice: false,
 	}
 </script>
