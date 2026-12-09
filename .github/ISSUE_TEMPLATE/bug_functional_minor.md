@@ -46,8 +46,6 @@ Cela facilitera le traitement du rapport et le temps qu’il faudra pour identif
   3. Faites défiler jusqu'à « … »
 -->
 
-- [ ] J'ai reproduit ce bug moi-même en suivant ces étapes
-
 ## Comportement attendu
 
 <!-- Écrivez un résumé du comportement attendu. -->
