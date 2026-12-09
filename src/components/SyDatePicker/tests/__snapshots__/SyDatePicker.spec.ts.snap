@@ -20,10 +20,10 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
       <div class="sy-date-picker-header__controls">
         <div class="sy-date-picker-header__selector">
           <button
-            aria-label="Sélectionner un mois, le mois sélectionné est déc."
+            aria-label="Sélectionner un mois, le mois affiché est décembre (déc.)"
             aria-pressed="false"
             class="visual-picker-month-btn"
-            title="Sélectionner un mois, le mois sélectionné est déc."
+            title="Sélectionner un mois"
             type="button"
           >
             déc.
@@ -40,10 +40,10 @@ exports[`SyDatePicker > should open the menu when clicking on the toggle button 
             ></i>
           </button>
           <button
-            aria-label="Sélectionner une année, l'année sélectionnée est 2026"
+            aria-label="Sélectionner une année, l'année affichée est 2026"
             aria-pressed="false"
             class="visual-picker-year-btn"
-            title="Sélectionner une année, l'année sélectionnée est 2026"
+            title="Sélectionner une année"
             type="button"
           >
             2026

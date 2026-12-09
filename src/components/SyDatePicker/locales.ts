@@ -6,10 +6,8 @@ export const locales = {
 	// Keys required by CalendarLocales (injected by the shared picker sub-components)
 	monthSelectorLabel: 'Sélectionner un mois',
 	yearSelectorLabel: 'Sélectionner une année',
-	yearBtnLabelSelected: (selectedYear: string) => `Sélectionner une année, l'année sélectionnée est ${selectedYear}`,
-	yearBtnLabelUnselected: (selectedYear: string) => `Sélectionner une année, nous sommes actuellement en ${selectedYear}`,
-	monthBtnLabelSelected: (selectedMonth: string) => `Sélectionner un mois, le mois sélectionné est ${selectedMonth}`,
-	monthBtnLabelUnselected: (selectedMonth: string) => `Sélectionner un mois, nous sommes actuellement en ${selectedMonth}`,
+	yearBtnLabelSelected: (selectedYear: string) => `Sélectionner une année, l'année affichée est ${selectedYear}`,
+	monthBtnLabelSelected: (selectedMonth: string, abbrMonth: string) => `Sélectionner un mois, le mois affiché est ${selectedMonth}${abbrMonth !== selectedMonth ? ` (${abbrMonth})` : ''}`,
 	previousMonthBtnLabel: 'Mois précédent',
 	nextMonthBtnLabel: 'Mois suivant',
 	// SyDatePicker own keys

@@ -57,9 +57,7 @@ describe('SyDatePicker', () => {
 						monthSelectorLabel: 'Sélectionner un mois',
 						yearSelectorLabel: 'Sélectionner une année',
 						yearBtnLabelSelected: (value: string) => `Année ${value}`,
-						yearBtnLabelUnselected: (value: string) => `Choisir ${value}`,
-						monthBtnLabelSelected: (value: string) => `Mois ${value}`,
-						monthBtnLabelUnselected: (value: string) => `Choisir ${value}`,
+						monthBtnLabelSelected: (value: string, abbr: string) => `Mois ${value} (${abbr})`,
 						previousMonthBtnLabel: 'Mois précédent',
 						nextMonthBtnLabel: 'Mois suivant',
 					})),
@@ -68,10 +66,9 @@ describe('SyDatePicker', () => {
 		})
 
 		const monthLabel = new Intl.DateTimeFormat(navigator.language, { month: 'short' }).format(new Date(2000, 11))
-		const shortMonthLabel = monthLabel.length >= 4 ? monthLabel.slice(0, 4) : monthLabel.padEnd(4, '.')
 		const yearLabel = '2026'
 
-		expect(wrapper.find('.visual-picker-month-btn').text()).toContain(shortMonthLabel)
+		expect(wrapper.find('.visual-picker-month-btn').text()).toContain(monthLabel)
 		expect(wrapper.find('.visual-picker-year-btn').text()).toContain(yearLabel)
 		wrapper.unmount()
 	})
@@ -92,9 +89,7 @@ describe('SyDatePicker', () => {
 						monthSelectorLabel: 'Sélectionner un mois',
 						yearSelectorLabel: 'Sélectionner une année',
 						yearBtnLabelSelected: (value: string) => `Année ${value}`,
-						yearBtnLabelUnselected: (value: string) => `Choisir ${value}`,
-						monthBtnLabelSelected: (value: string) => `Mois ${value}`,
-						monthBtnLabelUnselected: (value: string) => `Choisir ${value}`,
+						monthBtnLabelSelected: (value: string, abbr: string) => `Mois ${value} (${abbr})`,
 						previousMonthBtnLabel: 'Mois précédent',
 						nextMonthBtnLabel: 'Mois suivant',
 					})),
@@ -128,7 +123,7 @@ describe('SyDatePicker', () => {
 		wrapper.unmount()
 	})
 
-	it('switches the month button label to the unselected variant when navigating away from the selection', async () => {
+	it('updates the month button accessible label with the long month and its abbreviation when navigating', async () => {
 		vi.useFakeTimers()
 		const wrapper = mount(SyDatePickerComponent, {
 			props: {
@@ -141,13 +136,14 @@ describe('SyDatePicker', () => {
 		await openMenu(wrapper)
 
 		const monthBtn = document.body.querySelector('.visual-picker-month-btn') as HTMLElement
-		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, le mois sélectionné est déc.')
+		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, le mois affiché est décembre (déc.)')
+		expect(monthBtn.getAttribute('title')).toBe('Sélectionner un mois')
 
 		const nextMonthBtn = document.body.querySelector('.sy-date-picker-header__nav--next') as HTMLElement
 		nextMonthBtn.click()
 		await nextTick()
 
-		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, nous sommes actuellement en janv')
+		expect(monthBtn.getAttribute('aria-label')).toBe('Sélectionner un mois, le mois affiché est janvier (janv.)')
 
 		wrapper.unmount()
 	})

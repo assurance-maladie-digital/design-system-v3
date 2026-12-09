@@ -13,9 +13,7 @@ export interface CalendarLocales {
 	monthSelectorLabel: string
 	yearSelectorLabel: string
 	yearBtnLabelSelected: (selectedYear: string) => string
-	yearBtnLabelUnselected: (selectedYear: string) => string
-	monthBtnLabelSelected: (selectedMonth: string) => string
-	monthBtnLabelUnselected: (selectedMonth: string) => string
+	monthBtnLabelSelected: (selectedMonth: string, abbrMonth: string) => string
 	headerSelectDay?: string
 	previousMonthBtnLabel?: string
 	nextMonthBtnLabel?: string

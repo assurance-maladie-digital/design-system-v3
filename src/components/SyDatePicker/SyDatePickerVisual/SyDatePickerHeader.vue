@@ -23,8 +23,9 @@
 		(e: 'nextMonth'): void
 	}>()
 
-	// Formatters are computed so a runtime `locale` change rebuilds them (computed memoizes per locale)
-	const monthFormatter = computed(() => Intl.DateTimeFormat(props.locale, { month: 'short' }))
+	const monthShortFormatter = computed(() => Intl.DateTimeFormat(props.locale, { month: 'short' }))
+	const monthLongFormatter = computed(() => Intl.DateTimeFormat(props.locale, { month: 'long' }))
+
 	const fullDateFormatter = computed(() => Intl.DateTimeFormat(props.locale, {
 		weekday: 'long',
 		day: 'numeric',
@@ -43,27 +44,17 @@
 	const parsedMonth = computed(() => props.displayedMonth.getMonth() + 1)
 	const parsedYear = computed(() => props.displayedMonth.getFullYear())
 
-	const monthLabel = computed(() => {
-		const value = monthFormatter.value.format(new Date(2000, parsedMonth.value - 1))
-		return value.length >= 4 ? value.slice(0, 4) : value.padEnd(4, '.')
-	})
+	const monthLabel = computed(() => monthShortFormatter.value.format(new Date(2000, parsedMonth.value - 1)))
 	const yearLabel = computed(() => parsedYear.value)
 
 	const monthBtnAriaLabel = computed(() => {
-		const isSelectedMonth = props.modelValue instanceof Date
-			&& props.modelValue.getMonth() === parsedMonth.value - 1
-			&& props.modelValue.getFullYear() === parsedYear.value
-		return isSelectedMonth
-			? locales.value.monthBtnLabelSelected(monthLabel.value)
-			: locales.value.monthBtnLabelUnselected(monthLabel.value)
+		const month = monthLongFormatter.value.format(new Date(2000, parsedMonth.value - 1))
+		const abbrMonth = monthShortFormatter.value.format(new Date(2000, parsedMonth.value - 1))
+		return locales.value.monthBtnLabelSelected(month, abbrMonth)
 	})
 
 	const yearBtnAriaLabel = computed(() => {
-		const isSelectedYear = props.modelValue instanceof Date
-			&& props.modelValue.getFullYear() === parsedYear.value
-		return isSelectedYear
-			? locales.value.yearBtnLabelSelected(String(parsedYear.value))
-			: locales.value.yearBtnLabelUnselected(String(new Date().getFullYear()))
+		return locales.value.yearBtnLabelSelected(String(parsedYear.value))
 	})
 
 </script>
@@ -85,7 +76,7 @@
 				<button
 					type="button"
 					class="visual-picker-month-btn"
-					:title="monthBtnAriaLabel"
+					:title="locales.monthSelectorLabel"
 					:aria-label="monthBtnAriaLabel"
 					:aria-pressed="view === 'months' ? 'true' : 'false'"
 					@click="emits('update:view', view === 'months' ? 'days' : 'months')"
@@ -99,7 +90,7 @@
 				<button
 					type="button"
 					class="visual-picker-year-btn"
-					:title="yearBtnAriaLabel"
+					:title="locales.yearSelectorLabel"
 					:aria-label="yearBtnAriaLabel"
 					:aria-pressed="view === 'years' ? 'true' : 'false'"
 					@click="emits('update:view', view === 'years' ? 'days' : 'years')"
@@ -236,6 +227,8 @@
 .visual-picker-year-btn {
 	display: inline-flex;
 	align-items: center;
+	justify-content: end;
+	min-width: 90px;
 	gap: 4px;
 	padding: 8px 12px;
 	border: 0;
