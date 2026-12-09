@@ -64,6 +64,20 @@ export type Decision =
 	| { kind: 'deprecate', name: string, comment?: string }
 	| { kind: 'merge', name: string, into: string, comment?: string }
 
+// État des filtres piloté par la sidebar (v-model multiple vers App.vue).
+export interface FilterState {
+	query: string
+	propFilter: string
+	showProps: boolean
+	onlyDeprecated: boolean
+	activeCats: Set<string>
+}
+
+export interface GraphElements {
+	nodes: FlowNode[]
+	edges: FlowEdge[]
+}
+
 // Sous-ensemble structurel du type Node de @vue-flow/core.
 // Le type générique complet provoque des erreurs TS « instantiation
 // excessively deep » dans les computed qui le remappent.

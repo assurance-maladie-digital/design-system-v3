@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { catColor } from '../graph'
 import type { ComponentInfo, Decision } from '../types'
 
 const props = defineProps<{
 	comp: ComponentInfo
-	catFill: string
-	catStroke: string
+	categories: string[]
 	decisions?: Decision[]
 }>()
 
@@ -15,6 +15,8 @@ const emit = defineEmits<{
 	removeDecision: [name: string]
 	deprecate: [name: string]
 }>()
+
+const catColors = computed(() => catColor(props.comp.category, props.categories))
 
 const decision = computed<Decision | undefined>(() =>
 	(props.decisions ?? []).find(d => d.name === props.comp.name),
@@ -32,7 +34,7 @@ function vtClass(v: { barrel: boolean, api: boolean }): string {
 			<button class="close" type="button" aria-label="Fermer le panneau" @click="emit('close')">×</button>
 		</header>
 		<div>
-			<span class="tag" :style="{ background: catFill, border: '1px solid ' + catStroke }">{{ comp.category }}</span>
+			<span class="tag" :style="{ background: catColors[0], border: '1px solid ' + catColors[1] }">{{ comp.category }}</span>
 			<span v-if="comp.deprecated" class="tag dep">
 				Déprécié{{ comp.replacements.length ? ` → ${comp.replacements.join(', ')}` : '' }}
 			</span>

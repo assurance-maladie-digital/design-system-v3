@@ -1,10 +1,29 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
+import { HUB_LINK_THRESHOLD, MAX_PROPS_SHOWN } from '../constants'
 import type { NodeData } from '../types'
 
-const MAX_SHOWN = 8
+const props = defineProps<{ data: NodeData }>()
 
-defineProps<{ data: NodeData }>()
+const plural = (n: number, one: string, many: string): string => (n > 1 ? many : one)
+
+const depCount = computed(() => props.data.comp.deps.length)
+const dependantCount = computed(() => props.data.comp.dependants.length)
+const linkCount = computed(() => depCount.value + dependantCount.value)
+
+const linksTitle = computed(() =>
+	`${dependantCount.value} ${plural(dependantCount.value, 'composant', 'composants')}`
+	+ ` l'utilise${dependantCount.value > 1 ? 'nt' : ''}, `
+	+ `${depCount.value} ${plural(depCount.value, 'dépendance', 'dépendances')}`,
+)
+
+const impactedTitle = computed(() =>
+	`Dépend de ${props.data.impactedBy.join(', ')} (déprécié${props.data.impactedBy.length > 1 ? 's' : ''})`,
+)
+
+const shownProps = computed(() => props.data.comp.props.slice(0, MAX_PROPS_SHOWN))
+const hiddenPropCount = computed(() => props.data.comp.props.length - MAX_PROPS_SHOWN)
 </script>
 
 <template>
@@ -24,17 +43,17 @@ defineProps<{ data: NodeData }>()
 			<span class="cat" :style="{ color: data.stroke }">{{ data.comp.category }}</span>
 			<span class="badge">{{ data.comp.props.length }} props</span>
 			<span
-				v-if="data.comp.deps.length + data.comp.dependants.length"
+				v-if="linkCount"
 				class="badge links"
-				:class="{ hub: data.comp.deps.length + data.comp.dependants.length >= 5 }"
-				:title="`${data.comp.dependants.length} composant${data.comp.dependants.length > 1 ? 's' : ''} l'utilise${data.comp.dependants.length > 1 ? 'nt' : ''}, ${data.comp.deps.length} dépendance${data.comp.deps.length > 1 ? 's' : ''}`"
+				:class="{ hub: linkCount >= HUB_LINK_THRESHOLD }"
+				:title="linksTitle"
 			>
-				&larr;{{ data.comp.dependants.length }} &rarr;{{ data.comp.deps.length }}
+				&larr;{{ dependantCount }} &rarr;{{ depCount }}
 			</span>
 			<span
 				v-if="data.impactedBy.length"
 				class="badge impacted"
-				:title="`Dépend de ${data.impactedBy.join(', ')} (déprécié${data.impactedBy.length > 1 ? 's' : ''})`"
+				:title="impactedTitle"
 			>impacté</span>
 			<span
 				v-if="data.absorbs.length"
@@ -43,11 +62,11 @@ defineProps<{ data: NodeData }>()
 			>+{{ data.absorbs.length }}</span>
 		</div>
 		<ul v-if="data.showProps" class="cnode-props">
-			<li v-for="p in data.comp.props.slice(0, MAX_SHOWN)" :key="p.name">
+			<li v-for="p in shownProps" :key="p.name">
 				{{ p.kind === 'model' ? `v-model:${p.name}` : p.name }}{{ p.required ? '' : '?' }}
 			</li>
-			<li v-if="data.comp.props.length > MAX_SHOWN" class="more">
-				+{{ data.comp.props.length - MAX_SHOWN }} autres…
+			<li v-if="hiddenPropCount > 0" class="more">
+				+{{ hiddenPropCount }} autres…
 			</li>
 		</ul>
 		<Handle type="source" :position="Position.Bottom" />

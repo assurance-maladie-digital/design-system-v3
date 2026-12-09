@@ -17,6 +17,36 @@ node scripts/component-graph.mjs
 Le JSON est commité : le déploiement Netlify n'a pas besoin de régénérer.
 Relancer le script puis commiter le JSON après toute évolution du catalogue.
 
+## Architecture
+
+```
+src/
+├── constants.ts        # constantes partagées (palette, dimensions, couleurs, clé storage)
+├── types.ts            # types du domaine (GraphData, Decision, FilterState, FlowNode/FlowEdge)
+├── graph/              # logique métier : fonctions pures, testables isolément
+│   ├── colors.ts       # catColor : couleur par catégorie
+│   ├── filters.ts      # selectVisible, searchMatches, countByCategory, collectPropNames
+│   ├── scenario.ts     # applyDecisions, inheritMerged, computeImpactedBy (scénario v2)
+│   ├── layout.ts       # runLayout (dagre), nodeHeight
+│   ├── elements.ts     # toGroupNodes, toComponentNodes, toFlowEdges, isGroupNode
+│   ├── decorate.ts     # decorateNodes/decorateEdges (état visuel focus/recherche)
+│   └── index.ts        # buildElements : orchestrateur du pipeline + réexports
+├── composables/        # état réactif de l'app (convention Vue)
+│   ├── useGraphData.ts # chargement du JSON (+ erreur)
+│   ├── useFilters.ts   # FilterState (v-model multiple de la sidebar)
+│   ├── useScenario.ts  # décisions + persistance localStorage
+│   └── useFocus.ts     # sélection, survol, voisinage
+├── components/         # présentation uniquement
+│   ├── AppSidebar.vue  # filtres + légende (slot #scenario)
+│   ├── ComponentNode.vue, CatGroupNode.vue
+│   ├── DetailPanel.vue, ScenarioPanel.vue
+└── App.vue             # orchestrateur : câble les composables et le pipeline
+```
+
+Règle : la logique métier vit dans `graph/` (fonctions pures), l'état
+réactif dans `composables/`, les `.vue` restent de la présentation.
+Le graphe se reconstruit via `computed` : plus de `rebuild()` manuel.
+
 ## Dev local
 
 Prérequis : Node >= 22 et pnpm 10 dans le PATH. Si `node` n'est pas
