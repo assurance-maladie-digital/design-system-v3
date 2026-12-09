@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import { fn } from 'storybook/test'
 import PageLayout from './PageLayout.vue'
 import type { PageLayoutFooterInfos, PageLayoutHeaderInfos } from './types'
 
@@ -126,12 +125,6 @@ const meta = {
 			description: 'Émis au clic sur un lien du pied de page, avec le texte du lien',
 			table: { category: 'events', type: { summary: '(item: string) => void' } },
 		},
-	},
-	args: {
-		'onAccount': fn(),
-		'onLogout': fn(),
-		'onBack': fn(),
-		'onFooter-event': fn(),
 	},
 } satisfies Meta<typeof PageLayout>
 
