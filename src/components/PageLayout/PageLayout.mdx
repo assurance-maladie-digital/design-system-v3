@@ -114,8 +114,6 @@ Sans `serviceName`, le bandeau n'est pas affiché : le titre de niveau 1 doit al
 - Fermé, le bouton affiche le nom et les informations de `userInformationSummaryInfos`. Sur mobile, il passe automatiquement en mode icône.
 - Ouvert, le menu affiche les informations de `userMenuInfos` et deux boutons : « Mon compte », qui émet uniquement l'événement `account`, et « Déconnexion », qui émet uniquement l'événement `logout`. L'action associée (navigation, déconnexion) est à la charge de l'application.
 
-<Canvas of={PageLayoutStories.WithoutUserMenu} />
-
 # Accessibilité
 
 Le contenu du slot par défaut est rendu dans un `<main>`, ciblé par le lien d'évitement. Son identifiant est fourni par la prop `mainId` (`main` par défaut) : la changer si l'application utilise déjà cet identifiant. Ne pas ajouter de `<main>` supplémentaire dans le slot. Voir l'onglet Accessibilité pour le détail.

@@ -186,39 +186,6 @@ export const Default: Story = {
 	}),
 }
 
-export const WithoutUserMenu: Story = {
-	parameters: {
-		sourceCode: [
-			{
-				name: 'Template',
-				code: `<template>
-	<PageLayout
-		:header-infos="{ serviceName: 'PAM', homeHref: '/' }"
-		:footer-infos="{ version: '0.1.0-SNAPSHOT' }"
-		@back="onBack"
-	/>
-</template>`,
-			},
-			{
-				name: 'Script',
-				code: `<script setup lang="ts">
-	import { PageLayout } from '@cnamts/synapse'
-
-	function onBack(): void {
-		// Retour à la page précédente
-	}
-</script>`,
-			},
-		],
-	},
-	args: { headerInfos: { serviceName: 'PAM', homeHref: '/' }, footerInfos: { version: '0.1.0-SNAPSHOT' } },
-	render: args => ({
-		components: { PageLayout },
-		setup: () => ({ args }),
-		template: '<PageLayout v-bind="args" />',
-	}),
-}
-
 export const WithoutServiceName: Story = {
 	parameters: {
 		sourceCode: [
@@ -277,29 +244,5 @@ export const WithoutServiceName: Story = {
 		components: { PageLayout },
 		setup: () => ({ args }),
 		template: '<PageLayout v-bind="args"><h1>Titre de la page</h1></PageLayout>',
-	}),
-}
-
-export const Empty: Story = {
-	parameters: {
-		sourceCode: [
-			{
-				name: 'Template',
-				code: `<template>
-	<PageLayout />
-</template>`,
-			},
-			{
-				name: 'Script',
-				code: `<script setup lang="ts">
-	import { PageLayout } from '@cnamts/synapse'
-</script>`,
-			},
-		],
-	},
-	render: args => ({
-		components: { PageLayout },
-		setup: () => ({ args }),
-		template: '<PageLayout v-bind="args" />',
 	}),
 }
