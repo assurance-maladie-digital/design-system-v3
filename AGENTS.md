@@ -267,6 +267,8 @@ Règles à fort impact, non redites ailleurs :
 - **Discipline TypeScript** : `any` est interdit dans le nouveau code (utiliser `unknown` + type guard si besoin). Les assertions de type (`as`) sont à éviter sauf cas justifié (interopérabilité Vuetify). Préférer l'inférence de type aux annotations explicites quand le type est évident. Tout type exporté doit être explicite et documenté.
 - **Sécurité** : `v-html` est **interdit** sauf cas validé en review (contenu statique ou sanitizé). Ne jamais interpoler du contenu utilisateur sans échappement. Les inputs utilisateur doivent être validés avant stockage dans l'état du composant.
 - **Respecter les scopes des états** : conserver l'état au plus près du composant qui l'utilise. Un état doit avoir une seule source de vérité et un unique responsable de sa mutation ; ne le remonter ou ne le partager que lorsque plusieurs consommateurs en ont réellement besoin.
+- **Ce que l'IA ne décide pas** : modifier l'API publique d'un composant (props, événements, slots, exports), modifier un design token ou déprécier un élément. L'assistant propose le changement et explique son impact sur les projets consommateurs ; un humain décide.
+- **Chercher l'existant avant de créer** : avant d'ajouter un composant, un composable, une directive ou un utilitaire, vérifier qu'il n'existe pas déjà dans `src/`.
 
 ---
 
