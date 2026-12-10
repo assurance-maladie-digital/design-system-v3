@@ -1318,6 +1318,7 @@
 
 	function clearValidationForForm() {
 		clearValidation()
+		inputRef.value?.clearValidation()
 		hasInteracted.value = false
 	}
 
