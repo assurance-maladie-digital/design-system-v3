@@ -130,3 +130,15 @@ Charte review et IA : les règles de review de l'équipe.
 | [Skill review](./Review/SkillReview.md) | Ce que fait la skill `review`, comment la lancer et comment lire ses constats |
 
 ---
+
+### 🧩 [Skill Synapse](./SkillSynapse/README.md)
+
+La skill qui apprend aux assistants IA des projets à utiliser Synapse.
+
+| Sujet | Contenu |
+|---|---|
+| [L'installer dans un projet](./SkillSynapse/README.md#linstaller-dans-un-projet) | Dossier à copier, connexion au serveur MCP, vérification |
+| [Code Vue](./SkillSynapse/README.md#ce-quelle-fait-pour-le-code-vue) | Les étapes et les règles que suit l'assistant |
+| [Maquettes Figma](./SkillSynapse/README.md#ce-quelle-fait-pour-une-maquette-figma) | Les fichiers de référence et leurs limites |
+
+---

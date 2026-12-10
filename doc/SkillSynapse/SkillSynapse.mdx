@@ -1,0 +1,28 @@
+import { AnchorMdx, CodeOrSourceMdx, HeadersMdx, Markdown, Meta, Source } from '@storybook/addon-docs/blocks'
+import skillSynapse from './README.md?raw'
+
+<Meta title="Équipe DS/Skill Synapse" />
+
+{/* Page interne, absente de la prod (voir showInternal dans .storybook/main.ts). Le texte vient de doc/SkillSynapse/README.md : c'est ce fichier qu'il faut modifier. */}
+
+{/* Les blocs de code du Markdown sont rendus avec le bloc Source en sombre, comme dans les pages des composants. */}
+export const DarkCode = ({ children }) => (
+	<Source
+		dark
+		language={children?.props?.className?.replace(/^lang(uage)?-/, '')}
+		code={String(children?.props?.children ?? '').trimEnd()}
+	/>
+)
+
+{/* Passer `overrides` remplace ceux du bloc Markdown : on les redonne (code, a, titres) en plus de `pre`. */}
+export const overrides = { code: CodeOrSourceMdx, a: AnchorMdx, ...HeadersMdx, pre: DarkCode }
+
+{/* Les liens du Markdown sont relatifs au dépôt : on les fait pointer vers les pages Storybook quand elles existent, sinon vers GitHub. */}
+export const content = skillSynapse
+	.replaceAll('](../Review/SkillReview.md)', '](?path=/docs/équipe-ds-skill-review--docs)')
+	.replaceAll('](../../src/stories/GuideDuDev/UtiliserLeMcp.mdx)', '](?path=/docs/guide-du-dev-assistants-ia-utiliser-synapse-avec-le-mcp--docs)')
+	.replaceAll('](../../', '](https://github.com/assurance-maladie-digital/design-system-v3/blob/dev/')
+
+<Markdown options={{ overrides }}>
+	{content}
+</Markdown>

@@ -215,7 +215,7 @@ const preview: Preview = {
 						'Équivalence des composants', ['Portail Agent', 'Amelipro'],
 					],
 					// Rubrique interne, absente de la prod (voir showInternal dans main.ts) : toujours en dernier.
-					'Équipe DS', ['Charte review et IA', 'Skill review', 'Études'],
+					'Équipe DS', ['Charte review et IA', 'Skill review', 'Skill Synapse', 'Études'],
 				],
 			},
 		},
