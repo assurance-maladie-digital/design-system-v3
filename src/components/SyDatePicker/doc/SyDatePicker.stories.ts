@@ -76,12 +76,17 @@ const meta: Meta<typeof SyDatePicker> = {
 	},
 	argTypes: {
 		'locales': {
-			description: 'Surcharge partielle des libellés et messages contextuels affichés par le composant. La prop accepte un objet dont seules les clés fournies remplacent les valeurs par défaut du fichier locales.ts. La clé `dayjsLocale` fournit la locale dayjs utilisée par le champ pour les tokens à noms de mois (`MMMM`/`MMM` de `inputFormat`).',
+			description: 'Surcharge partielle des libellés et messages contextuels affichés par le composant. La prop accepte un objet dont seules les clés fournies remplacent les valeurs par défaut du fichier locales.ts. La clé `dayjsLocale` fournit la locale dayjs utilisée par le champ pour les tokens à noms de mois (`MMMM`/`MMM` de `inputFormat`). Les clés `calendarInstructions` et `range*` couvrent les messages lecteur d’écran de la grille des jours.',
 			control: 'object',
 			table: {
 				type: {
 					summary: 'DeepPartial<typeof defaultLocales>',
 					detail: `{
+	calendarInstructions?: string,
+	rangeSelected?: (start: string, end: string) => string,
+	rangeStartLabel?: (day: { day: number, dayName: string }) => string,
+	rangeEndLabel?: (day: { day: number, dayName: string }) => string,
+	rangeIncludedLabel?: (day: { day: number, dayName: string }) => string,
 	monthSelectorLabel?: string,
 	yearSelectorLabel?: string,
 	yearBtnLabelSelected?: (selectedYear: string) => string,

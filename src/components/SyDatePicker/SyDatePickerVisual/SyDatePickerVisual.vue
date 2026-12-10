@@ -185,6 +185,7 @@
 							:select-range="mode === 'range'"
 							:is-date-disabled="props.isDateDisabled"
 							:locale="props.locale"
+							:locales="locales"
 							@click:day="setDay"
 							@update:selected-range="handleRangeSelected"
 						>

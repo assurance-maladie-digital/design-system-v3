@@ -1,8 +1,10 @@
-import { DEFAULT_LOCALE } from '@/constants/locales'
+import { locales as calendarLocales } from '@/components/Common/Calendar/Calendar/locales'
 import fr from 'dayjs/locale/fr'
 
 export const locales = {
-	fallbackLocale: DEFAULT_LOCALE,
+	// Days grid strings (fallback locale, keyboard instructions, range selection announcements):
+	// forwarded to Calendar through its `locales` prop
+	...calendarLocales,
 	// Keys required by CalendarLocales (injected by the shared picker sub-components)
 	monthSelectorLabel: 'Sélectionner un mois',
 	yearSelectorLabel: 'Sélectionner une année',

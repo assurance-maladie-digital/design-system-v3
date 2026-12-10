@@ -81,6 +81,8 @@ La prop `separator` définit le séparateur utilisé entre les dates en mode `ra
 
 La prop `locale` (tag IETF, ex. `fr-FR`, `en-US`) fixe la langue utilisée pour les libellés du sélecteur visuel (mois et jours via Intl). Par défaut, le composant utilise la locale du design system (`fr-FR`).
 
+La prop `locale` ne traduit aucune chaîne : les textes du composant (boutons, en-tête, mais aussi les instructions clavier et les annonces de plage destinées aux lecteurs d'écran dans la grille des jours) restent en français tant que la prop `locales` ne les surcharge pas. Pour une autre langue, passez `locale` et les clés de `locales` correspondantes.
+
 La saisie et l'affichage des dates dans le champ ne dépend d'aucune locale dayjs embarquée : les tokens numériques (`DD/MM/YYYY`) fonctionnent dans toutes les langues, et les tokens à noms de mois (`MMMM`, `MMM`) utilisent la locale dayjs fournie par `locales.dayjsLocale` (français par défaut) — surchargez-la pour une autre langue (ex. `import en from 'dayjs/locale/en'`).
 
 La langue du navigateur n'est **pas** détectée : le rendu est identique côté serveur (SSR) et côté client. Pour adapter la langue à l'utilisateur, passez-la explicitement depuis votre application (`navigator.language`, préférences du compte…), comme avec toute locale de librairie de composants.

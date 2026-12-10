@@ -67,6 +67,43 @@ describe('SyDatePicker props integration', () => {
 		wrapper.unmount()
 	})
 
+	it('applies the locales overrides to the days grid (keyboard instructions and range announcement)', async () => {
+		vi.useFakeTimers()
+		vi.setSystemTime(new Date(2026, 11, 9))
+		const wrapper = mount(SyDatePicker, {
+			props: {
+				label: 'Période',
+				mode: 'range',
+				locales: {
+					calendarInstructions: 'Use the arrow keys to move, Space to select.',
+					rangeSelected: (start: string, end: string) => `Range selected: ${start} to ${end}`,
+					rangeStartLabel: day => `Start of range, ${day.day} ${day.dayName}`,
+				},
+			},
+			attachTo: document.body,
+		})
+
+		await nextTick()
+		await nextTick()
+		await wrapper.find('.sy-date-picker-input__toggle-btn').trigger('click')
+		await nextTick()
+
+		const menu = document.body.querySelector('.sy-date-picker-menu') as HTMLElement
+		const grid = menu.querySelector('table') as HTMLElement
+		const instructionsId = grid.getAttribute('aria-describedby') as string
+		expect(document.getElementById(instructionsId)?.textContent?.trim()).toBe('Use the arrow keys to move, Space to select.')
+
+		;(menu.querySelector('[data-date="2026-12-02"]') as HTMLElement).click()
+		await nextTick()
+		;(menu.querySelector('[data-date="2026-12-15"]') as HTMLElement).click()
+		await nextTick()
+
+		expect(menu.querySelector('[data-date="2026-12-02"]')?.getAttribute('aria-label')).toBe('Start of range, 2 mercredi')
+		expect(menu.querySelector('[aria-live]')?.textContent?.trim()).toBe('Range selected: 02/12/2026 to 15/12/2026')
+
+		wrapper.unmount()
+	})
+
 	it.each([
 		['explicit prop', 'en-US', 'en-US'],
 		['design system default', undefined, 'fr-FR'],
