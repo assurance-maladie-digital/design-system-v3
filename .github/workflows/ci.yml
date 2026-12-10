@@ -78,6 +78,31 @@ jobs:
       - name: Story snippet tests (analyzeSnippet)
         run: pnpm test:snippets
 
+  # La doc interne de l'équipe (`doc/**/*.mdx`) ne doit jamais partir en prod.
+  # Sans la variable SYNAPSE_INTERNAL_DOCS, l'index Storybook ne doit en contenir aucune page.
+  # `storybook index` produit l'index sans build complet. Job en parallèle, hors des `needs` du build.
+  internal-docs-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build Storybook index (prod configuration)
+        run: pnpm exec storybook index --output-file storybook-index.json --quiet
+      - name: Check that internal docs are not published
+        run: |
+          if grep -q '"importPath":"\./doc/' storybook-index.json; then
+            echo "::error::La doc interne (doc/**/*.mdx) est présente dans l'index Storybook de prod. Voir showInternalDocs dans .storybook/main.ts."
+            exit 1
+          fi
+
   build:
     needs: [lint, test, test-a11y]
     runs-on: ubuntu-latest
