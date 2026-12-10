@@ -269,6 +269,7 @@ Règles à fort impact, non redites ailleurs :
 - **Respecter les scopes des états** : conserver l'état au plus près du composant qui l'utilise. Un état doit avoir une seule source de vérité et un unique responsable de sa mutation ; ne le remonter ou ne le partager que lorsque plusieurs consommateurs en ont réellement besoin.
 - **Ce que l'IA ne décide pas** : modifier l'API publique d'un composant (props, événements, slots, exports), modifier un design token ou déprécier un élément. L'assistant propose le changement et explique son impact sur les projets consommateurs ; un humain décide.
 - **Chercher l'existant avant de créer** : avant d'ajouter un composant, un composable, une directive ou un utilitaire, vérifier qu'il n'existe pas déjà dans `src/`.
+- **Expliquer les règles appliquées** : quand une règle de ce fichier, d'une skill ou de `doc/` a orienté le code produit, la nommer en une phrase et citer sa source (section, skill ou fichier). L'auteur doit pouvoir comprendre le choix et l'expliquer à son tour.
 
 ---
 
