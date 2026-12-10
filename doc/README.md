@@ -127,5 +127,6 @@ Charte review et IA : les règles de review de l'équipe.
 | [Pendant la review](./Review/README.md#pendant-la-review--le-reviewer) | Ce que fait le reviewer |
 | [Niveaux de commentaires](./Review/README.md#trois-niveaux-de-commentaires) | `bloquant:`, `suggestion:`, `détail:` et leur effet sur le merge |
 | [Deux tours maximum](./Review/README.md#deux-tours-maximum) | Déroulé des tours et sortie par un appel |
+| [Skill review](./Review/SkillReview.md) | Ce que fait la skill `review`, comment la lancer et comment lire ses constats |
 
 ---
