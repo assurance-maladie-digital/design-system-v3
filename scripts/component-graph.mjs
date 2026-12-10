@@ -319,22 +319,41 @@ for (const c of components) {
 				&& !mod.startsWith('vuetify/components/') && !mod.startsWith('@/composantsVuetify/')
 			const names = specNames(spec, deep ? mod : (mod === 'vuetify' ? 'vuetify' : null))
 			for (const n of names) {
-				const e = c.vuetify.get(n) ?? { barrel: false, api: false }
+				const e = c.vuetify.get(n) ?? { barrel: false, api: false, sub: false, tpl: false }
 				if (barrel) e.barrel = true
-				if (mod === 'vuetify' || deep) e.api = true
+				else if (deep || mod === 'vuetify') e.api = true
+				else e.sub = true
 				c.vuetify.set(n, e)
+			}
+		}
+		// composants Vuetify en template sans import local (enregistrement
+		// global) : invisibles pour le relevé d'imports ; relevés ici.
+		if (f.endsWith('.vue')) {
+			const tpl = src.match(/<template[\s\S]*?>([\s\S]*?)<\/template>/i)?.[1] ?? ''
+			for (const m of tpl.matchAll(/<(V[A-Z][A-Za-z0-9]*)\b/g)) {
+				const e = c.vuetify.get(m[1]) ?? { barrel: false, api: false, sub: false, tpl: false }
+				e.tpl = true
+				c.vuetify.set(m[1], e)
+			}
+			for (const m of tpl.matchAll(/<v-([a-z0-9-]+)\b/gi)) {
+				const name = 'V' + m[1].split('-').map(s => s[0]?.toUpperCase() + s.slice(1)).join('')
+				const e = c.vuetify.get(name) ?? { barrel: false, api: false, sub: false, tpl: false }
+				e.tpl = true
+				c.vuetify.set(name, e)
 			}
 		}
 	}
 	for (const [v, f] of c.vuetify) {
 		if (!vuetifyUsers.has(v)) {
 			vuetifyUsers.set(v, new Set())
-			vuetifyFlags.set(v, { barrel: false, api: false })
+			vuetifyFlags.set(v, { barrel: false, api: false, sub: false, tpl: false })
 		}
 		vuetifyUsers.get(v).add(c.name)
 		const a = vuetifyFlags.get(v)
 		a.barrel ||= f.barrel
 		a.api ||= f.api
+		a.sub ||= f.sub
+		a.tpl ||= f.tpl
 	}
 }
 // orphelins réels : ni possédés, ni atteints depuis un composant public
@@ -746,14 +765,16 @@ for (const [name, deps] of sortedDeps) {
 // --- composants Vuetify utilisés ---
 md += `\n## Composants Vuetify utilisés\n\n`
 md += 'Imports relevés sur le sous-arbre de fichiers de chaque composant (possédés, partagés, .ts inclus).\n\n'
-const vtColor = f => (f.barrel ? '#b00020' : f.api ? '#1565c0' : '#2e7d32')
+const vtColor = f => (f.barrel ? '#b00020' : f.api ? '#1565c0' : f.sub ? '#2e7d32' : '#e65100')
 const vtSpan = (n, f) => `<span style="color:${vtColor(f)};font-weight:600">${n}</span>`
 md += 'Comment lire la colonne « API Vuetify » (les couleurs s\'affichent dans la visionneuse HTML) :\n\n'
 md += '- <span style="color:#2e7d32;font-weight:600">vert</span> : importé par son sous-chemin dédié `vuetify/components/X` (forme recommandée).\n'
 md += '- <span style="color:#b00020;font-weight:600">rouge</span> : importé via le barrel `vuetify/components`, le point d\'entrée '
 	+ 'qui expose tous les composants d\'un coup : déconseillé (pèse sur le bundle), à remplacer par le sous-chemin.\n'
 md += '- <span style="color:#1565c0;font-weight:600">bleu</span> : n\'est pas un composant Vue mais une API Vuetify : '
-	+ 'composable (`useDisplay`, `useTheme`), type, directive ou chemin interne (`vuetify/lib/…`, surface non publique, plus à risque lors d\'un upgrade).\n\n'
+	+ 'composable (`useDisplay`, `useTheme`), type, directive ou chemin interne (`vuetify/lib/…`, surface non publique, plus à risque lors d\'un upgrade).\n'
+md += '- <span style="color:#e65100;font-weight:600">orange</span> : composant Vuetify utilisé en template sans import local '
+	+ '(enregistrement global) : couplage implicite, invisible pour un audit d\'imports et pour le tree-shaking.\n\n'
 md += `| Composant | API Vuetify |\n|---|---|\n`
 for (const c of components) {
 	if (!c.vuetify.size) continue
@@ -915,7 +936,7 @@ const jsonComponents = components.map(c => ({
 	deps: [...new Set([...c.importDeps, ...c.templateDeps])]
 		.map(d => ({ target: d, kind: edgeLabel(c, d) })),
 	dependants: [...(dependants.get(c.name) ?? [])],
-	vuetify: [...c.vuetify.entries()].map(([n, f]) => ({ name: n, barrel: f.barrel, api: f.api })),
+	vuetify: [...c.vuetify.entries()].map(([n, f]) => ({ name: n, barrel: f.barrel, api: f.api, sub: f.sub, tpl: f.tpl })),
 	externals: [...c.externals.entries()]
 		.map(([module, names]) => ({ module, names: [...names].sort() }))
 		.sort((a, b) => a.module.localeCompare(b.module)),

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { catColor } from '../graph'
-import type { ComponentInfo, Decision, ExternalUse, RelatedFile, RelatedFileKind } from '../types'
+import type { ComponentInfo, Decision, ExternalUse, RelatedFile, RelatedFileKind, VuetifyApi } from '../types'
 
 const props = defineProps<{
 	comp: ComponentInfo
@@ -22,8 +22,8 @@ const decision = computed<Decision | undefined>(() =>
 	(props.decisions ?? []).find(d => d.name === props.comp.name),
 )
 
-function vtClass(v: { barrel: boolean, api: boolean }): string {
-	return v.barrel ? 'vt-barrel' : v.api ? 'vt-api' : 'vt-ok'
+function vtClass(v: VuetifyApi): string {
+	return v.barrel ? 'vt-barrel' : v.api ? 'vt-api' : v.sub ? 'vt-ok' : 'vt-tpl'
 }
 
 // Libellés et ordre d'affichage des groupes de fichiers liés.

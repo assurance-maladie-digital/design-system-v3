@@ -20,6 +20,10 @@ export interface VuetifyApi {
 	name: string
 	barrel: boolean
 	api: boolean
+	// importé via un sous-chemin dédié (vuetify/components/X, composantsVuetify)
+	sub: boolean
+	// utilisé en template sans import local (enregistrement global)
+	tpl: boolean
 }
 
 // Classification des fichiers liés à un composant (script component-graph).

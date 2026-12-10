@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-10T13:50:33.365Z",
+	"generatedAt": "2026-12-10T14:03:22.911Z",
 	"categories": [
 		"Structure",
 		"Layout",
@@ -218,12 +218,44 @@
 				{
 					"name": "useTheme",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				},
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VFooter",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VSpacer",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VDivider",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -916,7 +948,9 @@
 				{
 					"name": "useTheme",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -1065,7 +1099,9 @@
 				{
 					"name": "VSkeletonLoader",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				}
 			],
 			"externals": [],
@@ -1188,27 +1224,44 @@
 				{
 					"name": "VMenu",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VList",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VListItem",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				},
 				{
 					"name": "useTheme",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VListItemTitle",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [],
@@ -1423,7 +1476,37 @@
 				{
 					"name": "VThemeProvider",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VSheet",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VFadeTransition",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VSkeletonLoader",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -1650,7 +1733,16 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VSheet",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [],
@@ -2051,7 +2143,15 @@
 			"dependants": [
 				"HeaderNavigationBar"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VSheet",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useCustomizableOptions",
@@ -2225,7 +2325,22 @@
 				}
 			],
 			"dependants": [],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useCustomizableOptions",
@@ -2453,7 +2568,9 @@
 				{
 					"name": "VSheet",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -2707,7 +2824,15 @@
 			"dependants": [
 				"FooterBar"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [],
 			"files": [
 				{
@@ -2918,7 +3043,23 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [],
@@ -3040,17 +3181,23 @@
 				{
 					"name": "VList",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VListItem",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "IconValue",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -3204,7 +3351,15 @@
 				}
 			],
 			"dependants": [],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useLocales",
@@ -3349,12 +3504,23 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				},
 				{
 					"name": "VBtn",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VFadeTransition",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -3506,7 +3672,22 @@
 				}
 			],
 			"dependants": [],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VTooltip",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useCustomizableOptions",
@@ -3663,7 +3844,22 @@
 				}
 			],
 			"dependants": [],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VProgressCircular",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useCustomizableOptions",
@@ -3805,7 +4001,9 @@
 				{
 					"name": "useTheme",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [],
@@ -3927,12 +4125,23 @@
 				{
 					"name": "VBtn",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				},
 				{
 					"name": "VListItem",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
+				},
+				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -4112,7 +4321,9 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -4588,22 +4799,30 @@
 				{
 					"name": "VDatePicker",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": false
 				},
 				{
 					"name": "VBtn",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VIcon",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VSpacer",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -5336,7 +5555,29 @@
 				}
 			],
 			"dependants": [],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VSheet",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VAlert",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VSkeletonLoader",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/unifyValidation/useValidation",
@@ -6032,7 +6273,36 @@
 				}
 			],
 			"dependants": [],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VInput",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VList",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VListItem",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VListItemTitle",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useCustomizableOptions",
@@ -6541,22 +6811,37 @@
 				{
 					"name": "VList",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": false
 				},
 				{
 					"name": "VTextField",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VChip",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VTooltip",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -7061,9 +7346,18 @@
 			],
 			"vuetify": [
 				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
 					"name": "ValidationRule",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -7538,7 +7832,9 @@
 				{
 					"name": "VCheckbox",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -7955,7 +8251,9 @@
 				{
 					"name": "VMessages",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -8164,7 +8462,9 @@
 				{
 					"name": "VForm",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -8540,17 +8840,23 @@
 				{
 					"name": "VMessages",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
 				},
 				{
 					"name": "VRadio",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
 				},
 				{
 					"name": "VRadioGroup",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -9294,7 +9600,22 @@
 				"SyTable",
 				"DateTextInput"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VTextField",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VTooltip",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/unifyValidation/useValidation",
@@ -9505,27 +9826,37 @@
 				{
 					"name": "VBtn",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VCard",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VCardText",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VCardTitle",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VDialog",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -9696,7 +10027,9 @@
 				{
 					"name": "useTheme",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -10528,9 +10861,18 @@
 			],
 			"vuetify": [
 				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
 					"name": "ValidationRule",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -11115,9 +11457,18 @@
 			],
 			"vuetify": [
 				{
+					"name": "VMessages",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
 					"name": "ValidationRule",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -11499,9 +11850,18 @@
 			],
 			"vuetify": [
 				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
 					"name": "ValidationRule",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -12507,7 +12867,9 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -13114,7 +13476,9 @@
 				{
 					"name": "VTextarea",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -13552,17 +13916,30 @@
 				{
 					"name": "VDataTable",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				},
 				{
 					"name": "usePagination",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				},
 				{
 					"name": "useLocale",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VPagination",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -13919,22 +14296,51 @@
 				{
 					"name": "VDataTableServer",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				},
 				{
 					"name": "VRadio",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
+				},
+				{
+					"name": "VSpacer",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VDataTable",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
 				},
 				{
 					"name": "VListItem",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
+				},
+				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -14351,27 +14757,51 @@
 				{
 					"name": "VBtn",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				},
 				{
 					"name": "VDataTable",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				},
 				{
 					"name": "VRadio",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
+				},
+				{
+					"name": "VSpacer",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VDataTableServer",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
 				},
 				{
 					"name": "VListItem",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
+				},
+				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -14630,12 +15060,37 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				},
 				{
 					"name": "useTheme",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VToolbar",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VTextField",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -14774,7 +15229,29 @@
 				}
 			],
 			"dependants": [],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VMenu",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBadge",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useFilterable/useFilterable",
@@ -14923,12 +15400,58 @@
 				{
 					"name": "VBtn",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				},
 				{
 					"name": "VNavigationDrawer",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
+				},
+				{
+					"name": "VBadge",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VExpansionPanels",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VExpansionPanel",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VExpansionPanelTitle",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VExpansionPanelText",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VSpacer",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -15284,7 +15807,15 @@
 				"FilterInline",
 				"FilterSideBar"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VChip",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useCustomizableOptions",
@@ -15403,7 +15934,37 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VExpansionPanels",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VExpansionPanel",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VExpansionPanelTitle",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VExpansionPanelText",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [],
@@ -15586,7 +16147,16 @@
 				{
 					"name": "IconValue",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VIcon",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -15749,7 +16319,16 @@
 				{
 					"name": "IconValue",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [],
@@ -15941,7 +16520,15 @@
 			"dependants": [
 				"DataListGroup"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VFadeTransition",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useCustomizableOptions",
@@ -16244,7 +16831,23 @@
 				{
 					"name": "useTheme",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VChip",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -16393,7 +16996,15 @@
 			"dependants": [
 				"UploadWorkflow"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [
 				{
 					"module": "composables/useLocales",
@@ -17117,7 +17728,30 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VSheet",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VSpacer",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -17267,12 +17901,16 @@
 				{
 					"name": "VRadio",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
 				},
 				{
 					"name": "VRadioGroup",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -17343,12 +17981,23 @@
 				{
 					"name": "VForm",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
 				},
 				{
 					"name": "VBtn",
 					"barrel": false,
-					"api": false
+					"api": false,
+					"sub": true,
+					"tpl": true
+				},
+				{
+					"name": "VCard",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [],
@@ -17423,7 +18072,15 @@
 			"dependants": [
 				"CookiesInformation"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VTable",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [],
 			"files": [
 				{
@@ -17571,17 +18228,44 @@
 				{
 					"name": "VBtn",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "VDialog",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
 				},
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VCard",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VCardTitle",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VSpacer",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -17739,7 +18423,16 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
+				},
+				{
+					"name": "VBtn",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -17965,7 +18658,9 @@
 				{
 					"name": "useDisplay",
 					"barrel": false,
-					"api": true
+					"api": true,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [
@@ -18197,7 +18892,16 @@
 				{
 					"name": "VIcon",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VAlert",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
 				}
 			],
 			"externals": [
@@ -18874,7 +19578,29 @@
 				"MaintenancePage",
 				"NotFoundPage"
 			],
-			"vuetify": [],
+			"vuetify": [
+				{
+					"name": "VCard",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VRow",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				},
+				{
+					"name": "VCol",
+					"barrel": false,
+					"api": false,
+					"sub": false,
+					"tpl": true
+				}
+			],
 			"externals": [],
 			"files": [
 				{
@@ -20066,7 +20792,9 @@
 				{
 					"name": "VDatePicker",
 					"barrel": true,
-					"api": false
+					"api": false,
+					"sub": false,
+					"tpl": false
 				}
 			],
 			"externals": [

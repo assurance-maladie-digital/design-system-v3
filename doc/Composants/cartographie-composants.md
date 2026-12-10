@@ -3787,88 +3787,121 @@ Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visi
 - <span style="color:#2e7d32;font-weight:600">vert</span> : importé par son sous-chemin dédié `vuetify/components/X` (forme recommandée).
 - <span style="color:#b00020;font-weight:600">rouge</span> : importé via le barrel `vuetify/components`, le point d'entrée qui expose tous les composants d'un coup : déconseillé (pèse sur le bundle), à remplacer par le sous-chemin.
 - <span style="color:#1565c0;font-weight:600">bleu</span> : n'est pas un composant Vue mais une API Vuetify : composable (`useDisplay`, `useTheme`), type, directive ou chemin interne (`vuetify/lib/…`, surface non publique, plus à risque lors d'un upgrade).
+- <span style="color:#e65100;font-weight:600">orange</span> : composant Vuetify utilisé en template sans import local (enregistrement global) : couplage implicite, invisible pour un audit d'imports et pour le tree-shaking.
 
 | Composant | API Vuetify |
 |---|---|
-| FooterBar | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span> |
+| FooterBar | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span>, <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VDivider</span>, <span style="color:#e65100;font-weight:600">VFooter</span>, <span style="color:#e65100;font-weight:600">VSpacer</span> |
 | HeaderLogo | <span style="color:#1565c0;font-weight:600">useTheme</span> |
 | HeaderLoading | <span style="color:#2e7d32;font-weight:600">VSkeletonLoader</span> |
-| HeaderToolbar | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#b00020;font-weight:600">VListItem</span>, <span style="color:#b00020;font-weight:600">VMenu</span> |
-| SubHeader | <span style="color:#b00020;font-weight:600">VThemeProvider</span> |
-| PageContainer | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
+| HeaderToolbar | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#b00020;font-weight:600">VListItem</span>, <span style="color:#e65100;font-weight:600">VListItemTitle</span>, <span style="color:#b00020;font-weight:600">VMenu</span> |
+| SubHeader | <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VFadeTransition</span>, <span style="color:#e65100;font-weight:600">VSheet</span>, <span style="color:#e65100;font-weight:600">VSkeletonLoader</span>, <span style="color:#b00020;font-weight:600">VThemeProvider</span> |
+| PageContainer | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#e65100;font-weight:600">VSheet</span> |
+| SyTabs | <span style="color:#e65100;font-weight:600">VSheet</span> |
+| ExternalLinks | <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VMenu</span> |
 | HeaderNavigationBar | <span style="color:#b00020;font-weight:600">VSheet</span> |
-| SyBtnMenu | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
+| SocialMediaLinks | <span style="color:#e65100;font-weight:600">VBtn</span> |
+| SyBtnMenu | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VMenu</span> |
 | SyNavList | <span style="color:#1565c0;font-weight:600">IconValue</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#b00020;font-weight:600">VListItem</span> |
-| BackToTopBtn | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#b00020;font-weight:600">VBtn</span> |
+| BackBtn | <span style="color:#e65100;font-weight:600">VBtn</span> |
+| BackToTopBtn | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VFadeTransition</span> |
+| CopyBtn | <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VTooltip</span> |
+| DownloadBtn | <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VProgressCircular</span> |
 | FranceConnectBtn | <span style="color:#1565c0;font-weight:600">useTheme</span> |
-| LangBtn | <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span> |
+| LangBtn | <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span>, <span style="color:#e65100;font-weight:600">VMenu</span> |
 | UserMenuBtn | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
 | DatePicker | <span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDatePicker</span>, <span style="color:#b00020;font-weight:600">VIcon</span>, <span style="color:#b00020;font-weight:600">VSpacer</span> |
-| SySelect | <span style="color:#b00020;font-weight:600">VChip</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#b00020;font-weight:600">VTextField</span>, <span style="color:#b00020;font-weight:600">VTooltip</span> |
-| SyAutocomplete | <span style="color:#1565c0;font-weight:600">ValidationRule</span> |
+| Captcha | <span style="color:#e65100;font-weight:600">VAlert</span>, <span style="color:#e65100;font-weight:600">VSheet</span>, <span style="color:#e65100;font-weight:600">VSkeletonLoader</span> |
+| SyInputSelect | <span style="color:#e65100;font-weight:600">VInput</span>, <span style="color:#e65100;font-weight:600">VList</span>, <span style="color:#e65100;font-weight:600">VListItem</span>, <span style="color:#e65100;font-weight:600">VListItemTitle</span> |
+| SySelect | <span style="color:#b00020;font-weight:600">VChip</span>, <span style="color:#b00020;font-weight:600">VList</span>, <span style="color:#e65100;font-weight:600">VMenu</span>, <span style="color:#b00020;font-weight:600">VTextField</span>, <span style="color:#b00020;font-weight:600">VTooltip</span> |
+| SyAutocomplete | <span style="color:#1565c0;font-weight:600">ValidationRule</span>, <span style="color:#e65100;font-weight:600">VMenu</span> |
 | SyCheckbox | <span style="color:#2e7d32;font-weight:600">VCheckbox</span> |
 | SyCheckBoxGroup | <span style="color:#b00020;font-weight:600">VMessages</span> |
 | SyForm | <span style="color:#2e7d32;font-weight:600">VForm</span> |
 | SyRadioGroup | <span style="color:#2e7d32;font-weight:600">VMessages</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span>, <span style="color:#2e7d32;font-weight:600">VRadioGroup</span> |
+| SyTextField | <span style="color:#e65100;font-weight:600">VTextField</span>, <span style="color:#e65100;font-weight:600">VTooltip</span> |
 | DiacriticPicker | <span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VCard</span>, <span style="color:#b00020;font-weight:600">VCardText</span>, <span style="color:#b00020;font-weight:600">VCardTitle</span>, <span style="color:#b00020;font-weight:600">VDialog</span> |
 | FileUpload | <span style="color:#1565c0;font-weight:600">useTheme</span> |
-| MonthPicker | <span style="color:#1565c0;font-weight:600">ValidationRule</span> |
-| NirField | <span style="color:#1565c0;font-weight:600">ValidationRule</span> |
-| PasswordField | <span style="color:#1565c0;font-weight:600">ValidationRule</span> |
+| MonthPicker | <span style="color:#1565c0;font-weight:600">ValidationRule</span>, <span style="color:#e65100;font-weight:600">VMenu</span> |
+| NirField | <span style="color:#1565c0;font-weight:600">ValidationRule</span>, <span style="color:#e65100;font-weight:600">VMessages</span> |
+| PasswordField | <span style="color:#1565c0;font-weight:600">ValidationRule</span>, <span style="color:#e65100;font-weight:600">VBtn</span> |
 | RangeField | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
 | SyTextArea | <span style="color:#b00020;font-weight:600">VTextarea</span> |
-| PaginatedTable | <span style="color:#1565c0;font-weight:600">useLocale</span>, <span style="color:#1565c0;font-weight:600">usePagination</span>, <span style="color:#2e7d32;font-weight:600">VDataTable</span> |
-| SyServerTable | <span style="color:#b00020;font-weight:600">VDataTable</span>, <span style="color:#b00020;font-weight:600">VDataTableServer</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span> |
-| SyTable | <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDataTable</span>, <span style="color:#b00020;font-weight:600">VDataTableServer</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span> |
-| TableToolbar | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span> |
-| FilterSideBar | <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#2e7d32;font-weight:600">VNavigationDrawer</span> |
-| CollapsibleList | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
-| SyIcon | <span style="color:#1565c0;font-weight:600">IconValue</span> |
-| SyIconButton | <span style="color:#1565c0;font-weight:600">IconValue</span> |
-| DataListItem | <span style="color:#1565c0;font-weight:600">useTheme</span> |
-| CookieBanner | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
+| PaginatedTable | <span style="color:#1565c0;font-weight:600">useLocale</span>, <span style="color:#1565c0;font-weight:600">usePagination</span>, <span style="color:#2e7d32;font-weight:600">VDataTable</span>, <span style="color:#e65100;font-weight:600">VPagination</span> |
+| SyServerTable | <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDataTable</span>, <span style="color:#b00020;font-weight:600">VDataTableServer</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span>, <span style="color:#e65100;font-weight:600">VMenu</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span>, <span style="color:#e65100;font-weight:600">VSpacer</span> |
+| SyTable | <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDataTable</span>, <span style="color:#b00020;font-weight:600">VDataTableServer</span>, <span style="color:#2e7d32;font-weight:600">VListItem</span>, <span style="color:#e65100;font-weight:600">VMenu</span>, <span style="color:#2e7d32;font-weight:600">VRadio</span>, <span style="color:#e65100;font-weight:600">VSpacer</span> |
+| TableToolbar | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#1565c0;font-weight:600">useTheme</span>, <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VTextField</span>, <span style="color:#e65100;font-weight:600">VToolbar</span> |
+| FilterInline | <span style="color:#e65100;font-weight:600">VBadge</span>, <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VMenu</span> |
+| FilterSideBar | <span style="color:#e65100;font-weight:600">VBadge</span>, <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VExpansionPanel</span>, <span style="color:#e65100;font-weight:600">VExpansionPanels</span>, <span style="color:#e65100;font-weight:600">VExpansionPanelText</span>, <span style="color:#e65100;font-weight:600">VExpansionPanelTitle</span>, <span style="color:#2e7d32;font-weight:600">VNavigationDrawer</span>, <span style="color:#e65100;font-weight:600">VSpacer</span> |
+| ChipList | <span style="color:#e65100;font-weight:600">VChip</span> |
+| CollapsibleList | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#e65100;font-weight:600">VExpansionPanel</span>, <span style="color:#e65100;font-weight:600">VExpansionPanels</span>, <span style="color:#e65100;font-weight:600">VExpansionPanelText</span>, <span style="color:#e65100;font-weight:600">VExpansionPanelTitle</span> |
+| SyIcon | <span style="color:#1565c0;font-weight:600">IconValue</span>, <span style="color:#e65100;font-weight:600">VIcon</span> |
+| SyIconButton | <span style="color:#1565c0;font-weight:600">IconValue</span>, <span style="color:#e65100;font-weight:600">VBtn</span> |
+| DataList | <span style="color:#e65100;font-weight:600">VFadeTransition</span> |
+| DataListItem | <span style="color:#1565c0;font-weight:600">useTheme</span>, <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VChip</span> |
+| FileList | <span style="color:#e65100;font-weight:600">VBtn</span> |
+| CookieBanner | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#e65100;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VSheet</span>, <span style="color:#e65100;font-weight:600">VSpacer</span> |
 | CookiesInformation | <span style="color:#2e7d32;font-weight:600">VRadio</span>, <span style="color:#2e7d32;font-weight:600">VRadioGroup</span> |
-| CookiesSelection | <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#2e7d32;font-weight:600">VForm</span> |
-| DialogBox | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#b00020;font-weight:600">VDialog</span> |
-| NotificationBar | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
+| CookiesSelection | <span style="color:#2e7d32;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VCard</span>, <span style="color:#2e7d32;font-weight:600">VForm</span> |
+| CookiesTable | <span style="color:#e65100;font-weight:600">VTable</span> |
+| DialogBox | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#b00020;font-weight:600">VBtn</span>, <span style="color:#e65100;font-weight:600">VCard</span>, <span style="color:#e65100;font-weight:600">VCardTitle</span>, <span style="color:#b00020;font-weight:600">VDialog</span>, <span style="color:#e65100;font-weight:600">VSpacer</span> |
+| NotificationBar | <span style="color:#1565c0;font-weight:600">useDisplay</span>, <span style="color:#e65100;font-weight:600">VBtn</span> |
 | RatingPicker | <span style="color:#1565c0;font-weight:600">useDisplay</span> |
-| SyAlert | <span style="color:#b00020;font-weight:600">VIcon</span> |
+| SyAlert | <span style="color:#e65100;font-weight:600">VAlert</span>, <span style="color:#b00020;font-weight:600">VIcon</span> |
+| StatusPage | <span style="color:#e65100;font-weight:600">VCard</span>, <span style="color:#e65100;font-weight:600">VCol</span>, <span style="color:#e65100;font-weight:600">VRow</span> |
 | ComplexDatePicker | <span style="color:#b00020;font-weight:600">VDatePicker</span> |
 
 | API Vuetify | Utilisée par |
 |---|---|
+| <span style="color:#b00020;font-weight:600">VBtn</span> | BackBtn, BackToTopBtn, CookieBanner, CookiesSelection, CopyBtn, DataListItem, DatePicker, DiacriticPicker, DialogBox, DownloadBtn, ExternalLinks, FileList, FilterInline, FilterSideBar, FooterBar, LangBtn, NotificationBar, PasswordField, SocialMediaLinks, SubHeader, SyBtnMenu, SyIconButton, SyServerTable, SyTable, TableToolbar |
 | <span style="color:#1565c0;font-weight:600">useDisplay</span> | BackToTopBtn, CollapsibleList, CookieBanner, DialogBox, FooterBar, HeaderToolbar, NotificationBar, PageContainer, RangeField, RatingPicker, SyBtnMenu, TableToolbar, UserMenuBtn |
-| <span style="color:#b00020;font-weight:600">VBtn</span> | BackToTopBtn, CookiesSelection, DatePicker, DiacriticPicker, DialogBox, FilterSideBar, LangBtn, SyTable |
+| <span style="color:#b00020;font-weight:600">VMenu</span> | ExternalLinks, FilterInline, HeaderToolbar, LangBtn, MonthPicker, SyAutocomplete, SyBtnMenu, SySelect, SyServerTable, SyTable |
 | <span style="color:#1565c0;font-weight:600">useTheme</span> | DataListItem, FileUpload, FooterBar, FranceConnectBtn, HeaderLogo, HeaderToolbar, TableToolbar |
-| <span style="color:#b00020;font-weight:600">VListItem</span> | HeaderToolbar, LangBtn, SyNavList, SyServerTable, SyTable |
+| <span style="color:#b00020;font-weight:600">VSpacer</span> | CookieBanner, DatePicker, DialogBox, FilterSideBar, FooterBar, SyServerTable, SyTable |
+| <span style="color:#b00020;font-weight:600">VListItem</span> | HeaderToolbar, LangBtn, SyInputSelect, SyNavList, SyServerTable, SyTable |
+| <span style="color:#b00020;font-weight:600">VSheet</span> | Captcha, CookieBanner, HeaderNavigationBar, PageContainer, SubHeader, SyTabs |
 | <span style="color:#1565c0;font-weight:600">ValidationRule</span> | MonthPicker, NirField, PasswordField, SyAutocomplete |
+| <span style="color:#b00020;font-weight:600">VCard</span> | CookiesSelection, DiacriticPicker, DialogBox, StatusPage |
+| <span style="color:#b00020;font-weight:600">VList</span> | HeaderToolbar, SyInputSelect, SyNavList, SySelect |
 | <span style="color:#2e7d32;font-weight:600">VRadio</span> | CookiesInformation, SyRadioGroup, SyServerTable, SyTable |
 | <span style="color:#1565c0;font-weight:600">IconValue</span> | SyIcon, SyIconButton, SyNavList |
+| <span style="color:#b00020;font-weight:600">VChip</span> | ChipList, DataListItem, SySelect |
 | <span style="color:#b00020;font-weight:600">VDataTable</span> | PaginatedTable, SyServerTable, SyTable |
-| <span style="color:#b00020;font-weight:600">VList</span> | HeaderToolbar, SyNavList, SySelect |
+| <span style="color:#e65100;font-weight:600">VFadeTransition</span> | BackToTopBtn, DataList, SubHeader |
+| <span style="color:#b00020;font-weight:600">VIcon</span> | DatePicker, SyAlert, SyIcon |
+| <span style="color:#b00020;font-weight:600">VMessages</span> | NirField, SyCheckBoxGroup, SyRadioGroup |
+| <span style="color:#2e7d32;font-weight:600">VSkeletonLoader</span> | Captcha, HeaderLoading, SubHeader |
+| <span style="color:#b00020;font-weight:600">VTextField</span> | SySelect, SyTextField, TableToolbar |
+| <span style="color:#b00020;font-weight:600">VTooltip</span> | CopyBtn, SySelect, SyTextField |
+| <span style="color:#e65100;font-weight:600">VAlert</span> | Captcha, SyAlert |
+| <span style="color:#e65100;font-weight:600">VBadge</span> | FilterInline, FilterSideBar |
+| <span style="color:#b00020;font-weight:600">VCardTitle</span> | DiacriticPicker, DialogBox |
 | <span style="color:#b00020;font-weight:600">VDataTableServer</span> | SyServerTable, SyTable |
 | <span style="color:#b00020;font-weight:600">VDatePicker</span> | ComplexDatePicker, DatePicker |
 | <span style="color:#b00020;font-weight:600">VDialog</span> | DiacriticPicker, DialogBox |
+| <span style="color:#e65100;font-weight:600">VExpansionPanel</span> | CollapsibleList, FilterSideBar |
+| <span style="color:#e65100;font-weight:600">VExpansionPanels</span> | CollapsibleList, FilterSideBar |
+| <span style="color:#e65100;font-weight:600">VExpansionPanelText</span> | CollapsibleList, FilterSideBar |
+| <span style="color:#e65100;font-weight:600">VExpansionPanelTitle</span> | CollapsibleList, FilterSideBar |
 | <span style="color:#2e7d32;font-weight:600">VForm</span> | CookiesSelection, SyForm |
-| <span style="color:#b00020;font-weight:600">VIcon</span> | DatePicker, SyAlert |
-| <span style="color:#b00020;font-weight:600">VMessages</span> | SyCheckBoxGroup, SyRadioGroup |
+| <span style="color:#e65100;font-weight:600">VListItemTitle</span> | HeaderToolbar, SyInputSelect |
 | <span style="color:#2e7d32;font-weight:600">VRadioGroup</span> | CookiesInformation, SyRadioGroup |
 | <span style="color:#1565c0;font-weight:600">useLocale</span> | PaginatedTable |
 | <span style="color:#1565c0;font-weight:600">usePagination</span> | PaginatedTable |
-| <span style="color:#b00020;font-weight:600">VCard</span> | DiacriticPicker |
 | <span style="color:#b00020;font-weight:600">VCardText</span> | DiacriticPicker |
-| <span style="color:#b00020;font-weight:600">VCardTitle</span> | DiacriticPicker |
 | <span style="color:#2e7d32;font-weight:600">VCheckbox</span> | SyCheckbox |
-| <span style="color:#b00020;font-weight:600">VChip</span> | SySelect |
-| <span style="color:#b00020;font-weight:600">VMenu</span> | HeaderToolbar |
+| <span style="color:#e65100;font-weight:600">VCol</span> | StatusPage |
+| <span style="color:#e65100;font-weight:600">VDivider</span> | FooterBar |
+| <span style="color:#e65100;font-weight:600">VFooter</span> | FooterBar |
+| <span style="color:#e65100;font-weight:600">VInput</span> | SyInputSelect |
 | <span style="color:#2e7d32;font-weight:600">VNavigationDrawer</span> | FilterSideBar |
-| <span style="color:#b00020;font-weight:600">VSheet</span> | HeaderNavigationBar |
-| <span style="color:#2e7d32;font-weight:600">VSkeletonLoader</span> | HeaderLoading |
-| <span style="color:#b00020;font-weight:600">VSpacer</span> | DatePicker |
+| <span style="color:#e65100;font-weight:600">VPagination</span> | PaginatedTable |
+| <span style="color:#e65100;font-weight:600">VProgressCircular</span> | DownloadBtn |
+| <span style="color:#e65100;font-weight:600">VRow</span> | StatusPage |
+| <span style="color:#e65100;font-weight:600">VTable</span> | CookiesTable |
 | <span style="color:#b00020;font-weight:600">VTextarea</span> | SyTextArea |
-| <span style="color:#b00020;font-weight:600">VTextField</span> | SySelect |
 | <span style="color:#b00020;font-weight:600">VThemeProvider</span> | SubHeader |
-| <span style="color:#b00020;font-weight:600">VTooltip</span> | SySelect |
+| <span style="color:#e65100;font-weight:600">VToolbar</span> | TableToolbar |
 
 ## Sous-composants internes (non exportés)
 
