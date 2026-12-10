@@ -22,7 +22,7 @@ Cette charte s'adresse à l'équipe du design system. Pour une PR venue d'une é
 
 La passe IA a lieu une seule fois, avant l'ouverture de la PR, et c'est l'auteur qui la fait.
 
-- L'auteur lance la review IA avec la configuration partagée, versionnée dans le dépôt : la skill [`review`](../../.agents/skills/review/SKILL.md), référencée dans [AGENTS.md](../../AGENTS.md).
+- L'auteur lance la review IA avec la configuration partagée, versionnée dans le dépôt : la skill [`review`](./SkillReview.md), référencée dans [AGENTS.md](../../AGENTS.md).
 - Il traite les remarques pertinentes et écarte les autres, sans avoir à s'en justifier.
 - Il a relu, compris et testé le code avant d'ouvrir la PR, qu'il soit généré ou non : il doit pouvoir expliquer chaque ligne.
 - Il ouvre la PR avec la checklist remplie et une description courte, qui suit le [gabarit de PR](../../.github/PULL_REQUEST_TEMPLATE.md) et dit ce qui est volontairement laissé de côté.
