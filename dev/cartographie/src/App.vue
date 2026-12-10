@@ -42,10 +42,11 @@ const compByName = computed(() => {
 
 const { selected, focused, hovered, focusName, neighborhood } = useFocus(compByName)
 
-// Composant cliqué dans le graphe (focus), indépendant du panneau détail.
-const focusedComp = computed(() =>
-	focused.value ? compByName.value.get(focused.value) ?? null : null,
-)
+// Bouton « Détail » des tuiles : ouvre le panneau du composant nommé.
+function openDetail(name: string): void {
+	const comp = compByName.value.get(name)
+	if (comp) selected.value = comp
+}
 
 // Pipeline réactif : toute modification des filtres ou des décisions
 // reconstruit automatiquement les éléments (plus de rebuild() manuel).
@@ -61,6 +62,7 @@ const nodes = computed(() => decorateNodes(base.value.nodes, {
 	selectedName: focused.value ?? selected.value?.name ?? null,
 	matches: matches.value,
 	neighborhood: neighborhood.value,
+	openDetail,
 }))
 const edges = computed(() => decorateEdges(base.value.edges, focusName.value))
 
@@ -213,26 +215,19 @@ function miniMapColor(node: FlowNode): string {
 			>
 				Réinitialiser la vue
 			</button>
-			<div
-				v-if="focusedComp && selected?.name !== focusedComp.name"
-				class="focus-actions"
-			>
-				<span class="focus-name">{{ focusedComp.name }}</span>
-				<button type="button" @click="selected = focusedComp">
-					Voir le détail
-				</button>
-			</div>
 		</main>
 
-		<DetailPanel
-			v-if="selected"
-			:comp="selected"
-			:categories="graphData.categories"
-			:decisions="decisions"
-			@deprecate="deprecateComp"
-			@close="selected = null"
-			@focus="onDetailFocus"
-			@remove-decision="removeDecision"
-		/>
+		<Transition name="popin">
+			<DetailPanel
+				v-if="selected"
+				:comp="selected"
+				:categories="graphData.categories"
+				:decisions="decisions"
+				@deprecate="deprecateComp"
+				@close="selected = null"
+				@focus="onDetailFocus"
+				@remove-decision="removeDecision"
+			/>
+		</Transition>
 	</div>
 </template>

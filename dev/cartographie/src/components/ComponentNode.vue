@@ -38,6 +38,17 @@ const hiddenPropCount = computed(() => props.data.comp.props.length - MAX_PROPS_
 		:style="{ background: data.fill, borderColor: data.stroke }"
 	>
 		<Handle type="target" :position="Position.Top" />
+		<button
+			v-if="data.selected && data.openDetail"
+			type="button"
+			class="cnode-detail nodrag"
+			:aria-label="`Voir le détail de ${data.comp.name}`"
+			@click.stop="data.openDetail(data.comp.name)"
+			@mousedown.stop
+			@pointerdown.stop
+		>
+			Détail
+		</button>
 		<div class="cnode-name">{{ data.comp.name }}</div>
 		<div class="cnode-meta">
 			<span class="cat" :style="{ color: data.stroke }">{{ data.comp.category }}</span>

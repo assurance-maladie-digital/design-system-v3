@@ -93,6 +93,8 @@ export interface NodeData {
 	selected: boolean
 	impactedBy: string[]
 	absorbs: string[]
+	// ouvre le panneau détail du composant nommé (injecté par decorateNodes)
+	openDetail?: (name: string) => void
 }
 
 // Décision simulée dans le scénario v2 (non persistante côté DS)

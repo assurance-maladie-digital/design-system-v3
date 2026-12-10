@@ -11,6 +11,8 @@ export interface DecorateContext {
 	// Nœud focalisé + ses voisins (cibles et dépendants), ou null
 	// quand rien n'est focalisé.
 	neighborhood: ReadonlySet<string> | null
+	// Action d'ouverture du panneau détail, exposée aux tuiles via leur data.
+	openDetail: (name: string) => void
 }
 
 // Applique les états visuels (sélection, surlignage, atténuation)
@@ -36,6 +38,7 @@ export function decorateNodes(base: FlowNode[], ctx: DecorateContext): FlowNode[
 				selected: ctx.selectedName === comp.name,
 				highlighted: ctx.matches.has(comp.name),
 				dimmed: ctx.neighborhood !== null && !ctx.neighborhood.has(comp.name),
+				openDetail: ctx.openDetail,
 			},
 		}
 	})

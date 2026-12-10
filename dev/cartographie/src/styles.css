@@ -155,39 +155,9 @@ body {
 
 .reset-view:hover { border-color: var(--cnam); }
 
-/* ---------- bandeau « Voir le détail » du nœud focalisé ---------- */
-.focus-actions {
-	position: absolute;
-	top: 1rem;
-	left: 50%;
-	transform: translateX(-50%);
-	z-index: 10;
-	display: flex;
-	align-items: center;
-	gap: .6rem;
-	background: var(--panel);
-	border: 1px solid var(--border);
-	border-radius: 8px;
-	padding: .35rem .5rem .35rem .8rem;
-	box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
-}
-
-.focus-name { font-size: .82rem; font-weight: 600; }
-
-.focus-actions button {
-	font-size: .75rem;
-	padding: .3rem .7rem;
-	border: 1px solid var(--cnam);
-	border-radius: 6px;
-	background: var(--cnam);
-	color: #fff;
-	cursor: pointer;
-}
-
-.focus-actions button:hover { filter: brightness(1.15); }
-
 .cnode {
 	width: var(--node-w);
+	position: relative;
 	border: 1.5px solid;
 	border-radius: 8px;
 	padding: .4rem .55rem;
@@ -196,6 +166,24 @@ body {
 	box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
 	transition: opacity .15s, box-shadow .15s;
 }
+
+.cnode-detail {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	z-index: 2;
+	font-size: .62rem;
+	font-weight: 600;
+	padding: .15rem .5rem;
+	border: 1px solid var(--cnam);
+	border-radius: 10px;
+	background: var(--cnam);
+	color: #fff;
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
+}
+
+.cnode-detail:hover { filter: brightness(1.15); }
 
 .cnode-name { font-weight: 700; font-size: .82rem; }
 .cnode-meta { display: flex; justify-content: space-between; gap: .4rem; margin-top: .15rem; }
@@ -472,25 +460,67 @@ body {
 	margin-top: .3rem;
 }
 
-/* ---------- panneau détail ---------- */
-.detail {
-	width: 340px;
-	border-left: 1px solid var(--border);
-	background: var(--panel);
-	overflow-y: auto;
-	padding: 1rem;
+/* ---------- pop-in détail ---------- */
+.detail-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgb(0 0 0 / 55%);
+	backdrop-filter: blur(2px);
 }
 
-.detail header { display: flex; align-items: baseline; gap: .5rem; }
-.detail h2 { margin: 0; font-size: 1.05rem; color: var(--cnam); }
+.detail {
+	width: min(880px, 94vw);
+	max-height: 86vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	box-shadow: 0 16px 48px rgb(0 0 0 / 50%);
+	outline: none;
+}
+
+.detail header {
+	display: flex;
+	align-items: flex-start;
+	gap: .75rem;
+	padding: .9rem 1.1rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.detail-title h2 { margin: 0; font-size: 1.05rem; color: var(--cnam); }
+.detail-title .tags { margin-top: .3rem; }
+
 .detail .close {
 	margin-left: auto;
 	border: none;
 	background: none;
-	font-size: 1.1rem;
+	font-size: 1.3rem;
+	line-height: 1;
 	cursor: pointer;
 	color: var(--muted);
+	padding: .1rem .35rem;
 }
+
+.detail .close:hover { color: var(--text); }
+
+.detail-body { overflow-y: auto; padding: .4rem 1.1rem 1.1rem; }
+
+.detail-cols {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 0 1.5rem;
+}
+
+/* transition de la pop-in (Transition name="popin" dans App.vue) */
+.popin-enter-active, .popin-leave-active { transition: opacity .18s ease; }
+.popin-enter-active .detail, .popin-leave-active .detail { transition: transform .18s ease; }
+.popin-enter-from, .popin-leave-to { opacity: 0; }
+.popin-enter-from .detail, .popin-leave-to .detail { transform: translateY(10px) scale(.98); }
 
 .detail .tag {
 	display: inline-block;
@@ -498,7 +528,7 @@ body {
 	font-weight: 600;
 	border-radius: 4px;
 	padding: .1rem .4rem;
-	margin: .4rem .3rem 0 0;
+	margin: 0 .3rem 0 0;
 	color: #1b1b1b;
 }
 
