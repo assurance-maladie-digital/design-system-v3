@@ -5,6 +5,11 @@ import charte from './README.md?raw'
 
 {/* Page affichée dans le Storybook local seulement (voir .storybook/main.ts). Le texte vient de doc/Review/README.md : c'est ce fichier qu'il faut modifier. */}
 
+{/* Les liens du Markdown sont relatifs au dépôt : on les fait pointer vers la page de la skill et vers GitHub. */}
+export const content = charte
+	.replaceAll('](./SkillReview.md)', '](?path=/docs/équipe-ds-skill-review--docs)')
+	.replaceAll('](../../', '](https://github.com/assurance-maladie-digital/design-system-v3/blob/dev/')
+
 <Markdown>
-	{charte.replaceAll('](../../', '](https://github.com/assurance-maladie-digital/design-system-v3/blob/dev/')}
+	{content}
 </Markdown>

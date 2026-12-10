@@ -198,7 +198,7 @@ const preview: Preview = {
 						'Équivalence des composants', ['Portail Agent', 'Amelipro'],
 					],
 					// Rubrique interne, visible dans le Storybook local seulement : toujours en dernier.
-					'Équipe DS',
+					'Équipe DS', ['Charte review et IA', 'Skill review', 'Études'],
 				],
 			},
 		},
