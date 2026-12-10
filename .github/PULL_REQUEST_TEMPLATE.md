@@ -1,16 +1,34 @@
-## Problème
+<!-- Titre de la PR : « Composant : descriptif », par exemple « SyAlert : corriger le focus à la fermeture ». -->
+
+## Contexte
 
 <!--
-  Décrivez le problème ou le besoin : bug, régression, fonctionnalité manquante.
-  Liez l'issue concernée si elle existe.
+  Le problème ou le besoin, en deux ou trois phrases.
+  Liez l'issue concernée si elle existe : « Fixes #123 ».
 -->
 
-## Correctif
+## Changements
 
 <!--
-  Décrivez ce que fait la PR pour résoudre le problème.
-  Mentionnez les choix techniques importants et la/les stories associées.
+  Ce que fait la PR et les choix techniques importants.
+  Mentionnez la ou les stories associées.
 -->
+
+## Hors périmètre
+
+<!--
+  Ce qui est volontairement laissé de côté, avec le ticket de suivi s'il existe.
+  Supprimez la section si elle est sans objet.
+-->
+
+## Comment vérifier
+
+<!--
+  La story à ouvrir et les étapes à suivre pour constater le changement.
+  Pour un changement visuel, ajoutez une capture avant et après.
+-->
+
+1.
 
 ## Changement de contrat
 
@@ -27,34 +45,24 @@
 
 ## Avant de demander la review
 
-<!-- Ne cochez que ce qui s'applique à votre PR. -->
+<!--
+  Ne cochez que ce qui s'applique à votre PR.
+  La CI vérifie déjà le lint, les tests unitaires, les tests axe, le build et les tests visuels : inutile de le redire ici.
+-->
 
-**Général**
-
-- [ ] PR bien nommée (Composant : descriptif), pointe vers la bonne branche, issue liée
-- [ ] Maquettes respectées (équipe design informée si évolution) et design tokens utilisés
-- [ ] Aucun impact sur les usages existants, responsive vérifié
-- [ ] Deploy + SKSN checks OK
-
-**Documentation**
-
-- [ ] Story créée ou mise à jour (exemples d'usage, état d'erreur/vide)
-- [ ] Changement de contrat cassant documenté dans `dev/ReleasesAlerts/vX.X.X/<Composant>/` (si applicable)
-
-**Tests**
-
-- [ ] Tests unitaires ajoutés ou mis à jour (test de régression pour un correctif)
-- [ ] Test `*.a11y.spec.ts` ajouté ou mis à jour si markup modifié
+- [ ] J'ai relu, compris et testé ce code, et relu cette description, qu'ils soient générés ou non
+- [ ] Passe IA faite avec la skill `review`, avant l'ouverture de la PR (voir `doc/Review/README.md`)
+- [ ] Maquettes respectées et design tokens utilisés, équipe design informée si évolution
+- [ ] Responsive vérifié, aucun impact sur les usages existants
+- [ ] Story créée ou mise à jour (usage standard, état d'erreur ou vide)
+- [ ] Test de régression ajouté (pour un correctif)
 
 ## Checklist Accessibilité obligatoire
 
-- [ ] Pas d'erreurs axe-core sur la story.
-- [ ] Pas d'erreur Tanaguru.
-- [ ] Faux positifs documentés.
-- [ ] Page d'accessibilité mise à jour.
-- [ ] Tests mis à jour.
-- [ ] Snapshot visuel mis à jour si styles modifiés.
-- [ ] Tests manuels :
-  - [ ] Restitution vocale : intitulés des boutons, alertes.
-  - [ ] Comportement des composants lors d'une navigation uniquement au clavier.
-  - [ ] Zoom de la taille de texte à 200 % (10.4) et viewport 320 px (10.11) : pas de perte de contenu ou de fonctionnalité.
+<!-- À vérifier dès que la PR touche un composant, quelle que soit la nature du changement. -->
+
+- [ ] Restitution vocale vérifiée : intitulés des boutons, alertes
+- [ ] Navigation au clavier seule
+- [ ] Zoom de la taille de texte à 200 % (10.4) et viewport 320 px (10.11) : pas de perte de contenu ou de fonctionnalité
+- [ ] Pas d'erreur Tanaguru, faux positifs documentés
+- [ ] Page d'accessibilité mise à jour

@@ -103,12 +103,26 @@ The component's `*.mdx` is part of its public API: a divergence between the doc 
 - Every story referenced by a `Canvas` in the `.mdx` exists in the imported stories file, and demonstrates what the surrounding section claims.
 - Every documented prop is illustrated in stories, and each story file has at least the standard-usage and error/empty cases required by `AGENTS.md` §6.
 
-### Testing and accessibility
+### Testing
 
 - Each bug fix has a regression test that reproduces the failure through public behavior.
 - Tests exercise props, slots, user interactions, rendered DOM, and emitted events rather than internal component state.
-- Markup changes include relevant accessibility coverage and are assessed against the applicable RGAA criteria from the `rgaa` skill; violations are reported as findings with their criterion number (no full compliance report).
-- Visual changes are manually checked before baseline updates; visual baselines generated under WSL must not be committed.
+- Visual changes are manually checked before baseline updates. Visual baselines are produced only by the Linux CI workflow `update-visual-snapshots.yml`; any `*.snap.png` generated locally (macOS, WSL) and committed is a finding.
+
+### Accessibility
+
+The review checks **the same checklists** the author had to satisfy. For any diff touching markup, styles, interactions or a11y tests, load the matching skills and verify each item of their « Critères vérifiables » section:
+
+| Diff touches | Skill |
+|---|---|
+| Interactive markup, ARIA, keyboard, focus, overlays | `a11y-aria-patterns` |
+| Icons, buttons, labels, error messages, `locales`, `ignoreRules` | `a11y-fixes` |
+| `*.a11y.spec.ts`, keyboard/focus tests, new or changed component | `a11y-testing` |
+| Colours, opacity, outlines, SCSS, theme tokens | `a11y-contrast` |
+
+- Each unmet criterion is a finding; tie it to its RGAA 4.1.2 criterion using the `rgaa` skill (e.g. `RGAA 11.10`).
+- A rule added to `ignoreRules` without a justifying comment, or a wait added before `axe` only to make it pass, is at least `high`.
+- Known Tanaguru false positives (`doc/Accessibilite/README.md` §5) are not findings.
 
 ## What Stays With the Reviewer
 
