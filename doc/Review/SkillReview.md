@@ -43,7 +43,7 @@ Reproduis le constat n° 2 par un test.
 | Étape | Ce que fait l'assistant | Pourquoi |
 | --- | --- | --- |
 | 1. Fixer la cible | Il relève le commit relu, la base de comparaison et l'état de l'arbre de travail | Ne pas relire la mauvaise branche ni un état périmé |
-| 2. Charger les skills associées | `vue-best-practices` pour les fichiers Vue et les composables, `rgaa` pour le markup, `antfu` pour le TypeScript | S'appuyer sur les règles déjà écrites au lieu de les réinventer |
+| 2. Charger les skills associées | `vue-best-practices` pour les fichiers Vue et les composables, les skills `a11y-*` et `rgaa` pour le markup, les styles et les tests d'accessibilité, `antfu` pour le TypeScript | S'appuyer sur les règles déjà écrites au lieu de les réinventer |
 | 3. Inspecter | Il lit le diff, l'implémentation et les tests, et cherche l'existant avant de recommander du nouveau code | Juger le changement dans son contexte |
 | 4. Vérifier | Il transforme chaque affirmation en commande ou en test, et reproduit les constats de comportement | Écarter les faux positifs |
 | 5. Filtrer | Il retire ce que le lint couvre déjà, les hypothèses sans conséquence et les doublons | Ne pas noyer les vrais problèmes |
@@ -55,9 +55,20 @@ Reproduis le constat n° 2 par un test.
 | --- | --- |
 | Périmètre et maintenabilité | Changement minimal, pas de code mort ni de `console.log`, pas de dépendance sans justification |
 | État et réactivité Vue | Une seule source de vérité par état, logique réutilisable dans un composable qui reste réactif |
-| API et sécurité | Props, événements, slots et exports compatibles ; changement cassant documenté selon [`dev/ReleasesAlerts/README.md`](../../dev/ReleasesAlerts/README.md) ; pas de `any` ni de `v-html` non maîtrisé |
-| Documentation | La page `.mdx` et les stories décrivent bien les props, slots et événements réellement déclarés |
-| Tests et accessibilité | Un test de régression par correctif, des tests en boîte noire, les critères RGAA cités par leur numéro |
+| API et sécurité | Props, événements, slots et exports compatibles ; changement cassant accompagné de son fichier de release alert ; pas de `any` ni de `v-html` non maîtrisé |
+| Documentation | Chaque prop, slot ou événement est documenté dans la page `.mdx` ou dans les `argTypes` de la story ; rien n'est documenté sans être déclaré |
+| Tests | Un test de régression par correctif, des tests en boîte noire, des baselines visuelles produites par la CI seulement |
+| Accessibilité | Les « critères vérifiables » des skills `a11y-*`, les mêmes que ceux que l'auteur doit respecter ; chaque écart est rattaché à un critère RGAA |
+
+### Ce qui compte comme un changement cassant
+
+La skill réclame un fichier de release alert seulement si le projet qui ne fait rien subit une rupture : erreur de compilation ou de type, erreur à l'exécution, test qui échoue, usage documenté qui ne fonctionne plus.
+
+- Un changement de structure HTML ou de rendu n'est pas une rupture, même s'il fait différer les snapshots DOM ou visuels des projets.
+- Un correctif de bug, d'accessibilité ou de contraste qui ne provoque aucune de ces ruptures ne prend pas de fichier : le commit et le `CHANGELOG.md` suffisent.
+- Les composants de `@cnamts/synapse/lab` ne prennent jamais de fichier.
+
+Le critère complet est dans [`dev/ReleasesAlerts/README.md`](../../dev/ReleasesAlerts/README.md).
 
 ## Lire le résultat
 
