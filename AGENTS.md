@@ -108,7 +108,7 @@ pnpm exec eslint <fichiers modifiés> && pnpm vitest run <dossier concerné>
 Ajouter le `*.a11y.spec.ts` du composant si du markup a été modifié.
 Ne lancer `pnpm build` / `pnpm test:unit` complets que si le changement est transverse ou avant un commit important.
 
-> Un hook **Husky** s'exécute au pre-commit : il lance `pnpm run lint:fix` **et** valide le **nom de branche** (voir §10). Le code doit passer lint/format.
+> Un hook **Husky** s'exécute au pre-commit : il passe ESLint (`--fix`) sur les fichiers de `src/` inclus dans le commit **et** valide le **nom de branche** (voir §11). Si ESLint corrige un fichier, le commit est bloqué : vérifier les corrections, les ajouter au commit, puis recommencer.
 
 ---
 
@@ -246,10 +246,10 @@ Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les
 | Options Vuetify | `useCustomizableOptions` : *deep-merge* des props des composants Vuetify sous-jacents. L'utiliser plutôt que recâbler les props à la main. | [Composables](doc/Composables/vuetify-options.md) |
 | Validation | Deux modes : `synapse` (sync/async, gestion des race conditions) et `vuetify` (natif). | [Validation](doc/Validation/README.md) |
 | Theming & Tokens | Point d'entrée SCSS `src/assets/settings.scss`, overrides Vuetify, variables CSS `--v-*` (+ shim legacy). | [Theming](doc/Theming/README.md) |
-| DatePicker | Composant le plus complexe (plusieurs modes, nombreux composables). À lire **impérativement** avant toute modif.|
+| DatePicker | Composant le plus complexe (plusieurs modes, nombreux composables). À lire **impérativement** avant toute modif. | [Introduction](src/components/DatePicker/DatePickerOverview.mdx) · [Migration validation](doc/Validation/migration-datepicker.md) |
 | Badges de version | Générés par scripts (a11y / fonctionnel). Ne pas éditer à la main. | [Badges](doc/Badges/release-workflow.md) |
 | Changements de contrat | Tout changement **cassant** — le consommateur qui ne fait rien subit une rupture (compilation/type, exécution, test hors snapshots, usage documenté ; un changement de structure HTML ou de rendu seul — snapshots DOM et visuels — n'est **pas** cassant ; cf. critère complet dans le README) — doit être documenté dans un fichier dédié, `dev/ReleasesAlerts/vX.X.X/<Composant>/<changement>.md`, **avant la fin de la PR**. Un correctif (bug, a11y, visuel) sans rupture pour le consommateur **ne prend pas de fichier** : il passe par le commit et le `CHANGELOG.md`. En cas de doute, poser la question dans la PR avant de créer le fichier. Les composants de `@cnamts/synapse/lab` font exception : leurs changements cassants ne prennent pas de fichier. | [ReleasesAlerts](dev/ReleasesAlerts/README.md) |
-| Directives Vue | Directives a11y à privilégier (cf. §7). | [Directives](doc/Directives/README.md) |
+| Directives Vue | Directives a11y à privilégier (cf. §8). | [Directives](doc/Directives/README.md) |
 | Scripts / Utils | Outillage et utilitaires publics. | [Scripts](doc/Scripts/README.md) · [Utils](doc/Utils/README.md) |
 | Review | Charte review et IA : une seule passe IA, faite par l'auteur avant la PR ; commentaires préfixés `bloquant:`, `suggestion:` ou `détail:` ; deux tours écrits maximum. | [Review](doc/Review/README.md) |
 
@@ -260,7 +260,7 @@ Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les
 Règles à fort impact, non redites ailleurs :
 
 - **pnpm uniquement** (jamais npm/yarn) ; `vue`/`vuetify` restent externes.
-- Ne pas committer de baselines de tests visuels générées sous **WSL** (cf. §6).
+- Ne pas committer de baselines de tests visuels générées sous **WSL** (cf. §7).
 - Ne pas créer de fichiers markdown de documentation « de changement » non demandés.
 - **Pas de code mort** : pas de `console.log`, `debugger`, commentaires temporaires ou branches inatteignables laissés dans le code.
 - **Discipline dépendances** : ne pas ajouter de nouvelle dépendance sans justification explicite. Chaque dep ajoute du poids au bundle des consommateurs. Privilégier une solution locale (composable, utilitaire) à un package externe pour de la logique simple. Les deps ajoutées doivent être en `peerDependencies` si elles sont partagées avec le consommateur (ex. `vue`, `vuetify`), en `dependencies` sinon.
@@ -277,7 +277,8 @@ Conventions **standard**, appliquées par le hook Husky de pre-commit ([.husky/p
 - **Nom de branche obligatoire** au format `type/description` ; sinon le commit est **rejeté**.
   - Types autorisés : `fix`, `feat`, `chore`, `hotfix`, `refactor`, `release`, `test`.
   - Description : lettres, chiffres et tirets uniquement (`[a-zA-Z0-9-]+`), ex. `feat/sy-alert-dismiss`.
-- Le pre-commit lance `pnpm run lint:fix` : le code doit passer lint/format avant commit.
+- Le pre-commit passe ESLint (`--fix`) sur les fichiers de `src/` inclus dans le commit. S'il applique une correction, le commit est bloqué : vérifier les corrections, les ajouter au commit, puis recommencer.
+- Il refuse tout commit qui inclut `dev/Playground.vue`.
 - **Aucune convention imposée sur le message de commit** ; rester clair et concis.
 ---
 
