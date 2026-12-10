@@ -11,8 +11,11 @@ const showFigmaPanel = isDev
 
 // Outils réservés au Storybook local, non publiés.
 const devOnlyComponents = ['ComponentStatusTable']
-// Documentation interne de l'équipe (doc/), affichée dans le Storybook local seulement.
-const devOnlyDocs = ['../doc/**/*.mdx']
+// Documentation interne de l'équipe (doc/) : affichée en local et sur les environnements
+// qui définissent SYNAPSE_INTERNAL_DOCS=true (site de dev et deploy previews).
+// Éteint par défaut : la prod et Chromatic, qui ne définissent pas la variable, ne la publient pas.
+const showInternalDocs = isDev || process.env.SYNAPSE_INTERNAL_DOCS === 'true'
+const internalDocs = ['../doc/**/*.mdx']
 
 const stories = [
 	// Tous les dossiers de src/ sauf components/
@@ -24,9 +27,12 @@ const stories = [
 	`../src/components/!(${devOnlyComponents.join('|')})/**/*.stories.@(js|jsx|mjs|ts|tsx)`,
 ]
 
+if (showInternalDocs) {
+	stories.push(...internalDocs)
+}
+
 if (isDev) {
 	stories.push(
-		...devOnlyDocs,
 		...devOnlyComponents.flatMap(name => [
 			`../src/components/${name}/**/*.mdx`,
 			`../src/components/${name}/**/*.stories.@(js|jsx|mjs|ts|tsx)`,
