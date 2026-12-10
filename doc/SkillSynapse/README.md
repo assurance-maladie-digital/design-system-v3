@@ -11,12 +11,12 @@
 
 Un assistant IA qui ne connaît pas Synapse recrée des composants qui existent déjà, les surcharge ou invente des props. La skill lui donne une méthode : partir du besoin, chercher le composant dans la documentation, vérifier son API, puis écrire le code.
 
-Elle ne s'installe pas dans ce dépôt. Elle est faite pour les projets qui consomment Synapse, alors que la [skill review](../Review/SkillReview.md) sert à relire les contributions au design system lui-même.
+Elle s'installe dans les projets qui utilisent Synapse, pas dans le dépôt du design system (`design-system-v3`). C'est ce qui la distingue de la [skill review](../Review/SkillReview.md), qui sert à relire les contributions au design system lui-même.
 
 | Skill | Pour qui | Où elle s'installe |
 | --- | --- | --- |
 | `synapse-skill` | Équipes projet et designers | Dans le projet qui utilise Synapse |
-| `review` | Contributeurs du design system | Déjà dans ce dépôt (`.agents/skills/review/`) |
+| `review` | Contributeurs du design system | Déjà dans le dépôt du design system (`.agents/skills/review/`) |
 
 ## L'installer dans un projet
 
