@@ -21,10 +21,8 @@ import {
 	decorateEdges,
 	decorateNodes,
 	isGroupNode,
-	nodeHeight,
 	searchMatches,
 } from './graph'
-import { NODE_W } from './constants'
 import type { ComponentInfo, FlowNode, GraphElements, NodeData } from './types'
 
 import '@vue-flow/core/dist/style.css'
@@ -42,7 +40,12 @@ const compByName = computed(() => {
 	return m
 })
 
-const { selected, hovered, focusName, neighborhood } = useFocus(compByName)
+const { selected, focused, hovered, focusName, neighborhood } = useFocus(compByName)
+
+// Composant cliqué dans le graphe (focus), indépendant du panneau détail.
+const focusedComp = computed(() =>
+	focused.value ? compByName.value.get(focused.value) ?? null : null,
+)
 
 // Pipeline réactif : toute modification des filtres ou des décisions
 // reconstruit automatiquement les éléments (plus de rebuild() manuel).
@@ -55,7 +58,7 @@ const base = computed<GraphElements>(() =>
 const matches = computed(() => searchMatches(graphData.value?.components ?? [], filters.value.query))
 
 const nodes = computed(() => decorateNodes(base.value.nodes, {
-	selectedName: selected.value?.name ?? null,
+	selectedName: focused.value ?? selected.value?.name ?? null,
 	matches: matches.value,
 	neighborhood: neighborhood.value,
 }))
@@ -67,13 +70,13 @@ const catCounts = computed(() =>
 )
 const allPropNames = computed(() => collectPropNames(graphData.value?.components ?? []))
 
-const { fitView, setCenter } = useVueFlow()
+const { fitView } = useVueFlow()
 
-// Invalide la sélection quand son nœud sort du graphe filtré.
+// Invalide la sélection et le focus quand leur nœud sort du graphe filtré.
 watch(base, (els) => {
-	if (selected.value && !els.nodes.some(n => n.id === selected.value!.name)) {
-		selected.value = null
-	}
+	const present = (id: string): boolean => els.nodes.some(n => n.id === id)
+	if (selected.value && !present(selected.value.name)) selected.value = null
+	if (focused.value && !present(focused.value)) focused.value = null
 })
 
 // Recale la vue quand les filtres structurels changent : le layout
@@ -89,7 +92,7 @@ watch(
 
 function onNodeClick({ node }: NodeMouseEvent): void {
 	if (isGroupNode(node.id)) return
-	selected.value = (node.data as NodeData).comp
+	gotoComp(node.id)
 }
 
 function onNodeEnter({ node }: NodeMouseEvent): void {
@@ -102,23 +105,42 @@ function onNodeLeave(): void {
 }
 
 function onPaneClick(): void {
-	selected.value = null
+	focused.value = null
 }
 
-function centerOn(name: string): void {
-	const n = base.value.nodes.find(x => x.id === name)
+// Clic sur un nœud ou résultat de recherche : le composant devient le
+// focus (anneau + voisinage) et la vue se recadre sur ses dépendances.
+// Le panneau détail ne s'ouvre que via le bouton dédié.
+function gotoComp(name: string): void {
+	if (!compByName.value.has(name) || !base.value.nodes.some(n => n.id === name)) return
+	focused.value = name
+	frameNeighborhood(name)
+}
+
+// Recadre la vue sur le composant et ses dépendances/dépendants visibles.
+function frameNeighborhood(name: string): void {
 	const comp = compByName.value.get(name)
-	if (!n || !comp) return
-	selected.value = comp
-	setCenter(n.position.x + NODE_W / 2, n.position.y + nodeHeight(comp, filters.value.showProps) / 2, {
-		zoom: 1.15,
-		duration: 400,
-	})
+	if (!comp) return
+	const ids = new Set([name])
+	for (const d of comp.deps) ids.add(d.target)
+	for (const d of comp.dependants) ids.add(d)
+	const visibleIds = base.value.nodes
+		.filter(n => ids.has(n.id) && !isGroupNode(n.id))
+		.map(n => n.id)
+	fitView({ nodes: visibleIds, duration: 400, padding: 0.15, maxZoom: 1.15 })
+}
+
+// Liens internes du panneau détail : le panneau suit la cible et la vue
+// se recadre aussi sur son voisinage.
+function onDetailFocus(name: string): void {
+	const comp = compByName.value.get(name)
+	if (comp) selected.value = comp
+	gotoComp(name)
 }
 
 function onSearch(): void {
 	const first = [...matches.value][0]
-	if (first) centerOn(first)
+	if (first) gotoComp(first)
 }
 
 function deprecateComp(name: string): void {
@@ -191,6 +213,15 @@ function miniMapColor(node: FlowNode): string {
 			>
 				Réinitialiser la vue
 			</button>
+			<div
+				v-if="focusedComp && selected?.name !== focusedComp.name"
+				class="focus-actions"
+			>
+				<span class="focus-name">{{ focusedComp.name }}</span>
+				<button type="button" @click="selected = focusedComp">
+					Voir le détail
+				</button>
+			</div>
 		</main>
 
 		<DetailPanel
@@ -200,7 +231,7 @@ function miniMapColor(node: FlowNode): string {
 			:decisions="decisions"
 			@deprecate="deprecateComp"
 			@close="selected = null"
-			@focus="centerOn"
+			@focus="onDetailFocus"
 			@remove-decision="removeDecision"
 		/>
 	</div>

@@ -3,23 +3,27 @@ import type { ComponentInfo } from '../types'
 
 export interface UseFocus {
 	selected: Ref<ComponentInfo | null>
+	focused: Ref<string | null>
 	hovered: Ref<string | null>
 	focusComp: ComputedRef<ComponentInfo | null>
 	focusName: ComputedRef<string | null>
 	neighborhood: ComputedRef<Set<string> | null>
 }
 
-// Nœud focalisé : sélection prioritaire, survol sinon. `neighborhood`
+// Nœud focalisé : le survol prime, puis le nœud cliqué (focused), puis le
+// composant dont le panneau détail est ouvert (selected). `neighborhood`
 // regroupe le nœud focalisé, ses cibles et ses dépendants ; il sert à
 // atténuer le reste du graphe.
 export function useFocus(
 	compByName: ShallowRef<Map<string, ComponentInfo>> | Ref<Map<string, ComponentInfo>>,
 ): UseFocus {
 	const selected = ref<ComponentInfo | null>(null)
+	const focused = ref<string | null>(null)
 	const hovered = ref<string | null>(null)
 
 	const focusComp = computed<ComponentInfo | null>(() => {
 		if (hovered.value) return compByName.value.get(hovered.value) ?? null
+		if (focused.value) return compByName.value.get(focused.value) ?? null
 		return selected.value
 	})
 	const focusName = computed(() => focusComp.value?.name ?? null)
@@ -32,5 +36,5 @@ export function useFocus(
 		return s
 	})
 
-	return { selected, hovered, focusComp, focusName, neighborhood }
+	return { selected, focused, hovered, focusComp, focusName, neighborhood }
 }

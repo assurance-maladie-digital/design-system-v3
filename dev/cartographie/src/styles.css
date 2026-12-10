@@ -155,6 +155,37 @@ body {
 
 .reset-view:hover { border-color: var(--cnam); }
 
+/* ---------- bandeau « Voir le détail » du nœud focalisé ---------- */
+.focus-actions {
+	position: absolute;
+	top: 1rem;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: .35rem .5rem .35rem .8rem;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
+}
+
+.focus-name { font-size: .82rem; font-weight: 600; }
+
+.focus-actions button {
+	font-size: .75rem;
+	padding: .3rem .7rem;
+	border: 1px solid var(--cnam);
+	border-radius: 6px;
+	background: var(--cnam);
+	color: #fff;
+	cursor: pointer;
+}
+
+.focus-actions button:hover { filter: brightness(1.15); }
+
 .cnode {
 	width: var(--node-w);
 	border: 1.5px solid;
