@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { catColor } from '../graph'
-import type { ComponentInfo, Decision } from '../types'
+import type { ComponentInfo, Decision, ExternalUse, RelatedFile, RelatedFileKind } from '../types'
 
 const props = defineProps<{
 	comp: ComponentInfo
@@ -25,6 +25,64 @@ const decision = computed<Decision | undefined>(() =>
 function vtClass(v: { barrel: boolean, api: boolean }): string {
 	return v.barrel ? 'vt-barrel' : v.api ? 'vt-api' : 'vt-ok'
 }
+
+// Libellés et ordre d'affichage des groupes de fichiers liés.
+const FILE_KIND_LABELS: Record<RelatedFileKind, string> = {
+	component: 'Composants',
+	locales: 'Locales',
+	script: 'Scripts / utils',
+	test: 'Tests',
+	story: 'Stories',
+	doc: 'Docs',
+	style: 'Styles',
+	accessibility: 'Accessibilité',
+	asset: 'Autres',
+}
+const FILE_KIND_ORDER: RelatedFileKind[] = [
+	'component', 'locales', 'script', 'test', 'story', 'doc', 'style', 'accessibility', 'asset',
+]
+
+const filesByKind = computed(() => {
+	const groups = new Map<RelatedFileKind, RelatedFile[]>()
+	for (const f of props.comp.files ?? []) {
+		const g = groups.get(f.kind) ?? []
+		g.push(f)
+		groups.set(f.kind, g)
+	}
+	return FILE_KIND_ORDER
+		.filter(k => groups.has(k))
+		.map(k => ({ kind: k, label: FILE_KIND_LABELS[k], files: groups.get(k)! }))
+})
+
+const fileCount = computed(() => (props.comp.files ?? []).length)
+const fileName = (p: string): string => p.split('/').pop() ?? p
+
+// Modules internes utilisés, groupés par dossier racine (composables,
+// utils, services…). L'ordre privilégie les catégories les plus
+// significatives pour un composant.
+const EXT_GROUP_ORDER = [
+	'composables', 'directives', 'utils', 'services', 'constants',
+	'designTokens', 'modules', 'common', 'types', 'assets',
+]
+
+const externalsByGroup = computed(() => {
+	const groups = new Map<string, ExternalUse[]>()
+	for (const e of props.comp.externals ?? []) {
+		const top = e.module.split('/')[0]
+		const g = groups.get(top) ?? []
+		g.push(e)
+		groups.set(top, g)
+	}
+	const keys = [...groups.keys()].sort((a, b) => {
+		const ia = EXT_GROUP_ORDER.indexOf(a)
+		const ib = EXT_GROUP_ORDER.indexOf(b)
+		return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b)
+	})
+	return keys.map(k => ({ label: k, modules: groups.get(k)! }))
+})
+
+const externalCount = computed(() => (props.comp.externals ?? []).length)
+const moduleName = (m: string): string => m.split('/').pop() ?? m
 </script>
 
 <template>
@@ -105,6 +163,28 @@ function vtClass(v: { barrel: boolean, api: boolean }): string {
 			<p class="empty">
 				{{ [...comp.internalChildren, ...comp.sharedChildren.map(s => `${s}*`)].join(', ') }}
 			</p>
+		</template>
+
+		<template v-if="externalCount">
+			<h3>Composables & utils externes ({{ externalCount }})</h3>
+			<div v-for="g in externalsByGroup" :key="g.label" class="file-group">
+				<h4>{{ g.label }} <span class="count">{{ g.modules.length }}</span></h4>
+				<ul class="file-list">
+					<li v-for="m in g.modules" :key="m.module" :title="m.module">
+						{{ moduleName(m.module) }}<small v-if="m.names.length" class="names"> : {{ m.names.join(', ') }}</small>
+					</li>
+				</ul>
+			</div>
+		</template>
+
+		<template v-if="fileCount">
+			<h3>Fichiers ({{ fileCount }})</h3>
+			<div v-for="g in filesByKind" :key="g.kind" class="file-group">
+				<h4>{{ g.label }} <span class="count">{{ g.files.length }}</span></h4>
+				<ul class="file-list">
+					<li v-for="f in g.files" :key="f.path" :title="f.path">{{ fileName(f.path) }}</li>
+				</ul>
+			</div>
 		</template>
 	</aside>
 </template>

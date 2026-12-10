@@ -138,7 +138,45 @@ for (const c of components) {
 	if (!ownedBy.has(c.name)) ownedBy.set(c.name, [c.file])
 }
 
-// ---------- 1bis. dépréciations (story DeprecationNotice) ----------
+// ---------- 1bis. inventaire des fichiers liés par type ----------
+// Tous les fichiers du dossier d'un composant (pas seulement les .vue) sont
+// rattachés à leur propriétaire via ownerOf et classés par type : locales,
+// tests, stories, doc… Consommé par le panneau détail de la mini app.
+function walkAllFiles(dir, acc = []) {
+	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+		const p = path.join(dir, e.name)
+		if (e.isDirectory()) {
+			if (p.includes(AMELI) || p.endsWith(`${path.sep}Amelipro`)) continue
+			walkAllFiles(p, acc)
+		}
+		else acc.push(p)
+	}
+	return acc
+}
+
+function fileKind(file) {
+	const base = path.basename(file)
+	if (/[\\/]tests?[\\/]/.test(file) || /\.(a11y\.|snippets\.|visual\.)?spec\.|\.cy\./.test(base)) return 'test'
+	if (/[\\/]accessibilite[\\/]/.test(file)) return 'accessibility'
+	if (/^locales\.(ts|js|json)$/.test(base)) return 'locales'
+	if (/\.stories\.(ts|tsx|js)$/.test(base)) return 'story'
+	if (/\.mdx?$/.test(base)) return 'doc'
+	if (/\.vue$/.test(base)) return 'component'
+	if (/\.(s?css|sass|less)$/.test(base)) return 'style'
+	if (/\.([cm]?ts|[cm]?js)$/.test(base)) return 'script'
+	return 'asset'
+}
+
+for (const c of components) c.files = []
+for (const f of walkAllFiles(COMPONENTS)) {
+	const owner = ownerOf(f)
+	if (!owner) continue
+	components.find(c => c.name === owner)
+		?.files.push({ path: path.relative(root, f).split(path.sep).join('/'), kind: fileKind(f) })
+}
+for (const c of components) c.files.sort((a, b) => a.path.localeCompare(b.path))
+
+// ---------- 1ter. dépréciations (story DeprecationNotice) ----------
 // Convention du DS (cf. scripts/generate-component-info.mjs) : un composant
 // déprécié expose une story DeprecationNotice via createDeprecationNotice
 // ([{ label: '<Remplaçant>', url: '…' }]) dans ses .stories.ts/.mdx.
@@ -171,7 +209,7 @@ const depInfo = c => c.deprecated
 	? ` *(déprécié${c.replacements.length ? ` → ${c.replacements.join(', ')}` : ''})*`
 	: ''
 
-// ---------- 1ter. rattachement par imports (fichiers partagés) ----------
+// ---------- 1quater. rattachement par imports (fichiers partagés) ----------
 // Un .vue hors arborescence d'un composant public mais importé par son graphe
 // d'imports (direct ou transitif, import() dynamiques inclus) est rattaché à
 // chaque composant utilisateur : ex. Tables/common/*, Common/IconSlot.
@@ -223,6 +261,19 @@ function specNames(spec, fallback) {
 const sharedUse = new Map() // .vue non possédé -> composants publics l'atteignant
 const vuetifyUsers = new Map() // API Vuetify -> composants DS
 const vuetifyFlags = new Map() // API Vuetify -> flags agrégés (tous utilisateurs)
+
+// Imports internes hors src/components (composables, utils, services,
+// constants, directives, designTokens…) : relevés par module, chemin
+// relatif à src/ sans extension, avec les symboles importés.
+function recordExternal(c, fromFile, spec, mod) {
+	if (!(mod.startsWith('@/') || mod.startsWith('.'))) return
+	const t = resolveImport(mod, fromFile)
+	if (!t || srcFileSet.has(t) || !t.startsWith(SRC)) return
+	const key = path.relative(SRC, t).split(path.sep).join('/')
+		.replace(/\.d\.ts$|\.(vue|[cm]?[tj]sx?)$/, '')
+	if (!c.externals.has(key)) c.externals.set(key, new Set())
+	for (const n of specNames(spec, null)) c.externals.get(key).add(n)
+}
 for (const c of components) {
 	c.sharedChildren = new Set()
 	// sous-arbre d'implémentation : BFS depuis le seul fichier racine exporté.
@@ -254,6 +305,7 @@ for (const c of components) {
 	// partagés, .ts transitifs) ; les fichiers d'un autre composant public sont
 	// exclus : leur usage relève de leur propre ligne.
 	c.vuetify = new Map() // nom -> { barrel, api }
+	c.externals = new Map() // module src/ -> symboles importés
 	for (const f of seen) {
 		const o = ownerOf(f)
 		if (o && o !== c.name) continue
@@ -261,7 +313,7 @@ for (const c of components) {
 		for (const m of src.matchAll(VUETIFY_IMPORT_RE)) {
 			const [, spec, mod] = m
 			const isVuetify = mod === 'vuetify' || mod.startsWith('vuetify/') || mod.startsWith('@/composantsVuetify/')
-			if (!isVuetify) continue
+			if (!isVuetify) { recordExternal(c, f, spec, mod); continue }
 			const barrel = mod === 'vuetify/components'
 			const deep = isVuetify && !barrel && mod !== 'vuetify'
 				&& !mod.startsWith('vuetify/components/') && !mod.startsWith('@/composantsVuetify/')
@@ -817,6 +869,10 @@ const jsonComponents = components.map(c => ({
 		.map(d => ({ target: d, kind: edgeLabel(c, d) })),
 	dependants: [...(dependants.get(c.name) ?? [])],
 	vuetify: [...c.vuetify.entries()].map(([n, f]) => ({ name: n, barrel: f.barrel, api: f.api })),
+	externals: [...c.externals.entries()]
+		.map(([module, names]) => ({ module, names: [...names].sort() }))
+		.sort((a, b) => a.module.localeCompare(b.module)),
+	files: c.files,
 	internalChildren: [...c.internalChildren].sort(),
 	sharedChildren: [...c.sharedChildren].map(f => path.basename(f, '.vue')).sort(),
 }))

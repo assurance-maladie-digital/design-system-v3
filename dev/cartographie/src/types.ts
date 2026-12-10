@@ -20,6 +20,32 @@ export interface VuetifyApi {
 	api: boolean
 }
 
+// Classification des fichiers liés à un composant (script component-graph).
+export type RelatedFileKind =
+	| 'component'
+	| 'locales'
+	| 'script'
+	| 'test'
+	| 'story'
+	| 'doc'
+	| 'style'
+	| 'accessibility'
+	| 'asset'
+
+export interface RelatedFile {
+	// chemin posix relatif à la racine du dépôt (ex. src/components/SyAlert/locales.ts)
+	path: string
+	kind: RelatedFileKind
+}
+
+// Module interne hors src/components utilisé par un composant
+// (composables, utils, services, directives, designTokens…).
+export interface ExternalUse {
+	// chemin posix relatif à src/ sans extension (ex. composables/useValidation)
+	module: string
+	names: string[]
+}
+
 export interface ComponentInfo {
 	name: string
 	category: string
@@ -29,6 +55,10 @@ export interface ComponentInfo {
 	deps: DepEdge[]
 	dependants: string[]
 	vuetify: VuetifyApi[]
+	// modules internes hors src/components utilisés par le sous-arbre
+	externals?: ExternalUse[]
+	// inventaire des fichiers du dossier du composant, classés par kind
+	files?: RelatedFile[]
 	internalChildren: string[]
 	sharedChildren: string[]
 }

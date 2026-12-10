@@ -516,6 +516,32 @@ body {
 .detail th { background: #262b36; }
 .detail td.mono { font-family: ui-monospace, monospace; font-size: .68rem; word-break: break-word; }
 
+/* fichiers liés groupés par type */
+.detail .file-group { margin-bottom: .5rem; }
+.detail .file-group h4 {
+	font-size: .7rem;
+	font-weight: 600;
+	color: var(--muted);
+	margin: 0 0 .2rem;
+	display: flex;
+	align-items: center;
+	gap: .35rem;
+}
+.detail .file-group h4 .count {
+	font-size: .62rem;
+	font-weight: 600;
+	background: var(--field);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 0 .4rem;
+}
+.detail ul.file-list { list-style: none; margin: 0; padding: 0 0 0 .5rem; font-size: .72rem; }
+.detail ul.file-list li {
+	font-family: ui-monospace, monospace;
+	padding: .08rem 0;
+	word-break: break-all;
+}
+
 .detail ul.link-list { list-style: none; margin: 0; padding: 0; font-size: .78rem; }
 .detail ul.link-list li { padding: .1rem 0; }
 .detail ul.link-list button {
