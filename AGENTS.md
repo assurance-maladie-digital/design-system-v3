@@ -219,8 +219,8 @@ Règles :
 | Extraits de stories | Vitest + `analyzeSnippet` | `*.snippets.spec.ts` | Code affiché dans la doc (`parameters.sourceCode`), sans montage. Exclus du run unitaire standard, lancés via `pnpm test:snippets` et par le job CI `test-snippets` (en parallèle, hors du chemin du build). Les tests qui montent une story restent dans `*.stories.spec.ts`. Le test générique `tests/stories/storySnippets.snippets.spec.ts` vérifie tous les extraits (syntaxe, identifiants non déclarés) ; les extraits cassés connus sont listés dans `knownBrokenSnippets.ts`, liste à vider au fil des corrections |
 | Visuel | Cypress image snapshot | `*.cy.ts` | **Electron headless** pour la reproductibilité |
 
-⚠️ **Tests visuels & WSL** : les snapshots diffèrent entre WSL et Linux natif.
-Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les **baselines officielles en CI (Ubuntu) ou sur Linux natif**. Ne pas committer de baselines produites sous WSL.
+⚠️ **Tests visuels & baselines** : les snapshots diffèrent d'un environnement à l'autre (macOS, WSL, Linux).
+En local, utiliser `test:visual:open` pour l'inspection seulement ; les **baselines officielles** sont produites par le workflow CI `update-visual-snapshots.yml` (Ubuntu). Ne pas committer de baselines générées en local.
 
 - Prévoir **un test de régression** dédié pour chaque bug corrigé (reprendre le scénario ayant échoué).
 - Si un composant change visuellement, valider manuellement le rendu avant de mettre à jour les **snapshots Cypress**.
@@ -260,7 +260,7 @@ Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les
 Règles à fort impact, non redites ailleurs :
 
 - **pnpm uniquement** (jamais npm/yarn) ; `vue`/`vuetify` restent externes.
-- Ne pas committer de baselines de tests visuels générées sous **WSL** (cf. §7).
+- Ne pas committer de baselines de tests visuels générées **en local** (cf. §7).
 - Ne pas créer de fichiers markdown de documentation « de changement » non demandés.
 - **Pas de code mort** : pas de `console.log`, `debugger`, commentaires temporaires ou branches inatteignables laissés dans le code.
 - **Discipline dépendances** : ne pas ajouter de nouvelle dépendance sans justification explicite. Chaque dep ajoute du poids au bundle des consommateurs. Privilégier une solution locale (composable, utilitaire) à un package externe pour de la logique simple. Les deps ajoutées doivent être en `peerDependencies` si elles sont partagées avec le consommateur (ex. `vue`, `vuetify`), en `dependencies` sinon.
