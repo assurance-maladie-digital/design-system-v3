@@ -556,7 +556,50 @@ for (const c of components) {
 	if (DEBUG && !c.props.length) console.error(`[sans contrat] ${c.name}`)
 }
 
-// ---------- 4. génération Markdown ----------
+// ---------- 3bis. fuites Vuetify dans les types de props ----------
+// Une prop « fuit » Vuetify si son type référence un symbole importé de
+// 'vuetify*' ou '@/composantsVuetify/*', directement (VuetifyValidationRule)
+// ou via un alias interne qui en dérive (IconType…). Détection lexicale sur
+// le texte du type : les unions de littéraux qui recopient des valeurs
+// Vuetify ne sont pas marquées (elles ne couplent pas l'API).
+const allSrcAnyFiles = walkSrc(SRC)
+const TAINTED = new Set()
+for (const f of allSrcAnyFiles) {
+	const src = readFileSafe(f) ?? ''
+	for (const m of src.matchAll(VUETIFY_IMPORT_RE)) {
+		const [, spec, mod] = m
+		const isVt = mod === 'vuetify' || mod.startsWith('vuetify/') || mod.startsWith('@/composantsVuetify/')
+		if (!isVt) continue
+		for (const n of specNames(spec, mod === 'vuetify' ? 'vuetify' : null)) TAINTED.add(n)
+	}
+}
+// alias internes dérivant d'un symbole Vuetify, propagés à point fixe
+// pour couvrir les chaînes (type B = A ; A dérivant de Vuetify).
+const TYPE_DECL_RE = /export\s+type\s+(\w+)\s*=\s*([^\n]+)|export\s+interface\s+(\w+)\s+extends\s+([^\n{]+)/g
+const IDENT_RE = /[A-Za-z_$][\w$]*/g
+let taintGrew = true
+for (let i = 0; i < 8 && taintGrew; i++) {
+	taintGrew = false
+	for (const f of allSrcAnyFiles) {
+		const src = readFileSafe(f) ?? ''
+		for (const m of src.matchAll(TYPE_DECL_RE)) {
+			const name = m[1] ?? m[3]
+			const body = m[2] ?? m[4] ?? ''
+			if (TAINTED.has(name)) continue
+			if ((body.match(IDENT_RE) ?? []).some(id => TAINTED.has(id))) {
+				TAINTED.add(name)
+				taintGrew = true
+			}
+		}
+	}
+}
+for (const c of components) {
+	for (const p of c.props) {
+		if (!p.type) continue
+		const refs = [...new Set((p.type.match(IDENT_RE) ?? []).filter(id => TAINTED.has(id)))]
+		if (refs.length) p.vtRefs = refs
+	}
+}
 
 const byCat = new Map()
 for (const c of components) {
@@ -597,6 +640,9 @@ let md = `# Cartographie des composants du Design System
   transitifs). Couleurs dans la visionneuse HTML : vert = import par sous-chemin (forme recommandée),
   rouge = import via le barrel 'vuetify/components' (à corriger : pèse sur le bundle),
   bleu = API qui n'est pas un composant Vue (composables useDisplay/useTheme, types, 'vuetify/lib').
+- **Fuites Vuetify dans les props** : un type de prop suivi de « ⚠ » expose un symbole issu de
+  'vuetify*' ou un alias interne qui en dérive (ex. IconType) : le consommateur doit connaître
+  Vuetify pour typer sa valeur, couplage direct de l'API publique.
 `
 
 // --- graphe global : subgraphs par catégorie, arêtes stylisées sans libellé ---
@@ -674,7 +720,8 @@ for (const [cat, comps] of byCat) {
 		md += '| Prop | Type | Requis | Défaut |\n|---|---|---|---|\n'
 		for (const p of c.props) {
 			const name = p.kind === 'model' ? `v-model:${p.name}` : p.name
-			md += `| ${escCell(name)} | ${escCell(p.type || '-')} | ${p.required ? 'oui' : 'non'} | ${p.def !== undefined ? escCell(p.def) : 'pas de défaut'} |\n`
+			const typeCell = escCell(p.type || '-') + (p.vtRefs ? ' ⚠' : '')
+			md += `| ${escCell(name)} | ${typeCell} | ${p.required ? 'oui' : 'non'} | ${p.def !== undefined ? escCell(p.def) : 'pas de défaut'} |\n`
 		}
 		md += '\n'
 	}

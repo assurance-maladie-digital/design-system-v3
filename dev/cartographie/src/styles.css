@@ -515,6 +515,8 @@ body {
 .detail th, .detail td { border: 1px solid var(--border); padding: .2rem .35rem; text-align: left; vertical-align: top; }
 .detail th { background: #262b36; }
 .detail td.mono { font-family: ui-monospace, monospace; font-size: .68rem; word-break: break-word; }
+.detail td.vt-leak { color: #ff8a9a; }
+.detail .vt-leak-note { font-size: .72rem; color: #ff8a9a; margin: .3rem 0 0; }
 
 /* fichiers liés groupés par type */
 .detail .file-group { margin-bottom: .5rem; }

@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-10T08:29:22.927Z",
+	"generatedAt": "2026-12-10T13:50:33.365Z",
 	"categories": [
 		"Structure",
 		"Layout",
@@ -5243,7 +5243,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -5705,7 +5708,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -5989,7 +5995,10 @@
 					"optional": true,
 					"required": false,
 					"def": "() => []",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidationRule"
+					]
 				},
 				{
 					"name": "disableErrorHandling",
@@ -6497,7 +6506,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -7017,7 +7029,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -7492,7 +7507,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -7911,7 +7929,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -8497,7 +8518,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -9235,7 +9259,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -10123,7 +10150,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -10426,7 +10456,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -11065,7 +11098,10 @@
 					"optional": true,
 					"required": false,
 					"def": "undefined",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				}
 			],
 			"deps": [
@@ -11435,7 +11471,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -11612,7 +11651,10 @@
 					"optional": true,
 					"required": false,
 					"def": "() => []",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidationRule"
+					]
 				},
 				{
 					"name": "customFromWarningRules",
@@ -11620,7 +11662,10 @@
 					"optional": true,
 					"required": false,
 					"def": "() => []",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidationRule"
+					]
 				},
 				{
 					"name": "customRules",
@@ -11628,7 +11673,10 @@
 					"optional": true,
 					"required": false,
 					"def": "() => []",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidationRule"
+					]
 				},
 				{
 					"name": "customToRules",
@@ -11636,7 +11684,10 @@
 					"optional": true,
 					"required": false,
 					"def": "() => []",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidationRule"
+					]
 				},
 				{
 					"name": "customToWarningRules",
@@ -11644,7 +11695,10 @@
 					"optional": true,
 					"required": false,
 					"def": "() => []",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidationRule"
+					]
 				},
 				{
 					"name": "customWarningRules",
@@ -11652,7 +11706,10 @@
 					"optional": true,
 					"required": false,
 					"def": "() => []",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidationRule"
+					]
 				},
 				{
 					"name": "dateFormatReturn",
@@ -12055,7 +12112,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -12836,7 +12896,10 @@
 					"optional": true,
 					"required": false,
 					"def": "'outlined'",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"VTextarea"
+					]
 				},
 				{
 					"name": "color",
@@ -13025,7 +13088,10 @@
 					"type": "ValidateOn",
 					"optional": true,
 					"required": false,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"ValidateOn"
+					]
 				},
 				{
 					"name": "warningMessages",
@@ -15405,7 +15471,10 @@
 					"type": "IconValue",
 					"optional": false,
 					"required": true,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"IconValue"
+					]
 				},
 				{
 					"name": "label",
@@ -15624,7 +15693,10 @@
 					"type": "IconValue",
 					"optional": false,
 					"required": true,
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"IconValue"
+					]
 				},
 				{
 					"name": "label",
@@ -17406,7 +17478,10 @@
 					"optional": true,
 					"required": false,
 					"def": "'800px'",
-					"kind": "prop"
+					"kind": "prop",
+					"vtRefs": [
+						"VDialog"
+					]
 				},
 				{
 					"name": "cancelBtnText",

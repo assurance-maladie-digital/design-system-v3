@@ -83,6 +83,12 @@ const externalsByGroup = computed(() => {
 
 const externalCount = computed(() => (props.comp.externals ?? []).length)
 const moduleName = (m: string): string => m.split('/').pop() ?? m
+
+// Props dont le type expose un symbole Vuetify : couplage de l'API publique
+// (le consommateur doit typer ses valeurs avec Vuetify).
+const vtLeakedProps = computed(() =>
+	props.comp.props.filter(p => p.vtRefs?.length).map(p => p.name),
+)
 </script>
 
 <template>
@@ -141,13 +147,20 @@ const moduleName = (m: string): string => m.split('/').pop() ?? m
 			<tbody>
 				<tr v-for="p in comp.props" :key="p.name">
 					<td class="mono">{{ p.kind === 'model' ? `v-model:${p.name}` : p.name }}</td>
-					<td class="mono">{{ p.type || '-' }}</td>
+					<td
+						class="mono"
+						:class="{ 'vt-leak': p.vtRefs?.length }"
+						:title="p.vtRefs?.length ? `Type Vuetify exposé : ${p.vtRefs.join(', ')}` : undefined"
+					>{{ p.type || '-' }}</td>
 					<td>{{ p.required ? 'oui' : 'non' }}</td>
 					<td class="mono">{{ p.def !== undefined ? p.def : '-' }}</td>
 				</tr>
 			</tbody>
 		</table>
 		<p v-else class="empty">Aucune prop détectée.</p>
+		<p v-if="vtLeakedProps.length" class="vt-leak-note">
+			⚠ {{ vtLeakedProps.length }} prop{{ vtLeakedProps.length > 1 ? 's' : '' }} exposent un type Vuetify : {{ vtLeakedProps.join(', ') }}
+		</p>
 
 		<template v-if="comp.vuetify.length">
 			<h3>API Vuetify</h3>

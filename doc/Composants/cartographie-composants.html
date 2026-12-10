@@ -49,6 +49,9 @@ dans les titres et regroupé dans le bloc « Dépréciés » (encadrement rouge 
 transitifs). Couleurs dans la visionneuse HTML : vert = import par sous-chemin (forme recommandée),
 rouge = import via le barrel &#39;vuetify/components&#39; (à corriger : pèse sur le bundle),
 bleu = API qui n&#39;est pas un composant Vue (composables useDisplay/useTheme, types, &#39;vuetify/lib&#39;).</li>
+<li><strong>Fuites Vuetify dans les props</strong> : un type de prop suivi de « ⚠ » expose un symbole issu de
+&#39;vuetify*&#39; ou un alias interne qui en dérive (ex. IconType) : le consommateur doit connaître
+Vuetify pour typer sa valeur, couplage direct de l&#39;API publique.</li>
 </ul>
 <h2>Graphe global des imbrications</h2>
 <pre><code class="language-mermaid">---
@@ -3492,7 +3495,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -3725,7 +3728,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -3832,7 +3835,7 @@ flowchart TD
 </tr>
 <tr>
 <td>customRules</td>
-<td>ValidationRule[]</td>
+<td>ValidationRule[] ⚠</td>
 <td>non</td>
 <td>() =&gt; []</td>
 </tr>
@@ -4149,7 +4152,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -4418,7 +4421,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -4675,7 +4678,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -4890,7 +4893,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -5122,7 +5125,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -5583,7 +5586,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -5982,7 +5985,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -6149,7 +6152,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -6496,7 +6499,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn | undefined</td>
+<td>ValidateOn | undefined ⚠</td>
 <td>non</td>
 <td>undefined</td>
 </tr>
@@ -6693,7 +6696,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -6722,37 +6725,37 @@ flowchart TD
 </tr>
 <tr>
 <td>customFromRules</td>
-<td>ValidationRule[]</td>
+<td>ValidationRule[] ⚠</td>
 <td>non</td>
 <td>() =&gt; []</td>
 </tr>
 <tr>
 <td>customFromWarningRules</td>
-<td>ValidationRule[]</td>
+<td>ValidationRule[] ⚠</td>
 <td>non</td>
 <td>() =&gt; []</td>
 </tr>
 <tr>
 <td>customRules</td>
-<td>ValidationRule[]</td>
+<td>ValidationRule[] ⚠</td>
 <td>non</td>
 <td>() =&gt; []</td>
 </tr>
 <tr>
 <td>customToRules</td>
-<td>ValidationRule[]</td>
+<td>ValidationRule[] ⚠</td>
 <td>non</td>
 <td>() =&gt; []</td>
 </tr>
 <tr>
 <td>customToWarningRules</td>
-<td>ValidationRule[]</td>
+<td>ValidationRule[] ⚠</td>
 <td>non</td>
 <td>() =&gt; []</td>
 </tr>
 <tr>
 <td>customWarningRules</td>
-<td>ValidationRule[]</td>
+<td>ValidationRule[] ⚠</td>
 <td>non</td>
 <td>() =&gt; []</td>
 </tr>
@@ -7003,7 +7006,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -7300,7 +7303,7 @@ flowchart TD
 </tr>
 <tr>
 <td>variant</td>
-<td>VTextarea[&#39;variant&#39;]</td>
+<td>VTextarea[&#39;variant&#39;] ⚠</td>
 <td>non</td>
 <td>&#39;outlined&#39;</td>
 </tr>
@@ -7456,7 +7459,7 @@ flowchart TD
 </tr>
 <tr>
 <td>validateOn</td>
-<td>ValidateOn</td>
+<td>ValidateOn ⚠</td>
 <td>non</td>
 <td>pas de défaut</td>
 </tr>
@@ -9150,7 +9153,7 @@ flowchart TD
 </thead>
 <tbody><tr>
 <td>icon</td>
-<td>IconValue</td>
+<td>IconValue ⚠</td>
 <td>oui</td>
 <td>pas de défaut</td>
 </tr>
@@ -9209,7 +9212,7 @@ flowchart TD
 </thead>
 <tbody><tr>
 <td>icon</td>
-<td>IconValue</td>
+<td>IconValue ⚠</td>
 <td>oui</td>
 <td>pas de défaut</td>
 </tr>
@@ -9914,7 +9917,7 @@ flowchart TD
 </tr>
 <tr>
 <td>width</td>
-<td>VDialog[&#39;$props&#39;][&#39;width&#39;]</td>
+<td>VDialog[&#39;$props&#39;][&#39;width&#39;] ⚠</td>
 <td>non</td>
 <td>&#39;800px&#39;</td>
 </tr>

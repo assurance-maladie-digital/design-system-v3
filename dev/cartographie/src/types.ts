@@ -5,6 +5,8 @@ export interface PropDef {
 	required: boolean
 	def?: string
 	kind: 'prop' | 'model'
+	// symboles Vuetify exposés par le type (fuite de couplage sur l'API publique)
+	vtRefs?: string[]
 }
 
 export type EdgeKind = 'import + template' | 'import seul' | 'template seul'

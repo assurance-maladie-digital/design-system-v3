@@ -27,6 +27,9 @@
   transitifs). Couleurs dans la visionneuse HTML : vert = import par sous-chemin (forme recommandée),
   rouge = import via le barrel 'vuetify/components' (à corriger : pèse sur le bundle),
   bleu = API qui n'est pas un composant Vue (composables useDisplay/useTheme, types, 'vuetify/lib').
+- **Fuites Vuetify dans les props** : un type de prop suivi de « ⚠ » expose un symbole issu de
+  'vuetify*' ou un alias interne qui en dérive (ex. IconType) : le consommateur doit connaître
+  Vuetify pour typer sa valeur, couplage direct de l'API publique.
 
 ## Graphe global des imbrications
 
@@ -1982,7 +1985,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 | urlCreate | string | oui | pas de défaut |
 | urlGetImage | string | oui | pas de défaut |
@@ -2024,7 +2027,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### SyInputSelect *(déprécié → SySelect)*
@@ -2045,7 +2048,7 @@ classDiagram
 | readonly | boolean | non | false |
 | disabled | boolean | non | false |
 | clearable | boolean | non | false |
-| customRules | ValidationRule[] | non | () => [] |
+| customRules | ValidationRule[] ⚠ | non | () => [] |
 | disableErrorHandling | boolean | non | false |
 | bgColor | string | non | 'white' |
 | locales | DeepPartial<typeof defaultLocales> | non | () => ({}) |
@@ -2101,7 +2104,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### SyAutocomplete
@@ -2149,7 +2152,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### SyCheckbox
@@ -2195,7 +2198,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### SyCheckBoxGroup
@@ -2234,7 +2237,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### SyForm
@@ -2279,7 +2282,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### SyTextField
@@ -2359,7 +2362,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### DiacriticPicker
@@ -2435,7 +2438,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### MonthPicker
@@ -2466,7 +2469,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 | minYear | number | non | pas de défaut |
 | maxYear | number | non | pas de défaut |
@@ -2527,7 +2530,7 @@ classDiagram
 | successMessages | string[] \| null | non | null |
 | useVuetifyValidation | boolean | non | false |
 | warningMessages | string[] \| null | non | null |
-| validateOn | ValidateOn \| undefined | non | undefined |
+| validateOn | ValidateOn \| undefined ⚠ | non | undefined |
 
 #### PasswordField
 
@@ -2563,7 +2566,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### PeriodField
@@ -2571,12 +2574,12 @@ classDiagram
 | Prop | Type | Requis | Défaut |
 |---|---|---|---|
 | bgColor | string | non | 'white' |
-| customFromRules | ValidationRule[] | non | () => [] |
-| customFromWarningRules | ValidationRule[] | non | () => [] |
-| customRules | ValidationRule[] | non | () => [] |
-| customToRules | ValidationRule[] | non | () => [] |
-| customToWarningRules | ValidationRule[] | non | () => [] |
-| customWarningRules | ValidationRule[] | non | () => [] |
+| customFromRules | ValidationRule[] ⚠ | non | () => [] |
+| customFromWarningRules | ValidationRule[] ⚠ | non | () => [] |
+| customRules | ValidationRule[] ⚠ | non | () => [] |
+| customToRules | ValidationRule[] ⚠ | non | () => [] |
+| customToWarningRules | ValidationRule[] ⚠ | non | () => [] |
+| customWarningRules | ValidationRule[] ⚠ | non | () => [] |
 | dateFormatReturn | string | non | '' |
 | density | 'default' \| 'comfortable' \| 'compact' | non | 'default' |
 | disableErrorHandling | boolean | non | false |
@@ -2621,7 +2624,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 | isClearable | boolean | non | false |
 | dialCodeModel | string \| Indicatif | non | '' |
@@ -2680,7 +2683,7 @@ classDiagram
 | maxLines | number | non | undefined |
 | autoWrap | number | non | undefined |
 | normalize | boolean | non | false |
-| variant | VTextarea['variant'] | non | 'outlined' |
+| variant | VTextarea['variant'] ⚠ | non | 'outlined' |
 | color | string | non | 'primary' |
 | label | string | oui | pas de défaut |
 | bgColor | string | non | 'white' |
@@ -2706,7 +2709,7 @@ classDiagram
 | showSuccessMessages | boolean | non | pas de défaut |
 | successMessages | string[] \| null | non | pas de défaut |
 | useVuetifyValidation | boolean | non | pas de défaut |
-| validateOn | ValidateOn | non | pas de défaut |
+| validateOn | ValidateOn ⚠ | non | pas de défaut |
 | warningMessages | string[] \| null | non | pas de défaut |
 
 #### UploadWorkflow
@@ -3257,7 +3260,7 @@ classDiagram
 
 | Prop | Type | Requis | Défaut |
 |---|---|---|---|
-| icon | IconValue | oui | pas de défaut |
+| icon | IconValue ⚠ | oui | pas de défaut |
 | label | string | non | pas de défaut |
 | decorative | boolean | non | pas de défaut |
 | role | 'img' \| 'button' \| 'presentation' | non | pas de défaut |
@@ -3270,7 +3273,7 @@ classDiagram
 
 | Prop | Type | Requis | Défaut |
 |---|---|---|---|
-| icon | IconValue | oui | pas de défaut |
+| icon | IconValue ⚠ | oui | pas de défaut |
 | label | string | oui | pas de défaut |
 | color | Color | non | pas de défaut |
 | size | Size | non | pas de défaut |
@@ -3498,7 +3501,7 @@ classDiagram
 |---|---|---|---|
 | v-model:modelValue | boolean | non | false |
 | title | string | non | undefined |
-| width | VDialog['$props']['width'] | non | '800px' |
+| width | VDialog['$props']['width'] ⚠ | non | '800px' |
 | cancelBtnText | string | non | locales.cancelBtn |
 | confirmBtnText | string | non | locales.confirmBtn |
 | hideActions | boolean | non | false |
