@@ -253,7 +253,7 @@
 
 	.info {
 		font-size: 0.875rem;
-		color: rgb(0 0 0 / 60%);
+		color: rgb(var(--v-theme-text-base));
 	}
 
 	.rows-per-page {
@@ -263,7 +263,7 @@
 
 		&-label {
 			font-size: 0.875rem;
-			color: rgb(0 0 0 / 60%);
+			color: rgb(var(--v-theme-text-base));
 		}
 
 		&-select {
@@ -288,6 +288,11 @@
 		flex-wrap: wrap;
 		gap: 0.5rem;
 		align-items: center;
+
+		:deep(.previous-page),
+		:deep(.next-page) {
+			font-weight: 700;
+		}
 	}
 
 	.pagination-controls {
