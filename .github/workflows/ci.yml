@@ -78,8 +78,8 @@ jobs:
       - name: Story snippet tests (analyzeSnippet)
         run: pnpm test:snippets
 
-  # La doc interne de l'équipe (`doc/**/*.mdx`) ne doit jamais partir en prod.
-  # Sans la variable SYNAPSE_INTERNAL_DOCS, l'index Storybook ne doit en contenir aucune page.
+  # Les contenus internes de l'équipe (`doc/**/*.mdx`, matrice de conformité) ne doivent jamais partir en prod.
+  # Sans la variable SYNAPSE_INTERNAL, l'index Storybook ne doit en contenir aucune page.
   # `storybook index` produit l'index sans build complet. Job en parallèle, hors des `needs` du build.
   internal-docs-guard:
     runs-on: ubuntu-latest
@@ -96,10 +96,10 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build Storybook index (prod configuration)
         run: pnpm exec storybook index --output-file storybook-index.json --quiet
-      - name: Check that internal docs are not published
+      - name: Check that internal content is not published
         run: |
-          if grep -q '"importPath":"\./doc/' storybook-index.json; then
-            echo "::error::La doc interne (doc/**/*.mdx) est présente dans l'index Storybook de prod. Voir showInternalDocs dans .storybook/main.ts."
+          if grep -qE '"importPath":"\./(doc|src/components/ComponentStatusTable)/' storybook-index.json; then
+            echo "::error::Un contenu interne (doc/**/*.mdx ou ComponentStatusTable) est présent dans l'index Storybook de prod. Voir showInternal dans .storybook/main.ts."
             exit 1
           fi
 
