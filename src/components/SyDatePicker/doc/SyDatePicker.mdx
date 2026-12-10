@@ -1,0 +1,151 @@
+import { Meta, Story, Canvas, Controls, Source } from '@storybook/addon-docs/blocks'
+import * as SyDatePickerStories from './SyDatePicker.stories.ts'
+import * as SyDatePickerSlotsStories from './Slots.stories.ts'
+import * as SyDatePickerCustomInputStories from './CustomInput.stories.ts'
+import * as SyDatePickerLocalesStories from './Locales.stories.ts'
+import SyDatePicker from '../SyDatePicker.vue'
+
+<Meta title="Labs/SyDatePicker" component={SyDatePicker} />
+
+<Story of={SyDatePickerStories.LabsNotice} />
+
+<div className="header">
+  <h1>SyDatePicker</h1>
+  <p>Le composant SyDatePicker permet de sélectionner une date via un champ de saisie et un sélecteur visuel. Il prend en charge la navigation par mois et par année, la saisie manuelle, la validation et les interactions clavier.</p>
+</div>
+
+{/* func-version-start */}
+<p className="func-version-badge">Dernière mise à jour fonctionnelle : aucune version publiée</p>
+{/* func-version-end */}
+{/* a11y-version-start */}
+<p className="a11y-version-badge">Dernière mise à jour accessibilité : aucune version publiée</p>
+{/* a11y-version-end */}
+
+<Canvas of={SyDatePickerStories.Default} />
+
+# API
+
+<Controls of={SyDatePickerStories.Default} />
+
+# Exemple d'utilisation
+
+<Source dark code={`
+<script setup lang="ts">
+import { SyDatePicker } from '@cnamts/synapse/lab'
+import { ref } from 'vue'
+
+const selectedDate = ref<Date | undefined>(new Date(2025, 10, 11))
+</script>
+
+<template>
+  <SyDatePicker
+    v-model="selectedDate"
+    label="Début du projet"
+    :min-year="2000"
+    :max-year="2035"
+    :clearable="true"
+    required
+  />
+</template>
+`} />
+
+# Modes de sélection
+
+## Plage de dates
+
+En mode `range`, le champ attend une plage de dates séparées par la prop `separator` (par défaut `" - "`). La valeur du modèle est un tuple `[Date, Date]`.
+
+<Canvas of={SyDatePickerStories.Range} />
+
+## Dates multiples
+
+En mode `multiple`, le champ accepte une liste de dates séparées par la prop `separator`. La valeur du modèle est un tableau de dates.
+
+<Canvas of={SyDatePickerStories.Multiple} />
+
+# Personnalisation
+
+## Format de saisie
+
+La prop `inputFormat` permet de définir le format de saisie et d'affichage des dates. Les jetons `D`, `M` et `Y` représentent respectivement le jour, le mois et l'année ; `MMMM` et `MMM` insèrent le nom du mois long ou abrégé (issu de `locales.dayjsLocale`, cf. section Langue). Pensez à adapter le `helpText` en conséquence.
+
+<Canvas of={SyDatePickerStories.CustomInputFormat} />
+
+## Séparateur
+
+La prop `separator` définit le séparateur utilisé entre les dates en mode `range` et `multiple`, à la fois pour l'affichage et la saisie.
+
+<Canvas of={SyDatePickerStories.CustomRangeSeparator} />
+
+## Langue
+
+La prop `locale` (tag IETF, ex. `fr-FR`, `en-US`) fixe la langue utilisée pour les libellés du sélecteur visuel (mois et jours via Intl). Par défaut, le composant utilise la locale du design system (`fr-FR`).
+
+La prop `locale` ne traduit aucune chaîne : les textes du composant (boutons, en-tête, mais aussi les instructions clavier et les annonces de plage destinées aux lecteurs d'écran dans la grille des jours) restent en français tant que la prop `locales` ne les surcharge pas. Pour une autre langue, passez `locale` et les clés de `locales` correspondantes.
+
+La saisie et l'affichage des dates dans le champ ne dépend d'aucune locale dayjs embarquée : les tokens numériques (`DD/MM/YYYY`) fonctionnent dans toutes les langues, et les tokens à noms de mois (`MMMM`, `MMM`) utilisent la locale dayjs fournie par `locales.dayjsLocale` (français par défaut) — surchargez-la pour une autre langue (ex. `import en from 'dayjs/locale/en'`).
+
+La langue du navigateur n'est **pas** détectée : le rendu est identique côté serveur (SSR) et côté client. Pour adapter la langue à l'utilisateur, passez-la explicitement depuis votre application (`navigator.language`, préférences du compte…), comme avec toute locale de librairie de composants.
+
+<Canvas of={SyDatePickerLocalesStories.English} />
+
+## Slots personnalisés
+
+Le composant expose plusieurs slots pour personnaliser le champ et la modale sans réécrire l’intégralité du comportement.
+
+### Slot `input`
+
+Le slot `input` remplace entièrement le champ texte par défaut. Il reçoit les props de contexte du champ (`inputProps`, `textValue`, `updateTextValue`, `setFocused`, `toggleBtnRef`) — `inputProps` contient les props du champ, l’état de validation et les props du picker (`mode`, `locale`, …) à `v-bind` sur le champ personnalisé. Le slot est purement texte : liez `textValue` sur le champ custom et rapportez la saisie via `updateTextValue` — le texte remonté alimente la validation **et** est parsé en modèle selon `inputFormat`/`separator` (émission de `change`), et les sélections du sélecteur visuel comme les mises à jour externes du modèle sont reflétées dans `textValue`. Un format personnalisé se déclare via les props `inputFormat` et `separator`.
+
+<Canvas of={SyDatePickerCustomInputStories.CustomInputSyTextField} />
+
+### Slots internes du champs text
+
+Les slots internes de champs text (SyTextField utilisés à l'intérieur du composant) permettent de personnaliser le rendu du champ texte à l'intérieur du composant.
+<Canvas of={SyDatePickerSlotsStories.Field} />
+
+### Slots du calendrier
+
+Les slots `header`, `footer`, `day` et `day-YYYY-MM-DD` permettent de personnaliser le sélecteur visuel sans remplacer le composant : `header` surcharge l'en-tête (navigation entre mois, bornes d'années), `footer` ajoute un contenu d'action en bas du panneau, `day` surcharge le rendu de chaque case du calendrier, et `day-YYYY-MM-DD` cible une date précise (ex. : `day-2026-09-04`).
+
+<Canvas of={SyDatePickerSlotsStories.Calendar} />
+
+### Slot `menu`
+
+Le slot `menu` remplace entièrement le contenu du popup du sélecteur visuel (le calendrier inclus). Il reçoit le contexte courant : `modelValue` (`null` quand le champ est vide), `locale`, `view` (`'days' | 'months' | 'years'`), `readonly`, `disabled`, `isOpen` et `setOpen` — appelez `setOpen(false)` pour fermer le popup après une action personnalisée.
+
+<Canvas of={SyDatePickerSlotsStories.Menu} />
+
+## Années affichées
+
+Les props `minYear` et `maxYear` limitent les années proposées dans le sélecteur visuel. Elles ne concernent pas la validation : une date hors de cet intervalle peut toujours être saisie manuellement.
+
+<Canvas of={SyDatePickerStories.CustomDisplayedYears} />
+
+# États du champ
+
+## Champ obligatoire
+
+La prop `required` indique que la date est obligatoire (prise en compte par la validation).
+
+<Canvas of={SyDatePickerStories.Required} />
+
+## Champ vidable
+
+La prop `clearable` affiche un bouton permettant de vider le champ et de réinitialiser la date sélectionnée.
+
+<Canvas of={SyDatePickerStories.Clearable} />
+
+## Désactivé
+
+La prop `disabled` désactive la saisie et l'ouverture du sélecteur visuel.
+
+<Canvas of={SyDatePickerStories.Disabled} />
+
+## Lecture seule
+
+La prop `readonly` permet de consulter la date sans pouvoir la modifier.
+
+<Canvas of={SyDatePickerStories.Readonly} />
+
+<a href="/?path=/docs/guide-du-dev-formulaires-validation-guide-des-formulaires--docs" className="action-link">Pour plus d'informations sur la validation, consultez le guide de validation des formulaires.</a>

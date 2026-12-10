@@ -36,6 +36,10 @@
       "types": "./dist/vuetifyOptions.d.ts",
       "import": "./dist/vuetifyOptions.js"
     },
+    "./lab": {
+      "types": "./dist/lab.d.ts",
+      "import": "./dist/lab.js"
+    },
     "./*": {
       "types": "./src/*",
       "default": "./src/*"
