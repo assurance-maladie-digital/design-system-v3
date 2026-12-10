@@ -9,7 +9,9 @@ import {
 } from '../src/composables/useComponentStatus'
 import { controlMatchers } from './controlMatchers'
 const vuetify = createVuetifyInstance()
-const isDev = process.env.NODE_ENV === 'development'
+// Contenus internes (local, site de dev, deploy previews) : décidé dans main.ts, injecté au build.
+declare const __SYNAPSE_SHOW_INTERNAL__: boolean
+const showInternal = __SYNAPSE_SHOW_INTERNAL__
 
 let currentTheme: string | null = null
 let initialized = false
@@ -53,7 +55,7 @@ setup((app, { globals }) => {
 const themeItems = [
 	{ value: 'cnam', title: 'Thème CNAM' },
 	{ value: 'pa', title: 'Thème PA' },
-	...(!isDev
+	...(!showInternal
 		? []
 		: [{ value: 'ap2026', title: 'Thème AmeliPro 2026' }]
 	),
@@ -197,7 +199,7 @@ const preview: Preview = {
 						'Migration', ['Depuis Bridge (Vue3)', 'Depuis Vue2', 'Breaking changes'],
 						'Équivalence des composants', ['Portail Agent', 'Amelipro'],
 					],
-					// Rubrique interne, visible dans le Storybook local seulement : toujours en dernier.
+					// Rubrique interne, absente de la prod (voir showInternal dans main.ts) : toujours en dernier.
 					'Équipe DS', ['Charte review et IA', 'Skill review', 'Études'],
 				],
 			},

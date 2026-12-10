@@ -3,18 +3,18 @@ import { mergeConfig } from 'vite'
 import remarkGfm from 'remark-gfm'
 
 const isDev = process.env.NODE_ENV === 'development'
-// Outil de travail local : aucun Storybook déployé ne doit le porter, et
-// Netlify lance `build-storybook` pour tous ses environnements.
-const showConformitePanel = isDev
-// Même règle pour le panneau Figma : maquettes de travail, non publiées.
-const showFigmaPanel = isDev
+// Contenus internes de l'équipe : affichés en local et sur les environnements qui définissent
+// SYNAPSE_INTERNAL=true (site de dev et deploy previews).
+// Netlify lance `build-storybook` pour tous ses environnements : NODE_ENV ne les distingue pas.
+// Éteint par défaut : la prod et Chromatic, qui ne définissent pas la variable, ne publient rien de tout cela.
+const showInternal = isDev || process.env.SYNAPSE_INTERNAL === 'true'
+// Panneau de conformité : outil de travail de l'équipe.
+const showConformitePanel = showInternal
+// Panneau Figma : maquettes de travail, non publiées.
+const showFigmaPanel = showInternal
 
-// Outils réservés au Storybook local, non publiés.
-const devOnlyComponents = ['ComponentStatusTable']
-// Documentation interne de l'équipe (doc/) : affichée en local et sur les environnements
-// qui définissent SYNAPSE_INTERNAL_DOCS=true (site de dev et deploy previews).
-// Éteint par défaut : la prod et Chromatic, qui ne définissent pas la variable, ne la publient pas.
-const showInternalDocs = isDev || process.env.SYNAPSE_INTERNAL_DOCS === 'true'
+// Composants internes (matrice de conformité) et documentation de l'équipe (doc/).
+const internalComponents = ['ComponentStatusTable']
 const internalDocs = ['../doc/**/*.mdx']
 
 const stories = [
@@ -22,18 +22,15 @@ const stories = [
 	'../src/!(components)/**/*.mdx',
 	'../src/!(components)/**/*.stories.@(js|jsx|mjs|ts|tsx)',
 
-	// components/ sauf les composants réservés au dev
-	`../src/components/!(${devOnlyComponents.join('|')})/**/*.mdx`,
-	`../src/components/!(${devOnlyComponents.join('|')})/**/*.stories.@(js|jsx|mjs|ts|tsx)`,
+	// components/ sauf les composants internes
+	`../src/components/!(${internalComponents.join('|')})/**/*.mdx`,
+	`../src/components/!(${internalComponents.join('|')})/**/*.stories.@(js|jsx|mjs|ts|tsx)`,
 ]
 
-if (showInternalDocs) {
-	stories.push(...internalDocs)
-}
-
-if (isDev) {
+if (showInternal) {
 	stories.push(
-		...devOnlyComponents.flatMap(name => [
+		...internalDocs,
+		...internalComponents.flatMap(name => [
 			`../src/components/${name}/**/*.mdx`,
 			`../src/components/${name}/**/*.stories.@(js|jsx|mjs|ts|tsx)`,
 		]),
@@ -79,6 +76,10 @@ const config: StorybookConfig = {
 	},
 	async viteFinal(baseConfig) {
 		return mergeConfig(baseConfig, {
+			// La preview est bundlée à part : la décision lui passe par cette constante (voir preview.ts).
+			define: {
+				__SYNAPSE_SHOW_INTERNAL__: JSON.stringify(showInternal),
+			},
 			esbuild: {
 				supported: {
 					destructuring: true,
