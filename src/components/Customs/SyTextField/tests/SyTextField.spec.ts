@@ -47,6 +47,32 @@ describe('SyTextField', () => {
 		expect(wrapper.get('input').attributes('disabled')).toBeDefined()
 	})
 
+	it('toggles the readonly appearance independently from the native readonly attribute', async () => {
+		await wrapper.setProps({ readonly: true, readonlyAppearance: false, modelValue: 'MARIE' })
+		expect(wrapper.get('input').attributes('readonly')).toBeDefined()
+		expect(wrapper.get('.v-field').classes()).toContain('bg-white')
+		expect(wrapper.classes()).not.toContain('sy-textfield-readonly')
+		await wrapper.setProps({ readonlyAppearance: true })
+		expect(wrapper.classes()).toContain('sy-textfield-readonly')
+		expect(wrapper.get('.v-field').attributes('style')).toContain('background-color: rgb(var(--v-theme-surface-bright))')
+		await wrapper.setProps({ disabled: true })
+		expect(wrapper.classes()).not.toContain('sy-textfield-readonly')
+		expect(wrapper.get('.v-field').classes()).toContain('bg-white')
+		expect(wrapper.get('input').attributes('disabled')).toBeDefined()
+	})
+
+	it('does not style editable fields even when readonlyAppearance is enabled', () => {
+		expect(wrapper.get('input').attributes('readonly')).toBeUndefined()
+		expect(wrapper.classes()).not.toContain('sy-textfield-readonly')
+		expect(wrapper.get('.v-field').classes()).toContain('bg-white')
+	})
+
+	it('preserves an explicit CSS background without treating it as an activator signal', async () => {
+		await wrapper.setProps({ readonly: true, bgColor: 'rgb(var(--v-theme-white-base))' })
+		expect(wrapper.classes()).not.toContain('sy-textfield-readonly')
+		expect(wrapper.get('.v-field').attributes('style')).toContain('background-color: rgb(var(--v-theme-white-base))')
+	})
+
 	it('renders correctly with default props', () => {
 		expect(wrapper.exists()).toBe(true)
 		expect(wrapper.findComponent({ name: 'VIcon' }).exists()).toBe(false) // No icons by default

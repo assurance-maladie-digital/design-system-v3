@@ -22,6 +22,8 @@ export type SyTextFieldProps = {
 	showDivider?: boolean
 	label?: string
 	readonly?: boolean
+	/** Applique l’apparence de consultation quand readonly est actif (true par défaut). */
+	readonlyAppearance?: boolean
 	isActive?: boolean
 	baseColor?: string
 	bgColor?: string

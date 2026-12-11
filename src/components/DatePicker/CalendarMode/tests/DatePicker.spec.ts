@@ -77,15 +77,15 @@ describe('DatePicker', () => {
 	it('keeps the calendar activator opaque unless the picker is readonly', async () => {
 		const wrapper = mountComponent()
 		expect(wrapper.get('input').attributes('readonly')).toBeDefined()
-		expect(wrapper.get('.v-field').attributes('style')).toContain('background-color: rgb(var(--v-theme-white-base))')
+		expect(wrapper.get('.v-field').classes()).toContain('bg-white')
 
-		expect(wrapper.find('.calendar-activator-editable').exists()).toBe(true)
+		expect(wrapper.find('.sy-textfield-readonly').exists()).toBe(false)
 		await wrapper.setProps({ readonly: true })
-		expect(wrapper.find('.calendar-activator-editable').exists()).toBe(false)
+		expect(wrapper.find('.sy-textfield-readonly').exists()).toBe(true)
 		expect(wrapper.get('.v-field').attributes('style')).toContain('background-color: rgb(var(--v-theme-surface-bright))')
 
 		await wrapper.setProps({ readonly: false })
-		expect(wrapper.get('.v-field').attributes('style')).toContain('background-color: rgb(var(--v-theme-white-base))')
+		expect(wrapper.get('.v-field').classes()).toContain('bg-white')
 	})
 
 	it('preserves a custom calendar activator background in both readonly states', async () => {
