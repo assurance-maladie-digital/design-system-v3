@@ -1160,6 +1160,7 @@
 					:ref="'options-' + index"
 					role="option"
 					:aria-selected="isItemSelected(item)"
+					:aria-disabled="!props.multiple && isDefaultOption(item) ? 'true' : undefined"
 					class="v-list-item sy-select-grid__row"
 					tabindex="-1"
 					:class="{

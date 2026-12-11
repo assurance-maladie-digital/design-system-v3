@@ -62,7 +62,7 @@ const meta: Meta<typeof SySelect> = {
 		},
 		defaultOptionValue: {
 			control: 'text',
-			description: 'Valeur de l\'option par défaut (par exemple `null` pour un item `{ text: \'-choisir-\', value: null }`). Cette option ne peut pas être sélectionnée ; en sélection multiple, elle n\'a pas de case à cocher, elle vide la sélection et son libellé s\'affiche dans le champ quand rien n\'est sélectionné. Sans cette prop, toutes les options sont sélectionnables, quel que soit leur libellé.',
+			description: 'Valeur de l\'option par défaut (par exemple `null` pour un item `{ text: \'-choisir-\', value: null }`). Cette option ne peut pas être sélectionnée ; en sélection multiple, elle n\'a pas de case à cocher, elle vide la sélection et son libellé s\'affiche dans le champ quand rien n\'est sélectionné. Sans cette prop, toutes les options sont sélectionnables, quel que soit leur libellé. Le contrôle ci-dessous transmet une chaîne : saisir « null » donne la chaîne `\'null\'`, pas la valeur `null`.',
 			table: {
 				type: { summary: 'string | number | boolean | null' },
 				defaultValue: { summary: 'undefined' },

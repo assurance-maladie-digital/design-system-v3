@@ -1391,6 +1391,19 @@ describe('SySelect.vue', () => {
 			wrapper.unmount()
 		})
 
+		it('marks the default option aria-disabled in single mode only', async () => {
+			const single = await openList({ modelValue: null, defaultOptionValue: null })
+			const singleOptions = listItems(single)
+			expect(singleOptions[0]!.attributes('aria-disabled')).toBe('true')
+			expect(singleOptions[1]!.attributes('aria-disabled')).toBeUndefined()
+			single.unmount()
+
+			// En multiple, l'option par défaut vide la sélection : elle reste active
+			const multiple = await openList({ multiple: true, modelValue: [], defaultOptionValue: null })
+			expect(listItems(multiple)[0]!.attributes('aria-disabled')).toBeUndefined()
+			multiple.unmount()
+		})
+
 		it('has no default option without defaultOptionValue', async () => {
 			const wrapper = await openList({ multiple: true, modelValue: ['jdd03'] })
 

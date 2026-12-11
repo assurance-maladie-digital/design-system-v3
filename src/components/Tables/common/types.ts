@@ -60,7 +60,7 @@ export type DataTableHeaders = {
 	filterType?: FilterType
 	filterConfig?: TableFilterInputConfig
 	filterOptions?: Array<{ text: string, value: unknown }>
-	/** Valeur de l'option par défaut du filtre select (ex. `null` pour `{ text: '-choisir-', value: null }`), transmise à `defaultOptionValue` de SySelect. */
+	/** Valeur de l'option par défaut du filtre select (ex. `null` pour `{ text: '-choisir-', value: null }`), transmise à `defaultOptionValue` de SySelect. Comparée avec `===` : une valeur objet ou `Date` de `filterOptions` ne peut pas servir d'option par défaut. */
 	filterDefaultOptionValue?: string | number | boolean | null
 	multiple?: boolean
 	chips?: boolean
@@ -87,7 +87,7 @@ export type TableColumnHeader = {
 	filterType?: FilterType
 	filterConfig?: TableFilterInputConfig
 	filterOptions?: Array<{ text: string, value: unknown }>
-	/** Valeur de l'option par défaut du filtre select (ex. `null` pour `{ text: '-choisir-', value: null }`), transmise à `defaultOptionValue` de SySelect. */
+	/** Valeur de l'option par défaut du filtre select (ex. `null` pour `{ text: '-choisir-', value: null }`), transmise à `defaultOptionValue` de SySelect. Comparée avec `===` : une valeur objet ou `Date` de `filterOptions` ne peut pas servir d'option par défaut. */
 	filterDefaultOptionValue?: string | number | boolean | null
 	multiple?: boolean
 	chips?: boolean
