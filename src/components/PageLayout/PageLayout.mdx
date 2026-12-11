@@ -1,0 +1,121 @@
+import { Controls, Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
+
+import * as PageLayoutStories from './PageLayout.stories';
+
+<Meta of={PageLayoutStories} />
+
+<div className="header">
+  <h1>PageLayout</h1>
+  <p>Le composant `PageLayout` assemble la structure d'une page AmeliPro : le lien d'évitement, l'en-tête avec le logo amelipro et le menu utilisateur, le bandeau du téléservice, le contenu principal et le pied de page. Toutes les zones occupent la pleine largeur de la page.</p>
+</div>
+
+Ce composant est partagé par plusieurs téléservices : suivre le guide [Utiliser PageLayout](/docs/guide-du-dev-layout-utiliser-pagelayout--docs) pour une utilisation conforme et identique partout.
+
+<Canvas of={PageLayoutStories.Default} />
+
+# API
+
+<Controls of={PageLayoutStories.Default} />
+
+# Informations de l'en-tête
+
+L'en-tête affiche le logo de l'Assurance Maladie et le logo amelipro. Il reste fixé en haut de la fenêtre au défilement, avec le bandeau du téléservice.
+
+Il se remplit avec la prop `headerInfos` (type `PageLayoutHeaderInfos`) :
+
+| Clé | Rôle |
+| --- | --- |
+| `serviceName` | Nom du téléservice, affiché dans le bandeau sous l'en-tête. C'est le titre de niveau 1 de la page. |
+| `homeHref` | URL du lien du logo vers l'accueil. |
+| `userInformationSummaryInfos` | Contenu du menu utilisateur fermé : `userName`, puis au plus deux lignes, prises dans cet ordre parmi les valeurs fournies : `nomCabinet` (ou `categorieSpecialite` à défaut), `adresseLigne1`, `adresseLigne2`. Sans cette clé, le menu utilisateur n'est pas affiché. |
+| `userMenuInfos` | Contenu du menu utilisateur ouvert : `userMenuDetailsInfos` (`userName`, `profil`, `rpps`, `adeli`, `email`) et `lastConnexion`. Chaque ligne n'est affichée que si sa valeur est fournie. |
+
+<Source dark code={`
+<script setup lang="ts">
+	import { PageLayout, type PageLayoutHeaderInfos } from '@cnamts/synapse'
+
+	const headerInfos: PageLayoutHeaderInfos = {
+		serviceName: 'PAM',
+		homeHref: '/',
+		userInformationSummaryInfos: {
+			userName: 'John Doe',
+			categorieSpecialite: 'Endocrinologue',
+		},
+		userMenuInfos: {
+			lastConnexion: 'le 22/10/2023 à 14h56',
+			userMenuDetailsInfos: {
+				userName: 'Mr John Doe',
+				rpps: '14567892',
+			},
+		},
+	}
+</script>
+
+<template>
+	<PageLayout
+		:header-infos="headerInfos"
+		:footer-infos="{ version: '1.0.0' }"
+		@back="onBack"
+		@account="onAccount"
+		@logout="onLogout"
+	>
+		Contenu de la page
+	</PageLayout>
+</template>
+`} />
+
+# Informations du pied de page
+
+Le pied de page, rendu par le [FooterBar](/docs/composants-structure-footerbar--docs), affiche toujours le numéro 3608. Ses liens et sa version se règlent avec la prop `footerInfos` (type `PageLayoutFooterInfos`). Les liens apparaissent dans l'ordre du tableau :
+
+| Clé | Rôle |
+| --- | --- |
+| `noSiteMap` | Le lien « Plan du site » n'est affiché qu'avec `noSiteMap: false`. Il pointe vers la route nommée `sitemap`. |
+| `aboutHref` | URL du lien « À propos ». Sans cette clé, le lien est masqué. |
+| `configurationHref` | URL du lien « Aide et configuration ». Sans cette clé, le lien est masqué. |
+| `legalNoticeHref` | URL du lien « Mentions légales ». Sans cette clé, le lien est masqué. |
+| `cguHref` | URL du lien « Conditions générales d'utilisation ». Sans cette clé, le lien est masqué. |
+| `noA11y` | Masque le lien d'accessibilité. Sinon, il est affiché et pointe vers la route nommée `a11yStatement`. |
+| `a11yCompliance` | Niveau de conformité affiché dans le lien d'accessibilité : `non-conforme` (par défaut), `partiellement-conforme` ou `conforme`. |
+| `version` | Version de l'application, affichée à la fin des liens. Sans cette clé, aucune version n'est affichée. |
+| `backOffice` | Mode back-office : masque tous les liens et affiche « CNAM - ». |
+
+Les routes nommées `sitemap` et `a11yStatement` doivent exister dans le routeur de l'application quand leur lien est affiché. Sans `footerInfos`, seul le lien d'accessibilité est affiché.
+
+<Source dark code={`
+<script setup lang="ts">
+	import { PageLayout, type PageLayoutFooterInfos } from '@cnamts/synapse'
+
+	const footerInfos: PageLayoutFooterInfos = {
+		version: '0.1.0-SNAPSHOT',
+		a11yCompliance: 'non-conforme',
+		configurationHref: '/inscription/#/aide?scroll=configuration',
+		legalNoticeHref: '/inscription/#/mentionslegales',
+		cguHref: '/inscription/#/cgu',
+		backOffice: false,
+	}
+</script>
+
+<template>
+	<PageLayout :footer-infos="footerInfos">
+		Contenu de la page
+	</PageLayout>
+</template>
+`} />
+
+# Bandeau du téléservice
+
+Quand `headerInfos.serviceName` est fourni, un bandeau affiche sous l'en-tête un bouton « Précédent » et le nom du téléservice. Le clic sur « Précédent » émet l'événement `back`.
+
+Sans `serviceName`, le bandeau n'est pas affiché : le titre de niveau 1 doit alors être fourni par le contenu de la page.
+
+<Canvas of={PageLayoutStories.WithoutServiceName} />
+
+# Menu utilisateur
+
+- Fermé, le bouton affiche le nom et les informations de `userInformationSummaryInfos`. Sur mobile, il passe automatiquement en mode icône.
+- Ouvert, le menu affiche les informations de `userMenuInfos` et deux boutons : « Mon compte », qui émet uniquement l'événement `account`, et « Déconnexion », qui émet uniquement l'événement `logout`. L'action associée (navigation, déconnexion) est à la charge de l'application.
+
+# Accessibilité
+
+Le contenu du slot par défaut est rendu dans un `<main>`, ciblé par le lien d'évitement. Son identifiant est fourni par la prop `mainId` (`main` par défaut) : la changer si l'application utilise déjà cet identifiant. Ne pas ajouter de `<main>` supplémentaire dans le slot. Voir l'onglet Accessibilité pour le détail.
