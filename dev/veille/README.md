@@ -67,6 +67,12 @@ Autre possibilité : renseigner `dev/veille/tinyfish.env` avec
 `TINYFISH_API_KEY=votre-cle`. Le CLI charge automatiquement ce fichier local,
 ignoré par Git. Ne pas partager sa valeur dans le chat ni la versionner.
 
+Un modèle sans clé est fourni :
+
+```sh
+cp dev/veille/tinyfish.env.example dev/veille/tinyfish.env
+```
+
 Une collecte est ponctuelle : relancer la commande pour comparer. Aucun
 planificateur, envoi de message ni abonnement payant n’est configuré par le POC.
 L’API TinyFetch est appelée une fois par page documentaire, avec HTML,
