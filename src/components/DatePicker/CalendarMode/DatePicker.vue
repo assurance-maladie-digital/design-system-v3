@@ -724,7 +724,7 @@
 			selectedDates.value = null
 			textInputValue.value = ''
 			displayFormattedDate.value = ''
-			if (props.noCalendar && dateTextInputRef.value && !props.disabled) {
+			if (props.noCalendar && dateTextInputRef.value && !isInteractionDisabled.value) {
 				dateTextInputRef.value.reset()
 			}
 			else if (props.useCombinedMode && complexDatePickerRef.value && !isInteractionDisabled.value) {

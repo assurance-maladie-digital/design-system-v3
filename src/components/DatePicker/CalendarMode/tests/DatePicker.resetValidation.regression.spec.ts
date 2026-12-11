@@ -62,3 +62,16 @@ describe.each([
 		datePicker.unmount()
 	})
 })
+
+// En mode texte, le wrapper vide aussi le champ quand il émet lui-même la valeur vide.
+describe('DatePicker text reset display', () => {
+	it.each([{}, { disabled: true }, { readonly: true }])('empties the input with %o', async (state) => {
+		const datePicker = mount(DatePicker, {
+			props: { 'noCalendar': true, ...state, 'label': 'Date', 'modelValue': '15/05/2025', 'onUpdate:modelValue': (value: unknown) => datePicker.setProps({ modelValue: value }) },
+		})
+		datePicker.vm.reset()
+		await flushPromises()
+		expect(datePicker.get('input').element.value).toBe('')
+		datePicker.unmount()
+	})
+})
