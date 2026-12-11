@@ -1,12 +1,10 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../PaginatedTable.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
     AuditSection,
@@ -16,7 +14,6 @@ import {
 
 <AccessibilityGuideLayout
     componentName="PaginatedTable"
-    iconSrc={AccessibilityIcon}
 >
     <AuditSection>
         <div>Rapport d’audit manuel :{' '}
@@ -68,7 +65,7 @@ import {
             </ul>
         </CriteriaCard>
 
-        <CriteriaCard icon="💾" title="Persistance et état">
+        <CriteriaCard title="Persistance et état">
             <ul>
                 <li>L’état du tableau (tri, pagination, groupement) peut être sauvegardé dans le localStorage.</li>
                 <li>La restauration de l’état n’altère pas la structure du tableau ni son accessibilité.</li>
@@ -77,10 +74,6 @@ import {
             </ul>
         </CriteriaCard>
     </CriteriaSection>
-
-    <DemoSection componentName="PaginatedTable">
-        <Story of={Stories.Default}/>
-    </DemoSection>
 
     <BestPracticesSection>
         <ul>

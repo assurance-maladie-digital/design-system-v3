@@ -1,21 +1,18 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as CopyBtnStories from '../CopyBtn.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
-    AuditSection
+    AuditSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
 <Meta of={CopyBtnStories}/>
 
 <AccessibilityGuideLayout
     componentName="CopyBtn"
-    iconSrc={AccessibilityIcon}
 >
     <CriteriaSection>
         <CriteriaCard title="Structure sémantique">
@@ -52,10 +49,6 @@ import {
         </CriteriaCard>
     </CriteriaSection>
 
-    <DemoSection componentName="CopyBtn">
-        <Primary/>
-    </DemoSection>
-
     <BestPracticesSection>
         <ul>
             <li>Fournir un <strong>aria-label explicite</strong> décrivant clairement l’action (ex. « Copier l’adresse email »).</li>
@@ -76,7 +69,7 @@ import {
 
     <AuditSection>
 
-        <div class="mt-2">
+        <div className="audit-details">
             <p>Rapport d’audit manuel : <a href="/audits/CopyBtn.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></p>
             <p style={{color: 'grey', fontSize: '14px', marginTop: '0px'}}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4008" target="_blank" style={{color: '#0C41BD'}}>issue #4008</a>)</p>
         </div>

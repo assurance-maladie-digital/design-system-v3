@@ -1,11 +1,9 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as SyIconButtonStories from '../SyIconButton.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -14,7 +12,6 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="SyIconButton"
-	iconSrc={AccessibilityIcon}
 >
 	<CriteriaSection>
 		<CriteriaCard title="Structure sémantique">
@@ -36,10 +33,6 @@ import {
 			</ul>
 		</CriteriaCard>
 	</CriteriaSection>
-
-	<DemoSection componentName="SyIconButton">
-		<Primary />
-	</DemoSection>
 
 	<BestPracticesSection>
 		<ul>

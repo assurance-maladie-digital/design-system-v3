@@ -1,12 +1,10 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as UserMenuBtnStories from '../UserMenuBtn.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -15,7 +13,6 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="UserMenuBtn"
-	iconSrc={AccessibilityIcon}
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
 >
 	<CriteriaSection>
@@ -53,10 +50,6 @@ import {
 			</ul>
 		</CriteriaCard>
 	</CriteriaSection>
-
-	<DemoSection componentName="UserMenuBtn">
-		<Primary />
-	</DemoSection>
 
 	<BestPracticesSection>
 		<ul>

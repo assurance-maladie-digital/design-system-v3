@@ -1,6 +1,5 @@
-import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../RatingPicker.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
@@ -8,17 +7,16 @@ import {
     CriteriaCard,
     BestPracticesSection,
     ResourcesSection,
-    DemoSection
+    NoticeSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
 <Meta of={Stories} />
 
 <AccessibilityGuideLayout
     componentName="RatingPicker"
-    iconSrc={AccessibilityIcon}
 >
 
-<div class="mt-2">
+<div className="audit-section">
     <p>
         Rapport d’audit manuel : <a href="/audits/RatingPicker.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a>
     </p>
@@ -107,10 +105,6 @@ import {
     </CriteriaCard>
 </CriteriaSection>
 
-<DemoSection componentName="RatingPicker">
-    <Canvas of={Stories.AccessibilityBestPractices} />
-</DemoSection>
-
 <BestPracticesSection>
     <ul>
         <li>Utiliser <code>fieldset</code> + <code>legend</code> pour structurer le composant.</li>
@@ -125,16 +119,7 @@ import {
     </ul>
 </BestPracticesSection>
 
-<div
-    style={{
-        margin: '3rem 0',
-        padding: '1.5rem',
-        backgroundColor: '#fff3e0',
-        borderLeft: '4px solid #f57c00',
-        borderRadius: '4px'
-    }}
->
-    <h2 style={{ color: '#e65100', marginTop: 0 }}>Faux positif connu (outillage) : Élément interactif non atteignable à la navigation clavier</h2>
+<NoticeSection title="Point de vigilance — gestion dynamique du focus">
 
     <ul>
         <li>L’audit automatisé signale les items <code>role="radio"</code> comme non atteignables à la navigation clavier, car ils possèdent <code>tabindex="-1"</code>.</li>
@@ -143,7 +128,7 @@ import {
         <li><strong>Vérification manuelle :</strong> <kbd>Tab</kbd> doit permettre d’atteindre la radio cochée (ou la première), puis les touches <kbd>←</kbd>, <kbd>→</kbd>, <kbd>↑</kbd> et <kbd>↓</kbd> doivent permettre de déplacer le focus entre les items (avec bouclage), et <kbd>Entrée</kbd> ou <kbd>Espace</kbd> de cocher l’item ciblé.</li>
         <li>Si cette navigation fonctionne, le signal de l’outil peut être considéré comme un faux positif lié à la gestion dynamique du focus.</li>
     </ul>
-</div>
+</NoticeSection>
 
 <ResourcesSection>
     <ul>
