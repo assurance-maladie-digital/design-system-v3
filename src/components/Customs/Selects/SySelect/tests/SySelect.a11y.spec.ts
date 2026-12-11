@@ -72,7 +72,7 @@ describe('SySelect – accessibility (axe)', () => {
 		wrapper.unmount()
 	})
 
-	// Régression #2898 : le rôle combobox doit précéder l'aria-expanded de VMenu dès le premier rendu.
+	// Le rôle combobox doit précéder l'aria-expanded de VMenu dès le premier rendu.
 	it('exposes the combobox role on the first render', async () => {
 		const wrapper = mount(SySelect, {
 			props: { label: 'Choisissez une option', items: ['1', '2'] },
