@@ -1350,6 +1350,132 @@ describe('SySelect.vue', () => {
 		})
 	})
 
+	describe('Default option declared with defaultOptionValue (#2889)', () => {
+		const items = [
+			{ text: '-choisir-', value: null },
+			{ text: 'JDD 02 - Tout sélectionner', value: 'jdd02' },
+			{ text: 'Pré-choisir les cibles', value: 'jdd03' },
+			{ text: '- Sélectionner', value: 'jdd04' },
+		]
+
+		const openList = async (props: Record<string, unknown>) => {
+			const wrapper = mount(SySelect, {
+				props: { items, ...props },
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+			return wrapper
+		}
+
+		const listItems = (wrapper: Awaited<ReturnType<typeof openList>>) => wrapper.findComponent(VList).findAll('.v-list-item')
+
+		it.each([
+			['click', 1, 'jdd02'],
+			['click', 2, 'jdd03'],
+			['Enter', 3, 'jdd04'],
+			['Space', 1, 'jdd02'],
+		])('selects an option whatever its label on %s (option %i)', async (interaction, index, expected) => {
+			const wrapper = await openList({ modelValue: null })
+			const option = listItems(wrapper)[index]!
+
+			if (interaction === 'click') {
+				await option.trigger('click')
+			}
+			else {
+				await option.trigger('keydown', { key: interaction === 'Space' ? ' ' : 'Enter' })
+			}
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([expected])
+
+			wrapper.unmount()
+		})
+
+		it('marks the default option aria-disabled in single mode only', async () => {
+			const single = await openList({ modelValue: null, defaultOptionValue: null })
+			const singleOptions = listItems(single)
+			expect(singleOptions[0]!.attributes('aria-disabled')).toBe('true')
+			expect(singleOptions[1]!.attributes('aria-disabled')).toBeUndefined()
+			single.unmount()
+
+			// En multiple, l'option par défaut vide la sélection : elle reste active
+			const multiple = await openList({ multiple: true, modelValue: [], defaultOptionValue: null })
+			expect(listItems(multiple)[0]!.attributes('aria-disabled')).toBeUndefined()
+			multiple.unmount()
+		})
+
+		it('has no default option without defaultOptionValue', async () => {
+			const wrapper = await openList({ multiple: true, modelValue: ['jdd03'] })
+
+			// Une case à cocher pour chaque option, « -choisir- » compris
+			expect(wrapper.findComponent(VList).findAll('.sy-select-grid__cell--checkbox')).toHaveLength(4)
+
+			await listItems(wrapper)[0]!.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['jdd03', null]])
+
+			wrapper.unmount()
+		})
+
+		it('keeps an option whose value is false selectable without defaultOptionValue', async () => {
+			const wrapper = mount(SySelect, {
+				props: { items: [{ text: 'Non', value: false }, { text: 'Oui', value: true }], modelValue: null },
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+
+			await wrapper.findComponent(VList).findAll('.v-list-item')[0]!.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false])
+
+			wrapper.unmount()
+		})
+
+		it('does not select the declared default option in single mode', async () => {
+			const wrapper = await openList({ modelValue: null, defaultOptionValue: null })
+
+			await listItems(wrapper)[0]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+			await listItems(wrapper)[1]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['jdd02'])
+
+			wrapper.unmount()
+		})
+
+		it('recognizes the default option by its value, not its label', async () => {
+			const wrapper = await openList({ multiple: true, modelValue: ['jdd02'], defaultOptionValue: 'jdd03' })
+
+			// Pas de case à cocher pour l'option par défaut « Pré-choisir les cibles »
+			expect(wrapper.findComponent(VList).findAll('.sy-select-grid__cell--checkbox')).toHaveLength(3)
+
+			await listItems(wrapper)[2]!.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[]])
+
+			wrapper.unmount()
+		})
+
+		it('supports a default option in an array of strings', async () => {
+			const wrapper = mount(SySelect, {
+				props: { items: ['Aucun', 'un', 'deux'], modelValue: null, defaultOptionValue: 'Aucun' },
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+			const options = wrapper.findComponent(VList).findAll('.v-list-item')
+
+			await options[0]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+			await options[1]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['un'])
+
+			wrapper.unmount()
+		})
+	})
+
 	describe('Multiple selection mode', () => {
 		it('handles multiple selection correctly', async () => {
 			const items = [
@@ -1400,6 +1526,7 @@ describe('SySelect.vue', () => {
 					items,
 					multiple: true,
 					modelValue: ['1', '2'],
+					defaultOptionValue: null,
 					textKey: 'text',
 					valueKey: 'value',
 				},
@@ -1432,6 +1559,7 @@ describe('SySelect.vue', () => {
 					items,
 					multiple: true,
 					modelValue: [],
+					defaultOptionValue: null,
 					textKey: 'text',
 					valueKey: 'value',
 				},

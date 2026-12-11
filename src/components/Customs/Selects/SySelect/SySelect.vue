@@ -46,6 +46,7 @@
 			hideDetails?: boolean
 			width?: string
 			multiple?: boolean
+			defaultOptionValue?: string | number | boolean | null
 			chips?: boolean
 			helpText?: string
 			allowHtml?: boolean
@@ -78,6 +79,7 @@
 			hideDetails: false,
 			width: 'undefined',
 			multiple: false,
+			defaultOptionValue: undefined,
 			chips: false,
 			helpText: '',
 			allowHtml: false,
@@ -565,15 +567,12 @@
 		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
 	})
 
-	// Function to check if an item is the default option (e.g., "-choisir-")
+	// The default option ("-choisir-" for example) is the item whose value is `defaultOptionValue`.
+	// It is declared by the consumer: a label never makes an item a default option (#2889).
 	const isDefaultOption = (item: ItemType | string | number | boolean) => {
-		// Normalize string/number items to objects for consistent access
-		const itemObj = typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean'
-			? { [props.textKey]: item, [props.valueKey]: item }
-			: item
-		// Check if this is the first item and has a placeholder-like text
-		const itemText = itemObj[props.textKey] as string
-		return typeof itemText === 'string' && itemText.includes('-') && (itemText.includes('choisir') || itemText.includes('sélectionner'))
+		if (props.defaultOptionValue === undefined) return false
+		const itemValue = typeof item === 'object' ? item[props.valueKey] : item
+		return itemValue === props.defaultOptionValue
 	}
 
 	// Function to check if an item is selected
@@ -1161,6 +1160,7 @@
 					:ref="'options-' + index"
 					role="option"
 					:aria-selected="isItemSelected(item)"
+					:aria-disabled="!props.multiple && isDefaultOption(item) ? 'true' : undefined"
 					class="v-list-item sy-select-grid__row"
 					tabindex="-1"
 					:class="{
