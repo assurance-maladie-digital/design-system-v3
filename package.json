@@ -116,7 +116,7 @@
     "eslint-plugin-storybook": "10.6.5",
     "eslint-plugin-vue": "^10.0.0",
     "eslint-plugin-vuejs-accessibility": "^2.4.1",
-    "glob": ">=10.5.0",
+    "glob": "^14.0.7",
     "happy-dom": ">=21.0.4",
     "husky": "^9.1.6",
     "jsdom": "^27.3.0",
