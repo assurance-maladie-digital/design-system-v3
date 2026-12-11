@@ -40,6 +40,10 @@ Reproduis le constat n° 2 par un test.
 
 ## Ce que fait la skill
 
+![Schéma du fonctionnement de la skill review. À partir de la branche de l'auteur, l'assistant charge les skills associées, inspecte les modifications, puis vérifie et filtre, et rend une liste de constats. Un constat « verified » est à traiter selon sa sévérité, un constat « plausible » est à reproduire ou à écarter. L'auteur décide, puis ouvre la PR.](./schema-skill-review.svg)
+
+Le schéma résume le parcours ; le tableau détaille les étapes que suit l'assistant.
+
 | Étape | Ce que fait l'assistant | Pourquoi |
 | --- | --- | --- |
 | 1. Fixer la cible | Il relève le commit relu, la base de comparaison et l'état de l'arbre de travail | Ne pas relire la mauvaise branche ni un état périmé |

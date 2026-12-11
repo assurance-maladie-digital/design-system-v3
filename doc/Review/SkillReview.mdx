@@ -1,5 +1,6 @@
 import { AnchorMdx, CodeOrSourceMdx, HeadersMdx, Markdown, Meta, Source } from '@storybook/addon-docs/blocks'
 import skillReview from './SkillReview.md?raw'
+import schemaSkill from './schema-skill-review.svg'
 
 <Meta title="Équipe DS/Skill review" />
 
@@ -17,8 +18,9 @@ export const DarkCode = ({ children }) => (
 {/* Passer `overrides` remplace ceux du bloc Markdown : on les redonne (code, a, titres) en plus de `pre`. */}
 export const overrides = { code: CodeOrSourceMdx, a: AnchorMdx, ...HeadersMdx, pre: DarkCode }
 
-{/* Les liens du Markdown sont relatifs au dépôt : on les fait pointer vers la page de la charte et vers GitHub. */}
+{/* Les liens et l'image du Markdown sont relatifs au dépôt : on les fait pointer vers la page de la charte, vers GitHub et vers le fichier servi par Storybook. */}
 export const content = skillReview
+	.replaceAll('](./schema-skill-review.svg)', `](${schemaSkill})`)
 	.replaceAll('](./README.md)', '](?path=/docs/équipe-ds-charte-review-et-ia--docs)')
 	.replaceAll('](../../', '](https://github.com/assurance-maladie-digital/design-system-v3/blob/dev/')
 
