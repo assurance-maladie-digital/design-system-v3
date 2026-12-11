@@ -1,0 +1,27 @@
+.corr-apercu {
+	white-space: nowrap;
+}
+
+.corr-apercu__paire {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.corr-apercu__pastille {
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	border: 1px solid rgb(0 0 0 / 30%);
+	border-radius: 4px;
+}
+
+.corr-apercu__signe {
+	width: 12px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.corr-apercu--ecart .corr-apercu__signe {
+	color: #b3261e;
+}
