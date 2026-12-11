@@ -1,12 +1,14 @@
 import { Markdown, Meta } from '@storybook/addon-docs/blocks'
 import charte from './README.md?raw'
+import schemaDeroule from './schema-deroule-review.svg'
 
 <Meta title="Équipe DS/Charte review et IA" />
 
 {/* Page interne, absente de la prod (voir showInternal dans .storybook/main.ts). Le texte vient de doc/Review/README.md : c'est ce fichier qu'il faut modifier. */}
 
-{/* Les liens du Markdown sont relatifs au dépôt : on les fait pointer vers la page de la skill et vers GitHub. */}
+{/* Les liens et l'image du Markdown sont relatifs au dépôt : on les fait pointer vers la page de la skill, vers GitHub et vers le fichier servi par Storybook. */}
 export const content = charte
+	.replaceAll('](./schema-deroule-review.svg)', `](${schemaDeroule})`)
 	.replaceAll('](./SkillReview.md)', '](?path=/docs/équipe-ds-skill-review--docs)')
 	.replaceAll('](../../', '](https://github.com/assurance-maladie-digital/design-system-v3/blob/dev/')
 
