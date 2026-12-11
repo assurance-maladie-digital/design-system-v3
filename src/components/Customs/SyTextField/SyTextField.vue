@@ -42,6 +42,7 @@
 			isActive: false,
 			baseColor: undefined,
 			bgColor: 'white',
+			readonlyAppearance: true,
 			centerAffix: undefined,
 			counter: false,
 			counterValue: undefined,
@@ -106,11 +107,15 @@
 		close: label => locales.value.closeField(label),
 	}
 
-	// Preserve custom backgrounds while applying the readonly theme surface.
+	// Un activateur peut interdire la frappe sans être en consultation.
+	const showReadonlyAppearance = computed(() =>
+		props.readonly && props.readonlyAppearance && !props.disabled,
+	)
+	const isReadonlySurface = computed(() =>
+		showReadonlyAppearance.value && props.bgColor === 'white',
+	)
 	const fieldBackgroundColor = computed(() =>
-		props.readonly && !props.disabled && props.bgColor === 'white'
-			? 'rgb(var(--v-theme-surface-bright))'
-			: props.bgColor,
+		isReadonlySurface.value ? 'rgb(var(--v-theme-surface-bright))' : props.bgColor,
 	)
 
 	const emit = defineEmits([
@@ -609,7 +614,10 @@
 <template>
 	<div
 		class="sy-textfield-container"
-		:class="{ 'sy-textfield-readonly': props.readonly && !props.disabled }"
+		:class="{
+			'sy-textfield-readonly': isReadonlySurface,
+			'sy-textfield-readonly-custom-bg': showReadonlyAppearance && !isReadonlySurface,
+		}"
 	>
 		<VTextField
 			:id="props.id"
@@ -1112,25 +1120,35 @@
 	opacity: 1;
 }
 
-.sy-textfield-readonly {
-	// Le DatePicker force readonly pour bloquer la saisie ; son activateur reste modifiable via le calendrier.
-	// calendar-activator-editable conserve donc les styles habituels de cet activateur.
-	:deep(.v-input:not(.calendar-activator-editable) .v-field:not(.v-field--focused, .v-field--error) .v-field__outline) {
-		--v-field-border-opacity: 1;
+.sy-textfield-readonly-custom-bg {
+	// Le libellé flottant se trouve dans l'outline. Tous deux doivent hériter
+	// du premier plan contrasté de Vuetify, y compris au focus (bordure épaissie).
+	:deep(.v-input:not(.error-field, .warning-field, .success-field) .v-field__outline),
+	:deep(.v-input:not(.error-field, .warning-field, .success-field) .v-label.v-field-label) {
+		color: inherit !important;
+	}
+}
 
-		color: rgb(var(--v-theme-on-disabled)) !important;
+.sy-textfield-readonly {
+	$neutral-fields: '.v-input:not(.warning-field, .success-field)';
+
+	:deep(input.v-field__input) {
+		color: rgb(var(--v-theme-on-surface));
 	}
 
-	:deep(.v-input:not(.calendar-activator-editable) .v-field:not(.v-field--error) .v-label.v-field-label) {
+	:deep(#{$neutral-fields} .v-field:not(.v-field--focused, .v-field--error) .v-field__outline) {
+		--v-field-border-opacity: 1;
+
+		color: rgb(var(--v-theme-border-variant, var(--v-border-color))) !important;
+	}
+
+	:deep(#{$neutral-fields} .v-field:not(.v-field--error) .v-label.v-field-label) {
 		color: rgb(var(--v-theme-on-surface)) !important;
 		opacity: 1;
 	}
 
-	:deep(
-		.v-input:not(.calendar-activator-editable) .v-field:not(.v-field--error) .v-label.v-field-label--floating
-	) {
-		color: rgb(var(--v-theme-grey-base)) !important;
+	:deep(#{$neutral-fields} .v-field:not(.v-field--error) .v-label.v-field-label--floating) {
+		color: rgb(var(--v-theme-border-variant, var(--v-border-color))) !important;
 	}
 }
-
 </style>

@@ -31,7 +31,14 @@ Il étend les fonctionnalités de base de Vuetify avec :
 
 ## Lecture seule
 
-Avec `readonly`, le fond blanc par défaut utilise `--v-theme-surface-bright`, la bordure `--v-theme-on-disabled` et le libellé à l’intérieur du champ `--v-theme-on-surface`. Le libellé flottant en haut utilise `--v-theme-grey-base` (`#545859`). Le texte reste lisible et sélectionnable, et le champ peut recevoir le focus. Une couleur de fond personnalisée avec `bgColor` est conservée. Au focus, la bordure conserve sa couleur habituelle (`primary` hors erreur). En état d’erreur, la bordure et le libellé conservent les couleurs de validation.
+Avec `readonly`, le champ reste focusable et son texte sélectionnable. Son fond blanc par défaut devient opaque en `surface-bright`. La bordure et le libellé flottant utilisent `border-variant`, le texte utilise `on-surface`. Le focus et les couleurs de validation restent visibles.
+
+Un `bgColor` personnalisé est conservé. Hors validation, le libellé et la bordure héritent alors de la couleur contrastée du fond calculée par Vuetify ; le focus épaissit la bordure.
+
+La prop `readonlyAppearance` vaut `true` par défaut. Avec `readonlyAppearance=false`, la saisie reste interdite par `readonly`, mais le champ garde son apparence habituelle. DatePicker utilise ce réglage lorsque la sélection dans le calendrier reste possible. Si le DatePicker est réellement en lecture seule, il active l’apparence de consultation.
+
+<Canvas of={SyTextFieldStories.ReadonlyAppearance} />
+<Canvas of={SyTextFieldStories.ReadonlyWithoutAppearance} />
 
 ## Validation
 
