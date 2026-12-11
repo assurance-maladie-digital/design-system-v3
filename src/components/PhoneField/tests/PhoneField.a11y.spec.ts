@@ -38,7 +38,7 @@ describe('PhoneField – accessibility (axe)', () => {
 
 		const results = await axe(wrapper.element as HTMLElement)
 		assertNoA11yViolations(results, 'PhoneField – with country code', {
-			ignoreRules: ['region', 'aria-allowed-attr'],
+			ignoreRules: ['region'],
 		})
 
 		wrapper.unmount()
