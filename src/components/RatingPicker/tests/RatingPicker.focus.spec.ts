@@ -32,4 +32,61 @@ describe('RatingPicker - Focus', () => {
 			expect(removed.length).toBe(items.length - 1)
 		},
 	)
+
+	// Motif radio (APG) : les flèches déplacent le focus et cochent la radio atteinte.
+	describe.each(['stars', 'number', 'emotion'])('%s arrow keys', (type) => {
+		it('select the next and previous options when the selection is not locked', async () => {
+			const wrapper = mount(RatingPicker, {
+				props: { type, lockAfterSelection: false, hideAlert: true },
+				attachTo: document.body,
+			})
+			const items = wrapper.findAll(itemClass[type]!)
+			const last = items.length
+
+			await items[0]!.trigger('keydown', { key: 'ArrowRight' })
+			expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([2])
+			expect(items[1]!.attributes('aria-checked')).toBe('true')
+			expect(items[1]!.attributes('tabindex')).toBe('0')
+
+			await items[1]!.trigger('keydown', { key: 'ArrowDown' })
+			expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([3])
+
+			await items[0]!.trigger('keydown', { key: 'ArrowLeft' })
+			expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([last])
+			expect(items[last - 1]!.attributes('aria-checked')).toBe('true')
+
+			await items[last - 1]!.trigger('keydown', { key: 'ArrowUp' })
+			expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([last - 1])
+
+			wrapper.unmount()
+		})
+
+		it('only move the focus when the selection is locked', async () => {
+			const wrapper = mount(RatingPicker, {
+				props: { type },
+				attachTo: document.body,
+			})
+			const items = wrapper.findAll(itemClass[type]!)
+
+			await items[0]!.trigger('keydown', { key: 'ArrowRight' })
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+			expect(items[1]!.attributes('tabindex')).toBe('0')
+			expect(items[1]!.attributes('aria-checked')).toBe('false')
+
+			wrapper.unmount()
+		})
+
+		it('do not select anything when readonly', async () => {
+			const wrapper = mount(RatingPicker, {
+				props: { type, readonly: true, lockAfterSelection: false },
+				attachTo: document.body,
+			})
+			const items = wrapper.findAll(itemClass[type]!)
+
+			await items[0]!.trigger('keydown', { key: 'ArrowRight' })
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+			wrapper.unmount()
+		})
+	})
 })
