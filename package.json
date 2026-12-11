@@ -42,6 +42,11 @@
     }
   },
   "scripts": {
+    "veille:demo": "node dev/veille/cli.mjs demo",
+    "veille:collect": "node dev/veille/cli.mjs collect",
+    "veille:upgrade": "node dev/veille/cli.mjs upgrade",
+    "veille:serve": "node dev/veille/cli.mjs serve",
+    "veille:test": "vitest run --config dev/veille/vitest.config.mjs",
     "dev": "vite",
     "build": "vue-tsc -p tsconfig.app.json && vite build",
     "pack:check": "node ./scripts/check-package-files.mjs",

@@ -1,0 +1,74 @@
+{
+  "graphRef": "origin/feat/add-carto",
+  "graphPath": "dev/cartographie/public/graph-data.json",
+  "sources": [
+    {
+      "id": "vuetify-releases",
+      "kind": "releases",
+      "label": "Vuetify — releases",
+      "url": "https://api.github.com/repos/vuetifyjs/vuetify/releases?per_page=20",
+      "symbols": [
+        "*"
+      ],
+      "checks": [
+        "Lire les notes de la version et vérifier leur applicabilité à la version installée.",
+        "Lancer les tests des composants mentionnés ; à défaut de symbole identifiable, qualifier le périmètre manuellement."
+      ]
+    },
+    {
+      "id": "vuetify-dialog",
+      "label": "Vuetify — dialogues",
+      "url": "https://v3.vuetifyjs.com/en/components/dialogs/",
+      "symbols": [
+        "VDialog"
+      ],
+      "checks": [
+        "Tester ouverture et fermeture au clavier, cycle de tabulation et restitution du focus."
+      ]
+    },
+    {
+      "id": "vuetify-menu",
+      "label": "Vuetify — menus",
+      "url": "https://v3.vuetifyjs.com/en/components/menus/",
+      "symbols": [
+        "VMenu"
+      ],
+      "checks": [
+        "Vérifier activation, navigation clavier, fermeture par Échap et retour du focus."
+      ]
+    },
+    {
+      "id": "vuetify-datepicker",
+      "label": "Vuetify — calendriers",
+      "url": "https://v3.vuetifyjs.com/en/components/date-pickers/",
+      "symbols": [
+        "VDatePicker"
+      ],
+      "checks": [
+        "Vérifier saisie, sélection au clavier, dates indisponibles et messages de validation."
+      ]
+    },
+    {
+      "id": "vuetify-table",
+      "label": "Vuetify — tableaux",
+      "url": "https://v3.vuetifyjs.com/api/v-data-table",
+      "symbols": [
+        "VDataTable"
+      ],
+      "checks": [
+        "Vérifier tri, pagination, sélection et restitution des en-têtes."
+      ]
+    },
+    {
+      "id": "vuetify-textfield",
+      "label": "Vuetify — champs de saisie",
+      "url": "https://v3.vuetifyjs.com/en/components/text-fields/",
+      "symbols": [
+        "VTextField"
+      ],
+      "checks": [
+        "Vérifier labels, erreurs liées au champ et comportement de validation."
+      ]
+    }
+  ]
+}

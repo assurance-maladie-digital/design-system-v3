@@ -1,0 +1,24 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
+body { margin: 0; color: CanvasText; background: Canvas; }
+header, main, footer { max-width: 76rem; margin: auto; padding: 1.5rem; }
+header { border-bottom: 2px solid CanvasText; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 0; letter-spacing: -.04em; }
+h2 { font-size: 1.6rem; } h3 { font-size: 1.4rem; margin-top: 0; }
+section { margin-block: 1.5rem; }
+article { border: 1px solid CanvasText; border-radius: .75rem; padding: 1.5rem; margin-block: 2rem; }
+.metrics, .diff { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.metrics p { border-inline-start: .25rem solid CanvasText; padding-inline-start: 1rem; }
+.metrics strong { display: block; font-size: 2.4rem; }
+.diff section { min-width: 0; padding: 1rem; border: 1px solid CanvasText; border-radius: .5rem; }
+.eyebrow { font-weight: 650; }
+pre, code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+pre { margin: .4rem 0; }
+details { padding: .8rem 0; } summary { cursor: pointer; }
+fieldset { display: grid; gap: .75rem; padding: 1rem; border: 1px solid CanvasText; }
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+input, textarea, select, button { font: inherit; padding: .65rem; border: 1px solid CanvasText; border-radius: .25rem; color: CanvasText; background: Canvas; min-width: 0; }
+button { cursor: pointer; font-weight: 650; }
+:focus-visible { outline: 3px solid CanvasText; outline-offset: 4px; }
+.skip { display: inline-block; margin: .75rem; }
+ol { padding-inline-start: 2rem; }
+footer { border-top: 1px solid CanvasText; }
