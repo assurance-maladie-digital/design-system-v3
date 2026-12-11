@@ -715,7 +715,7 @@
 	}
 
 	function resetField() {
-		clearValidation()
+		clearValidationForForm()
 		isDatePickerVisible.value = false
 		keyboardNavigatedDate.value = null
 		hasBlurred.value = false
@@ -724,7 +724,15 @@
 			selectedDates.value = null
 			textInputValue.value = ''
 			displayFormattedDate.value = ''
-			emit('update:modelValue', null)
+			if (props.noCalendar && dateTextInputRef.value && !isInteractionDisabled.value) {
+				dateTextInputRef.value.reset()
+			}
+			else if (props.useCombinedMode && complexDatePickerRef.value && !isInteractionDisabled.value) {
+				complexDatePickerRef.value.reset()
+			}
+			else {
+				emit('update:modelValue', null)
+			}
 		})
 
 		fieldKey.value++
@@ -898,7 +906,7 @@
 		updateSelectedDates,
 		handleSelectToday,
 		validate,
-		clearValidation,
+		clearValidation: clearValidationForForm,
 		reset: resetField,
 	}
 
