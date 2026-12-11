@@ -775,6 +775,9 @@
 	}
 
 	onMounted(() => {
+		// Synchrone : le rôle combobox est présent dès le montage
+		setupAriaAttributes()
+
 		nextTick(() => {
 			setupAriaAttributes()
 
@@ -924,10 +927,16 @@
 
 		return {
 			...activatorProps,
-			onKeydown: undefined,
-			onClick: undefined,
+			// Les attributs ARIA de VMenu (aria-expanded sans rôle) ne sont pas rendus :
+			// setupAriaAttributes pose la sémantique combobox complète sur l'input.
+			'aria-haspopup': undefined,
+			'aria-expanded': undefined,
+			'aria-controls': undefined,
+			'aria-owns': undefined,
+			'onKeydown': undefined,
+			'onClick': undefined,
 			// the ref is needed by Vuetify to position the menu and by us for accessibility
-			ref: (el) => {
+			'ref': (el) => {
 				textInput.value = el
 				activatorProps.ref?.(el)
 			},

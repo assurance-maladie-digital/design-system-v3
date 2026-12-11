@@ -71,4 +71,52 @@ describe('SySelect – accessibility (axe)', () => {
 
 		wrapper.unmount()
 	})
+
+	// Régression #2898 : le rôle combobox doit précéder l'aria-expanded de VMenu dès le premier rendu.
+	it('exposes the combobox role on the first render', async () => {
+		const wrapper = mount(SySelect, {
+			props: { label: 'Choisissez une option', items: ['1', '2'] },
+			attachTo: document.body,
+		})
+
+		// Le clone fige le DOM avant tout nextTick ou setTimeout du composant.
+		const firstRender = wrapper.element.cloneNode(true) as HTMLElement
+		wrapper.unmount()
+
+		const input = firstRender.querySelector('input')
+		expect(input?.getAttribute('role')).toBe('combobox')
+		expect(input?.getAttribute('aria-expanded')).toBe('false')
+		expect(input?.getAttribute('aria-haspopup')).toBe('listbox')
+		expect(input?.hasAttribute('aria-owns')).toBe(false)
+
+		document.body.appendChild(firstRender)
+		try {
+			const results = await axe(firstRender)
+			assertNoA11yViolations(results, 'SySelect – first render', { ignoreRules: ['region'] })
+		}
+		finally {
+			firstRender.remove()
+		}
+	})
+
+	it('keeps the combobox state in sync once VMenu attributes are no longer rendered', async () => {
+		const wrapper = mount(SySelect, {
+			props: { label: 'Choisissez une option', items: ['1', '2'] },
+			attachTo: document.body,
+		})
+
+		try {
+			const input = wrapper.get('input')
+			await input.trigger('keydown', { key: 'ArrowDown' })
+			await flushPromises()
+
+			const listbox = document.querySelector('[role="listbox"]')
+			expect(input.attributes('aria-expanded')).toBe('true')
+			expect(input.attributes('aria-controls')).toBe(listbox?.id)
+			expect(input.attributes('aria-owns')).toBeUndefined()
+		}
+		finally {
+			wrapper.unmount()
+		}
+	})
 })
