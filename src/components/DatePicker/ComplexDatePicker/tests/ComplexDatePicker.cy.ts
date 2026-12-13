@@ -60,7 +60,8 @@ describe('ComplexDatePicker - Cypress interactions', () => {
 			},
 		})
 
-		cy.get<HTMLInputElement>('.v-text-field input').type('15062026').should('have.value', '15/06/2026')
+		cy.get('.v-text-field input').type('15062026', { delay: 0 })
+		cy.get<HTMLInputElement>('.v-text-field input').should('have.value', '15/06/2026')
 		// Préparer le caret natif pour vérifier les effets des événements souris.
 		cy.get<HTMLInputElement>('.v-text-field input')
 			.then($input => $input[0]!.setSelectionRange(4, 4))
