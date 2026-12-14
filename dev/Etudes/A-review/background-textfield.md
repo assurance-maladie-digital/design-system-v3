@@ -29,6 +29,4 @@ Les références visuelles doivent être inspectées puis générées sous Linux
 
 ## Périmètre
 
-SyTextField et les champs qui le composent, dont DatePicker et MonthPicker. SySelect, SyAutocomplete et SyTextArea sont hors périmètre et nécessitent un suivi séparé pour leur harmonisation readonly. Le thème expérimental AP2026 n’est pas couvert par les mesures des trois marques.
-
-Note consommateur : `dev/ReleasesAlerts/v1.2.3/SyTextField/champ-lecture-seule.md`.
+SyTextField et les champs qui le composent, dont DatePicker, MonthPicker et SyAutocomplete. SySelect (qui utilise directement un `VTextField`) et SyTextArea sont hors périmètre et nécessitent un suivi séparé pour leur harmonisation readonly. Le thème expérimental AP2026 n’est pas couvert par les mesures des trois marques.
