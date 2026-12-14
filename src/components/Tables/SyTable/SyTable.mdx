@@ -82,7 +82,7 @@ const filterInputConfig = {
 />
 `}/>
 
-Un filtre select (`filterType: 'select'`) peut avoir une option par défaut, du type `-choisir-` : déclarez sa valeur avec `filterDefaultOptionValue` dans la colonne. Cette option n'est pas sélectionnable ; en sélection multiple, elle vide le filtre. Sans `filterDefaultOptionValue`, toutes les options de `filterOptions` sont sélectionnables, quel que soit leur libellé.
+Un filtre select (`filterType: 'select'`) peut avoir une option par défaut, du type `-choisir-` : déclarez sa valeur avec `filterDefaultOptionValue` dans la colonne. Cette option n'est pas sélectionnable ; en sélection multiple, elle vide le filtre. Sans `filterDefaultOptionValue`, toutes les options de `filterOptions` sont sélectionnables, quel que soit leur libellé. Une option de valeur `null` ou `undefined` n'apparaît pas sélectionnée : ces valeurs signifient qu'aucun filtre n'est choisi.
 
 <Source dark code={`
 const headers = [

@@ -37,6 +37,12 @@ Il est basé sur un `v-textfield`.</p>
 	Sans cette prop, toutes les options sont sélectionnables : le libellé d'une option ne la rend jamais option par défaut.
 </p>
 
+<p>
+	<b>Valeurs réservées :</b> <code>null</code> et <code>undefined</code> signifient qu'aucune option n'est sélectionnée.
+	Une option qui a l'une de ces valeurs émet <code>null</code>, mais le champ reste vide et elle n'est pas annoncée comme sélectionnée.
+	Pour une option sélectionnable du type « Aucun », donnez-lui une autre valeur, par exemple <code>'none'</code>.
+</p>
+
 <Canvas of={SySelectStories.DefaultOption} />
 
 # Exemple d'utilisation

@@ -28,4 +28,5 @@ Cette détection d'après le libellé est supprimée : elle bloquait aussi des o
   ```
 
 - Sans `defaultOptionValue` (ou `filterDefaultOptionValue`), cette option devient une option normale : elle peut être sélectionnée et sa valeur est émise.
+- `null` et `undefined` restent réservés à l'absence de sélection. Une option qui a l'une de ces valeurs émet `null`, mais le champ reste vide et elle n'est pas annoncée comme sélectionnée. Pour une option sélectionnable du type « Aucun », donnez-lui une autre valeur, par exemple `'none'`.
 - Aucune action n'est nécessaire si vos items n'ont pas d'option de ce type.
