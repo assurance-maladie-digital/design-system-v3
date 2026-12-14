@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { VList } from 'vuetify/components'
-import { nextTick } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import SySelect from '../SySelect.vue'
 import SyForm from '@/components/Customs/SyForm/SyForm.vue'
 
@@ -2415,6 +2415,73 @@ describe('Integration with SyForm', () => {
 
 		expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
 		expect(wrapper.find('input').element.value).toBe('false')
+
+		wrapper.unmount()
+	})
+
+	// RGAA : deux sélecteurs posés sur le même écran ne doivent pas partager les ids
+	// de leur listbox ni de leurs options — aria-controls et aria-activedescendant
+	// pointeraient sinon vers des éléments ambigus pour les aides techniques.
+	// useId() étant propre à chaque app, les deux instances sont montées dans le
+	// même composant hôte.
+	it('generates unique listbox and option ids when several instances coexist', async () => {
+		const items = [
+			{ text: 'Option 1', value: '1' },
+			{ text: 'Option 2', value: '2' },
+		]
+		const wrapper = mount(defineComponent({
+			setup: () => () => [
+				h(SySelect, { items, label: 'Sélecteur 1' }),
+				h(SySelect, { items, label: 'Sélecteur 2' }),
+			],
+		}), { attachTo: document.body })
+
+		const fields = wrapper.findAll('.v-field')
+
+		await fields[0]!.trigger('click')
+		await flushPromises()
+
+		const menuId1 = fields[0]!.element.querySelector('input')!.getAttribute('aria-controls')
+		expect(menuId1).toBeTruthy()
+		const menu1 = document.getElementById(menuId1!)
+		expect(menu1).not.toBeNull()
+		const optionIds1 = [...menu1!.querySelectorAll<HTMLElement>('[role="option"]')].map(el => el.id)
+		expect(optionIds1).toHaveLength(2)
+		expect(optionIds1.every(id => id.startsWith(`${menuId1}-`))).toBe(true)
+
+		await fields[1]!.trigger('click')
+		await flushPromises()
+
+		const menuId2 = fields[1]!.element.querySelector('input')!.getAttribute('aria-controls')
+		expect(menuId2).toBeTruthy()
+		expect(menuId2).not.toBe(menuId1)
+		const menu2 = document.getElementById(menuId2!)
+		expect(menu2).not.toBeNull()
+		const optionIds2 = [...menu2!.querySelectorAll<HTMLElement>('[role="option"]')].map(el => el.id)
+		expect(optionIds2.every(id => id.startsWith(`${menuId2}-`))).toBe(true)
+
+		// Aucun id dupliqué dans tout le document.
+		const allIds = [...document.body.querySelectorAll<HTMLElement>('[id]')].map(el => el.id)
+		expect(new Set(allIds).size).toBe(allIds.length)
+
+		wrapper.unmount()
+	})
+
+	it('prefixes option ids with the listbox id after a menuId change', async () => {
+		const wrapper = mount(SySelect, {
+			props: { items: ['a', 'b'], label: 'Sélecteur', menuId: 'menu-a' },
+			attachTo: document.body,
+		})
+
+		await wrapper.setProps({ menuId: 'menu-b' })
+		await wrapper.find('.v-field').trigger('click')
+		await flushPromises()
+
+		const input = wrapper.get('input')
+		expect(input.attributes('aria-controls')).toBe('menu-b')
+		const optionIds = [...document.querySelectorAll<HTMLElement>('#menu-b [role="option"]')].map(el => el.id)
+		expect(optionIds).toEqual(['menu-b-option-0', 'menu-b-option-1'])
+		expect(input.attributes('aria-activedescendant')).toBe('menu-b-option-0')
 
 		wrapper.unmount()
 	})

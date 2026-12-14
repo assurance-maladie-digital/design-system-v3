@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import SyBtnMenu from '../SyBtnMenu.vue'
 
 describe('SyBtnMenu', () => {
@@ -477,6 +477,46 @@ describe('SyBtnMenu', () => {
 			wrapper.unmount()
 		})
 	})
+	// RGAA : deux instances posées sur le même écran ne doivent pas partager les ids
+	// du menu ni de ses options — aria-controls et aria-activedescendant pointeraient
+	// sinon vers des éléments ambigus pour les aides techniques. useId() étant propre
+	// à chaque app, les deux instances sont montées dans le même composant hôte.
+	it('generates unique menu and option ids when several instances coexist', async () => {
+		const menuItems = [{ text: 'Profil', value: 'profile' }]
+		const wrapper = mount(defineComponent({
+			setup: () => () => [
+				h(SyBtnMenu, { primaryInfo: 'Jean Dupont', menuItems }),
+				h(SyBtnMenu, { primaryInfo: 'Jeanne Dupont', menuItems }),
+			],
+		}), { attachTo: document.body })
+
+		const buttons = wrapper.findAll('.sy-user-menu-btn')
+
+		await buttons[0]!.trigger('click')
+		const menuId1 = buttons[0]!.attributes('aria-controls')
+		expect(menuId1).toBeTruthy()
+		const menu1 = document.getElementById(menuId1!)
+		expect(menu1).not.toBeNull()
+		const optionId1 = menu1!.querySelector('[role="menuitem"]')?.id
+		expect(optionId1).toBeTruthy()
+
+		await buttons[1]!.trigger('click')
+		const menuId2 = buttons[1]!.attributes('aria-controls')
+		expect(menuId2).toBeTruthy()
+		expect(menuId2).not.toBe(menuId1)
+		const menu2 = document.getElementById(menuId2!)
+		expect(menu2).not.toBeNull()
+		const optionId2 = menu2!.querySelector('[role="menuitem"]')?.id
+		expect(optionId2).toBeTruthy()
+		expect(optionId2).not.toBe(optionId1)
+
+		// Aucun id dupliqué dans tout le document.
+		const allIds = [...document.body.querySelectorAll<HTMLElement>('[id]')].map(el => el.id)
+		expect(new Set(allIds).size).toBe(allIds.length)
+
+		wrapper.unmount()
+	})
+
 	// Le nom accessible du bouton doit rester le même quel que soit le format : ce que la version
 	// compacte masque visuellement est reporté dans le libellé lu par les lecteurs d'écran. Sans
 	// ça, en icône seule le bouton s'annonce « Menu utilisateur » sans dire de quel compte il

@@ -193,7 +193,8 @@
 	const liveRegionId = computed(() => `${inputId.value}-live`)
 
 	// Generate unique menu ID for each component instance to avoid conflicts and validation issues
-	const uniqueMenuId = ref(props.menuId === 'sy-select-menu' ? `sy-select-menu-${useId()}` : props.menuId)
+	const menuUid = useId()
+	const uniqueMenuId = computed(() => props.menuId === 'sy-select-menu' ? `sy-select-menu-${menuUid}` : props.menuId)
 
 	function getLabelledBy() {
 		const externalLabel = attrs['aria-labelledby']
@@ -545,6 +546,7 @@
 	// Utilisation du composable pour la gestion clavier
 	const {
 		activeDescendantId,
+		getOptionId,
 		setActiveDescendant,
 		handleEnterKey,
 		handleSpaceKey,
@@ -565,6 +567,7 @@
 		selectItem,
 		getItemText,
 		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
+		optionIdPrefix: () => `${uniqueMenuId.value}-option`,
 	})
 
 	// The default option ("-choisir-" for example) is the item whose value is `defaultOptionValue`.
@@ -1155,7 +1158,7 @@
 			>
 				<li
 					v-for="(item, index) in formattedItems"
-					:id="`option-${index}`"
+					:id="getOptionId(index)"
 					:key="index"
 					:ref="'options-' + index"
 					role="option"
@@ -1164,7 +1167,7 @@
 					class="v-list-item sy-select-grid__row"
 					tabindex="-1"
 					:class="{
-						active: isItemSelected(item) || `option-${index}` === activeDescendantId,
+						active: isItemSelected(item) || getOptionId(index) === activeDescendantId,
 						'v-list-item--selected': isItemSelected(item),
 					}"
 					@click.stop="(event) => selectItem(item, event)"

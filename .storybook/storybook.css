@@ -196,11 +196,6 @@ html.sb-docs-iframe .sb-show-main {
 		position: absolute;
 	}
 
-	/* SySelect */
-	#sy-select-menu {
-		margin-top: -22px !important;
-	}
-
 	/* Make sure the menu content is visible */
 	.storybook-docs-mode .v-menu__content {
 		position: absolute !important;
