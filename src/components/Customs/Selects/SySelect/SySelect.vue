@@ -567,7 +567,7 @@
 		selectItem,
 		getItemText,
 		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
-		optionIdPrefix: `${uniqueMenuId.value}-option`,
+		optionIdPrefix: () => `${uniqueMenuId.value}-option`,
 	})
 
 	// The default option ("-choisir-" for example) is the item whose value is `defaultOptionValue`.

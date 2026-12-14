@@ -1,4 +1,4 @@
-import { ref, watch, nextTick, type Ref } from 'vue'
+import { ref, watch, nextTick, toValue, type MaybeRefOrGetter, type Ref } from 'vue'
 
 export type ItemType = {
 	[key: string]: unknown
@@ -10,7 +10,10 @@ export interface UseSySelectKeyboardOptions {
 	toggleMenu: (skipInitialFocus?: boolean) => void
 	selectItem: (item: ItemType | null | undefined, event?: Event) => void
 	getItemText: (item: unknown) => unknown
-	optionIdPrefix?: string
+	/**
+	 * Préfixe des ids d'options. Accepte une ref ou un getter pour suivre un id de liste réactif.
+	 */
+	optionIdPrefix?: MaybeRefOrGetter<string>
 	focusListItem?: boolean
 	skipInitialFocus?: Ref<boolean>
 	/**
@@ -34,7 +37,7 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 		getSelectedIndex,
 	} = options
 
-	const getOptionId = (index: number) => `${optionIdPrefix}-${index}`
+	const getOptionId = (index: number) => `${toValue(optionIdPrefix)}-${index}`
 	const parseIndexFromId = (id: string | null | undefined) => {
 		if (!id) return NaN
 		const parts = id.split('-')

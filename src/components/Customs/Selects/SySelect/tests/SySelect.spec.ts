@@ -2466,4 +2466,23 @@ describe('Integration with SyForm', () => {
 
 		wrapper.unmount()
 	})
+
+	it('prefixes option ids with the listbox id after a menuId change', async () => {
+		const wrapper = mount(SySelect, {
+			props: { items: ['a', 'b'], label: 'Sélecteur', menuId: 'menu-a' },
+			attachTo: document.body,
+		})
+
+		await wrapper.setProps({ menuId: 'menu-b' })
+		await wrapper.find('.v-field').trigger('click')
+		await flushPromises()
+
+		const input = wrapper.get('input')
+		expect(input.attributes('aria-controls')).toBe('menu-b')
+		const optionIds = [...document.querySelectorAll<HTMLElement>('#menu-b [role="option"]')].map(el => el.id)
+		expect(optionIds).toEqual(['menu-b-option-0', 'menu-b-option-1'])
+		expect(input.attributes('aria-activedescendant')).toBe('menu-b-option-0')
+
+		wrapper.unmount()
+	})
 })
