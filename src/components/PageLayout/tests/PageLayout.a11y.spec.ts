@@ -64,7 +64,7 @@ describe('PageLayout – accessibility (axe)', () => {
 				headerInfos,
 				footerInfos: {
 					version: '0.1.0-SNAPSHOT',
-					noSiteMap: false,
+					showSitemap: true,
 					aboutHref: '/inscription/#/apropos',
 					configurationHref: '/inscription/#/aide?scroll=configuration',
 					legalNoticeHref: '/inscription/#/mentionslegales',

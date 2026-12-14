@@ -70,17 +70,19 @@ Le pied de page, rendu par le [FooterBar](/docs/composants-structure-footerbar--
 
 | Clé | Rôle |
 | --- | --- |
-| `noSiteMap` | Le lien « Plan du site » n'est affiché qu'avec `noSiteMap: false`. Il pointe vers la route nommée `sitemap`. |
+| `showSitemap` | Affiche le lien « Plan du site ». Il est masqué par défaut. |
+| `sitemapTo` | Cible du lien « Plan du site » : une route (nom, chemin ou objet) ou une URL absolue. Par défaut : la route nommée `sitemap`. |
 | `aboutHref` | URL du lien « À propos ». Sans cette clé, le lien est masqué. |
 | `configurationHref` | URL du lien « Aide et configuration ». Sans cette clé, le lien est masqué. |
 | `legalNoticeHref` | URL du lien « Mentions légales ». Sans cette clé, le lien est masqué. |
 | `cguHref` | URL du lien « Conditions générales d'utilisation ». Sans cette clé, le lien est masqué. |
-| `noA11y` | Masque le lien d'accessibilité. Sinon, il est affiché et pointe vers la route nommée `a11yStatement`. |
+| `noA11y` | Masque le lien d'accessibilité, affiché par défaut. |
+| `a11yStatementTo` | Cible du lien d'accessibilité : une route (nom, chemin ou objet) ou une URL absolue. Par défaut : la route nommée `a11yStatement`. |
 | `a11yCompliance` | Niveau de conformité affiché dans le lien d'accessibilité : `non-conforme` (par défaut), `partiellement-conforme` ou `conforme`. |
 | `version` | Version de l'application, affichée à la fin des liens. Sans cette clé, aucune version n'est affichée. |
 | `backOffice` | Mode back-office : masque tous les liens et affiche « CNAM - ». |
 
-Les routes nommées `sitemap` et `a11yStatement` doivent exister dans le routeur de l'application quand leur lien est affiché. Sans `footerInfos`, seul le lien d'accessibilité est affiché.
+Quand un lien affiché pointe vers une route, celle-ci doit exister dans le routeur de l'application : sinon, le rendu de la page échoue. Une URL absolue (`https://…`) est rendue en lien simple et ne demande pas de route. Sans `footerInfos`, seul le lien d'accessibilité est affiché, vers la route nommée `a11yStatement`.
 
 <Source dark code={`
 <script setup lang="ts">

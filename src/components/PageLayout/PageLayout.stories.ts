@@ -82,7 +82,7 @@ const meta = {
 		},
 		'footerInfos': {
 			control: 'object',
-			description: 'Informations du pied de page : `version`, `a11yCompliance` (`non-conforme`, `partiellement-conforme` ou `conforme`), `aboutHref`, `configurationHref`, `legalNoticeHref`, `cguHref` (lien masqué sans href), `noSiteMap` (plan du site affiché seulement avec `false`, route `sitemap`), `noA11y` (masque le lien d\'accessibilité, route `a11yStatement`) et `backOffice`',
+			description: 'Informations du pied de page : `version`, `a11yCompliance` (`non-conforme`, `partiellement-conforme` ou `conforme`), `aboutHref`, `configurationHref`, `legalNoticeHref`, `cguHref` (lien masqué sans href), `showSitemap` (affiche le plan du site) et `sitemapTo` (sa cible, route `sitemap` par défaut), `noA11y` (masque le lien d\'accessibilité) et `a11yStatementTo` (sa cible, route `a11yStatement` par défaut) et `backOffice`',
 			table: { category: 'props', type: { summary: 'PageLayoutFooterInfos | undefined' } },
 		},
 		'contentColor': {

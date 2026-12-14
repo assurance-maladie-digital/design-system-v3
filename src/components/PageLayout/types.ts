@@ -1,3 +1,5 @@
+import type { RouteLocationRaw } from 'vue-router'
+
 /**
  * Informations affichées dans le bouton du menu utilisateur fermé.
  */
@@ -53,8 +55,10 @@ export interface PageLayoutFooterInfos {
 	version?: string
 	/** Niveau de conformité affiché dans le lien d'accessibilité. Par défaut : `non-conforme`. */
 	a11yCompliance?: PageLayoutA11yCompliance
-	/** Masque le lien « Plan du site » (route nommée `sitemap`). Le lien n'est affiché qu'avec `noSiteMap: false`. */
-	noSiteMap?: boolean
+	/** Affiche le lien « Plan du site ». Masqué par défaut. */
+	showSitemap?: boolean
+	/** Cible du lien « Plan du site » : route (nom, chemin ou objet) ou URL absolue. Par défaut : la route nommée `sitemap`. */
+	sitemapTo?: RouteLocationRaw
 	/** URL du lien « À propos ». Sans cette clé, le lien est masqué. */
 	aboutHref?: string
 	/** URL du lien « Aide et configuration ». Sans cette clé, le lien est masqué. */
@@ -63,8 +67,10 @@ export interface PageLayoutFooterInfos {
 	legalNoticeHref?: string
 	/** URL du lien « Conditions générales d'utilisation ». Sans cette clé, le lien est masqué. */
 	cguHref?: string
-	/** Masque le lien d'accessibilité (route nommée `a11yStatement`). */
+	/** Masque le lien d'accessibilité. */
 	noA11y?: boolean
+	/** Cible du lien d'accessibilité : route (nom, chemin ou objet) ou URL absolue. Par défaut : la route nommée `a11yStatement`. */
+	a11yStatementTo?: RouteLocationRaw
 	/** Mode back-office : masque les liens et affiche « CNAM - ». */
 	backOffice?: boolean
 }

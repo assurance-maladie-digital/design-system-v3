@@ -25,7 +25,6 @@ const props = {
 	footerInfos: {
 		version: '0.1.0-SNAPSHOT',
 		a11yCompliance: 'non-conforme',
-		noSiteMap: true,
 		aboutHref: '/inscription/#/apropos',
 		configurationHref: '/inscription/#/aide?scroll=configuration',
 		legalNoticeHref: '/inscription/#/mentionslegales',
@@ -122,6 +121,24 @@ describe('PageLayout - Visual regression tests', () => {
 			})
 		})
 	}
+
+	it('keeps the start of the content below the fixed header after the skip link, on a long page', () => {
+		cy.viewport(1280, 800)
+		cy.mountWithVuetify(PageLayout, {
+			props,
+			slots: {
+				default: () => h('div', { style: 'height: 2000px' }, [h('h2', { id: 'first-heading' }, 'Début du contenu')]),
+			},
+		})
+		cy.get('.v-application__wrap').invoke('css', 'padding', '0')
+
+		cy.get('.sy-skip-link').focus().click()
+		cy.get('main').should('be.focused')
+		cy.get('#first-heading').should(($heading) => {
+			const header = $heading[0]!.ownerDocument.querySelector('.sticky-header')!
+			expect($heading[0]!.getBoundingClientRect().top).to.be.at.least(header.getBoundingClientRect().bottom)
+		})
+	})
 
 	it('keeps the footer at the bottom of the full-height layout with short content', () => {
 		cy.viewport(1280, 800)

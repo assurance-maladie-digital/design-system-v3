@@ -21,7 +21,6 @@ type MountOptions = Parameters<typeof mount<typeof PageLayout>>[1]
 const footerInfos = {
 	version: '0.1.0-SNAPSHOT',
 	a11yCompliance: 'non-conforme',
-	noSiteMap: true,
 	aboutHref: '/inscription/#/apropos',
 	configurationHref: '/inscription/#/aide?scroll=configuration',
 	legalNoticeHref: '/inscription/#/mentionslegales',
@@ -89,11 +88,39 @@ describe('PageLayout', () => {
 		expect(wrapper.find('footer').findAll('a').map(a => a.text())).toEqual(['Mentions légales'])
 	})
 
-	it('affiche le plan du site, vers la route sitemap, avec noSiteMap à false', () => {
-		const wrapper = mountLayout({ props: { footerInfos: { noSiteMap: false } } })
+	it('affiche le plan du site, vers la route sitemap, avec showSitemap', () => {
+		const wrapper = mountLayout({ props: { footerInfos: { showSitemap: true } } })
 
 		const link = wrapper.find('footer').findAll('a').find(a => a.text() === 'Plan du site')
 		expect(link?.attributes('href')).toBe('/sitemap')
+	})
+
+	it('masque le plan du site par défaut', () => {
+		const wrapper = mountLayout({ props: { footerInfos: { version: '1.0.0' } } })
+
+		expect(wrapper.find('footer').text()).not.toContain('Plan du site')
+	})
+
+	it('dirige le plan du site et l’accessibilité vers les routes de sitemapTo et a11yStatementTo', () => {
+		const wrapper = mountLayout({ props: { footerInfos: { showSitemap: true, sitemapTo: { name: 'help' }, a11yStatementTo: '/cgu' } } })
+
+		const links = wrapper.find('footer').findAll('a')
+		expect(links.map(a => [a.text(), a.attributes('href')])).toEqual([
+			['Plan du site', '/help'],
+			['Accessibilité\u00a0: non conforme', '/cgu'],
+		])
+	})
+
+	it('rend une URL absolue de sitemapTo et a11yStatementTo en lien simple, sans route', () => {
+		const wrapper = mountLayout({
+			props: { footerInfos: { showSitemap: true, sitemapTo: 'https://www.ameli.fr/plan', a11yStatementTo: 'https://www.ameli.fr/accessibilite' } },
+		})
+
+		const links = wrapper.find('footer').findAll('a')
+		expect(links.map(a => [a.text(), a.attributes('href')])).toEqual([
+			['Plan du site', 'https://www.ameli.fr/plan'],
+			['Accessibilité\u00a0: non conforme', 'https://www.ameli.fr/accessibilite'],
+		])
 	})
 
 	it.each([

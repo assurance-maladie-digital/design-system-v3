@@ -20,7 +20,7 @@ Le détail des props est dans la [documentation du composant](/docs/composants-l
 
 ### 1. Déclarer les routes du pied de page
 
-Le lien d'accessibilité pointe vers la route nommée `a11yStatement`, et le lien « Plan du site » vers la route nommée `sitemap`. La route de chaque lien affiché doit exister : sinon, le rendu de toute la page échoue.
+Par défaut, le lien d'accessibilité pointe vers la route nommée `a11yStatement`, et le lien « Plan du site » vers la route nommée `sitemap`. La route de chaque lien affiché doit exister : sinon, le rendu de toute la page échoue. Pour une autre route ou une URL absolue, renseigner `a11yStatementTo` ou `sitemapTo` dans `footerInfos`.
 
 <Source dark code={`
 import { createRouter, createWebHistory } from 'vue-router'
@@ -30,7 +30,7 @@ export const router = createRouter({
 	routes: [
 		// Obligatoire : le lien d'accessibilité est toujours affiché
 		{ path: '/accessibilite', name: 'a11yStatement', component: () => import('./views/A11yStatement.vue') },
-		// Seulement si le pied de page affiche le plan du site (noSiteMap: false)
+		// Seulement si le pied de page affiche le plan du site (showSitemap: true)
 		{ path: '/plan-du-site', name: 'sitemap', component: () => import('./views/Sitemap.vue') },
 	],
 })
@@ -126,9 +126,9 @@ Les URL des liens du pied de page sont propres à chaque téléservice : renseig
 
 ## Checklist avant la mise en production
 
-- La route `a11yStatement` existe et affiche la déclaration d'accessibilité du téléservice.
+- La route `a11yStatement` (ou la cible de `a11yStatementTo`) existe et affiche la déclaration d'accessibilité du téléservice.
 - `a11yCompliance` correspond au niveau de cette déclaration.
-- La route `sitemap` existe si `noSiteMap` vaut `false`.
+- La route `sitemap` (ou la cible de `sitemapTo`) existe si `showSitemap` vaut `true`.
 - Chaque page a un seul titre de niveau 1 : `serviceName`, ou un `<h1>` dans la page.
 - Le slot ne contient ni `<main>`, ni `<header>`, ni `<footer>`.
 - Le lien d'évitement est présent et amène le focus sur le contenu principal.

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import { mdiArrowLeft } from '@mdi/js'
-	import { computed } from 'vue'
+	import { type ComponentPublicInstance, computed, onBeforeUnmount, onMounted, ref } from 'vue'
+	import type { RouteLocationRaw } from 'vue-router'
 	import logo from '@/components/LogoBrandSection/assets/ameli-pro.svg'
 	import phoneNumberImg from '@/assets/amelipro/img/numero_3608.svg'
 	import FooterBar from '@/components/FooterBar/FooterBar.vue'
@@ -68,22 +69,51 @@
 	const userMenuInfos = computed(() => props.headerInfos?.userMenuInfos)
 	const userMenuDetails = computed(() => userMenuInfos.value?.userMenuDetailsInfos)
 
+	// Une URL absolue (avec un schéma, ex. `https:`) est rendue en lien simple ;
+	// toute autre cible est une route, résolue par RouterLink.
+	const isAbsoluteUrl = (target: RouteLocationRaw): target is string => typeof target === 'string' && /^[a-z][a-z\d+.-]*:/i.test(target)
+
+	const toLinkTarget = (target: RouteLocationRaw): Pick<LinkItem, 'href' | 'to'> => (
+		isAbsoluteUrl(target) ? { href: target } : { to: target }
+	)
+
 	// Liens fournis par href : sans href, le lien est masqué. Le plan du site et
-	// l'accessibilité n'ont pas de href et pointent vers des routes nommées.
+	// l'accessibilité pointent par défaut vers des routes nommées.
 	const footerLinks = computed<LinkItem[]>(() => {
 		const infos = props.footerInfos ?? {}
 		const links: (LinkItem | false)[] = [
-			infos.noSiteMap === false && { text: locales.value.sitemapLabel, to: { name: 'sitemap' } },
+			!!infos.showSitemap && { text: locales.value.sitemapLabel, ...toLinkTarget(infos.sitemapTo ?? { name: 'sitemap' }) },
 			!!infos.aboutHref && { text: locales.value.aboutLabel, href: infos.aboutHref },
 			!!infos.configurationHref && { text: locales.value.configurationLabel, href: infos.configurationHref },
 			!!infos.legalNoticeHref && { text: locales.value.legalNoticeLabel, href: infos.legalNoticeHref },
 			!!infos.cguHref && { text: locales.value.cguLabel, href: infos.cguHref },
 			!infos.noA11y && {
 				text: locales.value.a11yLabel(locales.value.a11yCompliance[infos.a11yCompliance ?? 'non-conforme']),
-				to: { name: 'a11yStatement' },
+				...toLinkTarget(infos.a11yStatementTo ?? { name: 'a11yStatement' }),
 			},
 		]
 		return links.filter((link): link is LinkItem => link !== false)
+	})
+
+	// L'en-tête devient fixe au défilement : le lien d'évitement doit amener le début
+	// du contenu sous l'en-tête, pas derrière. Sa hauteur varie (bandeau, retour à la ligne).
+	const headerBar = ref<ComponentPublicInstance | null>(null)
+	const headerHeight = ref(0)
+	let headerObserver: ResizeObserver | undefined
+
+	onMounted(() => {
+		const stickyHeader = (headerBar.value?.$el as HTMLElement | undefined)?.querySelector<HTMLElement>('.sticky-header')
+		if (!stickyHeader || typeof ResizeObserver === 'undefined') {
+			return
+		}
+		headerObserver = new ResizeObserver(() => {
+			headerHeight.value = stickyHeader.offsetHeight
+		})
+		headerObserver.observe(stickyHeader)
+	})
+
+	onBeforeUnmount(() => {
+		headerObserver?.disconnect()
 	})
 </script>
 
@@ -95,6 +125,7 @@
 			:label="locales.skipLinkLabel"
 		/>
 		<HeaderBar
+			ref="headerBar"
 			width="100%"
 			:home-link="homeLink"
 		>
@@ -213,6 +244,7 @@
 			tag="main"
 			tabindex="-1"
 			:color="contentColor"
+			:style="{ scrollMarginTop: `${headerHeight}px` }"
 			class="sy-page-layout__main py-10 px-4 px-md-14"
 		>
 			<slot />
