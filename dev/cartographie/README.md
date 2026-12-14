@@ -51,10 +51,10 @@ Le graphe se reconstruit via `computed` : plus de `rebuild()` manuel.
 
 Prérequis : Node >= 22 et pnpm 10 dans le PATH. Si `node` n'est pas
 reconnu (installation via nvm sans version active), ouvrir un terminal
-et faire d'abord `nvm use 22.17.0`, ou préfixer le PATH :
+et faire d'abord `nvm use 22.23.4`, ou préfixer le PATH :
 
 ```powershell
-$env:PATH = "$env:APPDATA\nvm\v22.17.0;$env:PATH"
+$env:PATH = "$env:APPDATA\nvm\v22.23.4;$env:PATH"
 ```
 
 Puis :

@@ -1,7 +1,7 @@
 # Cartographie des composants du Design System
 
 > Généré automatiquement par scripts/component-graph.mjs : ne pas éditer à la main.
-> Périmètre : 86 composants publics exportés par src/components/index.ts, **hors composants Amelipro**.
+> Périmètre : 87 composants publics exportés par src/components/index.ts, **hors composants Amelipro**.
 
 ## Méthodologie et limites
 
@@ -24,7 +24,7 @@
 - **Dépréciés** : un composant exposant une story DeprecationNotice est marqué « (déprécié → remplaçant) »
   dans les titres et regroupé dans le bloc « Dépréciés » (encadrement rouge pointillé) du graphe global.
 - **Vuetify** : usage relevé par composant sur son sous-arbre de fichiers (possédés + partagés,
-  transitifs). Couleurs dans la visionneuse HTML : vert = import par sous-chemin (forme recommandée),
+  transitifs). Code couleur des imports : vert = import par sous-chemin (forme recommandée),
   rouge = import via le barrel 'vuetify/components' (à corriger : pèse sur le bundle),
   bleu = API qui n'est pas un composant Vue (composables useDisplay/useTheme, types, 'vuetify/lib').
 - **Fuites Vuetify dans les props** : un type de prop suivi de « ⚠ » expose un symbole issu de
@@ -58,6 +58,7 @@ flowchart TD
 	end
 	subgraph sg1["Layout"]
 		PageContainer
+		PageLayout
 		ToolbarContainer
 	end
 	subgraph sg2["Navigation"]
@@ -162,6 +163,11 @@ flowchart TD
 	SubHeader --> DataListGroup
 	SubHeader --> HeaderLoading
 	SubHeader --> SyHeading
+	PageLayout -.-> FooterBar
+	PageLayout --> HeaderBar
+	PageLayout --> SkipLink
+	PageLayout -.-> SyHeading
+	PageLayout -.-> UserMenuBtn
 	SyPagination --> SyHeading
 	ExternalLinks --> SyIcon
 	HeaderNavigationBar --> HeaderBar
@@ -286,7 +292,7 @@ flowchart TD
 	classDef cat0 fill:#e3f2fd,stroke:#1565c0,color:#000
 	class FooterBar,HeaderBar,HeaderBurgerMenu,HeaderMenuItem,HeaderMenuSection,HeaderSubMenu,HeaderLogo,HeaderMenuBtn,HeaderLoading,HeaderToolbar,SubHeader,SyHeading cat0
 	classDef cat1 fill:#e8f5e9,stroke:#2e7d32,color:#000
-	class PageContainer,ToolbarContainer cat1
+	class PageContainer,PageLayout,ToolbarContainer cat1
 	classDef cat2 fill:#fff3e0,stroke:#e65100,color:#000
 	class ContextualMenu,SyPagination,SyTabs,ExternalLinks,HeaderNavigationBar,SkipLink,SocialMediaLinks,SyBtnMenu,SyNavList cat2
 	classDef cat3 fill:#f3e5f5,stroke:#6a1b9a,color:#000
@@ -587,6 +593,15 @@ classDiagram
 		+ariaLabelledby? string
 		+alignCenter? boolean
 	}
+	class PageLayout {
+		«Layout»
+		+headerInfos? PageLayoutHeaderInfos
+		+footerInfos? PageLayoutFooterInfos
+		+mainId? string
+		+contentColor? string
+		+hideSkipLink? boolean
+		+locales?
+	}
 	class ToolbarContainer {
 		«Layout»
 	}
@@ -605,6 +620,17 @@ classDiagram
 | role | AriaRole | non | undefined |
 | ariaLabelledby | string | non | undefined |
 | alignCenter | boolean | non | false |
+
+#### PageLayout
+
+| Prop | Type | Requis | Défaut |
+|---|---|---|---|
+| headerInfos | PageLayoutHeaderInfos | non | undefined |
+| footerInfos | PageLayoutFooterInfos | non | undefined |
+| mainId | string | non | 'main' |
+| contentColor | string | non | 'transparent' |
+| hideSkipLink | boolean | non | false |
+| locales | DeepPartial<typeof defaultLocales> | non | () => ({}) |
 
 #### ToolbarContainer
 
@@ -1144,6 +1170,7 @@ classDiagram
 		+hideDetails? boolean
 		+width? string
 		+multiple? boolean
+		+defaultOptionValue? string number boolean null
 		+chips? boolean
 		+helpText? string
 		+allowHtml? boolean
@@ -1757,6 +1784,7 @@ classDiagram
 		+uploadList? UploadItem
 		+sectionTitle? string
 		+showFilePreview? boolean
+		+readonlyPreview? boolean
 		+infoText? string
 		+headingLevel? 1 2 3 4 5 6
 		+locales?
@@ -2075,6 +2103,7 @@ classDiagram
 | hideDetails | boolean | non | false |
 | width | string | non | 'undefined' |
 | multiple | boolean | non | false |
+| defaultOptionValue | string \| number \| boolean \| null | non | undefined |
 | chips | boolean | non | false |
 | helpText | string | non | '' |
 | allowHtml | boolean | non | false |
@@ -2724,6 +2753,7 @@ classDiagram
 | uploadList | UploadItem[] | non | () => [] |
 | sectionTitle | string | non | undefined |
 | showFilePreview | boolean | non | false |
+| readonlyPreview | boolean | non | false |
 | infoText | string | non | '' |
 | headingLevel | 1 \| 2 \| 3 \| 4 \| 5 \| 6 | non | 4 |
 | locales | DeepPartial<typeof defaultLocales> | non | () => ({}) |
@@ -3419,6 +3449,7 @@ classDiagram
 		+draggable? boolean
 		+headingLevel? 1 2 3 4 5 6
 		+scrollable? boolean
+		+scrim? VDialog $props scrim
 		+vuetifyOptions? ComponentsProps
 	}
 	class NotificationBar {
@@ -3510,6 +3541,7 @@ classDiagram
 | draggable | boolean | non | pas de défaut |
 | headingLevel | 1 \| 2 \| 3 \| 4 \| 5 \| 6 | non | 2 |
 | scrollable | boolean | non | false |
+| scrim | VDialog['$props']['scrim'] ⚠ | non | undefined |
 | vuetifyOptions | ComponentsProps | non | pas de défaut |
 
 #### NotificationBar
@@ -3734,27 +3766,30 @@ Nombre de composants publics qui utilisent chaque composant (import ou template)
 | Composant | Dépendants directs | Nb |
 |---|---|---|
 | SyIcon | FooterBar, HeaderSubMenu, HeaderMenuBtn, HeaderToolbar, SubHeader, ExternalLinks, SocialMediaLinks, SyBtnMenu, SyNavList, BackBtn, BackToTopBtn, CopyBtn, DownloadBtn, FranceConnectBtn, LangBtn, UserMenuBtn, DatePicker, Captcha, SelectBtnField, SyInputSelect, SySelect, SyAutocomplete, SyCheckbox, SyTextField, FileUpload, MonthPicker, PasswordField, PhoneField, SearchListField, SyTextArea, TableToolbar, FilterInline, FilterSideBar, Accordion, ChipList, SyIconButton, DataListItem, FileList, CookieBanner, CookiesInformation, NotificationBar, RatingPicker, SyAlert, ComplexDatePicker | 44 |
+| SyHeading | HeaderLogo, SubHeader, PageLayout, SyPagination, DatePicker, UploadWorkflow, FilterSideBar, CollapsibleList, LogoBrandSection, CookieBanner, CookiesInformation, DialogBox, StatusPage, ComplexDatePicker | 14 |
 | SyTextField | DatePicker, Captcha, SyAutocomplete, SyForm, LunarCalendar, MonthPicker, NirField, PasswordField, PhoneField, RangeField, SearchListField, SyServerTable, SyTable, DateTextInput | 14 |
-| SyHeading | HeaderLogo, SubHeader, SyPagination, DatePicker, UploadWorkflow, FilterSideBar, CollapsibleList, LogoBrandSection, CookieBanner, CookiesInformation, DialogBox, StatusPage, ComplexDatePicker | 13 |
 | SySelect | SyForm, PhoneField, UploadWorkflow, PaginatedTable, SyIcon, RatingPicker | 6 |
 | SyCheckbox | SySelect, SyAutocomplete, SyCheckBoxGroup, SyForm, SyServerTable, SyTable | 6 |
 | DatePicker | PeriodField, DateTextInput, ComplexDatePicker | 3 |
 | SyIconButton | SyNavList, CookieBanner, DialogBox | 3 |
 | StatusPage | ErrorPage, MaintenancePage, NotFoundPage | 3 |
+| HeaderBar | PageLayout, HeaderNavigationBar | 2 |
 | HeaderLoading | SubHeader, DataList | 2 |
 | SyForm | DatePicker, PhoneField | 2 |
 | SyRadioGroup | SyForm, SyIcon | 2 |
 | ChipList | FilterInline, FilterSideBar | 2 |
 | DateTextInput | DatePicker, ComplexDatePicker | 2 |
-| HeaderBar | HeaderNavigationBar | 1 |
+| FooterBar | PageLayout | 1 |
 | HeaderBurgerMenu | HeaderNavigationBar | 1 |
 | HeaderMenuItem | HeaderNavigationBar | 1 |
 | HeaderLogo | HeaderBar | 1 |
 | HeaderMenuBtn | HeaderBurgerMenu | 1 |
 | PageContainer | StatusPage | 1 |
 | SyTabs | HeaderNavigationBar | 1 |
+| SkipLink | PageLayout | 1 |
 | SocialMediaLinks | FooterBar | 1 |
 | SyBtnMenu | UserMenuBtn | 1 |
+| UserMenuBtn | PageLayout | 1 |
 | SelectBtnField | SyForm | 1 |
 | SyAutocomplete | SyForm | 1 |
 | SyCheckBoxGroup | SyForm | 1 |
@@ -3782,7 +3817,7 @@ Nombre de composants publics qui utilisent chaque composant (import ou template)
 
 Imports relevés sur le sous-arbre de fichiers de chaque composant (possédés, partagés, .ts inclus).
 
-Comment lire la colonne « API Vuetify » (les couleurs s'affichent dans la visionneuse HTML) :
+Code couleur de la colonne « API Vuetify » :
 
 - <span style="color:#2e7d32;font-weight:600">vert</span> : importé par son sous-chemin dédié `vuetify/components/X` (forme recommandée).
 - <span style="color:#b00020;font-weight:600">rouge</span> : importé via le barrel `vuetify/components`, le point d'entrée qui expose tous les composants d'un coup : déconseillé (pèse sur le bundle), à remplacer par le sous-chemin.

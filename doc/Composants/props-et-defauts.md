@@ -1,7 +1,7 @@
 # Props et valeurs par défaut
 
 > Généré automatiquement par scripts/component-graph.mjs : ne pas éditer à la main.
-> 86 composants publics (hors Amelipro). « pas de défaut » = aucune valeur par défaut détectée.
+> 87 composants publics (hors Amelipro). « pas de défaut » = aucune valeur par défaut détectée.
 
 ## Structure
 
@@ -155,6 +155,17 @@
 | role | undefined |
 | ariaLabelledby | undefined |
 | alignCenter | false |
+
+### PageLayout
+
+| Prop | Valeur par défaut |
+|---|---|
+| headerInfos | undefined |
+| footerInfos | undefined |
+| mainId | 'main' |
+| contentColor | 'transparent' |
+| hideSkipLink | false |
+| locales | () => ({}) |
 
 ### ToolbarContainer
 
@@ -527,6 +538,7 @@ _Aucune prop._
 | hideDetails | false |
 | width | 'undefined' |
 | multiple | false |
+| defaultOptionValue | undefined |
 | chips | false |
 | helpText | '' |
 | allowHtml | false |
@@ -1176,6 +1188,7 @@ _Aucune prop._
 | uploadList | () => [] |
 | sectionTitle | undefined |
 | showFilePreview | false |
+| readonlyPreview | false |
 | infoText | '' |
 | headingLevel | 4 |
 | locales | () => ({}) |
@@ -1614,6 +1627,7 @@ _Aucune prop._
 | draggable | pas de défaut |
 | headingLevel | 2 |
 | scrollable | false |
+| scrim | undefined |
 | vuetifyOptions | pas de défaut |
 
 ### NotificationBar

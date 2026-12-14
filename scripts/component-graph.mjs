@@ -656,7 +656,7 @@ let md = `# Cartographie des composants du Design System
 - **Dépréciés** : un composant exposant une story DeprecationNotice est marqué « (déprécié → remplaçant) »
   dans les titres et regroupé dans le bloc « Dépréciés » (encadrement rouge pointillé) du graphe global.
 - **Vuetify** : usage relevé par composant sur son sous-arbre de fichiers (possédés + partagés,
-  transitifs). Couleurs dans la visionneuse HTML : vert = import par sous-chemin (forme recommandée),
+  transitifs). Code couleur des imports : vert = import par sous-chemin (forme recommandée),
   rouge = import via le barrel 'vuetify/components' (à corriger : pèse sur le bundle),
   bleu = API qui n'est pas un composant Vue (composables useDisplay/useTheme, types, 'vuetify/lib').
 - **Fuites Vuetify dans les props** : un type de prop suivi de « ⚠ » expose un symbole issu de
@@ -767,7 +767,7 @@ md += `\n## Composants Vuetify utilisés\n\n`
 md += 'Imports relevés sur le sous-arbre de fichiers de chaque composant (possédés, partagés, .ts inclus).\n\n'
 const vtColor = f => (f.barrel ? '#b00020' : f.api ? '#1565c0' : f.sub ? '#2e7d32' : '#e65100')
 const vtSpan = (n, f) => `<span style="color:${vtColor(f)};font-weight:600">${n}</span>`
-md += 'Comment lire la colonne « API Vuetify » (les couleurs s\'affichent dans la visionneuse HTML) :\n\n'
+md += 'Code couleur de la colonne « API Vuetify » :\n\n'
 md += '- <span style="color:#2e7d32;font-weight:600">vert</span> : importé par son sous-chemin dédié `vuetify/components/X` (forme recommandée).\n'
 md += '- <span style="color:#b00020;font-weight:600">rouge</span> : importé via le barrel `vuetify/components`, le point d\'entrée '
 	+ 'qui expose tous les composants d\'un coup : déconseillé (pèse sur le bundle), à remplacer par le sous-chemin.\n'
@@ -835,96 +835,7 @@ for (const [cat, comps] of byCat) {
 }
 fs.writeFileSync(OUT_SIMPLE, simple)
 
-// visionneuse HTML autonome.
-// Le markdown est rendu en HTML ici (marked depuis node_modules) : la page
-// s'affiche même sans CDN. Mermaid est chargé à la demande puis les diagrammes
-// sont rendus paresseusement à l'approche du viewport (l'ELK du graphe global
-// est coûteux et ne doit pas bloquer l'affichage).
-const OUT_HTML = OUT.replace(/\.md$/, '.html')
-let bodyHtml
-try {
-	const { marked } = await import('marked')
-	bodyHtml = marked.parse(md)
-}
-catch {
-	bodyHtml = `<pre>${md.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`
-}
-const html = `<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartographie des composants - Synapse</title>
-<style>
-	body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; }
-	table { border-collapse: collapse; width: 100%; font-size: .9rem; }
-	th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
-	th { background: #f3f3f3; }
-	h2 { margin-top: 3rem; border-bottom: 2px solid #0c419a; padding-bottom: .3rem; }
-	pre { background: #fafafa; padding: 1rem; overflow-x: auto; }
-	pre.rendering::before { content: '⏳ rendu du diagramme…'; display: block; color: #0c419a; font-style: italic; }
-	pre.render-error::before { content: '⚠ diagramme non rendu (source brute)'; display: block; color: #b00020; }
-	#mermaid-status { position: sticky; top: 0; background: #fff8e1; border: 1px solid #e0c56e; padding: .5rem 1rem; font-size: .85rem; z-index: 10; }
-	#mermaid-status.ok { background: #e8f5e9; border-color: #7cb87c; }
-	#mermaid-status.warn { background: #ffebee; border-color: #d32f2f; }
-</style>
-</head>
-<body>
-<div id="mermaid-status">Chargement du moteur de rendu mermaid…</div>
-<main id="doc">${bodyHtml}</main>
-<!-- mermaid UMD vendored : les scripts classiques fonctionnent en file:// -->
-<script src="./vendor/mermaid.min.js"></script>
-<script>
-	(async () => {
-		const status = document.getElementById('mermaid-status')
-		const blocks = [...document.querySelectorAll('.language-mermaid')]
-		const mermaid = window.mermaid
-		if (!mermaid) {
-			status.className = 'warn'
-			status.textContent = 'vendor/mermaid.min.js introuvable : ' + blocks.length + ' diagrammes affichés en source brute.'
-			return
-		}
-
-		// Le loader ELK est un module ESM : importable seulement si la page est
-		// servie en HTTP (file:// bloque les modules). Sinon repli dagre.
-		let elkOk = false
-		try {
-			const elk = await import('./vendor/layout-elk/mermaid-layout-elk.esm.min.mjs')
-			mermaid.registerLayoutLoaders(elk.default)
-			elkOk = true
-		}
-		catch { /* file:// ou vendor absent : dagre */ }
-
-		mermaid.initialize({ startOnLoad: false })
-		let rendered = 0
-		const update = () => {
-			status.className = 'ok'
-			status.textContent = 'Diagrammes : ' + rendered + '/' + blocks.length + ' rendus (les autres se rendent au défilement).'
-				+ (elkOk ? ' Layout ELK actif.' : ' ELK indisponible en file://. Graphe global rendu en dagre ; servir la page en HTTP (ex. pnpm dev) pour l’activer.')
-		}
-		update()
-		const io = new IntersectionObserver((entries, obs) => {
-			for (const e of entries) {
-				if (!e.isIntersecting) continue
-				obs.unobserve(e.target)
-				const el = e.target
-				const pre = el.closest('pre') ?? el
-				pre.classList.add('rendering')
-				if (!elkOk) el.textContent = el.textContent.replace('layout: elk', 'layout: dagre')
-				mermaid.run({ nodes: [el] })
-					.catch(() => pre.classList.add('render-error'))
-					.finally(() => { pre.classList.remove('rendering'); rendered++; update() })
-			}
-		}, { rootMargin: '400px' })
-		blocks.forEach(b => io.observe(b))
-	})()
-</script>
-</body>
-</html>
-`
-fs.writeFileSync(OUT_HTML, html)
-
-// ---------- 6. export JSON pour la visionneuse Vue (dev/cartographie) ----------
+// ---------- 5. export JSON pour la visionneuse Vue Flow (dev/cartographie) ----------
 // Données brutes du graphe : consommées par l'app Vue Flow servie sur Netlify.
 const OUT_JSON = path.join(root, 'dev', 'cartographie', 'public', 'graph-data.json')
 const jsonComponents = components.map(c => ({
@@ -954,7 +865,6 @@ fs.writeFileSync(OUT_JSON, JSON.stringify({
 console.log(`OK: ${components.length} composants, ${allVueFiles.length} .vue, ${sharedUse.size} partagés, ${trueOrphans.length} orphelins`)
 console.log(`  -> ${path.relative(root, OUT)}`)
 console.log(`  -> ${path.relative(root, OUT_SIMPLE)}`)
-console.log(`  -> ${path.relative(root, OUT_HTML)} (visionneuse : ouvrir dans un navigateur)`)
 console.log(`  -> ${path.relative(root, OUT_JSON)} (données de la mini app Vue dev/cartographie)`)
 const noContract = components.filter(c => !c.props.length).map(c => c.name)
 if (noContract.length) console.log('Sans contrat détecté :', noContract.join(', '))

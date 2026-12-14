@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-10T14:03:22.911Z",
+	"generatedAt": "2026-12-14T18:25:56.862Z",
 	"categories": [
 		"Structure",
 		"Layout",
@@ -213,7 +213,9 @@
 					"kind": "import + template"
 				}
 			],
-			"dependants": [],
+			"dependants": [
+				"PageLayout"
+			],
 			"vuetify": [
 				{
 					"name": "useTheme",
@@ -462,6 +464,7 @@
 				}
 			],
 			"dependants": [
+				"PageLayout",
 				"HeaderNavigationBar"
 			],
 			"vuetify": [],
@@ -1615,6 +1618,7 @@
 			"dependants": [
 				"HeaderLogo",
 				"SubHeader",
+				"PageLayout",
 				"SyPagination",
 				"DatePicker",
 				"UploadWorkflow",
@@ -1790,6 +1794,164 @@
 				{
 					"path": "src/components/PageContainer/tests/PageContainer.visual.cy.ts",
 					"kind": "test"
+				}
+			],
+			"internalChildren": [],
+			"sharedChildren": []
+		},
+		{
+			"name": "PageLayout",
+			"category": "Layout",
+			"deprecated": false,
+			"replacements": [],
+			"props": [
+				{
+					"name": "headerInfos",
+					"type": "PageLayoutHeaderInfos",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
+					"kind": "prop"
+				},
+				{
+					"name": "footerInfos",
+					"type": "PageLayoutFooterInfos",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
+					"kind": "prop"
+				},
+				{
+					"name": "mainId",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"def": "'main'",
+					"kind": "prop"
+				},
+				{
+					"name": "contentColor",
+					"type": "string",
+					"optional": true,
+					"required": false,
+					"def": "'transparent'",
+					"kind": "prop"
+				},
+				{
+					"name": "hideSkipLink",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "locales",
+					"type": "DeepPartial<typeof defaultLocales>",
+					"optional": true,
+					"required": false,
+					"def": "() => ({})",
+					"kind": "prop"
+				}
+			],
+			"deps": [
+				{
+					"target": "FooterBar",
+					"kind": "import seul"
+				},
+				{
+					"target": "HeaderBar",
+					"kind": "import + template"
+				},
+				{
+					"target": "SkipLink",
+					"kind": "import + template"
+				},
+				{
+					"target": "SyHeading",
+					"kind": "import seul"
+				},
+				{
+					"target": "UserMenuBtn",
+					"kind": "import seul"
+				}
+			],
+			"dependants": [],
+			"vuetify": [],
+			"externals": [
+				{
+					"module": "assets/amelipro/img/numero_3608.svg",
+					"names": [
+						"phoneNumberImg"
+					]
+				},
+				{
+					"module": "components/LogoBrandSection/assets/ameli-pro.svg",
+					"names": [
+						"logo"
+					]
+				},
+				{
+					"module": "composables/useLocales",
+					"names": [
+						"useLocales"
+					]
+				},
+				{
+					"module": "utils/locales/mergeLocales",
+					"names": [
+						"DeepPartial"
+					]
+				}
+			],
+			"files": [
+				{
+					"path": "src/components/PageLayout/accessibilite/Accessibility.mdx",
+					"kind": "accessibility"
+				},
+				{
+					"path": "src/components/PageLayout/locales.ts",
+					"kind": "locales"
+				},
+				{
+					"path": "src/components/PageLayout/PageLayout.mdx",
+					"kind": "doc"
+				},
+				{
+					"path": "src/components/PageLayout/PageLayout.stories.ts",
+					"kind": "story"
+				},
+				{
+					"path": "src/components/PageLayout/PageLayout.vue",
+					"kind": "component"
+				},
+				{
+					"path": "src/components/PageLayout/tests/__snapshots__/page-layout-desktop.snap.png",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/PageLayout/tests/__snapshots__/page-layout-mobile.snap.png",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/PageLayout/tests/__snapshots__/page-layout-user-menu-open.snap.png",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/PageLayout/tests/PageLayout.a11y.spec.ts",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/PageLayout/tests/PageLayout.spec.ts",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/PageLayout/tests/PageLayout.visual.cy.ts",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/PageLayout/types.ts",
+					"kind": "script"
 				}
 			],
 			"internalChildren": [],
@@ -2703,7 +2865,9 @@
 				}
 			],
 			"deps": [],
-			"dependants": [],
+			"dependants": [
+				"PageLayout"
+			],
 			"vuetify": [],
 			"externals": [
 				{
@@ -4316,7 +4480,9 @@
 					"kind": "import + template"
 				}
 			],
-			"dependants": [],
+			"dependants": [
+				"PageLayout"
+			],
 			"vuetify": [
 				{
 					"name": "useDisplay",
@@ -4963,6 +5129,10 @@
 					"kind": "test"
 				},
 				{
+					"path": "src/components/DatePicker/CalendarMode/tests/DatePicker.resetValidation.regression.spec.ts",
+					"kind": "test"
+				},
+				{
 					"path": "src/components/DatePicker/CalendarMode/tests/DatePicker.snippets.spec.ts",
 					"kind": "test"
 				},
@@ -4980,6 +5150,10 @@
 				},
 				{
 					"path": "src/components/DatePicker/CalendarMode/tests/DatePicker.vuetifyRulesSubmit.spec.ts",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/DatePicker/CalendarMode/tests/fixtures/createDatePickerResetForm.ts",
 					"kind": "test"
 				},
 				{
@@ -6554,6 +6728,14 @@
 					"optional": true,
 					"required": false,
 					"def": "false",
+					"kind": "prop"
+				},
+				{
+					"name": "defaultOptionValue",
+					"type": "string | number | boolean | null",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
 					"kind": "prop"
 				},
 				{
@@ -13673,6 +13855,14 @@
 					"kind": "prop"
 				},
 				{
+					"name": "readonlyPreview",
+					"type": "boolean",
+					"optional": true,
+					"required": false,
+					"def": "false",
+					"kind": "prop"
+				},
+				{
 					"name": "infoText",
 					"type": "string",
 					"optional": true,
@@ -18204,6 +18394,17 @@
 					"kind": "prop"
 				},
 				{
+					"name": "scrim",
+					"type": "VDialog['$props']['scrim']",
+					"optional": true,
+					"required": false,
+					"def": "undefined",
+					"kind": "prop",
+					"vtRefs": [
+						"VDialog"
+					]
+				},
+				{
 					"name": "vuetifyOptions",
 					"type": "ComponentsProps",
 					"optional": true,
@@ -20361,6 +20562,14 @@
 				},
 				{
 					"path": "src/components/DatePicker/DateTextInput/tests/DateTextInput.a11y.spec.ts",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/DatePicker/DateTextInput/tests/DateTextInput.cy.ts",
+					"kind": "test"
+				},
+				{
+					"path": "src/components/DatePicker/DateTextInput/tests/DateTextInput.fastTyping.spec.ts",
 					"kind": "test"
 				},
 				{
