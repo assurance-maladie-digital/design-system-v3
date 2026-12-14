@@ -169,7 +169,7 @@ const meta: Meta<typeof SyAutocomplete> = {
 		'validateOnSubmit': {
 			control: false,
 			description: 'Déclenche la validation du champ (équivalent à un submit de formulaire). Retourne une promesse résolue en `true` si le champ est valide.',
-			table: { category: 'expose' },
+			table: { category: 'exposed' },
 		},
 	},
 } as Meta<typeof SyAutocomplete>
