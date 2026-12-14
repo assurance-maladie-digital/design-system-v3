@@ -112,7 +112,6 @@ Rejetée : non-conformité confirmée, aucun contournement côté consommateur (
 ## Impacts
 
 - **Sévérité :** Moyenne — l'erreur est correctement annoncée (le blocage n'est pas total), mais l'utilisateur subit une restitution parasite à chaque correction et perd l'indication de format pendant l'erreur. Aucun contournement consommateur possible.
-  *À arbitrer : l'issue #2827 indique « Bloquant ». Aligner l'étude et l'issue.*
 - **Projets consommateurs :** aucun changement d'API ; le déplacement du texte d'exemple dans le DOM n'est pas cassant (snapshots DOM seulement).
 - **Introduit dans :** comportement natif Vuetify 3 (VInput). L'exposition DS via `aria-describedby` date du commit `ef22b7662` (PR #935, correctif audit RGAA v2) ; le pattern de sortie `help-text-below` existe depuis `3b71f2643` (PR #2798).
 - **Utilisateurs concernés :** utilisateurs de lecteurs d'écran sur tout champ DS avec `hint`, `persistentHint` ou `helpText`.
