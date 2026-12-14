@@ -471,6 +471,9 @@
 	}
 
 	const openDatePickerFromInputClick = (event?: MouseEvent) => {
+		// Sans activation par le champ, laisser le clic repositionner le curseur natif.
+		if (!props.textFieldActivator) return
+
 		const input = getCalendarInputElement()
 		if (isInteractionDisabled.value || isDatePickerVisible.value || !input) return
 		if (event && (event.target !== input || document.activeElement !== input)) return
