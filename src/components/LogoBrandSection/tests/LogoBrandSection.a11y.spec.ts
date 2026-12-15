@@ -9,9 +9,15 @@ import LogoBrandSection from '../LogoBrandSection.vue'
 // Scénario d’accessibilité : bandeau de marque avec titre, sous-titre et lien vers l’accueil.
 
 describe('LogoBrandSection – accessibility (axe)', () => {
-	it.each(['compte-ameli', 'ameli', 'ameli-pro'] as const)('renders one named home link with decorative secondary logo for %s on mobile', async (theme) => {
+	it.each([
+		{ theme: 'compte-ameli', mobileVersion: true },
+		{ theme: 'ameli', mobileVersion: true },
+		{ theme: 'ameli-pro', mobileVersion: true },
+		{ theme: 'ameli', mobileVersion: false },
+		{ theme: 'ameli-pro', mobileVersion: false },
+	] as const)('renders one named home link with decorative logos for $theme (mobile $mobileVersion)', async ({ theme, mobileVersion }) => {
 		const wrapper = mount(LogoBrandSection, {
-			props: { theme, mobileVersion: true, homeLink: { href: '/' } },
+			props: { theme, mobileVersion, homeLink: { href: '/' } },
 			attachTo: document.body,
 		})
 
@@ -19,7 +25,7 @@ describe('LogoBrandSection – accessibility (axe)', () => {
 			const links = wrapper.findAll('a[href]')
 			expect(links).toHaveLength(1)
 			expect(links[0]?.attributes('aria-label')).toContain('Retour')
-			expect(wrapper.get('img').attributes('alt')).toBe('')
+			expect(wrapper.get('a').get('img').attributes('alt')).toBe('')
 			expect(wrapper.get('svg[role="img"]').attributes('aria-hidden')).toBe('true')
 			assertNoA11yViolations(await axe(wrapper.element as HTMLElement), `LogoBrandSection – ${theme}`, { ignoreRules: ['region'] })
 		}
@@ -27,6 +33,21 @@ describe('LogoBrandSection – accessibility (axe)', () => {
 			wrapper.unmount()
 		}
 	})
+	it('keeps informative images accessible without a home link', async () => {
+		const wrapper = mount(LogoBrandSection, {
+			props: { theme: 'ameli-pro', homeLink: {} },
+			attachTo: document.body,
+		})
+		try {
+			expect(wrapper.get('img').attributes('alt')).toBe('AmeliPro')
+			expect(wrapper.get('svg[role="img"]').attributes('aria-hidden')).not.toBe('true')
+			assertNoA11yViolations(await axe(wrapper.element as HTMLElement), 'LogoBrandSection – no home link', { ignoreRules: ['region'] })
+		}
+		finally {
+			wrapper.unmount()
+		}
+	})
+
 	it('has no obvious axe violations with default theme and brand content', async () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {

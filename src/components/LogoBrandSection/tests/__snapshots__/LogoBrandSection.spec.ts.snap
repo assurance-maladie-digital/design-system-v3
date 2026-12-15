@@ -16,7 +16,6 @@ exports[`LogoBrandSection > renders correctly 1`] = `
   >
     <logo-stub
     aria-hidden="true"
-    arialabel="Retour vers accueil du site"
     avatar="false"
     class=""
     dark="false"

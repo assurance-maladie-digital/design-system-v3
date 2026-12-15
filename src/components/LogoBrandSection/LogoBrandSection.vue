@@ -100,7 +100,8 @@
 
 	const secondaryLogo = computed(() => {
 		if (props.theme in secondaryLogoMapping) {
-			return secondaryLogoMapping[props.theme as keyof typeof secondaryLogoMapping]
+			const logo = secondaryLogoMapping[props.theme as keyof typeof secondaryLogoMapping]
+			return { src: logo.src, alt: locales.value[logo.localeKey] }
 		}
 		return null
 	})
@@ -119,13 +120,22 @@
 
 	const { containerComponent: logoContainerComponent, linkAttrs: homeLinkAttrs } = useHomeLinkFallback(() => props.homeLink)
 
-	// Le lien unique porte les informations des logos décoratifs.
+	const groupSecondaryLogo = computed(() => {
+		return secondaryLogoIsDecorative.value && !slots.default && logoContainerComponent.value !== 'div'
+	})
+
+	// Le lien porte les informations des logos effectivement rendus dans son contenu.
 	const homeLinkLabel = computed(() => {
-		const brand = secondaryLogoIsDecorative.value ? secondaryLogo.value?.alt : undefined
+		const brand = groupSecondaryLogo.value ? secondaryLogo.value?.alt : undefined
 		const organism = isCompteAmeliMobile.value ? logoLocales.assuranceMaladie : undefined
-		return [props.homeLink?.ariaLabel, brand, organism, locales.value.homeLinkLabel]
-			.filter(Boolean)
-			.join(' ')
+		const parts: string[] = []
+		for (const part of [props.homeLink?.ariaLabel, brand, organism, locales.value.homeLinkLabel]) {
+			const label = part?.trim()
+			if (label && !parts.some(existing => existing.toLocaleLowerCase().includes(label.toLocaleLowerCase()))) {
+				parts.push(label)
+			}
+		}
+		return parts.join(', ')
 	})
 
 	const avatar = computed(() => {
@@ -188,21 +198,24 @@
 </script>
 
 <template>
-	<div
+	<component
+		:is="groupSecondaryLogo ? logoContainerComponent : 'div'"
+		v-bind="groupSecondaryLogo ? homeLinkAttrs : {}"
+		:aria-label="groupSecondaryLogo ? homeLinkLabel : undefined"
+		:class="{ 'vd-home-link flex-nowrap': groupSecondaryLogo, 'flex-wrap': !groupSecondaryLogo }"
 		:style="{ height: height }"
-		class="vd-logo-brand-section d-flex flex-wrap"
+		class="vd-logo-brand-section d-flex"
 	>
 		<component
-			:is="logoContainerComponent"
-			v-bind="homeLinkAttrs"
-			:aria-label="logoContainerComponent === 'div' ? undefined : homeLinkLabel"
+			:is="groupSecondaryLogo ? 'div' : logoContainerComponent"
+			v-bind="groupSecondaryLogo ? {} : homeLinkAttrs"
+			:aria-label="!groupSecondaryLogo && logoContainerComponent !== 'div' ? homeLinkLabel : undefined"
 			class="vd-home-link"
 		>
 			<Logo
 				:hide-signature="hideSignature"
 				:hide-organism="isCompteAmeliMobile"
 				:risque-pro="isRisquePro"
-				:aria-label="homeLinkLabel"
 				:aria-hidden="logoContainerComponent === 'div' ? undefined : true"
 				:avatar="avatar"
 				:size="logoSize"
@@ -231,7 +244,7 @@
 			>
 				<img
 					:src="secondaryLogo.src"
-					:alt="secondaryLogoIsDecorative ? '' : secondaryLogo.alt"
+					:alt="groupSecondaryLogo ? '' : secondaryLogo.alt"
 				>
 			</div>
 
@@ -275,11 +288,23 @@
 				</slot>
 			</div>
 		</slot>
-	</div>
+	</component>
 </template>
 
 <style lang="scss" scoped>
 .vd-logo-brand-section {
+	&.vd-home-link {
+		width: max-content;
+
+		.vd-home-link {
+			height: 100%;
+		}
+
+		img {
+			display: block;
+		}
+	}
+
 	.vd-title-container {
 		overflow: hidden;
 	}

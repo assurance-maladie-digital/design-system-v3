@@ -9,7 +9,7 @@ const meta = {
 	},
 	argTypes: {
 		'locales': {
-			description: 'Surcharge des chaînes affichées à l\'utilisateur (libellés des logos, lien d\'accueil et titre du compte entreprise). Les valeurs par défaut sont définies dans le fichier `locales.ts` du composant. La prop accepte un objet partiel : seules les clés renseignées surchargent les valeurs par défaut, le reste est conservé.',
+			description: 'Surcharge des chaînes affichées à l\'utilisateur (libellés des logos, lien d\'accueil et titre du compte entreprise). Les valeurs par défaut sont définies dans le fichier `locales.ts` du composant. La prop accepte un objet partiel : seules les clés renseignées surchargent les valeurs par défaut, le reste est conservé. `homeLinkPrefix` est conservé pour compatibilité mais ne produit plus de libellé secondaire.',
 			control: 'object',
 			table: {
 				type: { summary: 'object', detail: `{
@@ -78,7 +78,7 @@ const meta = {
 			description: 'Affiche la version Avatar du logo de l’Assurance Maladie s’il y a une marque secondaire. Sinon, masque la signature.<br> Déprécié, la ronde seule ne devrait plus être utilisée.',
 		},
 		'homeLink': {
-			description: 'Le lien vers la page d’accueil. <br>La valeur `false` permet de désactiver le lien..',
+			description: 'Le lien vers la page d’accueil. Fournir un objet vide pour désactiver le lien. Le nom accessible combine ariaLabel, les marques regroupées et locales.homeLinkLabel, séparés par des virgules. Une marque déjà présente dans ariaLabel est omise.',
 			table: {
 				type: {
 					summary: '{ href?: string, to?: RouteLocationRaw, ariaLabel?: string }',
@@ -201,5 +201,13 @@ export const WithBrand: Story = {
 				`,
 			},
 		],
+	},
+}
+
+export const CustomHomeLink: Story = {
+	args: {
+		theme: 'ameli-pro',
+		homeLink: { href: '/', ariaLabel: 'Accueil AmeliPro' },
+		locales: { homeLinkLabel: 'Retour au portail' },
 	},
 }

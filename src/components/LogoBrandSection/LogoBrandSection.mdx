@@ -22,3 +22,13 @@ import '../../stories/styles/shared.css';
 ## API
 
 <Controls of={LogoBrandSectionStories.Default} />
+
+## Lien d’accueil et libellés
+
+Les thèmes `ameli`, `ameli-pro` et `compte-ameli` mobile regroupent leurs logos dans un seul lien. La zone des deux logos reste cliquable et forme un seul arrêt clavier. Les images du lien sont décoratives, leur information est portée par son nom accessible.
+
+Le libellé combine `homeLink.ariaLabel`, les marques regroupées et `locales.homeLinkLabel`, séparés par une virgule. Une partie déjà présente dans `ariaLabel` est omise. Les libellés de marque suivent les surcharges de `locales`.
+
+Le slot `default` remplace le séparateur et le contenu secondaire. Il reste hors du lien principal et peut contenir ses propres liens. Avec `homeLink: {}`, les logos restent informatifs sans lien d’accueil. `locales.homeLinkPrefix` reste accepté pour compatibilité et ne produit plus de libellé secondaire.
+
+<Canvas of={LogoBrandSectionStories.CustomHomeLink} />

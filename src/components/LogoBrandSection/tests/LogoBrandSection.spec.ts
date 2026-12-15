@@ -317,7 +317,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.find('.vd-home-link').element.tagName).toBe('DIV')
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	it('renders the main logo without a secondary logo', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -331,7 +331,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.findAll('.vd-home-link').length).toBe(1)
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	it('groups both standard logos in one home link', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -347,7 +347,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.get('img').attributes('alt')).toBe('')
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	it('keeps the secondary logo informative without a home link', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -375,7 +375,7 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.find('logo-stub').attributes('arialabel')).toBe('Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Retour vers accueil du site')
 	})
 
 	it('concatenates ariaLabel with the generic label when provided', () => {
@@ -388,6 +388,6 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.find('logo-stub').attributes('arialabel')).toBe('Accueil CNAM Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil CNAM, Retour vers accueil du site')
 	})
 })
