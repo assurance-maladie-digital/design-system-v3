@@ -10,11 +10,12 @@ exports[`LogoBrandSection > renders correctly 1`] = `
   style="height: 64px;"
 >
   <a
+    aria-label="Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site"
     class="vd-home-link"
     href="/"
   >
     <logo-stub
-    arialabel="Retour vers accueil du site"
+    aria-hidden="true"
     avatar="false"
     class=""
     dark="false"

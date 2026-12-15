@@ -4,6 +4,7 @@
 	import { computed } from 'vue'
 	import type { RouteLocationRaw } from 'vue-router'
 	import Logo from '../Logo/Logo.vue'
+	import { locales as logoLocales } from '../Logo/locales'
 	import { dividerDimensionsMapping } from './dividerDimensionsMapping'
 	import { locales as defaultLocales } from './locales'
 	import { secondaryLogoMapping } from './secondaryLogoMapping'
@@ -99,7 +100,8 @@
 
 	const secondaryLogo = computed(() => {
 		if (props.theme in secondaryLogoMapping) {
-			return secondaryLogoMapping[props.theme as keyof typeof secondaryLogoMapping]
+			const logo = secondaryLogoMapping[props.theme as keyof typeof secondaryLogoMapping]
+			return { src: logo.src, alt: locales.value[logo.localeKey] }
 		}
 		return null
 	})
@@ -108,33 +110,39 @@
 		return Boolean(secondaryLogo.value)
 	})
 
-	const hasSecondaryLogoLink = computed(() => {
+	const secondaryLogoIsDecorative = computed(() => {
 		return (
 			props.theme === 'ameli-pro'
 			|| props.theme === 'ameli'
+			|| isCompteAmeliMobile.value
 		)
 	})
 
 	const { containerComponent: logoContainerComponent, linkAttrs: homeLinkAttrs } = useHomeLinkFallback(() => props.homeLink)
 
-	// Le libellé du lien d'accueil : sans `ariaLabel`, on n'annonce que le libellé générique
-	// (une concaténation naïve produisait « undefined Retour vers accueil du site »).
+	const groupSecondaryLogo = computed(() => {
+		return secondaryLogoIsDecorative.value && !slots.default && logoContainerComponent.value !== 'div'
+	})
+
+	// Le lien porte les informations des logos effectivement rendus dans son contenu.
 	const homeLinkLabel = computed(() => {
-		return [props.homeLink?.ariaLabel, locales.value.homeLinkLabel]
-			.filter(Boolean)
-			.join(' ')
-	})
-
-	const secondaryLogoCtnComponent = computed(() => {
-		return hasSecondaryLogoLink.value
-			? logoContainerComponent.value
-			: 'div'
-	})
-
-	const secondaryLogoLabel = computed(() => {
-		return hasSecondaryLogoLink.value && secondaryLogo.value
-			? `${locales.value.homeLinkPrefix} ${secondaryLogo.value.alt}`
-			: null
+		const brand = groupSecondaryLogo.value ? secondaryLogo.value?.alt : undefined
+		const primaryLogoLabels = avatar.value
+			? []
+			: [
+				isCompteAmeliMobile.value ? undefined : logoLocales.organism,
+				logoLocales.assuranceMaladie,
+				isRisquePro.value ? logoLocales.risquePro : undefined,
+				!hideSignature.value && !isRisquePro.value ? logoLocales.signature : undefined,
+			]
+		const parts: string[] = []
+		for (const part of [props.homeLink?.ariaLabel, brand, ...primaryLogoLabels, locales.value.homeLinkLabel]) {
+			const label = part?.trim()
+			if (label && !parts.some(existing => existing.toLocaleLowerCase().includes(label.toLocaleLowerCase()))) {
+				parts.push(label)
+			}
+		}
+		return parts.join(', ')
 	})
 
 	const avatar = computed(() => {
@@ -197,20 +205,25 @@
 </script>
 
 <template>
-	<div
+	<component
+		:is="groupSecondaryLogo ? logoContainerComponent : 'div'"
+		v-bind="groupSecondaryLogo ? homeLinkAttrs : {}"
+		:aria-label="groupSecondaryLogo ? homeLinkLabel : undefined"
+		:class="{ 'vd-home-link flex-nowrap': groupSecondaryLogo, 'flex-wrap': !groupSecondaryLogo }"
 		:style="{ height: height }"
-		class="vd-logo-brand-section d-flex flex-wrap"
+		class="vd-logo-brand-section d-flex"
 	>
 		<component
-			:is="logoContainerComponent"
-			v-bind="homeLinkAttrs"
+			:is="groupSecondaryLogo ? 'div' : logoContainerComponent"
+			v-bind="groupSecondaryLogo ? {} : homeLinkAttrs"
+			:aria-label="!groupSecondaryLogo && logoContainerComponent !== 'div' ? homeLinkLabel : undefined"
 			class="vd-home-link"
 		>
 			<Logo
 				:hide-signature="hideSignature"
 				:hide-organism="isCompteAmeliMobile"
 				:risque-pro="isRisquePro"
-				:aria-label="homeLinkLabel"
+				:aria-hidden="logoContainerComponent === 'div' ? undefined : true"
 				:avatar="avatar"
 				:size="logoSize"
 				:class="{ 'mr-2': avatar }"
@@ -232,18 +245,15 @@
 				<path d="M14.3 49.3c-.2 0-.4-.2-.4-.4V14.2c0-.2.2-.4.4-.4.3 0 .5.2.5.4v34.7c0 .2-.2.4-.5.4Z" />
 			</svg>
 
-			<component
-				:is="secondaryLogoCtnComponent"
+			<div
 				v-if="secondaryLogo"
-				v-bind="secondaryLogoCtnComponent === 'div' ? {} : homeLinkAttrs"
-				:aria-label="secondaryLogoLabel"
 				class="vd-home-link"
 			>
 				<img
 					:src="secondaryLogo.src"
-					:alt="secondaryLogo.alt"
+					:alt="groupSecondaryLogo ? '' : secondaryLogo.alt"
 				>
-			</component>
+			</div>
 
 			<div
 				v-else-if="showBrandContent"
@@ -285,11 +295,23 @@
 				</slot>
 			</div>
 		</slot>
-	</div>
+	</component>
 </template>
 
 <style lang="scss" scoped>
 .vd-logo-brand-section {
+	&.vd-home-link {
+		width: max-content;
+
+		.vd-home-link {
+			height: 100%;
+		}
+
+		img {
+			display: block;
+		}
+	}
+
 	.vd-title-container {
 		overflow: hidden;
 	}

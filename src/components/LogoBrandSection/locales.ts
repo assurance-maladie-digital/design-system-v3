@@ -1,4 +1,5 @@
 export const locales = {
+	/** Conservé pour compatibilité, sans effet depuis le regroupement des liens d’accueil. */
 	homeLinkPrefix: 'Accueil,',
 	logoCnam: 'Caisse nationale',
 	logoAmeli: 'ameli.fr',
