@@ -3354,6 +3354,28 @@
   ],
   "Captcha": [
     {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
       "dateFr": "16/11/2026",
@@ -3526,6 +3548,28 @@
     }
   ],
   "CaptchaAlert": [
+    {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
@@ -3700,6 +3744,28 @@
   ],
   "CaptchaBase": [
     {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
       "dateFr": "16/11/2026",
@@ -3872,6 +3938,28 @@
     }
   ],
   "CaptchaBtn": [
+    {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
@@ -4046,6 +4134,28 @@
   ],
   "CaptchaForm": [
     {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
       "dateFr": "16/11/2026",
@@ -4218,6 +4328,28 @@
     }
   ],
   "CaptchaHelpdesk": [
+    {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
@@ -4392,6 +4524,28 @@
   ],
   "CaptchaImg": [
     {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
       "dateFr": "16/11/2026",
@@ -4565,6 +4719,28 @@
   ],
   "CaptchaInformation": [
     {
+      "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+      "date": "2026-11-26 16:20:17 +0100",
+      "dateFr": "26/11/2026",
+      "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+      "date": "2026-11-25 15:14:12 +0100",
+      "dateFr": "25/11/2026",
+      "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
       "dateFr": "16/11/2026",
@@ -4737,6 +4913,17 @@
     }
   ],
   "ChipList": [
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "eab7e848864ed0910ef8bc19e316f6e912bd4d3e",
       "date": "2026-07-22 11:00:09 +0200",
@@ -5445,6 +5632,17 @@
   ],
   "CopyBtn": [
     {
+      "hash": "000d8dcd9e852c3e1ea084dffe945f4a64c40397",
+      "date": "2026-11-18 14:08:08 +0100",
+      "dateFr": "18/11/2026",
+      "message": " CopyBtn : liaison des args et extraits alignés dans les stories (#2806)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "4a56cc44a3c23ee4ae292d39085642331e2ddba7",
       "date": "2026-11-09 10:03:45 +0100",
       "dateFr": "09/11/2026",
@@ -5586,6 +5784,17 @@
     }
   ],
   "SelectBtnField": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
       "date": "2026-11-10 10:10:55 +0100",
@@ -5772,6 +5981,17 @@
     }
   ],
   "SyAutocomplete": [
+    {
+      "hash": "af35fd5445bb0c9f348350fc8a8539f407d262f8",
+      "date": "2026-12-01 16:43:39 +0100",
+      "dateFr": "01/12/2026",
+      "message": "SyAutocomplete : conserver le label visible avec multiple et chips (#2859)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "c1780f784b6f78041cf7b2937021c5db284f5300",
       "date": "2026-11-16 15:15:12 +0100",
@@ -6107,6 +6327,50 @@
     }
   ],
   "SySelect": [
+    {
+      "hash": "8bb63bd26cc65404151031dc022c3315841cd91a",
+      "date": "2026-12-14 14:03:51 +0100",
+      "dateFr": "14/12/2026",
+      "message": "SySelect : poser la sémantique combobox dès le montage (#2914)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "9a6951ba596ee79dced5f9be8ac83560352b4112",
+      "date": "2026-12-14 10:43:17 +0100",
+      "dateFr": "14/12/2026",
+      "message": "SySelect, SyBtnMenu : ids uniques par instance pour les menus et leurs options (RGAA) (#2887)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "1387a435d4a350b913987dc972a5b5874fe573ba",
+      "date": "2026-12-14 09:24:47 +0100",
+      "dateFr": "14/12/2026",
+      "message": "SySelect: Une option dont le libellé contient « choisir » ou « sélectionner » reste sélectionnable (#2890)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "255390f6c6c9693a16c6620c2716e93ba137142e",
+      "date": "2026-12-09 11:26:20 +0100",
+      "dateFr": "09/12/2026",
+      "message": "SySelect: La liste s'ouvre sur l'option sélectionnée (#2892)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
       "date": "2026-11-10 10:10:55 +0100",
@@ -6829,6 +7093,17 @@
   ],
   "SyIcon": [
     {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "bf1833790d6d6b93837cb186f7eee3c3dfb9f333",
       "date": "2026-10-21 17:24:02 +0200",
       "dateFr": "21/10/2026",
@@ -7035,6 +7310,17 @@
     }
   ],
   "SyIconAccessibility": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "bf1833790d6d6b93837cb186f7eee3c3dfb9f333",
       "date": "2026-10-21 17:24:02 +0200",
@@ -7423,6 +7709,17 @@
   ],
   "SyRadioGroup": [
     {
+      "hash": "9065b8892c8d1ba2f5e73fa7eeefa8f55be67703",
+      "date": "2026-12-02 20:37:17 +0100",
+      "dateFr": "02/12/2026",
+      "message": "SyRadioGroup: fix de la documentation (#2857)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
       "date": "2026-11-10 10:10:55 +0100",
       "dateFr": "10/11/2026",
@@ -7713,6 +8010,17 @@
     }
   ],
   "FieldState": [
+    {
+      "hash": "d756052a0f008993043e98dc5824eb9b0673ec85",
+      "date": "2026-12-03 15:59:47 +0100",
+      "dateFr": "03/12/2026",
+      "message": "SyTextField : stories Disabled et Readonly, bouton de vidage masqué en lecture seule (#2864)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
@@ -8145,6 +8453,17 @@
     }
   ],
   "SyTextField": [
+    {
+      "hash": "d756052a0f008993043e98dc5824eb9b0673ec85",
+      "date": "2026-12-03 15:59:47 +0100",
+      "dateFr": "03/12/2026",
+      "message": "SyTextField : stories Disabled et Readonly, bouton de vidage masqué en lecture seule (#2864)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
@@ -8777,6 +9096,17 @@
   ],
   "DatePicker": [
     {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
       "dateFr": "16/11/2026",
@@ -9060,6 +9390,28 @@
   ],
   "ComplexDatePicker": [
     {
+      "hash": "3a12b597a5b21d3d8650a04b7bfa989572a60d3e",
+      "date": "2026-12-14 09:50:39 +0100",
+      "dateFr": "14/12/2026",
+      "message": "DatePicker : préserver le curseur natif sans activation du champ (#2915)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "efef22792ed3b5d0ffcb913ec991060dd1d47967",
       "date": "2026-11-16 10:47:18 +0100",
       "dateFr": "16/11/2026",
@@ -9326,6 +9678,28 @@
     }
   ],
   "DatePickerLiveRegion": [
+    {
+      "hash": "3a12b597a5b21d3d8650a04b7bfa989572a60d3e",
+      "date": "2026-12-14 09:50:39 +0100",
+      "dateFr": "14/12/2026",
+      "message": "DatePicker : préserver le curseur natif sans activation du champ (#2915)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
@@ -9824,6 +10198,17 @@
   ],
   "DateTextInput": [
     {
+      "hash": "3a12b597a5b21d3d8650a04b7bfa989572a60d3e",
+      "date": "2026-12-14 09:50:39 +0100",
+      "dateFr": "14/12/2026",
+      "message": "DatePicker : préserver le curseur natif sans activation du champ (#2915)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
       "dateFr": "16/11/2026",
@@ -10291,6 +10676,17 @@
     }
   ],
   "DialogBox": [
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
+      "a11yLabel": false
+    },
     {
       "hash": "30980ea7b507740d586d1cf742fc41eef49b6b3c",
       "date": "2026-08-05 15:08:26 +0200",
@@ -11048,6 +11444,17 @@
   ],
   "FilePreview": [
     {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "b70137c4b8130a223eb88d3a1427b943a36a79f6",
       "date": "2026-09-03 11:29:18 +0200",
       "dateFr": "03/09/2026",
@@ -11107,6 +11514,17 @@
     }
   ],
   "FileUpload": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
       "date": "2026-11-10 10:10:55 +0100",
@@ -11178,6 +11596,17 @@
     }
   ],
   "FileUploadContent": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
       "date": "2026-11-10 10:10:55 +0100",
@@ -11695,6 +12124,17 @@
     }
   ],
   "HeaderBar": [
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "6b192879a8f171e0897bd0af94139cd319eadd5a",
       "date": "2026-11-16 16:58:00 +0100",
@@ -12355,6 +12795,17 @@
   ],
   "HeaderMenuBtn": [
     {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "eab7e848864ed0910ef8bc19e316f6e912bd4d3e",
       "date": "2026-07-22 11:00:09 +0200",
       "dateFr": "22/07/2026",
@@ -12400,6 +12851,17 @@
     }
   ],
   "HeaderLoading": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "d56383f77b97cf18f4a14e05c37e6f0e165d5024",
       "date": "2026-05-29 11:29:33 +0200",
@@ -12474,6 +12936,17 @@
     }
   ],
   "HeaderNavigationBar": [
+    {
+      "hash": "0a241fb3e2b48cde3cb2fad4786d9d0650d066d9",
+      "date": "2026-12-01 18:08:50 +0100",
+      "dateFr": "01/12/2026",
+      "message": "HeaderNavigationBar: corrections imports stories (#2860)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "9e1a3727069bcc6489ee3da6d9ae7172c32f6ef7",
       "date": "2026-10-07 16:33:49 +0200",
@@ -13383,6 +13856,17 @@
     }
   ],
   "MonthPicker": [
+    {
+      "hash": "27650dcb29ca2341be063ffe3d34d780cd2d3e18",
+      "date": "2026-11-23 11:34:19 +0100",
+      "dateFr": "23/11/2026",
+      "message": "MonthPicker : Controls des stories de validation reliés aux règles et à la valeur (#2821)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
       "date": "2026-11-16 12:07:17 +0100",
@@ -14356,7 +14840,45 @@
       "a11yLabel": false
     }
   ],
+  "PageLayout": [
+    {
+      "hash": "5206a511ad77d3698d07059ea3cb9b26b99ff1fa",
+      "date": "2026-12-14 15:42:02 +0100",
+      "dateFr": "14/12/2026",
+      "message": "PageLayout : nouveau composant de mise en page AmeliPro (#2894)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false,
+      "labels": [
+        "Amelipro"
+      ]
+    }
+  ],
   "PaginatedTable": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
+      "a11yLabel": false
+    },
     {
       "hash": "565c69fa40c97d79d13c2747919b0739dd91e079",
       "date": "2026-08-26 13:27:43 +0200",
@@ -14427,6 +14949,20 @@
       "a11yLabel": false
     },
     {
+      "hash": "c436586292ca72c4d82809711b9ef7cdcbdcc09a",
+      "date": "2026-02-25 16:19:14 +0100",
+      "dateFr": "25/02/2026",
+      "message": "add a11y ci (#1881)",
+      "version": "1.0.21",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
+      "a11yLabel": true,
+      "labels": [
+        "Accessibility"
+      ]
+    },
+    {
       "hash": "b1bca6204773d854436df21d2acd547e18f0f61a",
       "date": "2026-02-11 12:51:15 +0100",
       "dateFr": "11/02/2026",
@@ -14471,6 +15007,17 @@
       "confidence": "moyenne",
       "keywords": true,
       "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf",
+      "date": "2026-01-06 11:55:17 +0100",
+      "dateFr": "06/01/2026",
+      "message": "Feat/add accessibility in ci (#1663)",
+      "version": "1.0.17",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
       "a11yLabel": false
     },
     {
@@ -14523,6 +15070,28 @@
   ],
   "Pagination": [
     {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
+      "a11yLabel": false
+    },
+    {
       "hash": "565c69fa40c97d79d13c2747919b0739dd91e079",
       "date": "2026-08-26 13:27:43 +0200",
       "dateFr": "26/08/2026",
@@ -14592,6 +15161,20 @@
       "a11yLabel": false
     },
     {
+      "hash": "c436586292ca72c4d82809711b9ef7cdcbdcc09a",
+      "date": "2026-02-25 16:19:14 +0100",
+      "dateFr": "25/02/2026",
+      "message": "add a11y ci (#1881)",
+      "version": "1.0.21",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
+      "a11yLabel": true,
+      "labels": [
+        "Accessibility"
+      ]
+    },
+    {
       "hash": "b1bca6204773d854436df21d2acd547e18f0f61a",
       "date": "2026-02-11 12:51:15 +0100",
       "dateFr": "11/02/2026",
@@ -14636,6 +15219,17 @@
       "confidence": "moyenne",
       "keywords": true,
       "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf",
+      "date": "2026-01-06 11:55:17 +0100",
+      "dateFr": "06/01/2026",
+      "message": "Feat/add accessibility in ci (#1663)",
+      "version": "1.0.17",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
       "a11yLabel": false
     },
     {
@@ -15010,6 +15604,17 @@
   ],
   "PhoneField": [
     {
+      "hash": "8bb63bd26cc65404151031dc022c3315841cd91a",
+      "date": "2026-12-14 14:03:51 +0100",
+      "dateFr": "14/12/2026",
+      "message": "SySelect : poser la sémantique combobox dès le montage (#2914)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
       "date": "2026-11-10 10:10:55 +0100",
       "dateFr": "10/11/2026",
@@ -15175,6 +15780,17 @@
   ],
   "PhoneField.reset.fixture": [
     {
+      "hash": "8bb63bd26cc65404151031dc022c3315841cd91a",
+      "date": "2026-12-14 14:03:51 +0100",
+      "dateFr": "14/12/2026",
+      "message": "SySelect : poser la sémantique combobox dès le montage (#2914)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "a339f992d96ae62cd9c5a785bf5d9b895e447c00",
       "date": "2026-10-27 09:03:09 +0100",
       "dateFr": "27/10/2026",
@@ -15248,6 +15864,17 @@
     }
   ],
   "RangeField": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "eab7e848864ed0910ef8bc19e316f6e912bd4d3e",
       "date": "2026-07-22 11:00:09 +0200",
@@ -15696,6 +16323,17 @@
     }
   ],
   "RatingPicker": [
+    {
+      "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+      "date": "2026-12-01 17:39:47 +0100",
+      "dateFr": "01/12/2026",
+      "message": "fix des snapshots visuels (#2855)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "c7aa49a7a792ecc2901b0515e62db322c09dcfdd",
       "date": "2026-11-04 14:58:22 +0100",
@@ -16306,6 +16944,17 @@
   ],
   "StatusPage": [
     {
+      "hash": "9bb09895c251f0271c624e7bca08f5b3ee0286dd",
+      "date": "2026-12-03 11:43:52 +0100",
+      "dateFr": "03/12/2026",
+      "message": "StatusPage : n'émettre aria-labelledby que si le titre est rendu (#2879)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "183e104e7739130612a9a1916ebe988435dfc839",
       "date": "2026-11-13 14:23:44 +0100",
       "dateFr": "13/11/2026",
@@ -16628,6 +17277,39 @@
   ],
   "SyBtnMenu": [
     {
+      "hash": "9a6951ba596ee79dced5f9be8ac83560352b4112",
+      "date": "2026-12-14 10:43:17 +0100",
+      "dateFr": "14/12/2026",
+      "message": "SySelect, SyBtnMenu : ids uniques par instance pour les menus et leurs options (RGAA) (#2887)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "6f4804fb601e2e80a872d3cb5228db22e369f38e",
+      "date": "2026-12-02 20:38:10 +0100",
+      "dateFr": "02/12/2026",
+      "message": "SyBtnMenu : retire aria-owns de l'activateur pour ne plus inclure le menu ouvert dans le nom du bouton (#2863) (#2868)",
+      "version": "1.2.3",
+      "confidence": "moyenne",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "ac20cb16ce4d12e76ea5f066f62743f6702298c6",
+      "date": "2026-12-01 10:24:37 +0100",
+      "dateFr": "01/12/2026",
+      "message": "UserMenuBtn : Permettre un affichage multiligne  (#2838)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "eac0e72325e768e9ecd6c0daa5a361e78ed8b94d",
       "date": "2026-09-29 15:01:04 +0200",
       "dateFr": "29/09/2026",
@@ -16887,6 +17569,17 @@
     }
   ],
   "TableToolbar": [
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": false,
+      "a11yLabel": false
+    },
     {
       "hash": "b1bca6204773d854436df21d2acd547e18f0f61a",
       "date": "2026-02-11 12:51:15 +0100",
@@ -17158,6 +17851,17 @@
   ],
   "SyTable": [
     {
+      "hash": "4d1fa5826656e7b76543d85559a8735469e29840",
+      "date": "2026-11-24 11:05:16 +0100",
+      "dateFr": "24/11/2026",
+      "message": "SyTable et SyServerTable : incohérences des stories d'édition (#2830)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
       "dateFr": "16/11/2026",
@@ -17367,6 +18071,39 @@
     }
   ],
   "SyTableFilter": [
+    {
+      "hash": "fa4bbf9189e603758f4f02c219b9cdf0d06b6803",
+      "date": "2026-12-03 08:47:38 +0100",
+      "dateFr": "03/12/2026",
+      "message": "[SyTable(Server)] correction du system de réorganisation des colones (#2862)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
@@ -17701,6 +18438,39 @@
   ],
   "SyTablePagination": [
     {
+      "hash": "fa4bbf9189e603758f4f02c219b9cdf0d06b6803",
+      "date": "2026-12-03 08:47:38 +0100",
+      "dateFr": "03/12/2026",
+      "message": "[SyTable(Server)] correction du system de réorganisation des colones (#2862)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
       "dateFr": "16/11/2026",
@@ -18033,6 +18803,39 @@
     }
   ],
   "TableBulkActions": [
+    {
+      "hash": "fa4bbf9189e603758f4f02c219b9cdf0d06b6803",
+      "date": "2026-12-03 08:47:38 +0100",
+      "dateFr": "03/12/2026",
+      "message": "[SyTable(Server)] correction du system de réorganisation des colones (#2862)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
@@ -18367,6 +19170,39 @@
   ],
   "TableHeader": [
     {
+      "hash": "fa4bbf9189e603758f4f02c219b9cdf0d06b6803",
+      "date": "2026-12-03 08:47:38 +0100",
+      "dateFr": "03/12/2026",
+      "message": "[SyTable(Server)] correction du system de réorganisation des colones (#2862)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
       "dateFr": "16/11/2026",
@@ -18700,6 +19536,28 @@
   ],
   "AutocompleteFilter": [
     {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
       "dateFr": "16/11/2026",
@@ -18748,6 +19606,28 @@
     }
   ],
   "DateFilter": [
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
@@ -18798,6 +19678,28 @@
   ],
   "NumberFilter": [
     {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
       "dateFr": "16/11/2026",
@@ -18846,6 +19748,28 @@
     }
   ],
   "PeriodFilter": [
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
@@ -18896,6 +19820,28 @@
   ],
   "SelectFilter": [
     {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
       "dateFr": "16/11/2026",
@@ -18944,6 +19890,28 @@
     }
   ],
   "TextFilter": [
+    {
+      "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+      "date": "2026-11-27 09:49:49 +0100",
+      "dateFr": "27/11/2026",
+      "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
+    {
+      "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+      "date": "2026-11-26 20:34:58 +0100",
+      "dateFr": "26/11/2026",
+      "message": "tests : ajout de tests d'accessibilité (#2845)",
+      "version": "1.2.3",
+      "confidence": "forte",
+      "keywords": true,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
       "date": "2026-11-16 20:14:17 +0100",
@@ -19117,6 +20085,20 @@
   ],
   "UploadWorkflow": [
     {
+      "hash": "21c4012de67ac0971bcaf42cc4795d93d0f93671",
+      "date": "2026-12-07 16:56:12 +0100",
+      "dateFr": "07/12/2026",
+      "message": "UploadWorkflow : ajouter un aperçu PDF en lecture seule (#2884)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false,
+      "labels": [
+        "Feature"
+      ]
+    },
+    {
       "hash": "462a742899258fad303074faa447e8c8a2b109b2",
       "date": "2026-03-11 11:00:31 +0100",
       "dateFr": "11/03/2026",
@@ -19193,6 +20175,17 @@
     }
   ],
   "UserMenuBtn": [
+    {
+      "hash": "ac20cb16ce4d12e76ea5f066f62743f6702298c6",
+      "date": "2026-12-01 10:24:37 +0100",
+      "dateFr": "01/12/2026",
+      "message": "UserMenuBtn : Permettre un affichage multiligne  (#2838)",
+      "version": "1.2.3",
+      "confidence": "faible",
+      "keywords": false,
+      "patterns": true,
+      "a11yLabel": false
+    },
     {
       "hash": "39f7e1db8d96b9422e2b972fd423def3aa25a678",
       "date": "2026-08-07 15:13:49 +0200",

@@ -1,6 +1,6 @@
 # Rapport d’historique d’accessibilité par composant
 
-- Généré le: 2026-11-17T10:44:26.710Z
+- Généré le: 2026-12-15T11:11:46.119Z
 
 ## Accordion
 
@@ -1106,6 +1106,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## Captcha
 
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
+
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
 
@@ -1154,6 +1160,12 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.13` · Hash: `d121c7051da4b06d660b4b8bc52fceb37cfa36eb` | pattern ARIA
 
 ## CaptchaAlert
+
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -1204,6 +1216,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## CaptchaBase
 
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
+
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
 
@@ -1252,6 +1270,12 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.13` · Hash: `d121c7051da4b06d660b4b8bc52fceb37cfa36eb` | pattern ARIA
 
 ## CaptchaBtn
+
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -1302,6 +1326,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## CaptchaForm
 
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
+
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
 
@@ -1350,6 +1380,12 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.13` · Hash: `d121c7051da4b06d660b4b8bc52fceb37cfa36eb` | pattern ARIA
 
 ## CaptchaHelpdesk
+
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -1400,6 +1436,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## CaptchaImg
 
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
+
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
 
@@ -1448,6 +1490,12 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.13` · Hash: `d121c7051da4b06d660b4b8bc52fceb37cfa36eb` | pattern ARIA
 
 ## CaptchaInformation
+
+- **26/11/2026** — fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)  
+  Release: `v1.2.3` · Hash: `2310cb95b86dde40db9c1a104c2c180f5beb1ffa` | pattern ARIA
+
+- **25/11/2026** — Captcha : tests de régression sur required et alignement des extraits… (#2819)  
+  Release: `v1.2.3` · Hash: `44cefeb39f8ea1a16b919163a6bd521aa0654a95` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -1501,6 +1549,9 @@ Aucune amélioration d’accessibilité détectée.
 Aucune amélioration d’accessibilité détectée.
 
 ## ChipList
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
 
 - **22/07/2026** — Components: fix focus display (#2383)  
   Release: `v1.1.3` · Hash: `eab7e848864ed0910ef8bc19e316f6e912bd4d3e` | mot-clé a11y · pattern ARIA
@@ -1713,6 +1764,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## CopyBtn
 
+- **18/11/2026** —  CopyBtn : liaison des args et extraits alignés dans les stories (#2806)  
+  Release: `v1.2.3` · Hash: `000d8dcd9e852c3e1ea084dffe945f4a64c40397` | pattern ARIA
+
 - **09/11/2026** — Doc: extract tests snipets on CI (#2771)  
   Release: `v1.2.2` · Hash: `4a56cc44a3c23ee4ae292d39085642331e2ddba7` | pattern ARIA
 
@@ -1753,6 +1807,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v0.0.1-alpha` · Hash: `d4592f02a5e6d34bc56b4028abcceeab394a0120` | pattern ARIA
 
 ## SelectBtnField
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **10/11/2026** — Accessibilité : recommandation d'éviter les champs désactivés (#2780)  
   Release: `v1.2.2` · Hash: `91116599d7d0321d97c1700cab15b712f4fdb910` | mot-clé a11y
@@ -1806,6 +1863,9 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `Accessibility`
 
 ## SyAutocomplete
+
+- **01/12/2026** — SyAutocomplete : conserver le label visible avec multiple et chips (#2859)  
+  Release: `v1.2.3` · Hash: `af35fd5445bb0c9f348350fc8a8539f407d262f8` | pattern ARIA
 
 - **16/11/2026** — SyAutocomplete : annule la recherche en attente après sélection (#2796)  
   Release: `v1.2.2` · Hash: `c1780f784b6f78041cf7b2937021c5db284f5300` | pattern ARIA
@@ -1901,6 +1961,18 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `Accessibility`
 
 ## SySelect
+
+- **14/12/2026** — SySelect : poser la sémantique combobox dès le montage (#2914)  
+  Release: `v1.2.3` · Hash: `8bb63bd26cc65404151031dc022c3315841cd91a` | pattern ARIA
+
+- **14/12/2026** — SySelect, SyBtnMenu : ids uniques par instance pour les menus et leurs options (RGAA) (#2887)  
+  Release: `v1.2.3` · Hash: `9a6951ba596ee79dced5f9be8ac83560352b4112` | pattern ARIA
+
+- **14/12/2026** — SySelect: Une option dont le libellé contient « choisir » ou « sélectionner » reste sélectionnable (#2890)  
+  Release: `v1.2.3` · Hash: `1387a435d4a350b913987dc972a5b5874fe573ba` | pattern ARIA
+
+- **09/12/2026** — SySelect: La liste s'ouvre sur l'option sélectionnée (#2892)  
+  Release: `v1.2.3` · Hash: `255390f6c6c9693a16c6620c2716e93ba137142e` | pattern ARIA
 
 - **10/11/2026** — Accessibilité : recommandation d'éviter les champs désactivés (#2780)  
   Release: `v1.2.2` · Hash: `91116599d7d0321d97c1700cab15b712f4fdb910` | mot-clé a11y
@@ -2109,6 +2181,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## SyIcon
 
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
+
 - **21/10/2026** — FileList: correction bug de couleur picto du SyIcon (#2672)  
   Release: `v1.2.1` · Hash: `bf1833790d6d6b93837cb186f7eee3c3dfb9f333` | pattern ARIA
   Labels PR: `Issue`
@@ -2167,6 +2242,9 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `enhancement`, `Accessibility`
 
 ## SyIconAccessibility
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **21/10/2026** — FileList: correction bug de couleur picto du SyIcon (#2672)  
   Release: `v1.2.1` · Hash: `bf1833790d6d6b93837cb186f7eee3c3dfb9f333` | pattern ARIA
@@ -2280,6 +2358,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## SyRadioGroup
 
+- **02/12/2026** — SyRadioGroup: fix de la documentation (#2857)  
+  Release: `v1.2.3` · Hash: `9065b8892c8d1ba2f5e73fa7eeefa8f55be67703` | pattern ARIA
+
 - **10/11/2026** — Accessibilité : recommandation d'éviter les champs désactivés (#2780)  
   Release: `v1.2.2` · Hash: `91116599d7d0321d97c1700cab15b712f4fdb910` | mot-clé a11y
 
@@ -2362,6 +2443,9 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `Accessibility`
 
 ## FieldState
+
+- **03/12/2026** — SyTextField : stories Disabled et Readonly, bouton de vidage masqué en lecture seule (#2864)  
+  Release: `v1.2.3` · Hash: `d756052a0f008993043e98dc5824eb9b0673ec85` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -2482,6 +2566,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v0.0.5-alpha` · Hash: `e39bb2110a601c9653031627a00509bd3e7eb3be` | pattern ARIA
 
 ## SyTextField
+
+- **03/12/2026** — SyTextField : stories Disabled et Readonly, bouton de vidage masqué en lecture seule (#2864)  
+  Release: `v1.2.3` · Hash: `d756052a0f008993043e98dc5824eb9b0673ec85` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -2664,6 +2751,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## DatePicker
 
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
+
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
 
@@ -2743,6 +2833,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## ComplexDatePicker
 
+- **14/12/2026** — DatePicker : préserver le curseur natif sans activation du champ (#2915)  
+  Release: `v1.2.3` · Hash: `3a12b597a5b21d3d8650a04b7bfa989572a60d3e` | pattern ARIA
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
+
 - **16/11/2026** — [Form] fix de la doc des champs de formulaires (#2790)  
   Release: `v1.2.2` · Hash: `efef22792ed3b5d0ffcb913ec991060dd1d47967` | pattern ARIA
 
@@ -2817,6 +2913,12 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `PAG`
 
 ## DatePickerLiveRegion
+
+- **14/12/2026** — DatePicker : préserver le curseur natif sans activation du champ (#2915)  
+  Release: `v1.2.3` · Hash: `3a12b597a5b21d3d8650a04b7bfa989572a60d3e` | pattern ARIA
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -2955,6 +3057,9 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `PAG`
 
 ## DateTextInput
+
+- **14/12/2026** — DatePicker : préserver le curseur natif sans activation du champ (#2915)  
+  Release: `v1.2.3` · Hash: `3a12b597a5b21d3d8650a04b7bfa989572a60d3e` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -3102,6 +3207,9 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `PAG`
 
 ## DialogBox
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y
 
 - **05/08/2026** — Ajout des interactions sur le composant `DialogBox` (#2469)  
   Release: `v1.1.4` · Hash: `30980ea7b507740d586d1cf742fc41eef49b6b3c` | pattern ARIA
@@ -3322,6 +3430,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## FilePreview
 
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
+
 - **03/09/2026** — Improve pdf display on android + fix uploadWorkfow (#2527)  
   Release: `v1.1.5` · Hash: `b70137c4b8130a223eb88d3a1427b943a36a79f6` | pattern ARIA
 
@@ -3339,6 +3450,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.17` · Hash: `ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf` | mot-clé a11y
 
 ## FileUpload
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **10/11/2026** — Accessibilité : recommandation d'éviter les champs désactivés (#2780)  
   Release: `v1.2.2` · Hash: `91116599d7d0321d97c1700cab15b712f4fdb910` | mot-clé a11y
@@ -3360,6 +3474,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.17` · Hash: `ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf` | mot-clé a11y
 
 ## FileUploadContent
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **10/11/2026** — Accessibilité : recommandation d'éviter les champs désactivés (#2780)  
   Release: `v1.2.2` · Hash: `91116599d7d0321d97c1700cab15b712f4fdb910` | mot-clé a11y
@@ -3510,6 +3627,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v0.0.0-alpha.0` · Hash: `bba714c483a53f1b7937afb2b2c51c3adbd08496` | pattern ARIA
 
 ## HeaderBar
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
 
 - **16/11/2026** — HeaderNavigationBar : supprime le titre vide du menu mobile (#2740)  
   Release: `v1.2.2` · Hash: `6b192879a8f171e0897bd0af94139cd319eadd5a` | pattern ARIA
@@ -3702,6 +3822,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## HeaderMenuBtn
 
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
+
 - **22/07/2026** — Components: fix focus display (#2383)  
   Release: `v1.1.3` · Hash: `eab7e848864ed0910ef8bc19e316f6e912bd4d3e` | mot-clé a11y
 
@@ -3715,6 +3838,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v0.0.5-alpha` · Hash: `ae8ef3a5f2845ca17cd9baf322318e82e75e7386` | pattern ARIA
 
 ## HeaderLoading
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **29/05/2026** — Feat/add cypress test (#2203)  
   Release: `v1.1.0` · Hash: `d56383f77b97cf18f4a14e05c37e6f0e165d5024` | pattern ARIA
@@ -3737,6 +3863,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v0.0.5-alpha` · Hash: `11e216c893106c736ac3b8f9ee985ae82fa589b0` | pattern ARIA
 
 ## HeaderNavigationBar
+
+- **01/12/2026** — HeaderNavigationBar: corrections imports stories (#2860)  
+  Release: `v1.2.3` · Hash: `0a241fb3e2b48cde3cb2fad4786d9d0650d066d9` | pattern ARIA
 
 - **07/10/2026** — Ajout des tests a11y au composant `HeaderNavigationBar` (#2552)  
   Release: `v1.2.0` · Hash: `9e1a3727069bcc6489ee3da6d9ae7172c32f6ef7` | mot-clé a11y · pattern ARIA
@@ -4000,6 +4129,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.3` · Hash: `1933ebf2afd156dd76f8d5c4c3021fd9d9603882` | pattern ARIA
 
 ## MonthPicker
+
+- **23/11/2026** — MonthPicker : Controls des stories de validation reliés aux règles et à la valeur (#2821)  
+  Release: `v1.2.3` · Hash: `27650dcb29ca2341be063ffe3d34d780cd2d3e18` | pattern ARIA
 
 - **16/11/2026** — DateTextInput : clarifie la description accessible du format des plages de dates (#2787)  
   Release: `v1.2.2` · Hash: `de8ca2354b804f08065fa2fb2716cb1210049072` | pattern ARIA
@@ -4287,7 +4419,19 @@ Aucune amélioration d’accessibilité détectée.
 - **06/01/2026** — Feat/add accessibility in ci (#1663)  
   Release: `v1.0.17` · Hash: `ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf` | mot-clé a11y
 
+## PageLayout
+
+- **14/12/2026** — PageLayout : nouveau composant de mise en page AmeliPro (#2894)  
+  Release: `v1.2.3` · Hash: `5206a511ad77d3698d07059ea3cb9b26b99ff1fa` | pattern ARIA
+  Labels PR: `Amelipro`
+
 ## PaginatedTable
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y
 
 - **26/08/2026** — [RGAA] Corrige les bordure des champs de formulaires (#2471)  
   Release: `v1.1.5` · Hash: `565c69fa40c97d79d13c2747919b0739dd91e079` | pattern ARIA
@@ -4308,6 +4452,10 @@ Aucune amélioration d’accessibilité détectée.
 - **21/04/2026** — Tokens simplify v2 (#2102)  
   Release: `v1.0.25` · Hash: `f2e75c4313e579c69a4471d51ce3f2f1899f597c` | pattern ARIA
 
+- **25/02/2026** — add a11y ci (#1881)  
+  Release: `v1.0.21` · Hash: `c436586292ca72c4d82809711b9ef7cdcbdcc09a` | mot-clé a11y · label PR a11y
+  Labels PR: `Accessibility`
+
 - **11/02/2026** — Accessibilité: file reorganization accessibility (#1792)  
   Release: `v1.0.20` · Hash: `b1bca6204773d854436df21d2acd547e18f0f61a` | mot-clé a11y
   Labels PR: `Documentation`
@@ -4320,6 +4468,9 @@ Aucune amélioration d’accessibilité détectée.
 
 - **13/01/2026** — PaginatedTable fixe des colors et des état de hover/focus (#1711)  
   Release: `v1.0.17` · Hash: `1f33cb178b2cc0547d0457bd4822ef10873d5aa9` | mot-clé a11y · pattern ARIA
+
+- **06/01/2026** — Feat/add accessibility in ci (#1663)  
+  Release: `v1.0.17` · Hash: `ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf` | mot-clé a11y
 
 - **05/12/2025** — fix de problèmes d'accessibilité sur les bouton du PaginatedTable (#1560)  
   Release: `v1.0.16` · Hash: `40ec2fb92e6193480b5691fe63cf3683124d8af1` | mot-clé a11y · pattern ARIA
@@ -4336,6 +4487,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## Pagination
 
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y
+
 - **26/08/2026** — [RGAA] Corrige les bordure des champs de formulaires (#2471)  
   Release: `v1.1.5` · Hash: `565c69fa40c97d79d13c2747919b0739dd91e079` | pattern ARIA
 
@@ -4355,6 +4512,10 @@ Aucune amélioration d’accessibilité détectée.
 - **21/04/2026** — Tokens simplify v2 (#2102)  
   Release: `v1.0.25` · Hash: `f2e75c4313e579c69a4471d51ce3f2f1899f597c` | pattern ARIA
 
+- **25/02/2026** — add a11y ci (#1881)  
+  Release: `v1.0.21` · Hash: `c436586292ca72c4d82809711b9ef7cdcbdcc09a` | mot-clé a11y · label PR a11y
+  Labels PR: `Accessibility`
+
 - **11/02/2026** — Accessibilité: file reorganization accessibility (#1792)  
   Release: `v1.0.20` · Hash: `b1bca6204773d854436df21d2acd547e18f0f61a` | mot-clé a11y
   Labels PR: `Documentation`
@@ -4367,6 +4528,9 @@ Aucune amélioration d’accessibilité détectée.
 
 - **13/01/2026** — PaginatedTable fixe des colors et des état de hover/focus (#1711)  
   Release: `v1.0.17` · Hash: `1f33cb178b2cc0547d0457bd4822ef10873d5aa9` | mot-clé a11y · pattern ARIA
+
+- **06/01/2026** — Feat/add accessibility in ci (#1663)  
+  Release: `v1.0.17` · Hash: `ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf` | mot-clé a11y
 
 - **05/12/2025** — fix de problèmes d'accessibilité sur les bouton du PaginatedTable (#1560)  
   Release: `v1.0.16` · Hash: `40ec2fb92e6193480b5691fe63cf3683124d8af1` | mot-clé a11y · pattern ARIA
@@ -4475,6 +4639,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## PhoneField
 
+- **14/12/2026** — SySelect : poser la sémantique combobox dès le montage (#2914)  
+  Release: `v1.2.3` · Hash: `8bb63bd26cc65404151031dc022c3315841cd91a` | pattern ARIA
+
 - **10/11/2026** — Accessibilité : recommandation d'éviter les champs désactivés (#2780)  
   Release: `v1.2.2` · Hash: `91116599d7d0321d97c1700cab15b712f4fdb910` | mot-clé a11y
 
@@ -4522,6 +4689,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## PhoneField.reset.fixture
 
+- **14/12/2026** — SySelect : poser la sémantique combobox dès le montage (#2914)  
+  Release: `v1.2.3` · Hash: `8bb63bd26cc65404151031dc022c3315841cd91a` | pattern ARIA
+
 - **27/10/2026** — fix(PhoneField): make validation story controls effective and fix descriptions (#2707)  
   Release: `v1.2.1` · Hash: `a339f992d96ae62cd9c5a785bf5d9b895e447c00` | pattern ARIA
   Labels PR: `Synapse`
@@ -4543,6 +4713,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.17` · Hash: `ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf` | mot-clé a11y
 
 ## RangeField
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **22/07/2026** — Components: fix focus display (#2383)  
   Release: `v1.1.3` · Hash: `eab7e848864ed0910ef8bc19e316f6e912bd4d3e` | mot-clé a11y · pattern ARIA
@@ -4677,6 +4850,9 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v0.0.9-alpha` · Hash: `750c722f16ddd4a2e400de7819f0bb1bc249d3bd` | pattern ARIA
 
 ## RatingPicker
+
+- **01/12/2026** — fix des snapshots visuels (#2855)  
+  Release: `v1.2.3` · Hash: `9378b4cbefcd1448d33d9eceb1b1f93b63947928` | pattern ARIA
 
 - **04/11/2026** — EmotionPicker : amélioration du focus pour etre iso maquette (#2726) (#2731)  
   Release: `v1.2.2` · Hash: `c7aa49a7a792ecc2901b0515e62db322c09dcfdd` | mot-clé a11y · pattern ARIA
@@ -4854,6 +5030,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## StatusPage
 
+- **03/12/2026** — StatusPage : n'émettre aria-labelledby que si le titre est rendu (#2879)  
+  Release: `v1.2.3` · Hash: `9bb09895c251f0271c624e7bca08f5b3ee0286dd` | mot-clé a11y · pattern ARIA
+
 - **13/11/2026** — Fix/status page snippet imports (#2793)  
   Release: `v1.2.2` · Hash: `183e104e7739130612a9a1916ebe988435dfc839` | pattern ARIA
 
@@ -4948,6 +5127,15 @@ Aucune amélioration d’accessibilité détectée.
 
 ## SyBtnMenu
 
+- **14/12/2026** — SySelect, SyBtnMenu : ids uniques par instance pour les menus et leurs options (RGAA) (#2887)  
+  Release: `v1.2.3` · Hash: `9a6951ba596ee79dced5f9be8ac83560352b4112` | pattern ARIA
+
+- **02/12/2026** — SyBtnMenu : retire aria-owns de l'activateur pour ne plus inclure le menu ouvert dans le nom du bouton (#2863) (#2868)  
+  Release: `v1.2.3` · Hash: `6f4804fb601e2e80a872d3cb5228db22e369f38e` | mot-clé a11y · pattern ARIA
+
+- **01/12/2026** — UserMenuBtn : Permettre un affichage multiligne  (#2838)  
+  Release: `v1.2.3` · Hash: `ac20cb16ce4d12e76ea5f066f62743f6702298c6` | pattern ARIA
+
 - **29/09/2026** — SyBtnMenu: correction test d'accessibilité axe (#2573)  
   Release: `v1.2.0` · Hash: `eac0e72325e768e9ecd6c0daa5a361e78ed8b94d` | mot-clé a11y · pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5030,6 +5218,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## TableToolbar
 
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y
+
 - **11/02/2026** — Accessibilité: file reorganization accessibility (#1792)  
   Release: `v1.0.20` · Hash: `b1bca6204773d854436df21d2acd547e18f0f61a` | mot-clé a11y
   Labels PR: `Documentation`
@@ -5108,6 +5299,9 @@ Aucune amélioration d’accessibilité détectée.
 
 ## SyTable
 
+- **24/11/2026** — SyTable et SyServerTable : incohérences des stories d'édition (#2830)  
+  Release: `v1.2.3` · Hash: `4d1fa5826656e7b76543d85559a8735469e29840` | pattern ARIA
+
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5167,6 +5361,15 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `PAG`
 
 ## SyTableFilter
+
+- **03/12/2026** — [SyTable(Server)] correction du system de réorganisation des colones (#2862)  
+  Release: `v1.2.3` · Hash: `fa4bbf9189e603758f4f02c219b9cdf0d06b6803` | pattern ARIA
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
 
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
@@ -5261,6 +5464,15 @@ Aucune amélioration d’accessibilité détectée.
 
 ## SyTablePagination
 
+- **03/12/2026** — [SyTable(Server)] correction du system de réorganisation des colones (#2862)  
+  Release: `v1.2.3` · Hash: `fa4bbf9189e603758f4f02c219b9cdf0d06b6803` | pattern ARIA
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
+
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5353,6 +5565,15 @@ Aucune amélioration d’accessibilité détectée.
   Labels PR: `PAG`
 
 ## TableBulkActions
+
+- **03/12/2026** — [SyTable(Server)] correction du system de réorganisation des colones (#2862)  
+  Release: `v1.2.3` · Hash: `fa4bbf9189e603758f4f02c219b9cdf0d06b6803` | pattern ARIA
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
 
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
@@ -5447,6 +5668,15 @@ Aucune amélioration d’accessibilité détectée.
 
 ## TableHeader
 
+- **03/12/2026** — [SyTable(Server)] correction du system de réorganisation des colones (#2862)  
+  Release: `v1.2.3` · Hash: `fa4bbf9189e603758f4f02c219b9cdf0d06b6803` | pattern ARIA
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
+
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5540,6 +5770,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## AutocompleteFilter
 
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
+
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5554,6 +5790,12 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.2` · Hash: `ad3306195e85f853ec49e9d77fc79f70bff673f1` | pattern ARIA
 
 ## DateFilter
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
 
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
@@ -5570,6 +5812,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## NumberFilter
 
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
+
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5584,6 +5832,12 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.2` · Hash: `ad3306195e85f853ec49e9d77fc79f70bff673f1` | pattern ARIA
 
 ## PeriodFilter
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
 
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
@@ -5600,6 +5854,12 @@ Aucune amélioration d’accessibilité détectée.
 
 ## SelectFilter
 
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
+
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5614,6 +5874,12 @@ Aucune amélioration d’accessibilité détectée.
   Release: `v1.0.2` · Hash: `ad3306195e85f853ec49e9d77fc79f70bff673f1` | pattern ARIA
 
 ## TextFilter
+
+- **27/11/2026** — ChipList, filtres : externalise les chaînes en dur (#2847)  
+  Release: `v1.2.3` · Hash: `2e5cba0751f0a46474f4eb358629075699a0e124` | pattern ARIA
+
+- **26/11/2026** — tests : ajout de tests d'accessibilité (#2845)  
+  Release: `v1.2.3` · Hash: `4301674a8f702edcbff9951f69956da378d5df3e` | mot-clé a11y · pattern ARIA
 
 - **16/11/2026** —  SyServerTable: corrections test accessibilité (#2794)  
   Release: `v1.2.2` · Hash: `29045f8a7340f19aab51c727e2990bb79560d2a8` | mot-clé a11y · pattern ARIA · label PR a11y
@@ -5667,6 +5933,10 @@ Aucune amélioration d’accessibilité détectée.
 
 ## UploadWorkflow
 
+- **07/12/2026** — UploadWorkflow : ajouter un aperçu PDF en lecture seule (#2884)  
+  Release: `v1.2.3` · Hash: `21c4012de67ac0971bcaf42cc4795d93d0f93671` | pattern ARIA
+  Labels PR: `Feature`
+
 - **11/03/2026** — Hx: replace hx to SyHeading (#1874)  
   Release: `v1.0.22` · Hash: `462a742899258fad303074faa447e8c8a2b109b2` | pattern ARIA · label PR a11y
   Labels PR: `Accessibility`
@@ -5693,6 +5963,9 @@ Aucune amélioration d’accessibilité détectée.
 Aucune amélioration d’accessibilité détectée.
 
 ## UserMenuBtn
+
+- **01/12/2026** — UserMenuBtn : Permettre un affichage multiligne  (#2838)  
+  Release: `v1.2.3` · Hash: `ac20cb16ce4d12e76ea5f066f62743f6702298c6` | pattern ARIA
 
 - **07/08/2026** — UserMenuBtn: improve responsive + a11y (#2470)  
   Release: `v1.1.4` · Hash: `39f7e1db8d96b9422e2b972fd423def3aa25a678` | mot-clé a11y
