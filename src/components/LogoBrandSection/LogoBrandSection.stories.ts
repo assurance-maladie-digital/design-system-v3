@@ -78,7 +78,7 @@ const meta = {
 			description: 'Affiche la version Avatar du logo de l’Assurance Maladie s’il y a une marque secondaire. Sinon, masque la signature.<br> Déprécié, la ronde seule ne devrait plus être utilisée.',
 		},
 		'homeLink': {
-			description: 'Le lien vers la page d’accueil. Fournir un objet vide pour désactiver le lien. Le nom accessible combine ariaLabel, les marques regroupées et locales.homeLinkLabel, séparés par des virgules. Une marque déjà présente dans ariaLabel est omise.',
+			description: 'Le lien vers la page d’accueil. Fournir un objet vide pour désactiver le lien. Le nom accessible combine ariaLabel, les textes visibles des logos et locales.homeLinkLabel, séparés par des virgules. Une marque déjà présente dans ariaLabel est omise.',
 			table: {
 				type: {
 					summary: '{ href?: string, to?: RouteLocationRaw, ariaLabel?: string }',

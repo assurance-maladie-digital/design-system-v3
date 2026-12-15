@@ -127,9 +127,16 @@
 	// Le lien porte les informations des logos effectivement rendus dans son contenu.
 	const homeLinkLabel = computed(() => {
 		const brand = groupSecondaryLogo.value ? secondaryLogo.value?.alt : undefined
-		const organism = isCompteAmeliMobile.value ? logoLocales.assuranceMaladie : undefined
+		const primaryLogoLabels = avatar.value
+			? []
+			: [
+				isCompteAmeliMobile.value ? undefined : logoLocales.organism,
+				logoLocales.assuranceMaladie,
+				isRisquePro.value ? logoLocales.risquePro : undefined,
+				!hideSignature.value && !isRisquePro.value ? logoLocales.signature : undefined,
+			]
 		const parts: string[] = []
-		for (const part of [props.homeLink?.ariaLabel, brand, organism, locales.value.homeLinkLabel]) {
+		for (const part of [props.homeLink?.ariaLabel, brand, ...primaryLogoLabels, locales.value.homeLinkLabel]) {
 			const label = part?.trim()
 			if (label && !parts.some(existing => existing.toLocaleLowerCase().includes(label.toLocaleLowerCase()))) {
 				parts.push(label)

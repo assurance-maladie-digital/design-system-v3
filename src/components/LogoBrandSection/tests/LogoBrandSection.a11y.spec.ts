@@ -25,6 +25,13 @@ describe('LogoBrandSection – accessibility (axe)', () => {
 			const links = wrapper.findAll('a[href]')
 			expect(links).toHaveLength(1)
 			expect(links[0]?.attributes('aria-label')).toContain('Retour')
+			expect(links[0]?.attributes('aria-label')).toContain('l’Assurance Maladie')
+			if (theme === 'compte-ameli' && mobileVersion) {
+				expect(links[0]?.attributes('aria-label')).not.toContain('Agir ensemble, protéger chacun')
+			}
+			else {
+				expect(links[0]?.attributes('aria-label')).toContain('Agir ensemble, protéger chacun')
+			}
 			expect(wrapper.get('a').get('img').attributes('alt')).toBe('')
 			expect(wrapper.get('svg[role="img"]').attributes('aria-hidden')).toBe('true')
 			assertNoA11yViolations(await axe(wrapper.element as HTMLElement), `LogoBrandSection – ${theme}`, { ignoreRules: ['region'] })

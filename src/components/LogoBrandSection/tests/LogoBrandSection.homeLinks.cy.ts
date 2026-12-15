@@ -41,7 +41,6 @@ describe('LogoBrandSection grouped home link', () => {
 			cy.press(Cypress.Keyboard.Keys.TAB)
 			cy.focused().should('have.attr', 'href', '#accueil')
 			cy.get('.vd-logo-brand-section').should('have.css', 'outline-style', 'solid')
-			cy.screenshot(`logo-brand-${variant.theme}-${variant.mobileVersion ? 'mobile' : 'desktop'}-focus`)
 			cy.press(Cypress.Keyboard.Keys.TAB)
 			cy.focused().should('have.attr', 'data-test-id', 'after')
 		})

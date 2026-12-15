@@ -41,17 +41,17 @@ describe('LogoBrandSection home links', () => {
 		const wrapper = mount(LogoBrandSection, {
 			props: { theme: 'ameli-pro', homeLink: { href: '/', ariaLabel: 'Accueil AmeliPro' } },
 		})
-		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil AmeliPro, Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil AmeliPro, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 		await wrapper.setProps({ homeLink: { href: '/', ariaLabel: 'Accueil AMELIPRO' } })
-		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil AMELIPRO, Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil AMELIPRO, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 		wrapper.unmount()
 	})
 
 	it('does not repeat a complete custom home label', () => {
 		const wrapper = mount(LogoBrandSection, {
-			props: { theme: 'ameli-pro', homeLink: { href: '/', ariaLabel: 'AmeliPro, Retour vers accueil du site' } },
+			props: { theme: 'ameli-pro', homeLink: { href: '/', ariaLabel: 'AmeliPro, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site' } },
 		})
-		expect(wrapper.get('a').attributes('aria-label')).toBe('AmeliPro, Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('AmeliPro, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 		wrapper.unmount()
 	})
 
@@ -59,9 +59,9 @@ describe('LogoBrandSection home links', () => {
 		const wrapper = mount(LogoBrandSection, {
 			props: { theme: 'ameli-pro', locales: { logoAmeliPro: 'Espace professionnel', homeLinkLabel: 'Accueil du portail' } },
 		})
-		expect(wrapper.get('a').attributes('aria-label')).toBe('Espace professionnel, Accueil du portail')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Espace professionnel, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Accueil du portail')
 		await wrapper.setProps({ locales: { logoAmeliPro: 'Portail professionnel' } })
-		expect(wrapper.get('a').attributes('aria-label')).toBe('Portail professionnel, Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Portail professionnel, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 		wrapper.unmount()
 	})
 
@@ -70,7 +70,7 @@ describe('LogoBrandSection home links', () => {
 			props: { theme: 'ameli-pro' },
 			slots: { default: '<a href="/partenaire">Partenaire</a>' },
 		})
-		expect(wrapper.get('a[href="/"]').attributes('aria-label')).toBe('Retour vers accueil du site')
+		expect(wrapper.get('a[href="/"]').attributes('aria-label')).toBe('Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 		expect(wrapper.get('a[href="/partenaire"]').element.parentElement?.closest('a')).toBeNull()
 		expect(wrapper.find('img').exists()).toBe(false)
 		wrapper.unmount()
@@ -90,5 +90,50 @@ describe('LogoBrandSection home links', () => {
 		expect(wrapper.get('img').attributes('alt')).toBe('Compte ameli')
 		expect(wrapper.get('img').element.closest('a')).toBeNull()
 		wrapper.unmount()
+	})
+
+	it.each(['ameli', 'ameli-pro'] as const)('includes the visible primary logo text in the %s link name', async (theme) => {
+		const wrapper = mount(LogoBrandSection, { props: { theme } })
+		try {
+			const desktopName = wrapper.get('a').attributes('aria-label')
+			expect(desktopName).toContain('Sécurité sociale')
+			expect(desktopName).toContain('l’Assurance Maladie')
+			expect(desktopName).toContain('Agir ensemble, protéger chacun')
+			await wrapper.setProps({ mobileVersion: true })
+			expect(wrapper.get('a').attributes('aria-label')).toContain('Agir ensemble, protéger chacun')
+			await wrapper.setProps({ reduceLogo: true })
+			const reducedName = wrapper.get('a').attributes('aria-label')
+			expect(reducedName).not.toContain('l’Assurance Maladie')
+			expect(reducedName).not.toContain('Sécurité sociale')
+			expect(reducedName).not.toContain('Agir ensemble, protéger chacun')
+		}
+		finally {
+			wrapper.unmount()
+		}
+	})
+
+	it('deduplicates a provided primary brand and omits the hidden mobile signature', () => {
+		const wrapper = mount(LogoBrandSection, {
+			props: { theme: 'compte-ameli', mobileVersion: true, homeLink: { href: '/', ariaLabel: 'Accueil l’Assurance Maladie' } },
+		})
+		try {
+			expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil l’Assurance Maladie, Compte ameli, Retour vers accueil du site')
+		}
+		finally {
+			wrapper.unmount()
+		}
+	})
+
+	it('includes the professional risk text without the absent signature', () => {
+		const wrapper = mount(LogoBrandSection, { props: { theme: 'risque-pro' } })
+		try {
+			const name = wrapper.get('a').attributes('aria-label')
+			expect(name).toContain('l’Assurance Maladie')
+			expect(name).toContain('Risques Professionnels')
+			expect(name).not.toContain('Agir ensemble, protéger chacun')
+		}
+		finally {
+			wrapper.unmount()
+		}
 	})
 })

@@ -365,7 +365,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.findAll('.vd-home-link')[1]?.element.tagName).toBe('DIV')
 	})
 
-	it('uses only the generic label when ariaLabel is not provided', () => {
+	it('includes the visible primary logo text when ariaLabel is not provided', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'],
@@ -375,7 +375,7 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.get('a').attributes('aria-label')).toBe('Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 	})
 
 	it('concatenates ariaLabel with the generic label when provided', () => {
@@ -388,6 +388,6 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil CNAM, Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil CNAM, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 	})
 })
