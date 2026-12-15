@@ -10,10 +10,12 @@ exports[`LogoBrandSection > renders correctly 1`] = `
   style="height: 64px;"
 >
   <a
+    aria-label="Retour vers accueil du site"
     class="vd-home-link"
     href="/"
   >
     <logo-stub
+    aria-hidden="true"
     arialabel="Retour vers accueil du site"
     avatar="false"
     class=""

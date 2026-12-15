@@ -217,7 +217,8 @@ describe('LogoBrandSection', () => {
 		})
 
 		const img = wrapper.find('.vd-home-link img')
-		expect(img.attributes('alt')).toBe('Compte ameli')
+		expect(img.attributes('alt')).toBe('')
+		expect(wrapper.get('a').attributes('aria-label')).toContain('Compte ameli')
 	})
 
 	it('renders correctly without signature', () => {
@@ -341,7 +342,9 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.findAll('.vd-home-link').length).toBe(2)
+		expect(wrapper.findAll('a').length).toBe(1)
+		expect(wrapper.get('a').attributes('aria-label')).toContain('AmeliPro')
+		expect(wrapper.get('img').attributes('alt')).toBe('')
 	})
 
 	it('renders correctly with secondaryLogoCtnComponent', () => {

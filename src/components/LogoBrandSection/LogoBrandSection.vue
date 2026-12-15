@@ -4,6 +4,7 @@
 	import { computed } from 'vue'
 	import type { RouteLocationRaw } from 'vue-router'
 	import Logo from '../Logo/Logo.vue'
+	import { locales as logoLocales } from '../Logo/locales'
 	import { dividerDimensionsMapping } from './dividerDimensionsMapping'
 	import { locales as defaultLocales } from './locales'
 	import { secondaryLogoMapping } from './secondaryLogoMapping'
@@ -108,33 +109,23 @@
 		return Boolean(secondaryLogo.value)
 	})
 
-	const hasSecondaryLogoLink = computed(() => {
+	const secondaryLogoIsDecorative = computed(() => {
 		return (
 			props.theme === 'ameli-pro'
 			|| props.theme === 'ameli'
+			|| isCompteAmeliMobile.value
 		)
 	})
 
 	const { containerComponent: logoContainerComponent, linkAttrs: homeLinkAttrs } = useHomeLinkFallback(() => props.homeLink)
 
-	// Le libellé du lien d'accueil : sans `ariaLabel`, on n'annonce que le libellé générique
-	// (une concaténation naïve produisait « undefined Retour vers accueil du site »).
+	// Le lien unique porte les informations des logos décoratifs.
 	const homeLinkLabel = computed(() => {
-		return [props.homeLink?.ariaLabel, locales.value.homeLinkLabel]
+		const brand = secondaryLogoIsDecorative.value ? secondaryLogo.value?.alt : undefined
+		const organism = isCompteAmeliMobile.value ? logoLocales.assuranceMaladie : undefined
+		return [props.homeLink?.ariaLabel, brand, organism, locales.value.homeLinkLabel]
 			.filter(Boolean)
 			.join(' ')
-	})
-
-	const secondaryLogoCtnComponent = computed(() => {
-		return hasSecondaryLogoLink.value
-			? logoContainerComponent.value
-			: 'div'
-	})
-
-	const secondaryLogoLabel = computed(() => {
-		return hasSecondaryLogoLink.value && secondaryLogo.value
-			? `${locales.value.homeLinkPrefix} ${secondaryLogo.value.alt}`
-			: null
 	})
 
 	const avatar = computed(() => {
@@ -204,6 +195,7 @@
 		<component
 			:is="logoContainerComponent"
 			v-bind="homeLinkAttrs"
+			:aria-label="logoContainerComponent === 'div' ? undefined : homeLinkLabel"
 			class="vd-home-link"
 		>
 			<Logo
@@ -211,6 +203,7 @@
 				:hide-organism="isCompteAmeliMobile"
 				:risque-pro="isRisquePro"
 				:aria-label="homeLinkLabel"
+				:aria-hidden="logoContainerComponent === 'div' ? undefined : true"
 				:avatar="avatar"
 				:size="logoSize"
 				:class="{ 'mr-2': avatar }"
@@ -232,18 +225,15 @@
 				<path d="M14.3 49.3c-.2 0-.4-.2-.4-.4V14.2c0-.2.2-.4.4-.4.3 0 .5.2.5.4v34.7c0 .2-.2.4-.5.4Z" />
 			</svg>
 
-			<component
-				:is="secondaryLogoCtnComponent"
+			<div
 				v-if="secondaryLogo"
-				v-bind="secondaryLogoCtnComponent === 'div' ? {} : homeLinkAttrs"
-				:aria-label="secondaryLogoLabel"
 				class="vd-home-link"
 			>
 				<img
 					:src="secondaryLogo.src"
-					:alt="secondaryLogo.alt"
+					:alt="secondaryLogoIsDecorative ? '' : secondaryLogo.alt"
 				>
-			</component>
+			</div>
 
 			<div
 				v-else-if="showBrandContent"
