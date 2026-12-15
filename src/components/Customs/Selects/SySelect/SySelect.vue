@@ -687,9 +687,6 @@
 			inputElement.setAttribute('role', 'combobox')
 			inputElement.setAttribute('aria-expanded', isOpenValue ? 'true' : 'false')
 			inputElement.setAttribute('aria-haspopup', 'listbox')
-			// Le champ est non éditable : la saisie parcourt les options sans autocomplétion.
-			inputElement.removeAttribute('aria-autocomplete')
-
 			// On rattache aria-describedby à l'input
 			if (describedBy && describedBy.trim().length > 0) {
 				inputElement.setAttribute('aria-describedby', describedBy)
