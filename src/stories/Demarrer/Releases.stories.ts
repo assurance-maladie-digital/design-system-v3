@@ -112,7 +112,7 @@ const releaseAlerts: ReleaseAlert[] = [
 				link: { intro: 'Pour plus de détails, voir la page', href: '/?path=/docs/composants-tableaux-sytable--docs', text: 'SyTable' },
 			},
 			{
-				title: 'vue-router et props `to`',
+				title: 'vue-router et props to',
 				items: [
 					{
 						label: 'peerDependency optionnelle',
