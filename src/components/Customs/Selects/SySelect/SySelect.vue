@@ -687,8 +687,8 @@
 			inputElement.setAttribute('role', 'combobox')
 			inputElement.setAttribute('aria-expanded', isOpenValue ? 'true' : 'false')
 			inputElement.setAttribute('aria-haspopup', 'listbox')
-			// On ajoute aria-autocomplete="list" pour le role combobox
-			inputElement.setAttribute('aria-autocomplete', 'list')
+			// Le champ est non éditable : la saisie parcourt les options sans autocomplétion.
+			inputElement.removeAttribute('aria-autocomplete')
 
 			// On rattache aria-describedby à l'input
 			if (describedBy && describedBy.trim().length > 0) {
@@ -1163,6 +1163,7 @@
 				@keydown.end.prevent="handleEndKey"
 				@keydown.page-up.prevent="handlePageUpKey"
 				@keydown.page-down.prevent="handlePageDownKey"
+				@keydown="handleCharacterKey"
 				@click.stop
 			>
 				<li

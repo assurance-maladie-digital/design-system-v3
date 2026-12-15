@@ -220,6 +220,37 @@ describe('useSySelectKeyboard', () => {
 	})
 
 	describe('handleCharacterKey', () => {
+		const typeKey = (key: string) => keyboard.handleCharacterKey({ key, ctrlKey: false, altKey: false, metaKey: false } as KeyboardEvent)
+
+		it('recherche le préfixe complet et réinitialise après une pause', () => {
+			const clock = vi.spyOn(Date, 'now').mockReturnValue(1000)
+			try {
+				formattedItems.value = [{ text: 'Banane' }, { text: 'Belgique' }, { text: 'Espagne' }]
+				isOpen.value = true
+				typeKey('b')
+				expect(keyboard.activeDescendantId.value).toBe('option-0')
+				clock.mockReturnValue(1100)
+				typeKey('e')
+				expect(keyboard.activeDescendantId.value).toBe('option-1')
+				clock.mockReturnValue(2000)
+				typeKey('e')
+				expect(keyboard.activeDescendantId.value).toBe('option-2')
+			}
+			finally {
+				clock.mockRestore()
+			}
+		})
+
+		it('parcourt les options de même initiale quand la touche est répétée', () => {
+			formattedItems.value = [{ text: 'Banane' }, { text: 'Belgique' }, { text: 'Bordeaux' }]
+			isOpen.value = true
+			typeKey('b')
+			typeKey('b')
+			expect(keyboard.activeDescendantId.value).toBe('option-1')
+			typeKey('b')
+			expect(keyboard.activeDescendantId.value).toBe('option-2')
+		})
+
 		it('trouve et sélectionne un élément commençant par le caractère donné', () => {
 			// Menu déjà ouvert, pas besoin d'attendre nextTick
 			isOpen.value = true

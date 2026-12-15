@@ -52,6 +52,9 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	// Vrai quand une touche ouvre la liste en choisissant elle-même l'option à activer
 	// (flèche haut, Home, End…) : le watcher d'ouverture ne doit pas la remplacer.
 	let openingWithExplicitFocus = false
+	let searchText = ''
+	let lastSearchTime = 0
+	const searchDelay = 700
 
 	/**
 	 * Option activée à l'ouverture de la liste (clic, Entrée, Espace, flèche bas)
@@ -181,9 +184,10 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	}
 
 	// Find the next item that starts with the given character
-	const findItemStartingWith = (char: string) => {
+	const findItemStartingWith = (char: string, includeCurrent = false) => {
 		const lowerChar = char.toLowerCase()
-		const startIndex = findSelectedItemIndex() + 1
+		const currentIndex = findSelectedItemIndex()
+		const startIndex = Math.max(0, currentIndex + (includeCurrent ? 0 : 1))
 
 		// Search from current position to end
 		for (let i = startIndex; i < formattedItems.value.length; i++) {
@@ -272,7 +276,14 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 		if (event.key.length !== 1) return
 		if (!event.key.match(/\S/)) return
 
-		const index = findItemStartingWith(event.key)
+		const now = Date.now()
+		const previous = now - lastSearchTime < searchDelay ? searchText : ''
+		const key = event.key.toLowerCase()
+		// Les frappes répétées parcourent les options de même initiale.
+		const cycling = previous.length > 0 && [...previous].every(char => char === key)
+		searchText = cycling ? key : previous + key
+		lastSearchTime = now
+		const index = findItemStartingWith(searchText, Boolean(previous) && !cycling)
 		if (index < 0) return
 
 		if (!isOpen.value) {
@@ -367,6 +378,8 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 			})
 		}
 		else {
+			searchText = ''
+			lastSearchTime = 0
 			// Conserver lastFocusedIndex mais effacer le focus visuel et ARIA
 			clearVisualFocus()
 		}
