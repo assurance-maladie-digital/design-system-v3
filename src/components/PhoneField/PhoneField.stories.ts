@@ -86,14 +86,14 @@ const meta = {
 			table: {
 				type: {
 					summary: 'Indicatif[]',
-					details: `{
+					detail: `{
 	code: string
 	abbreviation: string
 	country: string
 	countryFr?: string
 	mask?: string
 	phoneLength?: number
-}[]					
+}[]
 ` },
 			},
 			control: 'object',
@@ -131,7 +131,26 @@ const meta = {
 			description: 'Valeur de l\'attribut `autocomplete` pour le champ numéro de téléphone. Valeurs recommandées selon le scénario :\n\n- `tel-national` (défaut) — numéro sans indicatif, lorsque le composant est en mode deux champs (`withCountryCode`).\n- `tel` — numéro complet avec indicatif intégré, pour un champ unique sans sélecteur de pays.\n- `tel-extension` — poste ou extension téléphonique.',
 		},
 		'displayAsterisk': { control: 'boolean' },
-		'update:modelValue': {
+		'dialCodeList': {
+			description: 'Liste des indicatifs disponibles, avec leur texte d\'affichage. Accessible via template ref du composant.',
+			table: {
+				type: {
+					summary: 'Indicatif[]',
+					detail: `{
+	code: string
+	abbreviation: string
+	country: string
+	countryFr?: string
+	mask?: string
+	phoneLength?: number
+	displayText: string
+	plainDisplayText: string
+}[]`,
+				},
+				category: 'exposed',
+			},
+		},
+		'onUpdate:modelValue': {
 			action: 'update:modelValue',
 			table: {
 				type: {
@@ -159,19 +178,19 @@ const meta = {
 			},
 			description: 'N\'entoure pas le champ d\'un élément `<fieldset>`',
 		},
-		'update:dialCodeModel': {
+		'onUpdate:dialCodeModel': {
 			action: 'update:dialCodeModel',
 			table: {
 				type: {
 					summary: 'Indicatif',
-					details: `{
+					detail: `{
 	code: string
 	abbreviation: string
 	country: string
 	countryFr?: string
 	mask?: string
 	phoneLength?: number
-}					
+}
 `,
 				},
 			},
@@ -187,6 +206,10 @@ const meta = {
 export default meta
 
 type Story = StoryObj<typeof meta>
+
+const defaultDecorator = () => ({
+	template: '<div class="pa-4 mb-8"><story/></div>',
+})
 
 export const Default: Story = {
 	parameters: {
@@ -215,7 +238,7 @@ export const Default: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -241,21 +264,7 @@ export const Default: Story = {
 		readonly: false,
 		disabled: false,
 	} as Record<string, unknown>,
-	render: (args) => {
-		return {
-			components: { PhoneField },
-			setup() {
-				return { args }
-			},
-			template: `
-				<div class="pa-4 mb-8">
-					<PhoneField
-						v-bind="args"
-					/>
-				</div>
-			`,
-		}
-	},
+	decorators: [defaultDecorator],
 }
 
 export const Required: Story = {
@@ -285,7 +294,7 @@ export const Required: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -397,6 +406,7 @@ const phoneNumber = ref('')
 export const MobileAccessibilityGuideline: Story = {
 	...Default,
 	decorators: [
+		defaultDecorator,
 		() => ({
 			template: '<div style="max-width: 320px;"><story/></div>',
 		}),
@@ -428,7 +438,7 @@ export const MobileAccessibilityGuideline: Story = {
 				<script setup lang="ts">
 					import { ref } from 'vue'
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 				</script>
 				`,
@@ -593,7 +603,7 @@ Les attributs \`autocomplete\` permettent aux navigateurs et aux outils d'assist
 			Les attributs <code>autocomplete</code> permettent aux navigateurs de remplir automatiquement 
 			les champs avec les bonnes informations utilisateur.
 		</p>
-		
+
 		<div class="mb-6">
 			<h4 class="mb-2">Avec indicatif pays (autocomplete="tel-country-code")</h4>
 			<PhoneField
@@ -684,7 +694,7 @@ const phoneValue3 = ref('')
 						Les attributs <code>autocomplete</code> permettent aux navigateurs de remplir automatiquement 
 						les champs avec les bonnes informations utilisateur.
 					</p>
-					
+
 					<div class="mb-6">
 						<h4 class="mb-2">Avec indicatif pays (autocomplete="tel-country-code")</h4>
 						<PhoneField
@@ -761,7 +771,7 @@ export const CustomIndicatifs: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -840,7 +850,7 @@ export const DisplayFormatCode: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -910,7 +920,7 @@ export const DisplayFormatCodeAbbreviation: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -980,7 +990,7 @@ export const DisplayFormatCodeCountry: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -1050,7 +1060,7 @@ export const DisplayFormatCountry: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -1120,7 +1130,7 @@ export const DisplayFormatAbbreviation: Story = {
 				code: `
 				<script setup lang="ts">
 					import { PhoneField } from '@cnamts/synapse'
-					
+
 					const modelValue = ref('')
 					const required = ref(true)
 					const withCountryCode = ref(true)
@@ -1192,19 +1202,17 @@ export const DefaultDialCode: Story = {
 				<script setup lang="ts">
 					import { ref } from 'vue'
 					import { PhoneField } from '@cnamts/synapse'
-					
 					const modelValue = ref('')
-					
 					// Indicatifs personnalisés
 					const customIndicatifs = [
 						{ code: '+3433', country: 'Exemple', abbreviation: 'EX', phoneLength: 10, mask: '## ## ## ## ##' },
 						{ code: '+34', country: 'Espagne', abbreviation: 'ES', phoneLength: 9, mask: '### ### ###' },
 						{ code: '+41', country: 'Suisse', abbreviation: 'CH', phoneLength: 9, mask: '### ### ###' },
 					]
-					
+
 					// Pré-sélection de l'indicatif Exemple
 					const dialCodeModel = ref(customIndicatifs.find(ind => ind.country === 'Exemple'))
-					
+
 					const required = ref(true)
 					const withCountryCode = ref(true)
 					const displayFormat = ref('code-country')
@@ -1278,13 +1286,13 @@ export const DefaultDialCodeStandard: Story = {
 				<script setup lang="ts">
 					import { ref } from 'vue'
 					import { PhoneField, indicatifs } from '@cnamts/synapse'
-					
+
 					// Modèle pour le numéro de téléphone
 					const phone = ref('')
-					
+
 					// Recherche de l'indicatif France dans les indicatifs standards
 					const franceIndicatif = indicatifs.find(ind => ind.country === 'France')
-					
+
 					// Pré-remplissage avec l'indicatif France
 					const dialCodeModel = ref(franceIndicatif)
 				</script>

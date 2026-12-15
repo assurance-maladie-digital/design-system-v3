@@ -138,7 +138,7 @@ const meta: Meta<typeof PeriodField> = {
 			fromDate: Readonly<Ref<readonly string[]>>,
 			toDate: Readonly<Ref<readonly string[]>>
 		}` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		warnings: {
@@ -148,7 +148,7 @@ const meta: Meta<typeof PeriodField> = {
 			fromDate: Readonly<Ref<readonly string[]>>,
 			toDate: Readonly<Ref<readonly string[]>>
 		}` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		successes: {
@@ -158,28 +158,28 @@ const meta: Meta<typeof PeriodField> = {
 			fromDate: Readonly<Ref<readonly string[]>>,
 			toDate: Readonly<Ref<readonly string[]>>
 		}` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		isValid: {
 			description: 'Vrai si le champ est valide.',
 			table: {
 				type: { summary: 'boolean' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		validateOnSubmit: {
 			description: 'Fonction qui permet de déclencher la validation du champ.',
 			table: {
 				type: { summary: '() => promise<boolean>' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		clearValidation: {
 			description: 'Fonction qui permet de réinitialiser la validation du champ.',
 			table: {
 				type: { summary: '() => void' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 	},
