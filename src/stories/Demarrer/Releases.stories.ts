@@ -46,6 +46,110 @@ type ReleaseAlert = {
 
 const releaseAlerts: ReleaseAlert[] = [
 	{
+		id: 'v1-2-3-behavior',
+		releaseVersion: 'v1.2.3',
+		type: 'info',
+		variant: 'tonal',
+		title: 'Changements de comportement',
+		paragraphs: [
+			'Ce sont des corrections ou des améliorations, mais un projet existant peut devoir adapter son code, ses tests ou ses baselines visuelles. Les changements sont regroupés par thème.',
+		],
+		groups: [
+			{
+				title: 'SySelect : option par défaut',
+				items: [
+					{
+						label: 'Nouvelle prop `defaultOptionValue`',
+						text: 'L\'option par défaut se déclare par sa valeur : la détection d\'après le libellé (`-choisir-`, `- Sélectionner -`) est supprimée. Sans cette prop, une telle option devient sélectionnable et sa valeur est émise.',
+					},
+					{
+						label: 'Filtres select de `SyTable` / `SyServerTable`',
+						text: 'Déclarez l\'option par défaut dans la colonne avec `filterDefaultOptionValue`.',
+					},
+				],
+				components: ['SySelect', 'SyTable', 'SyServerTable'],
+				link: { intro: 'Pour plus de détails, voir la page', href: '/?path=/docs/composants-formulaires-selects-syselect--docs', text: 'SySelect' },
+			},
+			{
+				title: 'UserMenuBtn : contenu du menu',
+				items: [
+					{
+						label: 'Slot par défaut',
+						text: 'Il ne remplace plus que l\'option de déconnexion, au lieu de tout le contenu du menu. Migrez les actions vers `menuItems` et réservez le nouveau slot `menu-header` aux informations.',
+					},
+					{
+						label: '`vuetifyOptions.identityListItem`',
+						text: 'Il s\'applique à une `div` située hors du `ul[role="menu"]`, et non plus à un `li`. Adaptez les attributs et sélecteurs CSS qui supposaient l\'ancienne structure.',
+					},
+				],
+				components: ['UserMenuBtn'],
+				link: { intro: 'Pour plus de détails, voir la page', href: '/?path=/docs/composants-boutons-usermenubtn--docs', text: 'UserMenuBtn' },
+			},
+			{
+				title: 'DialogBox : focus et scrim',
+				items: [
+					{
+						label: '`retainFocus`',
+						text: 'Elle est retirée du type public et ignorée à l\'exécution : DialogBox gère elle-même le focus. Supprimez-la de vos usages.',
+					},
+					{
+						label: '`scrim`',
+						text: 'C\'est désormais une prop officielle. Une valeur passée jusqu\'ici était ignorée ; elle est appliquée, y compris avec `draggable`. Vérifiez le rendu des DialogBox concernées.',
+					},
+				],
+				components: ['DialogBox'],
+				link: { intro: 'Pour plus de détails, voir la page', href: '/?path=/docs/composants-feedback-dialogbox--docs', text: 'DialogBox' },
+			},
+			{
+				title: 'Tableaux : ordre des colonnes',
+				items: [
+					{
+						label: '`order` des headers',
+						text: 'Il n\'est plus renuméroté au montage : avec `enableColumnControls`, une colonne sans `order` s\'affiche en premier. Renseignez `order` sur toutes les colonnes ou sur aucune.',
+					},
+				],
+				components: ['SyTable', 'SyServerTable'],
+				link: { intro: 'Pour plus de détails, voir la page', href: '/?path=/docs/composants-tableaux-sytable--docs', text: 'SyTable' },
+			},
+			{
+				title: 'vue-router et props `to`',
+				items: [
+					{
+						label: 'peerDependency optionnelle',
+						text: '`vue-router` est déclaré en `^4.4.0` et n\'est plus importé dans le bundle. Avec une version 4 antérieure à 4.4, mettez-le à jour pour que les types des props `to` se résolvent. Sans routeur, aucune action.',
+					},
+					{
+						label: '`to` des liens de `FooterBar`',
+						text: 'Il est typé `RouteLocationRaw` : une valeur qui n\'est pas une route valide est désormais signalée au typecheck.',
+					},
+					{
+						label: '`to` d\'`AmeliproPagination` et `ServiceMenu` (non cassant)',
+						text: 'Il accepte aussi un objet de route, par exemple `{ name: \'messagerie\' }`.',
+					},
+				],
+				components: ['FooterBar', 'AmeliproPagination', 'ServiceMenu'],
+			},
+			{
+				title: 'Tests et affichage',
+				items: [
+					{
+						label: 'Bouton de suppression de `ChipList`',
+						text: 'Son nom accessible n\'a plus de guillemets simples : « Supprimer le filtre Paris ». Adaptez les tests qui ciblent le bouton par son nom.',
+					},
+					{
+						label: 'Messages d\'erreur de `NirField`',
+						text: 'Les messages par défaut sont reformulés. Mettez à jour les tests qui vérifient ces textes, ou surchargez-les via `customLocale`.',
+					},
+					{
+						label: 'Ajustements visuels, sans impact sur le code',
+						text: 'Opacité « medium emphasis » portée à 75 % dans les thèmes `cnam`, `pa` et `ap` (texte secondaire plus foncé, y compris dans les composants Vuetify), fond de `FooterBar` en thème `ap`, image du `Captcha` adaptée aux conteneurs étroits, message de `FileList`. Seuls les tests de captures d\'écran concernés sont à mettre à jour.',
+					},
+				],
+				components: ['ChipList', 'NirField', 'FooterBar', 'Captcha', 'FileList'],
+			},
+		],
+	},
+	{
 		id: 'v1-2-2-behavior',
 		releaseVersion: 'v1.2.2',
 		type: 'info',
