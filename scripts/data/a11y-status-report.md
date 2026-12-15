@@ -59,7 +59,6 @@ Généré le: 15/12/2026
 | **NotFoundPage** | ✅ Oui | ✅ Non | ✅ Complète | ✅ Oui | ✅ |
 | **NotificationBar** | ✅ Oui | ✅ Non | ✅ Complète | ✅ Oui | ✅ |
 | **PageContainer** | ✅ Oui | ✅ Non | ✅ Complète | ✅ Oui | ✅ |
-| **PageLayout** | ✅ Oui | ✅ Non | ✅ Complète | ❌ Non | ✅ |
 | **PaginatedTable** | ✅ Oui | ❌ Oui | ✅ Complète | ❌ Non | ❌ |
 | **PasswordField** | ✅ Oui | ✅ Non | ✅ Complète | ✅ Oui | ✅ |
 | **PeriodField** | ✅ Oui | ✅ Non | ✅ Complète | ❌ Non | ✅ |
@@ -83,4 +82,4 @@ Généré le: 15/12/2026
 | **UploadWorkflow** | ✅ Oui | ✅ Non | ✅ Complète | ❌ Non | ✅ |
 | **UserMenuBtn** | ✅ Oui | ✅ Non | ✅ Complète | ❌ Non | ✅ |
 
-**Total des composants conformes : 75 / 78 (96.15%)**
+**Total des composants conformes : 74 / 77 (96.10%)**

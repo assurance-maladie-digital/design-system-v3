@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-15T11:11:46.435Z",
-  "compliantCount": 75,
-  "totalCount": 78,
-  "percentage": "96.15",
+  "date": "2026-12-15T11:29:23.280Z",
+  "compliantCount": 74,
+  "totalCount": 77,
+  "percentage": "96.10",
   "results": [
     {
       "componentName": "Accordion",
@@ -663,18 +663,6 @@
       "deprecated": false,
       "version": "1.0.21",
       "versionDate": "25/02/2026"
-    },
-    {
-      "componentName": "PageLayout",
-      "hasA11yTests": true,
-      "hasA11yDisabledInStories": false,
-      "mdxStatus": "Complète",
-      "isFullyCompliant": true,
-      "storybookTitle": "Composants/Layout/PageLayout",
-      "hasManualAudit": false,
-      "deprecated": false,
-      "version": null,
-      "versionDate": null
     },
     {
       "componentName": "PaginatedTable",
