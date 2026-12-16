@@ -12,9 +12,13 @@ const files = [
 describe('contraste de l\'état warning (RGAA 3.2 / 3.3)', () => {
 	it.each(files)('%s n\'utilise ni --v-theme-warning ni --v-theme-border-warning dans ses styles', (file) => {
 		const source = readFileSync(resolve(process.cwd(), file), 'utf-8')
-		const styles = source.slice(source.indexOf('<style'))
+		const styleStart = source.indexOf('<style')
 
-		expect(styles).not.toMatch(/--v-theme-warning\b/)
+		expect(styleStart).toBeGreaterThan(-1)
+		const styles = source.slice(styleStart)
+
+		// (?![-\w]) : exclut les tokens légitimes comme --v-theme-warning-variant
+		expect(styles).not.toMatch(/--v-theme-warning(?![-\w])/)
 		expect(styles).not.toContain('--v-theme-border-warning')
 	})
 
