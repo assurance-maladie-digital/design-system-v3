@@ -419,7 +419,7 @@
 		</SyTable>
 	</div>
 </template>
-<style>
+<style lang="scss" scoped>
 .quality-filters {
 	display: grid;
 	grid-template-columns: 260px 1fr auto;
@@ -461,11 +461,11 @@
 	max-width: none;
 }
 
-.component-status-page :deep(.v-table__wrapper) {
+.component-status-page .v-table__wrapper {
 	overflow-x: auto;
 }
 
-.component-status-page :deep(table) {
+.component-status-page table {
 	min-width: 1600px;
 }
 
@@ -476,7 +476,7 @@
 	gap: 8px;
 }
 
-.theme-chips :deep(.v-chip) {
+.theme-chips .v-chip {
 	min-width: 120px;
 	justify-content: center;
 	text-decoration: none;
