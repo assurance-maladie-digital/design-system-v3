@@ -31,6 +31,10 @@ describe('SySelect – accessibility (axe)', () => {
 			await flushPromises()
 			const activeId = input.attributes('aria-activedescendant')
 			expect(activeId && document.getElementById(activeId)?.textContent).toContain('Belgique')
+
+			// La listbox est ouverte : on couvre aussi cet état avec axe.
+			const results = await axe(document.body)
+			assertNoA11yViolations(results, 'SySelect – navigation clavier par préfixe', { ignoreRules: ['region'] })
 		}
 		finally {
 			wrapper.unmount()
