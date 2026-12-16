@@ -126,7 +126,7 @@ Cette structure est la bonne base, mais elle ne suffit pas seule : l'ouverture d
 
 ### C — Prototype complet sur Vuetify (Playground)
 
-La structure B a été développée jusqu'au comportement de la maquette PA, puis testée dans le Playground. Comme `dev/Playground.vue` ne peut pas être commité (bloqué par le hook de pre-commit), le prototype est conservé avec l'étude, dans `dev/Etudes/etude-vlist-2634/` :
+La structure B a été développée jusqu'au comportement de la maquette PA, puis testée dans le Playground. Comme `dev/Playground.vue` ne peut pas être commité (bloqué par le hook de pre-commit), le prototype est conservé avec l'étude, dans `dev/Etudes/Traité/etude-vlist-2634/` :
 
 - `DemoVListNav.vue` : la page de démonstration, avec le sous-menu « Dossiers client » et les entrées de la maquette (« Pièces justificatives » est une donnée d'exemple, le contenu de ce niveau n'étant pas maquetté) ;
 - `VListNavPanel.vue` (environ 330 lignes) : le panneau, récursif pour les sous-niveaux.
@@ -135,7 +135,7 @@ La structure B a été développée jusqu'au comportement de la maquette PA, pui
 
 ```vue
 <script setup lang="ts">
-	import DemoVListNav from './Etudes/etude-vlist-2634/DemoVListNav.vue'
+	import DemoVListNav from './Etudes/Traité/etude-vlist-2634/DemoVListNav.vue'
 </script>
 
 <template>
@@ -224,7 +224,7 @@ L'affichage des actions au survol et au focus cible aussi `.v-list-item__append`
 
 Passer du Playground à un composant du DS :
 
-1. **Déplacer** `dev/Etudes/etude-vlist-2634/VListNavPanel.vue` vers `src/components/SyNavList/` (nom à définir), avec `types.ts`, l'export dans `src/components/index.ts`, la documentation `*.mdx` et les stories.
+1. **Déplacer** `dev/Etudes/Traité/etude-vlist-2634/VListNavPanel.vue` vers `src/components/SyNavList/` (nom à définir), avec `types.ts`, l'export dans `src/components/index.ts`, la documentation `*.mdx` et les stories.
 2. **Libellés** : passer les textes écrits en dur (« afficher / masquer le sous-menu », « Sous-menu … ») dans `locales.ts`, avec des fonctions à paramètre, surchargeables par la prop `locales`.
 3. **Liens** : remplacer les ancres de démonstration par le motif de `FooterBar.vue:85-93` (`<component :is="item.href ? 'a' : 'RouterLink'">`), pour obtenir `aria-current="page"` sur la page active via `RouterLink`.
 4. **Boutons** : essayer `SyIconButton` à la place de `VBtn` (nom accessible obligatoire). Il transmet bien `aria-expanded` et `aria-controls` (vérifié) ; reste à vérifier qu'on peut le ramener à 28 px (contournement 5).
@@ -234,7 +234,7 @@ Passer du Playground à un composant du DS :
 
 ## Implémentation : `SyNavList` (option 2a)
 
-Le composant est dans `src/components/SyNavList/`, exporté dans la catégorie Navigation de `src/components/index.ts` avec ses types (`SyNavListItem`, `SyNavListAction`, `SyNavListLocales`, `SyNavListActionsVisibility`). Dans la documentation, il est classé dans la rubrique **Labs** (composants en cours de validation, API susceptible d'évoluer dans une version mineure), avec une page `Labs/Introduction` et un bandeau en tête de sa page. L'ajout est documenté dans `dev/ReleasesAlerts/v1.2.2.md`. Le prototype C reste dans `dev/Etudes/etude-vlist-2634/` comme référence de l'étude.
+Le composant est dans `src/components/SyNavList/`, exporté dans la catégorie Navigation de `src/components/index.ts` avec ses types (`SyNavListItem`, `SyNavListAction`, `SyNavListLocales`, `SyNavListActionsVisibility`). Dans la documentation, il est classé dans la rubrique **Labs** (composants en cours de validation, API susceptible d'évoluer dans une version mineure), avec une page `Labs/Introduction` et un bandeau en tête de sa page. L'ajout est documenté dans `dev/ReleasesAlerts/v1.2.2.md`. Le prototype C reste dans `dev/Etudes/Traité/etude-vlist-2634/` comme référence de l'étude.
 
 | Fichier | Rôle |
 |---|---|
@@ -615,7 +615,7 @@ Usage côté produit :
 - [x] Recensement des composants du Design System qui gèrent une navigation ou des sous-niveaux.
 - [x] Maquettes Figma (lecture via le connecteur Figma) : captures des deux nœuds et de l'en-tête de la page Synapse, structure des calques (`List-element`, `List-element [TEST]`, cadre `SLOT ACTION`), variables appliquées à une entrée au survol.
 - [x] `SyIconButton` (test temporaire, jsdom) : `aria-expanded` et `aria-controls` passés en attributs sont rendus sur le `<button>`, avec `aria-label` et `title` issus de `label` ; l'élément racine est le `<button>` ; un clic émet une fois `click-icon-button`.
-- [x] Prototype C (`dev/Etudes/etude-vlist-2634/`, testé via le Playground) : ESLint et `vue-tsc` sans erreur, vérifiés aussi après le déplacement ; comportement testé dans jsdom (test temporaire, supprimé) et dans Chrome headless piloté au clavier et à la souris (survol, tabulation, Entrée, flèches, Échap), à 1200 et 320 px ; axe-core 4.14 injecté dans la page ; mesures des critères C1 à C5 avant et après correction ; captures comparées à la maquette PA.
+- [x] Prototype C (`dev/Etudes/Traité/etude-vlist-2634/`, testé via le Playground) : ESLint et `vue-tsc` sans erreur, vérifiés aussi après le déplacement ; comportement testé dans jsdom (test temporaire, supprimé) et dans Chrome headless piloté au clavier et à la souris (survol, tabulation, Entrée, flèches, Échap), à 1200 et 320 px ; axe-core 4.14 injecté dans la page ; mesures des critères C1 à C5 avant et après correction ; captures comparées à la maquette PA.
 - [x] Tanaguru : 0 erreur, testé en local sur le Playground (30/10/2026), après les corrections C1 à C5. À relancer sur la story du composant, dans le deploy preview de la PR.
 - [x] `SyNavList` (option 2a) : 86 tests unitaires, axe et stories ; 24 tests Cypress passés en local (captures supprimées, baselines à produire par la CI) ; mesures dans Chrome sur les stories, au clavier et à la souris réelle ; `pnpm build`, ESLint, Stylelint et `vue-tsc` sans erreur. Détail dans « Implémentation ».
 - [ ] Tanaguru sur la story `SyNavList`, dans le deploy preview de la PR.

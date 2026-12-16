@@ -8,6 +8,7 @@ const meta: Meta<typeof SyBtnMenu> = {
 	title: 'Composants/Navigation/SyBtnMenu',
 	component: SyBtnMenu,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=11595-59569' },
 		layout: 'fullscreen',
 		controls: { exclude: ['modelValue', 'label', 'required', 'isOpen', 'formattedItems', 'selectedItem'] },
 	},

@@ -22,7 +22,8 @@
 		helpDesk: '3648',
 		tagTitle: 'h3',
 		isClearable: false,
-		locale: navigator.language,
+		// navigator is unavailable during SSR: fall back to French on the server
+		locale: () => (typeof navigator !== 'undefined' ? navigator.language : 'fr'),
 		locales: () => ({}),
 		...validationPropsDefaults,
 		required: true,

@@ -116,3 +116,29 @@ Dépendances déclarées par `@cnamts/synapse` et paquets à installer côté pr
 | [Patches pnpm](./Dependances/README.md#patches-appliqués-via-pnpm) | Patch Vuetify (fix SCSS `@use`), patch undici orphelin — contenu, justification, procédure de mise à jour |
 
 ---
+
+### 🔍 [Review](./Review/README.md)
+
+Charte review et IA : les règles de review de l'équipe.
+
+| Sujet | Contenu |
+|---|---|
+| [Avant la PR](./Review/README.md#avant-la-pr--lauteur) | Ce que fait l'auteur, et comment lancer la passe IA avec la skill `review` |
+| [Pendant la review](./Review/README.md#pendant-la-review--le-reviewer) | Ce que fait le reviewer |
+| [Niveaux de commentaires](./Review/README.md#trois-niveaux-de-commentaires) | `bloquant:`, `suggestion:`, `détail:` et leur effet sur le merge |
+| [Deux tours maximum](./Review/README.md#deux-tours-maximum) | Déroulé des tours et sortie par un appel |
+| [Skill review](./Review/SkillReview.md) | Ce que fait la skill `review`, comment la lancer et comment lire ses constats |
+
+---
+
+### 🧩 [Skill Synapse](./SkillSynapse/README.md)
+
+La skill qui apprend aux assistants IA des projets à utiliser Synapse.
+
+| Sujet | Contenu |
+|---|---|
+| [L'installer dans un projet](./SkillSynapse/README.md#linstaller-dans-un-projet) | Dossier à copier, connexion au serveur MCP, vérification |
+| [Code Vue](./SkillSynapse/README.md#ce-quelle-fait-pour-le-code-vue) | Les étapes et les règles que suit l'assistant |
+| [Maquettes Figma](./SkillSynapse/README.md#ce-quelle-fait-pour-une-maquette-figma) | Les fichiers de référence et leurs limites |
+
+---

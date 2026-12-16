@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { VList } from 'vuetify/components'
-import { nextTick } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import SySelect from '../SySelect.vue'
 import SyForm from '@/components/Customs/SyForm/SyForm.vue'
 
@@ -232,6 +232,30 @@ describe('SySelect.vue', () => {
 			expect(details.find('.help-text-below').text()).toContain('Texte d\'aide')
 			// Le message reste avant le texte d'aide
 			expect(details.text().indexOf('Erreur de test')).toBeLessThan(details.text().indexOf('Texte d\'aide'))
+
+			wrapper.unmount()
+		})
+
+		// Regression (opacity stacking): the help text of a disabled field used to
+		// carry the text-disabled utility class while Vuetify already dims the
+		// .v-input__details block that contains it (compounding down to ~5 %).
+		// The disabled dimming must come from the parent block only.
+		it('does not stack disabled dimming on the help text of a disabled field', () => {
+			const wrapper = mount(SySelect, {
+				props: {
+					helpText: 'Texte d\'aide',
+					errorMessages: ['Erreur de test'],
+					disabled: true,
+				},
+				attachTo: document.body,
+			})
+
+			const helpText = wrapper.find('.help-text-below')
+			expect(helpText.exists()).toBe(true)
+			expect(helpText.classes()).not.toContain('text-disabled')
+			// The help text stays in the details block of the disabled input:
+			// that block carries the disabled opacity.
+			expect(wrapper.find('.v-input--disabled .v-input__details .help-text-below').exists()).toBe(true)
 
 			wrapper.unmount()
 		})
@@ -1235,6 +1259,223 @@ describe('SySelect.vue', () => {
 		wrapper.unmount()
 	})
 
+	describe('Option focused when the list opens (#2891)', () => {
+		const items = [
+			{ text: 'Option 1', value: '1' },
+			{ text: 'Option 2', value: '2' },
+			{ text: 'Option 3', value: '3' },
+			{ text: 'Option 4', value: '4' },
+		]
+
+		const focusedOption = () => document.querySelector('.v-list-item.keyboard-focused')?.textContent?.trim()
+
+		const mountSelect = (modelValue: string | null) => mount(SySelect, {
+			props: { items, modelValue },
+			attachTo: document.body,
+		})
+
+		const open = async (wrapper: ReturnType<typeof mountSelect>, how: string) => {
+			if (how === 'click') {
+				await wrapper.find('.v-field').trigger('click')
+			}
+			else {
+				await wrapper.find('input').trigger('keydown', { key: how })
+			}
+			await flushPromises()
+		}
+
+		it.each(['click', 'Enter', ' ', 'ArrowDown'])('focuses the selected option when opened with %j', async (how) => {
+			const wrapper = mountSelect('3')
+
+			await open(wrapper, how)
+
+			expect(focusedOption()).toBe('Option 3')
+
+			wrapper.unmount()
+		})
+
+		it('moves from the selected option with the down arrow after opening with a click', async () => {
+			const wrapper = mountSelect('2')
+
+			await open(wrapper, 'click')
+			await wrapper.findComponent(VList).trigger('keydown', { key: 'ArrowDown' })
+			await flushPromises()
+
+			expect(focusedOption()).toBe('Option 3')
+
+			wrapper.unmount()
+		})
+
+		it('focuses the first option when nothing is selected', async () => {
+			const wrapper = mountSelect(null)
+
+			await open(wrapper, 'click')
+
+			expect(focusedOption()).toBe('Option 1')
+
+			wrapper.unmount()
+		})
+
+		it.each([
+			['ArrowUp', 'Option 1'],
+			['Home', 'Option 1'],
+			['End', 'Option 4'],
+		])('keeps %s moving to its own option', async (how, expected) => {
+			const wrapper = mountSelect('2')
+
+			await open(wrapper, how)
+
+			expect(focusedOption()).toBe(expected)
+
+			wrapper.unmount()
+		})
+
+		it('follows a selection changed from outside since the last opening', async () => {
+			const wrapper = mountSelect('2')
+
+			await open(wrapper, 'click')
+			expect(focusedOption()).toBe('Option 2')
+			// Fermer par un clic sur le champ : avec Échap, VMenu rend le focus au div racine du
+			// champ, ce que happy-dom accepte (pas un navigateur) et qui fait échouer onFocus
+			await wrapper.find('.v-field').trigger('click')
+			await flushPromises()
+			expect(wrapper.find('input').attributes('aria-expanded')).toBe('false')
+
+			await wrapper.setProps({ modelValue: '4' })
+			await open(wrapper, 'click')
+
+			expect(focusedOption()).toBe('Option 4')
+
+			wrapper.unmount()
+		})
+	})
+
+	describe('Default option declared with defaultOptionValue (#2889)', () => {
+		const items = [
+			{ text: '-choisir-', value: null },
+			{ text: 'JDD 02 - Tout sélectionner', value: 'jdd02' },
+			{ text: 'Pré-choisir les cibles', value: 'jdd03' },
+			{ text: '- Sélectionner', value: 'jdd04' },
+		]
+
+		const openList = async (props: Record<string, unknown>) => {
+			const wrapper = mount(SySelect, {
+				props: { items, ...props },
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+			return wrapper
+		}
+
+		const listItems = (wrapper: Awaited<ReturnType<typeof openList>>) => wrapper.findComponent(VList).findAll('.v-list-item')
+
+		it.each([
+			['click', 1, 'jdd02'],
+			['click', 2, 'jdd03'],
+			['Enter', 3, 'jdd04'],
+			['Space', 1, 'jdd02'],
+		])('selects an option whatever its label on %s (option %i)', async (interaction, index, expected) => {
+			const wrapper = await openList({ modelValue: null })
+			const option = listItems(wrapper)[index]!
+
+			if (interaction === 'click') {
+				await option.trigger('click')
+			}
+			else {
+				await option.trigger('keydown', { key: interaction === 'Space' ? ' ' : 'Enter' })
+			}
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([expected])
+
+			wrapper.unmount()
+		})
+
+		it('marks the default option aria-disabled in single mode only', async () => {
+			const single = await openList({ modelValue: null, defaultOptionValue: null })
+			const singleOptions = listItems(single)
+			expect(singleOptions[0]!.attributes('aria-disabled')).toBe('true')
+			expect(singleOptions[1]!.attributes('aria-disabled')).toBeUndefined()
+			single.unmount()
+
+			// En multiple, l'option par défaut vide la sélection : elle reste active
+			const multiple = await openList({ multiple: true, modelValue: [], defaultOptionValue: null })
+			expect(listItems(multiple)[0]!.attributes('aria-disabled')).toBeUndefined()
+			multiple.unmount()
+		})
+
+		it('has no default option without defaultOptionValue', async () => {
+			const wrapper = await openList({ multiple: true, modelValue: ['jdd03'] })
+
+			// Une case à cocher pour chaque option, « -choisir- » compris
+			expect(wrapper.findComponent(VList).findAll('.sy-select-grid__cell--checkbox')).toHaveLength(4)
+
+			await listItems(wrapper)[0]!.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([['jdd03', null]])
+
+			wrapper.unmount()
+		})
+
+		it('keeps an option whose value is false selectable without defaultOptionValue', async () => {
+			const wrapper = mount(SySelect, {
+				props: { items: [{ text: 'Non', value: false }, { text: 'Oui', value: true }], modelValue: null },
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+
+			await wrapper.findComponent(VList).findAll('.v-list-item')[0]!.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false])
+
+			wrapper.unmount()
+		})
+
+		it('does not select the declared default option in single mode', async () => {
+			const wrapper = await openList({ modelValue: null, defaultOptionValue: null })
+
+			await listItems(wrapper)[0]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+			await listItems(wrapper)[1]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['jdd02'])
+
+			wrapper.unmount()
+		})
+
+		it('recognizes the default option by its value, not its label', async () => {
+			const wrapper = await openList({ multiple: true, modelValue: ['jdd02'], defaultOptionValue: 'jdd03' })
+
+			// Pas de case à cocher pour l'option par défaut « Pré-choisir les cibles »
+			expect(wrapper.findComponent(VList).findAll('.sy-select-grid__cell--checkbox')).toHaveLength(3)
+
+			await listItems(wrapper)[2]!.trigger('click')
+
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[]])
+
+			wrapper.unmount()
+		})
+
+		it('supports a default option in an array of strings', async () => {
+			const wrapper = mount(SySelect, {
+				props: { items: ['Aucun', 'un', 'deux'], modelValue: null, defaultOptionValue: 'Aucun' },
+				attachTo: document.body,
+			})
+			await wrapper.find('.v-field').trigger('click')
+			await nextTick()
+			const options = wrapper.findComponent(VList).findAll('.v-list-item')
+
+			await options[0]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+			await options[1]!.trigger('click')
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['un'])
+
+			wrapper.unmount()
+		})
+	})
+
 	describe('Multiple selection mode', () => {
 		it('handles multiple selection correctly', async () => {
 			const items = [
@@ -1285,6 +1526,7 @@ describe('SySelect.vue', () => {
 					items,
 					multiple: true,
 					modelValue: ['1', '2'],
+					defaultOptionValue: null,
 					textKey: 'text',
 					valueKey: 'value',
 				},
@@ -1317,6 +1559,7 @@ describe('SySelect.vue', () => {
 					items,
 					multiple: true,
 					modelValue: [],
+					defaultOptionValue: null,
 					textKey: 'text',
 					valueKey: 'value',
 				},
@@ -2172,6 +2415,73 @@ describe('Integration with SyForm', () => {
 
 		expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
 		expect(wrapper.find('input').element.value).toBe('false')
+
+		wrapper.unmount()
+	})
+
+	// RGAA : deux sélecteurs posés sur le même écran ne doivent pas partager les ids
+	// de leur listbox ni de leurs options — aria-controls et aria-activedescendant
+	// pointeraient sinon vers des éléments ambigus pour les aides techniques.
+	// useId() étant propre à chaque app, les deux instances sont montées dans le
+	// même composant hôte.
+	it('generates unique listbox and option ids when several instances coexist', async () => {
+		const items = [
+			{ text: 'Option 1', value: '1' },
+			{ text: 'Option 2', value: '2' },
+		]
+		const wrapper = mount(defineComponent({
+			setup: () => () => [
+				h(SySelect, { items, label: 'Sélecteur 1' }),
+				h(SySelect, { items, label: 'Sélecteur 2' }),
+			],
+		}), { attachTo: document.body })
+
+		const fields = wrapper.findAll('.v-field')
+
+		await fields[0]!.trigger('click')
+		await flushPromises()
+
+		const menuId1 = fields[0]!.element.querySelector('input')!.getAttribute('aria-controls')
+		expect(menuId1).toBeTruthy()
+		const menu1 = document.getElementById(menuId1!)
+		expect(menu1).not.toBeNull()
+		const optionIds1 = [...menu1!.querySelectorAll<HTMLElement>('[role="option"]')].map(el => el.id)
+		expect(optionIds1).toHaveLength(2)
+		expect(optionIds1.every(id => id.startsWith(`${menuId1}-`))).toBe(true)
+
+		await fields[1]!.trigger('click')
+		await flushPromises()
+
+		const menuId2 = fields[1]!.element.querySelector('input')!.getAttribute('aria-controls')
+		expect(menuId2).toBeTruthy()
+		expect(menuId2).not.toBe(menuId1)
+		const menu2 = document.getElementById(menuId2!)
+		expect(menu2).not.toBeNull()
+		const optionIds2 = [...menu2!.querySelectorAll<HTMLElement>('[role="option"]')].map(el => el.id)
+		expect(optionIds2.every(id => id.startsWith(`${menuId2}-`))).toBe(true)
+
+		// Aucun id dupliqué dans tout le document.
+		const allIds = [...document.body.querySelectorAll<HTMLElement>('[id]')].map(el => el.id)
+		expect(new Set(allIds).size).toBe(allIds.length)
+
+		wrapper.unmount()
+	})
+
+	it('prefixes option ids with the listbox id after a menuId change', async () => {
+		const wrapper = mount(SySelect, {
+			props: { items: ['a', 'b'], label: 'Sélecteur', menuId: 'menu-a' },
+			attachTo: document.body,
+		})
+
+		await wrapper.setProps({ menuId: 'menu-b' })
+		await wrapper.find('.v-field').trigger('click')
+		await flushPromises()
+
+		const input = wrapper.get('input')
+		expect(input.attributes('aria-controls')).toBe('menu-b')
+		const optionIds = [...document.querySelectorAll<HTMLElement>('#menu-b [role="option"]')].map(el => el.id)
+		expect(optionIds).toEqual(['menu-b-option-0', 'menu-b-option-1'])
+		expect(input.attributes('aria-activedescendant')).toBe('menu-b-option-0')
 
 		wrapper.unmount()
 	})

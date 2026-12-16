@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-17T10:44:32.742Z",
-  "totalCount": 77,
+  "date": "2026-12-15T11:11:52.321Z",
+  "totalCount": 78,
   "results": [
     {
       "componentName": "Accordion",
@@ -456,12 +456,22 @@
     {
       "componentName": "Captcha",
       "storybookTitle": "Composants/Formulaires/Captcha",
-      "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "16/11/2026",
+      "status": "déprécié",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "02/12/2026",
       "a11yVersion": "1.1.3",
       "a11yDate": "22/07/2026",
       "commits": [
+        {
+          "date": "2026-12-02",
+          "message": "fix: handle SSR issues by providing fallbacks for navigator and document (#2875)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-11-26",
+          "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-16",
           "message": "[Form] fix de la doc des champs de formulaires (#2790)",
@@ -534,6 +544,28 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "2310cb95b86dde40db9c1a104c2c180f5beb1ffa",
+          "date": "2026-11-26 16:20:17 +0100",
+          "dateFr": "26/11/2026",
+          "message": "fix(Captcha): l'image ne déborde plus dans les conteneurs étroits (#2843)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "44cefeb39f8ea1a16b919163a6bd521aa0654a95",
+          "date": "2026-11-25 15:14:12 +0100",
+          "dateFr": "25/11/2026",
+          "message": "Captcha : tests de régression sur required et alignement des extraits… (#2819)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
           "date": "2026-11-16 12:07:17 +0100",
@@ -711,11 +743,16 @@
       "componentName": "ChipList",
       "storybookTitle": "Composants/Données/ChipList",
       "status": "actif",
-      "functionalVersion": "1.1.5",
-      "functionalDate": "27/08/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "27/11/2026",
       "a11yVersion": "1.1.3",
       "a11yDate": "22/07/2026",
       "commits": [
+        {
+          "date": "2026-11-27",
+          "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-08-27",
           "message": "refactor: replace `any` types with proper TypeScript types  (#2496)",
@@ -778,6 +815,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "2e5cba0751f0a46474f4eb358629075699a0e124",
+          "date": "2026-11-27 09:49:49 +0100",
+          "dateFr": "27/11/2026",
+          "message": "ChipList, filtres : externalise les chaînes en dur (#2847)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "eab7e848864ed0910ef8bc19e316f6e912bd4d3e",
           "date": "2026-07-22 11:00:09 +0200",
@@ -1555,6 +1603,17 @@
       ],
       "a11yCommits": [
         {
+          "hash": "000d8dcd9e852c3e1ea084dffe945f4a64c40397",
+          "date": "2026-11-18 14:08:08 +0100",
+          "dateFr": "18/11/2026",
+          "message": " CopyBtn : liaison des args et extraits alignés dans les stories (#2806)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
           "hash": "4a56cc44a3c23ee4ae292d39085642331e2ddba7",
           "date": "2026-11-09 10:03:45 +0100",
           "dateFr": "09/11/2026",
@@ -1700,11 +1759,16 @@
       "componentName": "Customs/Selects/SelectBtnField",
       "storybookTitle": "Composants/Formulaires/Selects/SelectBtnField",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "04/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "30/11/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-04",
           "message": "Ajout de la prop validate-on (#2723)",
@@ -1787,6 +1851,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
           "date": "2026-11-10 10:10:55 +0100",
@@ -1977,11 +2052,16 @@
       "componentName": "Customs/Selects/SyAutocomplete",
       "storybookTitle": "Composants/Formulaires/Selects/SyAutocomplete",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "16/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "01/12/2026",
       "a11yVersion": "1.0.27",
       "a11yDate": "13/05/2026",
       "commits": [
+        {
+          "date": "2026-12-01",
+          "message": "SyAutocomplete : conserver le label visible avec multiple et chips (#2859)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-16",
           "message": "SyAutocomplete : annule la recherche en attente après sélection (#2796)",
@@ -2101,14 +2181,20 @@
           "date": "2026-03-23",
           "message": "SyAutocomplete: add error disabling (#2000)",
           "version": "1.0.23"
-        },
-        {
-          "date": "2026-03-20",
-          "message": "ignore outside emissions (#2001)",
-          "version": "1.0.23"
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "af35fd5445bb0c9f348350fc8a8539f407d262f8",
+          "date": "2026-12-01 16:43:39 +0100",
+          "dateFr": "01/12/2026",
+          "message": "SyAutocomplete : conserver le label visible avec multiple et chips (#2859)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "c1780f784b6f78041cf7b2937021c5db284f5300",
           "date": "2026-11-16 15:15:12 +0100",
@@ -2529,11 +2615,31 @@
       "componentName": "Customs/Selects/SySelect",
       "storybookTitle": "Composants/Formulaires/Selects/SySelect",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "16/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "14/12/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-12-14",
+          "message": "SySelect : poser la sémantique combobox dès le montage (#2914)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-12-14",
+          "message": "SySelect: Une option dont le libellé contient « choisir » ou « sélectionner » reste sélectionnable (#2890)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-12-09",
+          "message": "SySelect: La liste s'ouvre sur l'option sélectionnée (#2892)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-16",
           "message": "SyTextField, SySelect : texte d'aide aligné sous le champ en cas de message (#2798)",
@@ -2638,29 +2744,53 @@
           "date": "2026-04-21",
           "message": "Tokens simplify v2 (#2102)",
           "version": "1.0.25"
-        },
-        {
-          "date": "2026-04-13",
-          "message": "SySelect: fix error display timing on required field (#2083)",
-          "version": "1.0.25"
-        },
-        {
-          "date": "2026-04-08",
-          "message": "SySelect : Migration thème Amelipro (#2071)",
-          "version": "1.0.24"
-        },
-        {
-          "date": "2026-04-07",
-          "message": "SyTable / SyServerTable: add autocomplete filter (#2068)",
-          "version": "1.0.24"
-        },
-        {
-          "date": "2026-03-26",
-          "message": "fix style input (#2028)",
-          "version": "1.0.23"
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "8bb63bd26cc65404151031dc022c3315841cd91a",
+          "date": "2026-12-14 14:03:51 +0100",
+          "dateFr": "14/12/2026",
+          "message": "SySelect : poser la sémantique combobox dès le montage (#2914)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "9a6951ba596ee79dced5f9be8ac83560352b4112",
+          "date": "2026-12-14 10:43:17 +0100",
+          "dateFr": "14/12/2026",
+          "message": "SySelect, SyBtnMenu : ids uniques par instance pour les menus et leurs options (RGAA) (#2887)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "1387a435d4a350b913987dc972a5b5874fe573ba",
+          "date": "2026-12-14 09:24:47 +0100",
+          "dateFr": "14/12/2026",
+          "message": "SySelect: Une option dont le libellé contient « choisir » ou « sélectionner » reste sélectionnable (#2890)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "255390f6c6c9693a16c6620c2716e93ba137142e",
+          "date": "2026-12-09 11:26:20 +0100",
+          "dateFr": "09/12/2026",
+          "message": "SySelect: La liste s'ouvre sur l'option sélectionnée (#2892)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
           "date": "2026-11-10 10:10:55 +0100",
@@ -3012,11 +3142,16 @@
       "componentName": "Customs/SyCheckbox",
       "storybookTitle": "Composants/Formulaires/SyCheckbox",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "04/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "30/11/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-04",
           "message": "Ajout de la prop validate-on (#2723)",
@@ -3363,11 +3498,16 @@
       "componentName": "Customs/SyCheckBoxGroup",
       "storybookTitle": "Composants/Formulaires/SyCheckBoxGroup",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "04/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "30/11/2026",
       "a11yVersion": "1.0.21",
       "a11yDate": "23/02/2026",
       "commits": [
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-04",
           "message": "Ajout de la prop validate-on (#2723)",
@@ -3643,6 +3783,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "bf1833790d6d6b93837cb186f7eee3c3dfb9f333",
           "date": "2026-10-21 17:24:02 +0200",
@@ -3953,11 +4104,16 @@
       "componentName": "Customs/SyPagination",
       "storybookTitle": "Composants/Navigation/SyPagination",
       "status": "actif",
-      "functionalVersion": "1.1.3",
-      "functionalDate": "22/07/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "11/12/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "05/11/2026",
       "commits": [
+        {
+          "date": "2026-12-11",
+          "message": "SyTablePagination : harmoniser les couleurs avec le thème et renforcer les boutons de navigation (#2910)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-07-22",
           "message": "Components: fix focus display (#2383)",
@@ -4111,11 +4267,21 @@
       "componentName": "Customs/SyRadioGroup",
       "storybookTitle": "Composants/Formulaires/SyRadioGroup",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "04/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "02/12/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-12-02",
+          "message": "SyRadioGroup: fix de la documentation (#2857)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-04",
           "message": "Ajout de la prop validate-on (#2723)",
@@ -4203,6 +4369,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9065b8892c8d1ba2f5e73fa7eeefa8f55be67703",
+          "date": "2026-12-02 20:37:17 +0100",
+          "dateFr": "02/12/2026",
+          "message": "SyRadioGroup: fix de la documentation (#2857)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
           "date": "2026-11-10 10:10:55 +0100",
@@ -4594,11 +4771,21 @@
       "componentName": "Customs/SyTextField",
       "storybookTitle": "Composants/Formulaires/SyTextField",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "16/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "03/12/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-12-03",
+          "message": "SyTextField : stories Disabled et Readonly, bouton de vidage masqué en lecture seule (#2864)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-16",
           "message": "SyTextField, SySelect : texte d'aide aligné sous le champ en cas de message (#2798)",
@@ -4713,19 +4900,20 @@
           "date": "2026-04-08",
           "message": "SyTextField: fix number and tel on firefox (#2076)",
           "version": "1.0.24"
-        },
-        {
-          "date": "2026-04-08",
-          "message": "SyAutocomplete : Migration thème Amelipro (#2073)",
-          "version": "1.0.24"
-        },
-        {
-          "date": "2026-04-03",
-          "message": "Amelioration du système de validation (#1902)",
-          "version": "1.0.24"
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "d756052a0f008993043e98dc5824eb9b0673ec85",
+          "date": "2026-12-03 15:59:47 +0100",
+          "dateFr": "03/12/2026",
+          "message": "SyTextField : stories Disabled et Readonly, bouton de vidage masqué en lecture seule (#2864)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
           "date": "2026-11-16 12:07:17 +0100",
@@ -5348,11 +5536,16 @@
       "componentName": "DatePicker/CalendarMode",
       "storybookTitle": "Composants/Formulaires/DatePicker/CalendarMode",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "12/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "11/12/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "12/11/2026",
       "commits": [
+        {
+          "date": "2026-12-11",
+          "message": "DatePicker : réinitialiser les états de validation (#2867) (#2911)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-12",
           "message": "Fix/syform datepicker validity (#2786)",
@@ -5472,14 +5665,20 @@
           "date": "2026-06-02",
           "message": "Validation: success message false by default (#2231)",
           "version": "1.1.0"
-        },
-        {
-          "date": "2026-06-01",
-          "message": "migration datePicker (#2216)",
-          "version": "1.1.0"
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
           "date": "2026-11-16 12:07:17 +0100",
@@ -5767,11 +5966,16 @@
       "componentName": "DatePicker/ComplexDatePicker",
       "storybookTitle": "Composants/Formulaires/DatePicker/CombinedMode",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "12/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "14/12/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "12/11/2026",
       "commits": [
+        {
+          "date": "2026-12-14",
+          "message": "DatePicker : préserver le curseur natif sans activation du champ (#2915)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-12",
           "message": "DatePicker : fiabilise le focus lors de la navigation clavier entre les mois (#2784)",
@@ -5891,14 +6095,31 @@
           "date": "2026-04-14",
           "message": "Fix/ComplexDatePicker range selection intermediate dates (#2090)",
           "version": "1.0.25"
-        },
-        {
-          "date": "2026-04-03",
-          "message": "Amelioration du système de validation (#1902)",
-          "version": "1.0.24"
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "3a12b597a5b21d3d8650a04b7bfa989572a60d3e",
+          "date": "2026-12-14 09:50:39 +0100",
+          "dateFr": "14/12/2026",
+          "message": "DatePicker : préserver le curseur natif sans activation du champ (#2915)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "efef22792ed3b5d0ffcb913ec991060dd1d47967",
           "date": "2026-11-16 10:47:18 +0100",
@@ -6170,11 +6391,21 @@
       "componentName": "DatePicker/DateTextInput",
       "storybookTitle": "Composants/Formulaires/DatePicker/DateInput",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "16/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "14/12/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-12-14",
+          "message": "DatePicker : préserver le curseur natif sans activation du champ (#2915)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-12-11",
+          "message": "DatePicker : réinitialiser les états de validation (#2867) (#2911)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-16",
           "message": "DateTextInput : clarifie la description accessible du format des plages de dates (#2787)",
@@ -6289,19 +6520,20 @@
           "date": "2026-04-01",
           "message": "DatePickers: fix validation to treat skeleton patterns (#2046)",
           "version": "1.0.24"
-        },
-        {
-          "date": "2026-02-23",
-          "message": "Fix/submitting form with date picker readonly mode (#1860)",
-          "version": "1.0.21"
-        },
-        {
-          "date": "2026-01-20",
-          "message": "update vue-tsconfig (#1739)",
-          "version": "1.0.18"
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "3a12b597a5b21d3d8650a04b7bfa989572a60d3e",
+          "date": "2026-12-14 09:50:39 +0100",
+          "dateFr": "14/12/2026",
+          "message": "DatePicker : préserver le curseur natif sans activation du champ (#2915)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
           "date": "2026-11-16 12:07:17 +0100",
@@ -6723,11 +6955,21 @@
       "componentName": "DialogBox",
       "storybookTitle": "Composants/Feedback/DialogBox",
       "status": "actif",
-      "functionalVersion": "1.1.4",
-      "functionalDate": "05/08/2026",
-      "a11yVersion": "1.1.3",
-      "a11yDate": "22/07/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "04/12/2026",
+      "a11yVersion": "1.2.3",
+      "a11yDate": "26/11/2026",
       "commits": [
+        {
+          "date": "2026-12-04",
+          "message": "[DialogBox] Fix d'un problème de typage des props (#2877)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-12-02",
+          "message": "fix: handle SSR issues by providing fallbacks for navigator and document (#2875)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-08-05",
           "message": "Ajout des interactions sur le composant `DialogBox` (#2469)",
@@ -6835,6 +7077,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+          "date": "2026-11-26 20:34:58 +0100",
+          "dateFr": "26/11/2026",
+          "message": "tests : ajout de tests d'accessibilité (#2845)",
+          "version": "1.2.3",
+          "confidence": "forte",
+          "keywords": true,
+          "patterns": false,
+          "a11yLabel": false
+        },
         {
           "hash": "30980ea7b507740d586d1cf742fc41eef49b6b3c",
           "date": "2026-08-05 15:08:26 +0200",
@@ -7664,11 +7917,16 @@
       "componentName": "FileList",
       "storybookTitle": "Composants/Données/FileList",
       "status": "actif",
-      "functionalVersion": "1.1.3",
-      "functionalDate": "27/07/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "27/11/2026",
       "a11yVersion": "1.0.22",
       "a11yDate": "10/03/2026",
       "commits": [
+        {
+          "date": "2026-11-27",
+          "message": "FileList : extrait Customization copiable et message « Document facultatif » lisible (#2814)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-07-27",
           "message": "Permettre de rendre configurable toutes les chaines de caractères (#2404)",
@@ -7835,6 +8093,17 @@
       ],
       "a11yCommits": [
         {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
           "hash": "b70137c4b8130a223eb88d3a1427b943a36a79f6",
           "date": "2026-09-03 11:29:18 +0200",
           "dateFr": "03/09/2026",
@@ -7975,6 +8244,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
           "date": "2026-11-10 10:10:55 +0100",
@@ -8398,11 +8678,21 @@
       "componentName": "FooterBar",
       "storybookTitle": "Composants/Structure/FooterBar",
       "status": "actif",
-      "functionalVersion": "1.1.6",
-      "functionalDate": "28/09/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "14/12/2026",
       "a11yVersion": "1.1.3",
       "a11yDate": "22/07/2026",
       "commits": [
+        {
+          "date": "2026-12-14",
+          "message": "PageLayout : nouveau composant de mise en page AmeliPro (#2894)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-11-25",
+          "message": "vue-router : peerDependency optionnelle, plus d'import dans le bundle, props to typées RouteLocationRaw (#2836)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-09-28",
           "message": "LogoBrandSection: fix router (#2586)",
@@ -8802,8 +9092,8 @@
       "status": "actif",
       "functionalVersion": "1.2.2",
       "functionalDate": "16/11/2026",
-      "a11yVersion": "1.1.3",
-      "a11yDate": "30/07/2026",
+      "a11yVersion": "1.2.3",
+      "a11yDate": "26/11/2026",
       "commits": [
         {
           "date": "2026-11-16",
@@ -8932,6 +9222,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+          "date": "2026-11-26 20:34:58 +0100",
+          "dateFr": "26/11/2026",
+          "message": "tests : ajout de tests d'accessibilité (#2845)",
+          "version": "1.2.3",
+          "confidence": "forte",
+          "keywords": true,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "6b192879a8f171e0897bd0af94139cd319eadd5a",
           "date": "2026-11-16 16:58:00 +0100",
@@ -9253,6 +9554,17 @@
       ],
       "a11yCommits": [
         {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
           "hash": "d56383f77b97cf18f4a14e05c37e6f0e165d5024",
           "date": "2026-05-29 11:29:33 +0200",
           "dateFr": "29/05/2026",
@@ -9330,11 +9642,16 @@
       "componentName": "HeaderNavigationBar",
       "storybookTitle": "Composants/Structure/HeaderBar/HeaderNavigationBar",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "16/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "25/11/2026",
       "a11yVersion": "1.2.0",
       "a11yDate": "07/10/2026",
       "commits": [
+        {
+          "date": "2026-11-25",
+          "message": "vue-router : peerDependency optionnelle, plus d'import dans le bundle, props to typées RouteLocationRaw (#2836)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-16",
           "message": "HeaderNavigationBar : supprime le titre vide du menu mobile (#2740)",
@@ -9447,6 +9764,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "0a241fb3e2b48cde3cb2fad4786d9d0650d066d9",
+          "date": "2026-12-01 18:08:50 +0100",
+          "dateFr": "01/12/2026",
+          "message": "HeaderNavigationBar: corrections imports stories (#2860)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "9e1a3727069bcc6489ee3da6d9ae7172c32f6ef7",
           "date": "2026-10-07 16:33:49 +0200",
@@ -10638,11 +10966,16 @@
       "componentName": "MonthPicker",
       "storybookTitle": "Composants/Formulaires/MonthPicker",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "04/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "30/11/2026",
       "a11yVersion": "1.0.23",
       "a11yDate": "25/03/2026",
       "commits": [
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-04",
           "message": "Ajout de la prop validate-on (#2723)",
@@ -10695,6 +11028,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "27650dcb29ca2341be063ffe3d34d780cd2d3e18",
+          "date": "2026-11-23 11:34:19 +0100",
+          "dateFr": "23/11/2026",
+          "message": "MonthPicker : Controls des stories de validation reliés aux règles et à la valeur (#2821)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "de8ca2354b804f08065fa2fb2716cb1210049072",
           "date": "2026-11-16 12:07:17 +0100",
@@ -10828,11 +11172,21 @@
       "componentName": "NirField",
       "storybookTitle": "Composants/Formulaires/NirField",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "04/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "30/11/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
+        {
+          "date": "2026-11-27",
+          "message": "NirField : améliore les messages d'erreur de validation (#2848)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-04",
           "message": "Ajout de la prop validate-on (#2723)",
@@ -10947,16 +11301,6 @@
           "date": "2025-11-05",
           "message": "NirField: add padding when hideDetails (#1423)",
           "version": "1.0.12"
-        },
-        {
-          "date": "2025-10-17",
-          "message": "feat: fix edition dans le nir sans clef + ajouts de tests (#1291)",
-          "version": "1.0.11"
-        },
-        {
-          "date": "2025-09-30",
-          "message": "add syForm (#1176)",
-          "version": "1.0.10"
         }
       ],
       "a11yCommits": [
@@ -11778,13 +12122,45 @@
       ]
     },
     {
+      "componentName": "PageLayout",
+      "storybookTitle": "Composants/Layout/PageLayout",
+      "status": "actif",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "14/12/2026",
+      "a11yVersion": null,
+      "a11yDate": null,
+      "commits": [
+        {
+          "date": "2026-12-14",
+          "message": "PageLayout : nouveau composant de mise en page AmeliPro (#2894)",
+          "version": "1.2.3"
+        }
+      ],
+      "a11yCommits": [
+        {
+          "hash": "5206a511ad77d3698d07059ea3cb9b26b99ff1fa",
+          "date": "2026-12-14 15:42:02 +0100",
+          "dateFr": "14/12/2026",
+          "message": "PageLayout : nouveau composant de mise en page AmeliPro (#2894)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false,
+          "labels": [
+            "Amelipro"
+          ]
+        }
+      ]
+    },
+    {
       "componentName": "PaginatedTable",
       "storybookTitle": "Composants/Tableaux/PaginatedTable",
       "status": "déprécié",
       "functionalVersion": "1.1.5",
       "functionalDate": "27/08/2026",
-      "a11yVersion": "1.1.5",
-      "a11yDate": "26/08/2026",
+      "a11yVersion": "1.2.3",
+      "a11yDate": "26/11/2026",
       "commits": [
         {
           "date": "2026-08-27",
@@ -11879,6 +12255,28 @@
       ],
       "a11yCommits": [
         {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+          "date": "2026-11-26 20:34:58 +0100",
+          "dateFr": "26/11/2026",
+          "message": "tests : ajout de tests d'accessibilité (#2845)",
+          "version": "1.2.3",
+          "confidence": "forte",
+          "keywords": true,
+          "patterns": false,
+          "a11yLabel": false
+        },
+        {
           "hash": "565c69fa40c97d79d13c2747919b0739dd91e079",
           "date": "2026-08-26 13:27:43 +0200",
           "dateFr": "26/08/2026",
@@ -11948,6 +12346,20 @@
           "a11yLabel": false
         },
         {
+          "hash": "c436586292ca72c4d82809711b9ef7cdcbdcc09a",
+          "date": "2026-02-25 16:19:14 +0100",
+          "dateFr": "25/02/2026",
+          "message": "add a11y ci (#1881)",
+          "version": "1.0.21",
+          "confidence": "forte",
+          "keywords": true,
+          "patterns": false,
+          "a11yLabel": true,
+          "labels": [
+            "Accessibility"
+          ]
+        },
+        {
           "hash": "b1bca6204773d854436df21d2acd547e18f0f61a",
           "date": "2026-02-11 12:51:15 +0100",
           "dateFr": "11/02/2026",
@@ -11992,6 +12404,17 @@
           "confidence": "moyenne",
           "keywords": true,
           "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "ef1f24fbdfbafa3f8117a1e1f3d31160e6c48baf",
+          "date": "2026-01-06 11:55:17 +0100",
+          "dateFr": "06/01/2026",
+          "message": "Feat/add accessibility in ci (#1663)",
+          "version": "1.0.17",
+          "confidence": "forte",
+          "keywords": true,
+          "patterns": false,
           "a11yLabel": false
         },
         {
@@ -12611,11 +13034,16 @@
       "componentName": "PhoneField",
       "storybookTitle": "Composants/Formulaires/PhoneField",
       "status": "actif",
-      "functionalVersion": "1.2.2",
-      "functionalDate": "04/11/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "30/11/2026",
       "a11yVersion": "1.2.2",
       "a11yDate": "10/11/2026",
       "commits": [
+        {
+          "date": "2026-11-30",
+          "message": "Champs de formulaire et thèmes : opacité medium emphasis à 75 % et tokens à la place des couleurs en dur (#2815)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-11-04",
           "message": "Ajout de la prop validate-on (#2723)",
@@ -12735,14 +13163,20 @@
           "date": "2025-05-13",
           "message": "fix readonly (#579)",
           "version": "0.0.1"
-        },
-        {
-          "date": "2025-04-18",
-          "message": "PhoneField: display default countryCode (#545)",
-          "version": "0.0.15-alpha"
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "8bb63bd26cc65404151031dc022c3315841cd91a",
+          "date": "2026-12-14 14:03:51 +0100",
+          "dateFr": "14/12/2026",
+          "message": "SySelect : poser la sémantique combobox dès le montage (#2914)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "91116599d7d0321d97c1700cab15b712f4fdb910",
           "date": "2026-11-10 10:10:55 +0100",
@@ -12975,6 +13409,17 @@
       ],
       "a11yCommits": [
         {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
           "hash": "eab7e848864ed0910ef8bc19e316f6e912bd4d3e",
           "date": "2026-07-22 11:00:09 +0200",
           "dateFr": "22/07/2026",
@@ -13156,6 +13601,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9378b4cbefcd1448d33d9eceb1b1f93b63947928",
+          "date": "2026-12-01 17:39:47 +0100",
+          "dateFr": "01/12/2026",
+          "message": "fix des snapshots visuels (#2855)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "c7aa49a7a792ecc2901b0515e62db322c09dcfdd",
           "date": "2026-11-04 14:58:22 +0100",
@@ -13647,11 +14103,16 @@
       "componentName": "SocialMediaLinks",
       "storybookTitle": "Composants/Navigation/SocialMediaLinks",
       "status": "actif",
-      "functionalVersion": "1.1.4",
-      "functionalDate": "07/08/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "30/11/2026",
       "a11yVersion": "1.1.3",
       "a11yDate": "22/07/2026",
       "commits": [
+        {
+          "date": "2026-11-30",
+          "message": "SocialMediaLinks : rend les icônes lisibles en thème clair (#2834) (#2858)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-08-07",
           "message": "Ajout des interactions sur le composant `SocialMediaLinks` (#2480)",
@@ -13814,8 +14275,8 @@
       "status": "actif",
       "functionalVersion": "1.1.4",
       "functionalDate": "19/08/2026",
-      "a11yVersion": "1.0.21",
-      "a11yDate": "26/02/2026",
+      "a11yVersion": "1.2.3",
+      "a11yDate": "03/12/2026",
       "commits": [
         {
           "date": "2026-08-19",
@@ -13849,6 +14310,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9bb09895c251f0271c624e7bca08f5b3ee0286dd",
+          "date": "2026-12-03 11:43:52 +0100",
+          "dateFr": "03/12/2026",
+          "message": "StatusPage : n'émettre aria-labelledby que si le titre est rendu (#2879)",
+          "version": "1.2.3",
+          "confidence": "forte",
+          "keywords": true,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "183e104e7739130612a9a1916ebe988435dfc839",
           "date": "2026-11-13 14:23:44 +0100",
@@ -14347,11 +14819,16 @@
       "componentName": "SyBtnMenu",
       "storybookTitle": "Composants/Navigation/SyBtnMenu",
       "status": "actif",
-      "functionalVersion": "1.1.5",
-      "functionalDate": "07/09/2026",
-      "a11yVersion": "1.2.0",
-      "a11yDate": "29/09/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "01/12/2026",
+      "a11yVersion": "1.2.3",
+      "a11yDate": "02/12/2026",
       "commits": [
+        {
+          "date": "2026-12-01",
+          "message": "UserMenuBtn : Permettre un affichage multiligne  (#2838)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-09-07",
           "message": "fix button color in syBtnMenu (#2536)",
@@ -14389,6 +14866,39 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "9a6951ba596ee79dced5f9be8ac83560352b4112",
+          "date": "2026-12-14 10:43:17 +0100",
+          "dateFr": "14/12/2026",
+          "message": "SySelect, SyBtnMenu : ids uniques par instance pour les menus et leurs options (RGAA) (#2887)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "6f4804fb601e2e80a872d3cb5228db22e369f38e",
+          "date": "2026-12-02 20:38:10 +0100",
+          "dateFr": "02/12/2026",
+          "message": "SyBtnMenu : retire aria-owns de l'activateur pour ne plus inclure le menu ouvert dans le nom du bouton (#2863) (#2868)",
+          "version": "1.2.3",
+          "confidence": "moyenne",
+          "keywords": true,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
+          "hash": "ac20cb16ce4d12e76ea5f066f62743f6702298c6",
+          "date": "2026-12-01 10:24:37 +0100",
+          "dateFr": "01/12/2026",
+          "message": "UserMenuBtn : Permettre un affichage multiligne  (#2838)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "eac0e72325e768e9ecd6c0daa5a361e78ed8b94d",
           "date": "2026-09-29 15:01:04 +0200",
@@ -15251,6 +15761,17 @@
       ],
       "a11yCommits": [
         {
+          "hash": "4d1fa5826656e7b76543d85559a8735469e29840",
+          "date": "2026-11-24 11:05:16 +0100",
+          "dateFr": "24/11/2026",
+          "message": "SyTable et SyServerTable : incohérences des stories d'édition (#2830)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
+        {
           "hash": "29045f8a7340f19aab51c727e2990bb79560d2a8",
           "date": "2026-11-16 20:14:17 +0100",
           "dateFr": "16/11/2026",
@@ -15466,8 +15987,8 @@
       "status": "actif",
       "functionalVersion": "1.1.3",
       "functionalDate": "27/07/2026",
-      "a11yVersion": "1.0.20",
-      "a11yDate": "11/02/2026",
+      "a11yVersion": "1.2.3",
+      "a11yDate": "26/11/2026",
       "commits": [
         {
           "date": "2026-07-27",
@@ -15521,6 +16042,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "4301674a8f702edcbff9951f69956da378d5df3e",
+          "date": "2026-11-26 20:34:58 +0100",
+          "dateFr": "26/11/2026",
+          "message": "tests : ajout de tests d'accessibilité (#2845)",
+          "version": "1.2.3",
+          "confidence": "forte",
+          "keywords": true,
+          "patterns": false,
+          "a11yLabel": false
+        },
         {
           "hash": "b1bca6204773d854436df21d2acd547e18f0f61a",
           "date": "2026-02-11 12:51:15 +0100",
@@ -15694,11 +16226,16 @@
       "componentName": "UploadWorkflow",
       "storybookTitle": "Composants/Formulaires/UploadWorkflow",
       "status": "actif",
-      "functionalVersion": "1.1.3",
-      "functionalDate": "27/07/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "07/12/2026",
       "a11yVersion": "1.0.22",
       "a11yDate": "10/03/2026",
       "commits": [
+        {
+          "date": "2026-12-07",
+          "message": "UploadWorkflow : ajouter un aperçu PDF en lecture seule (#2884)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-07-27",
           "message": "Permettre de rendre configurable toutes les chaines de caractères (#2404)",
@@ -15741,6 +16278,20 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "21c4012de67ac0971bcaf42cc4795d93d0f93671",
+          "date": "2026-12-07 16:56:12 +0100",
+          "dateFr": "07/12/2026",
+          "message": "UploadWorkflow : ajouter un aperçu PDF en lecture seule (#2884)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false,
+          "labels": [
+            "Feature"
+          ]
+        },
         {
           "hash": "462a742899258fad303074faa447e8c8a2b109b2",
           "date": "2026-03-11 11:00:31 +0100",
@@ -15822,11 +16373,16 @@
       "componentName": "UserMenuBtn",
       "storybookTitle": "Composants/Boutons/UserMenuBtn",
       "status": "actif",
-      "functionalVersion": "1.0.25",
-      "functionalDate": "21/04/2026",
+      "functionalVersion": "1.2.3",
+      "functionalDate": "01/12/2026",
       "a11yVersion": "1.1.4",
       "a11yDate": "07/08/2026",
       "commits": [
+        {
+          "date": "2026-12-01",
+          "message": "UserMenuBtn : Permettre un affichage multiligne  (#2838)",
+          "version": "1.2.3"
+        },
         {
           "date": "2026-04-21",
           "message": "Tokens simplify v2 (#2102)",
@@ -15904,6 +16460,17 @@
         }
       ],
       "a11yCommits": [
+        {
+          "hash": "ac20cb16ce4d12e76ea5f066f62743f6702298c6",
+          "date": "2026-12-01 10:24:37 +0100",
+          "dateFr": "01/12/2026",
+          "message": "UserMenuBtn : Permettre un affichage multiligne  (#2838)",
+          "version": "1.2.3",
+          "confidence": "faible",
+          "keywords": false,
+          "patterns": true,
+          "a11yLabel": false
+        },
         {
           "hash": "39f7e1db8d96b9422e2b972fd423def3aa25a678",
           "date": "2026-08-07 15:13:49 +0200",

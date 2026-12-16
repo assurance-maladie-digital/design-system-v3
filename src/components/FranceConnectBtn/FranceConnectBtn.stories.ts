@@ -5,6 +5,7 @@ const meta = {
 	title: 'Composants/Boutons/FranceConnectBtn',
 	component: FranceConnectBtn,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=350-12196' },
 		layout: 'fullscreen',
 	},
 } satisfies Meta<typeof FranceConnectBtn>

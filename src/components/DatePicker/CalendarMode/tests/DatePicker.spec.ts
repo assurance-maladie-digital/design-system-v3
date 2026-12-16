@@ -50,6 +50,13 @@ describe('DatePicker', () => {
 			expect(wrapper.findComponent(SyTextField).props('isClearable')).toBe(false)
 		})
 
+		it('rend le bouton d\'effacement lorsqu\'une valeur est saisie', async () => {
+			const wrapper = mountComponent({ ...modeProps, modelValue: '15/03/2024' })
+			await flushPromises()
+
+			expect(wrapper.find('.sy-text-field__clear').exists()).toBe(true)
+		})
+
 		it('masque le bouton d\'effacement en readonly', () => {
 			const wrapper = mountComponent({ ...modeProps, readonly: true })
 

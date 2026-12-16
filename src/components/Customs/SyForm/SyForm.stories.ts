@@ -51,6 +51,7 @@ export default {
 		},
 	},
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		docs: {
 			description: {
 				component: 'SyForm est un composant de formulaire qui prend en charge à la fois les composants personnalisés et les composants natifs Vuetify.',

@@ -343,8 +343,7 @@
 
 	// ─── Bootstrap du curseur à la première position éditable ────────
 	// À l'obtention du focus, si le champ est vide, on injecte le squelette
-	// (___/___/___) et on place le curseur sur le premier `_`. Le double rAF
-	// laisse Vuetify terminer ses mises à jour DOM avant de positionner le curseur.
+	// (___/___/___) et on place le curseur sur le premier `_` après la mise à jour du DOM.
 	const isBootstrapping = ref(false)
 
 	async function initializeCursorAtFirstEditablePosition(options: { focus?: boolean } = {}) {
@@ -364,13 +363,8 @@
 		if (options.focus) inputElement.focus({ preventScroll: true })
 
 		const cursorPosition = nextEditableIndex(displayFormat.value, 0)
-		// double rAF pour laisser Vuetify finir ses mises à jour
-		requestAnimationFrame(() => {
-			requestAnimationFrame(() => {
-				setInputSelectionRange(inputElement, cursorPosition)
-				isBootstrapping.value = false
-			})
-		})
+		setInputSelectionRange(inputElement, cursorPosition)
+		isBootstrapping.value = false
 	}
 
 	// ─── Handlers clavier overwrite (mode single) ────────────────────
@@ -389,7 +383,7 @@
 			const startPosition = nextEditableIndex(dateFormat, 0)
 			const updatedInputValue = overwriteAt(formatSkeleton, startPosition, keyboardEvent.key)
 			inputValue.value = updatedInputValue
-			requestAnimationFrame(() => {
+			void nextTick(() => {
 				const nextCursorPosition = nextEditableIndex(dateFormat, startPosition + 1)
 				setInputSelectionRange(inputElement, nextCursorPosition)
 				isOverwriteEditing.value = false
@@ -400,7 +394,7 @@
 		// Bootstrap si vide (mais sans consommer un chiffre)
 		if (!inputElement.value && keyboardEvent.key !== 'Backspace') {
 			inputValue.value = skeletonFromFormat(displayFormat.value)
-			requestAnimationFrame(() => {
+			void nextTick(() => {
 				const startPosition = nextEditableIndex(displayFormat.value, 0)
 				setInputSelectionRange(inputElement, startPosition)
 			})
@@ -414,7 +408,7 @@
 			if (selectionStart !== selectionEnd) {
 				const updatedInputValue = overwriteSelection(inputElement.value, displayFormat.value, selectionStart, selectionEnd, () => '_')
 				inputValue.value = updatedInputValue
-				requestAnimationFrame(() => {
+				void nextTick(() => {
 					setInputSelectionRange(inputElement, selectionStart)
 					isOverwriteEditing.value = false
 				})
@@ -424,7 +418,7 @@
 			if (newCursorPosition >= 0) {
 				const updatedInputValue = overwriteAt(inputElement.value, newCursorPosition, '_')
 				inputValue.value = updatedInputValue
-				requestAnimationFrame(() => {
+				void nextTick(() => {
 					setInputSelectionRange(inputElement, newCursorPosition)
 					isOverwriteEditing.value = false
 				})
@@ -446,7 +440,7 @@
 				if (!isSeparator(displayFormat.value[cursorPosition])) updatedInputValue = overwriteAt(updatedInputValue, cursorPosition, keyboardEvent.key)
 				inputValue.value = updatedInputValue
 				const nextCursorPosition = nextEditableIndex(displayFormat.value, cursorPosition + 1)
-				requestAnimationFrame(() => {
+				void nextTick(() => {
 					setInputSelectionRange(inputElement, nextCursorPosition)
 					isOverwriteEditing.value = false
 				})
@@ -458,7 +452,7 @@
 				const updatedInputValue = overwriteAt(inputElement.value, cursorPosition, keyboardEvent.key)
 				inputValue.value = updatedInputValue
 				const nextCursorPosition = nextEditableIndex(displayFormat.value, cursorPosition + 1)
-				requestAnimationFrame(() => {
+				void nextTick(() => {
 					setInputSelectionRange(inputElement, nextCursorPosition)
 					isOverwriteEditing.value = false
 				})
@@ -492,7 +486,7 @@
 			const startPosition = nextEditableIndex(dateFormat, 0)
 			const leftWithDigit = overwriteAt(leftFormatSkeleton, startPosition, keyboardEvent.key)
 			inputValue.value = `${leftWithDigit}${rangeSeparator}${rightFormatSkeleton}`
-			requestAnimationFrame(() => {
+			void nextTick(() => {
 				const nextCursorPosition = nextEditableIndex(dateFormat, startPosition + 1)
 				setInputSelectionRange(inputElement, nextCursorPosition)
 				isOverwriteEditing.value = false
@@ -502,7 +496,7 @@
 
 		if (!inputElement.value && keyboardEvent.key !== 'Backspace') {
 			inputValue.value = `${skeletonFromFormat(dateFormat)}${rangeSeparator}${skeletonFromFormat(dateFormat)}`
-			requestAnimationFrame(() => {
+			void nextTick(() => {
 				const startPosition = nextEditableIndex(dateFormat, 0)
 				setInputSelectionRange(inputElement, startPosition)
 			})
@@ -529,7 +523,7 @@
 				: `${leftDateText}${rangeSeparator}${updatedDateText}`
 			inputValue.value = newInputText
 			const absoluteCursorPosition = baseOffset + newLocalCursorPosition
-			requestAnimationFrame(() => {
+			void nextTick(() => {
 				setInputSelectionRange(inputElement, absoluteCursorPosition)
 				isOverwriteEditing.value = false
 			})
@@ -590,7 +584,7 @@
 
 				isOverwriteEditing.value = true
 				inputValue.value = `${leftDateText}${rangeSeparator}${updatedRightDateText}`
-				requestAnimationFrame(() => {
+				void nextTick(() => {
 					const absoluteCursorPosition = separatorIndex + rangeSeparator.length + nextCursorPosition
 					setInputSelectionRange(inputElement, absoluteCursorPosition)
 					isOverwriteEditing.value = false
@@ -837,8 +831,8 @@
 		return true
 	}
 
-	function applyTypingAutoClamp(value: string): string {
-		if (!props.autoClamp || isOverwriteEditing.value) {
+	function applyTypingAutoClamp(value: string, overwriteEditing: boolean): string {
+		if (!props.autoClamp || overwriteEditing) {
 			return value
 		}
 
@@ -1075,12 +1069,12 @@
 			|| isBootstrapping.value
 	}
 
-	async function resolveWatchedInputValue(newValue: string): Promise<string | null> {
+	async function resolveWatchedInputValue(newValue: string, overwriteEditing: boolean): Promise<string | null> {
 		if (await clearWatchedInputValue()) {
 			return null
 		}
 
-		return applyTypingAutoClamp(newValue)
+		return applyTypingAutoClamp(newValue, overwriteEditing)
 	}
 
 	async function processOverwriteInput(): Promise<void> {
@@ -1126,13 +1120,14 @@
 	async function processWatchedInputChange(
 		newValue: string,
 		oldValue: string | undefined,
+		overwriteEditing: boolean,
 	): Promise<void> {
-		const value = await resolveWatchedInputValue(newValue)
+		const value = await resolveWatchedInputValue(newValue, overwriteEditing)
 		if (value === null) {
 			return
 		}
 
-		if (isOverwriteEditing.value) {
+		if (overwriteEditing) {
 			await processOverwriteInput()
 			return
 		}
@@ -1141,6 +1136,8 @@
 	}
 
 	async function handleWatchedInputChange(newValue: string, oldValue: string | undefined): Promise<void> {
+		// Conserver l'origine de la saisie avant que nextTick libère le mode overwrite.
+		const overwriteEditing = isOverwriteEditing.value
 		if (await handleDisabledInputChange(newValue, oldValue)) {
 			return
 		}
@@ -1149,7 +1146,7 @@
 
 		try {
 			isFormatting.value = true
-			await processWatchedInputChange(newValue, oldValue)
+			await processWatchedInputChange(newValue, oldValue, overwriteEditing)
 		}
 		finally {
 			await nextTick()
@@ -1270,6 +1267,8 @@
 		emit('focus')
 	}
 
+	let pendingInputChange: Promise<void> | undefined
+
 	async function onBlur(event?: FocusEvent) {
 		if (!getEventInputElement(event)) return
 
@@ -1281,9 +1280,14 @@
 
 		if (!props.isValidateOnBlur) return
 
+		// Terminer le traitement de la frappe avant de valider la valeur au blur.
+		await pendingInputChange
 		await processBlurValue()
 	}
-	watch(inputValue, handleWatchedInputChange)
+	watch(inputValue, (newValue, oldValue) => {
+		pendingInputChange = handleWatchedInputChange(newValue, oldValue)
+		return pendingInputChange
+	})
 
 	watch(() => props.modelValue, (nv) => {
 		if (isFormatting.value) return
@@ -1318,6 +1322,7 @@
 
 	function clearValidationForForm() {
 		clearValidation()
+		inputRef.value?.clearValidation()
 		hasInteracted.value = false
 	}
 

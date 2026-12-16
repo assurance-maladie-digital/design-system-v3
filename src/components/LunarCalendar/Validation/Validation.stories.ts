@@ -51,6 +51,7 @@ const meta: Meta<typeof LunarCalendar> = {
 		}),
 	],
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 		docs: {
 			description: {

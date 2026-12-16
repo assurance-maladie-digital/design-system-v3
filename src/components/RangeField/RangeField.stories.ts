@@ -4,6 +4,9 @@ import RangeField from './RangeField.vue'
 const meta = {
 	title: 'Composants/Formulaires/RangeField',
 	component: RangeField,
+	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4054-10409' },
+	},
 	argTypes: {
 		'min': {
 			control: 'number',

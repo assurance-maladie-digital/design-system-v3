@@ -192,6 +192,7 @@ const meta = {
 		},
 	},
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-64343' },
 		controls: {
 			exclude: ['upload', 'preview', 'delete', '`file-icon-${item.id}`'],
 		},

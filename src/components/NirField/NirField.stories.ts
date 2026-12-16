@@ -13,6 +13,7 @@ const meta: Meta<typeof NirField> = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=6498-14099' },
 		layout: 'fullscreen',
 	},
 	argTypes: {
@@ -397,7 +398,7 @@ const meta: Meta<typeof NirField> = {
 	number: Readonly<Ref<readonly string[]>>,
 	key: Readonly<Ref<readonly string[]>>
 }` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		warnings: {
@@ -407,7 +408,7 @@ const meta: Meta<typeof NirField> = {
 	number: Readonly<Ref<readonly string[]>>,
 	key: Readonly<Ref<readonly string[]>>
 }` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		successes: {
@@ -417,7 +418,7 @@ const meta: Meta<typeof NirField> = {
 	number: Readonly<Ref<readonly string[]>>,
 	key: Readonly<Ref<readonly string[]>>
 }` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		hasErrorExpose: {
@@ -428,7 +429,7 @@ const meta: Meta<typeof NirField> = {
 	number: Readonly<Ref<boolean>>,
 	key: Readonly<Ref<boolean>>
 }` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		hasWarningExpose: {
@@ -439,7 +440,7 @@ const meta: Meta<typeof NirField> = {
 	number: Readonly<Ref<boolean>>,
 	key: Readonly<Ref<boolean>>
 }` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		hasSuccessExpose: {
@@ -450,7 +451,7 @@ const meta: Meta<typeof NirField> = {
 	number: Readonly<Ref<boolean>>,
 	key: Readonly<Ref<boolean>>
 }` },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any

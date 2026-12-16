@@ -217,7 +217,8 @@ describe('LogoBrandSection', () => {
 		})
 
 		const img = wrapper.find('.vd-home-link img')
-		expect(img.attributes('alt')).toBe('Compte ameli')
+		expect(img.attributes('alt')).toBe('')
+		expect(wrapper.get('a').attributes('aria-label')).toContain('Compte ameli')
 	})
 
 	it('renders correctly without signature', () => {
@@ -316,7 +317,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.find('.vd-home-link').element.tagName).toBe('DIV')
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	it('renders the main logo without a secondary logo', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -330,7 +331,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.findAll('.vd-home-link').length).toBe(1)
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	it('groups both standard logos in one home link', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -341,10 +342,12 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.findAll('.vd-home-link').length).toBe(2)
+		expect(wrapper.findAll('a').length).toBe(1)
+		expect(wrapper.get('a').attributes('aria-label')).toContain('AmeliPro')
+		expect(wrapper.get('img').attributes('alt')).toBe('')
 	})
 
-	it('renders correctly with secondaryLogoCtnComponent', () => {
+	it('keeps the secondary logo informative without a home link', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'] },
@@ -362,7 +365,7 @@ describe('LogoBrandSection', () => {
 		expect(wrapper.findAll('.vd-home-link')[1]?.element.tagName).toBe('DIV')
 	})
 
-	it('uses only the generic label when ariaLabel is not provided', () => {
+	it('includes the visible primary logo text when ariaLabel is not provided', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
 				stubs: ['RouterLink', 'Logo'],
@@ -372,7 +375,7 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.find('logo-stub').attributes('arialabel')).toBe('Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 	})
 
 	it('concatenates ariaLabel with the generic label when provided', () => {
@@ -385,6 +388,6 @@ describe('LogoBrandSection', () => {
 			},
 		})
 
-		expect(wrapper.find('logo-stub').attributes('arialabel')).toBe('Accueil CNAM Retour vers accueil du site')
+		expect(wrapper.get('a').attributes('aria-label')).toBe('Accueil CNAM, Sécurité sociale, l’Assurance Maladie, Agir ensemble, protéger chacun, Retour vers accueil du site')
 	})
 })

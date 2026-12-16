@@ -8,6 +8,7 @@ const meta = {
 	title: 'Composants/Structure/SubHeader',
 	component: SubHeader,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=5318-14273' },
 		layout: 'fullscreen',
 	},
 	argTypes: {
@@ -503,8 +504,9 @@ export const ActionBtn: Story = {
 					])
 
 					const updateInfo = (eventValue: { dataListIndex: number, itemIndex: number }) => {
-                        if (items) {
-							items[eventValue.dataListIndex].items[eventValue.itemIndex].value = '25/09/1970'
+						const item = items.value[eventValue.dataListIndex]?.items[eventValue.itemIndex]
+						if (item) {
+							item.value = '25/09/1970'
 						}
 					}
 				</script>
@@ -551,7 +553,7 @@ export const ActionBtn: Story = {
 			setup() {
 				const updateInfo = (eventValue: { dataListIndex: number, itemIndex: number }) => {
 					if (args.dataListGroupItems) {
-						args.dataListGroupItems[eventValue.dataListIndex]!.items[eventValue.itemIndex]!.value = '12/01/2003'
+						args.dataListGroupItems[eventValue.dataListIndex]!.items[eventValue.itemIndex]!.value = '25/09/1970'
 					}
 				}
 				return { args, updateInfo }
@@ -575,16 +577,15 @@ export const HtmlValue: Story = {
 				code: `
 <template>
 	<SubHeader
-						:heading-level="2"
-						:data-list-title-level="3"
+		:heading-level="2"
+		:data-list-title-level="3"
 		title-text="Paul Dupont"
 		sub-title-text="1 69 08 75 125 456 75"
 		:data-list-group-items="items"
 	>
 		<template #item="{ item, itemValue }">
 			<span v-if="item.key === 'Adresse'">
-				<b>{{ itemValue }}</b><br>
-				75020 Paris
+				<b>{{ itemValue }}</b>
 			</span>
 
 			<span v-else>
@@ -600,14 +601,13 @@ export const HtmlValue: Story = {
 				code: `
 <script setup lang="ts">
 	import { SubHeader } from '@cnamts/synapse'
-	import type { DataListGroupItems } from '@cnamts/synapse'
 
-	const items: DataListGroupItems = [
+	const items = [
 		{
 			title: 'Informations patient',
 			items: [
 				{ key: 'Date de naissance', value: '24/09/1970' },
-				{ key: 'Adresse', value: '50 Avenue du Professeur André Lemierre' },
+				{ key: 'Adresse', value: '50 Avenue du Professeur André Lemierre, 75020 Paris' },
 			],
 		},
 		{
@@ -659,15 +659,15 @@ export const HtmlValue: Story = {
 		},
 		template: `
 			<SubHeader
-						:heading-level="2"
-						:data-list-title-level="3"
+				:heading-level="2"
+				:data-list-title-level="3"
 				title-text="Paul Dupont"
 				sub-title-text="1 69 08 75 125 456 75"
 				:data-list-group-items="items"
 			>
 				<template #item="{ item, itemValue }">
 					<span v-if="item.key === 'Adresse'">
-						<b>{{ itemValue }}</b><br>
+						<b>{{ itemValue }}</b>
 					</span>
 
 					<span v-else>
@@ -693,7 +693,7 @@ export const Loading: Story = {
 						sub-title-accessible-name="Numéro de sécurité sociale de Paul Dupont : 1 69 08 75 125 456 75"
 						:data-list-group-items="items"
 						loading
-					>
+					/>
 				</template>
 				`,
 			},
@@ -819,6 +819,7 @@ export const SlotAdditionalInformations: Story = {
 				code: `
 				<script setup lang="ts">
 					import { SubHeader } from '@cnamts/synapse'
+					import { VBadge, VSpacer } from 'vuetify/components'
 				</script>
 				`,
 			},
@@ -929,6 +930,7 @@ export const SlotBackBtn: Story = {
 				code: `
 				<script setup lang="ts">
 					import { SubHeader } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 				</script>
 				`,
 			},
@@ -1004,6 +1006,8 @@ export const SlotBackBtnIcon: Story = {
 				code: `
 				<script setup lang="ts">
 					import { SubHeader } from '@cnamts/synapse'
+					import { ref } from 'vue'
+					import { VIcon } from 'vuetify/components'
 					import { mdiStepBackward } from '@mdi/js'
 
 					const backArrowIcon = ref(mdiStepBackward)
@@ -1209,7 +1213,7 @@ export const SlotRightContent: Story = {
 									Dupliquer le dossier
 								</VBtn>
 							</div>
-					</template>
+						</template>
 					</SubHeader>
 				</template>
 				`,
@@ -1219,8 +1223,12 @@ export const SlotRightContent: Story = {
 				code: `
 				<script setup lang="ts">
 					import { SubHeader } from '@cnamts/synapse'
-
+					import { ref } from 'vue'
+					import { VBtn, VIcon } from 'vuetify/components'
 					import { mdiClose, mdiContentCopy } from '@mdi/js'
+
+					const cancelIcon = ref(mdiClose)
+					const copyIcon = ref(mdiContentCopy)
 				</script>
 				`,
 			},

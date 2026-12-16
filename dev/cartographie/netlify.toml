@@ -1,0 +1,6 @@
+# Site Netlify dédié : configurer « base directory = dev/cartographie »
+# dans les réglages du site. Les branch deploys donnent une URL par branche.
+# --ignore-workspace : le dossier n'est pas membre du pnpm-workspace racine.
+[build]
+  command = "pnpm install --ignore-workspace && pnpm build"
+  publish = "dist"

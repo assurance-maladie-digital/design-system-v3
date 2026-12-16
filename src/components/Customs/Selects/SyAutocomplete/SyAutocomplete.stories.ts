@@ -12,6 +12,7 @@ const meta: Meta<typeof SyAutocomplete> = {
 	title: 'Composants/Formulaires/Selects/SyAutocomplete',
 	component: SyAutocomplete,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=20741-17765' },
 		layout: 'fullscreen',
 		controls: { exclude: ['selectedValue', 'closeList', 'clearValidation', 'checkErrorOnBlur', 'isOpen', 'selectItem'] },
 		docs: {
@@ -168,7 +169,7 @@ const meta: Meta<typeof SyAutocomplete> = {
 		'validateOnSubmit': {
 			control: false,
 			description: 'Déclenche la validation du champ (équivalent à un submit de formulaire). Retourne une promesse résolue en `true` si le champ est valide.',
-			table: { category: 'expose' },
+			table: { category: 'exposed' },
 		},
 	},
 } as Meta<typeof SyAutocomplete>

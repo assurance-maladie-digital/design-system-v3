@@ -281,7 +281,7 @@ export const Default: Story = {
 		headingLevelTitle: 1,
 		items: [
 			{
-				label: 'Acceuil',
+				label: 'Accueil',
 				href: '',
 			},
 			{
@@ -295,12 +295,14 @@ export const Default: Story = {
 			{
 				name: 'Template',
 				code: `
-<HeaderNavigationBar
-	:items="[
-		{ label: 'Acceuil', href: '' },
-		{ label: 'À propos', href: '' },
-	]"
-/>
+<template>
+	<HeaderNavigationBar
+		:items="[
+			{ label: 'Accueil', href: '' },
+			{ label: 'À propos', href: '' },
+		]"
+	/>
+</template>
 				`,
 			},
 			{
@@ -320,7 +322,7 @@ export const WithScroll: Story = {
 		headingLevelTitle: 1,
 		items: [
 			{
-				label: 'Acceuil',
+				label: 'Accueil',
 				href: '',
 			},
 			{
@@ -347,7 +349,7 @@ export const WithScroll: Story = {
 				code: `<template>
 <HeaderNavigationBar
 	:items="[
-		{ label: 'Acceuil', href: '' },
+		{ label: 'Accueil', href: '' },
 		{ label: 'À propos', href: '' },
 	]"
 />
@@ -374,7 +376,7 @@ export const WithManyItems: Story = {
 		headingLevelTitle: 1,
 		items: [
 			{
-				label: 'Acceuil',
+				label: 'Accueil',
 				href: '',
 			},
 			{
@@ -412,42 +414,44 @@ export const WithManyItems: Story = {
 			{
 				name: 'Template',
 				code: `
-<HeaderNavigationBar
-	:items="[
-		{
-				label: 'Acceuil',
-				href: '',
-			},
+<template>
+	<HeaderNavigationBar
+		:items="[
 			{
-				label: 'À propos',
-				href: '',
-			},
-			{
-				label: 'Services',
-				href: '',
-			},
-			{
-				label: 'Contact',
-				href: '',
-			},
-			{
-				label: 'Blog',
-				href: '',
-			},
-			{
-				label: 'Portfolio',
-				href: '',
-			},
-			{
-				label: 'Équipe',
-				href: '',
-			},
-			{
-				label: 'Nous rejoindre',
-				href: '',
-			},
-	]"
-/>
+				label: 'Accueil',
+					href: '',
+				},
+				{
+					label: 'À propos',
+					href: '',
+				},
+				{
+					label: 'Services',
+					href: '',
+				},
+				{
+					label: 'Contact',
+					href: '',
+				},
+				{
+					label: 'Blog',
+					href: '',
+				},
+				{
+					label: 'Portfolio',
+					href: '',
+				},
+				{
+					label: 'Équipe',
+					href: '',
+				},
+				{
+					label: 'Nous rejoindre',
+					href: '',
+				},
+		]"
+	/>
+</template>
 				`,
 			},
 			{
@@ -526,7 +530,7 @@ export const WithSlots: Story = {
 			{
 				name: 'Template',
 				code: `<template>
-	<HeaderNavigationBar>
+	<HeaderNavigationBar :items="[{ label: 'Accueil', href: '/' }]">
 		<template #logo-brand-content>
 			<svg
 				width="22"
@@ -540,12 +544,7 @@ export const WithSlots: Story = {
 			>
 				<path d="M14.3 49.3c-.2 0-.4-.2-.4-.4V14.2c0-.2.2-.4.4-.4.3 0 .5.2.5.4v34.7c0 .2-.2.4-.5.4Z" />
 			</svg>
-			<img
-				src="/logo-msa.svg"
-				alt="MSA : Santé, Famille, Retraite, Services"
-				width="115px"
-				height="52px"
-			/>
+			<span>MSA : Santé, Famille, Retraite, Services</span>
 		</template>
 		<template #navigation-bar-prepend>
 			<BackBtn
@@ -578,7 +577,8 @@ export const WithSlots: Story = {
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { HeaderNavigationBar } from '@cnamts/synapse'
+					import { BackBtn, HeaderNavigationBar } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 				</script>
 				`,
 			},
@@ -627,28 +627,25 @@ export const WithLogoSlot: Story = {
 			{
 				name: 'Template',
 				code: `
-<HeaderNavigationBar>
-	<template #logo-brand-content>
-		<svg
-			width="22"
-			height="64"
-			fill="#0c419a"
-			role="img"
-			focusable="false"
-			aria-hidden="true"
-			xmlns="http://www.w3.org/2000/svg"
-			viewBox="0 0 22 64"
-		>
-			<path d="M14.3 49.3c-.2 0-.4-.2-.4-.4V14.2c0-.2.2-.4.4-.4.3 0 .5.2.5.4v34.7c0 .2-.2.4-.5.4Z" />
-		</svg>
-		<img
-			src="/logo-msa.svg"
-			alt="MSA : Santé, Famille, Retraite, Services"
-			width="115px"
-			height="52px"
-		/>
-	</template>
-</HeaderNavigationBar>
+<template>
+	<HeaderNavigationBar>
+		<template #logo-brand-content>
+			<svg
+				width="22"
+				height="64"
+				fill="#0c419a"
+				role="img"
+				focusable="false"
+				aria-hidden="true"
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 22 64"
+			>
+				<path d="M14.3 49.3c-.2 0-.4-.2-.4-.4V14.2c0-.2.2-.4.4-.4.3 0 .5.2.5.4v34.7c0 .2-.2.4-.5.4Z" />
+			</svg>
+			<span>MSA : Santé, Famille, Retraite, Services</span>
+		</template>
+	</HeaderNavigationBar>
+</template>
 				`,
 			},
 			{
@@ -691,21 +688,23 @@ export const WithNavigationBarPrependSlot: Story = {
 			{
 				name: 'Template',
 				code: `
-<HeaderNavigationBar>
-	<template #navigation-bar-prepend>
-		<BackBtn
-			:dark="true"
-			class="mr-4"
-		/>
-	</template>
-</HeaderNavigationBar>
+<template>
+	<HeaderNavigationBar :items="[{ label: 'Accueil', href: '/' }]">
+		<template #navigation-bar-prepend>
+			<BackBtn
+				:dark="true"
+				class="mr-4"
+			/>
+		</template>
+	</HeaderNavigationBar>
+</template>
 				`,
 			},
 			{
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
-					import { HeaderNavigationBar } from '@cnamts/synapse'
+					import { BackBtn, HeaderNavigationBar } from '@cnamts/synapse'
 				</script>
 				`,
 			},
@@ -743,7 +742,7 @@ export const WithNavigationBarAppendSlot: Story = {
 				name: 'Template',
 				code: `
 <template>
-	<HeaderNavigationBar>
+	<HeaderNavigationBar :items="[{ label: 'Accueil', href: '/' }]">
 		<template #navigation-bar-append>
 			<VBtn
 				variant="tonal"
@@ -761,6 +760,7 @@ export const WithNavigationBarAppendSlot: Story = {
 				code: `
 				<script setup lang="ts">
 					import { HeaderNavigationBar } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 				</script>
 				`,
 			},
@@ -810,9 +810,9 @@ export const WithNavigationMenuAppendSlot: Story = {
 				code: `
 <template>
 	<HeaderNavigationBar
-		maxHorizontalMenuItems="0"
+		:max-horizontal-menu-items="0"
 		:items="[
-			{ label: 'Acceuil', href: '' },
+			{ label: 'Accueil', href: '' },
 			{ label: 'À propos', href: '' },
 		]"
 	>
@@ -834,6 +834,7 @@ export const WithNavigationMenuAppendSlot: Story = {
 				code: `
 				<script setup lang="ts">
 					import { HeaderNavigationBar } from '@cnamts/synapse'
+					import { VBtn } from 'vuetify/components'
 				</script>
 				`,
 			},
@@ -855,17 +856,19 @@ export const WithVuetifyOptions: Story = {
 			{
 				name: 'Template',
 				code: `
-<HeaderNavigationBar
-	:items="[
-		{ label: 'Acceuil', href: '/acceuil/a-propos' },
-		{ label: 'À propos', href: '/a-propos' },
-	]"
-	:vuetifyOptions="{
-		sheet: {
-			color: 'pink',
-		},
-	}"
-/>
+<template>
+	<HeaderNavigationBar
+		:items="[
+			{ label: 'Accueil', href: '/accueil/a-propos' },
+			{ label: 'À propos', href: '/a-propos' },
+		]"
+		:vuetifyOptions="{
+			sheet: {
+				color: 'pink',
+			},
+		}"
+	/>
+</template>
 				`,
 			},
 			{
@@ -884,7 +887,7 @@ export const WithTabConfirmation: Story = {
 	args: {
 		headingLevelTitle: 1,
 		items: [
-			{ label: 'Acceuil', href: '/acceuil' },
+			{ label: 'Accueil', href: '/accueil' },
 			{ label: 'Test avec href', href: '/test-avec-href' },
 			{ label: 'Test sans href', href: '' },
 		],
@@ -927,10 +930,10 @@ export const WithTabConfirmation: Story = {
 <template>
 	<HeaderNavigationBar
 		:items="[
-			{ label: 'Acceuil', href: '/acceuil' },
+			{ label: 'Accueil', href: '/accueil' },
 			{ label: 'À propos', href: '/a-propos' },
 		]"
-		:confirmTabChange="true"
+		:confirm-tab-change="true"
 		@confirm-tab-change="showCustomConfirmDialog"
 	/>
 </template>
@@ -943,14 +946,7 @@ export const WithTabConfirmation: Story = {
 import { HeaderNavigationBar } from '@cnamts/synapse'
 
 const showCustomConfirmDialog = (message: string, callback: (confirmed: boolean) => void) => {
-	// Dans un cas réel, vous afficheriez votre propre composant de dialogue modal
-	// Par exemple avec v-dialog de Vuetify
-					// Pour cette démo, on utilise encore window.confirm mais avec un préfixe
-				const confirmed = window.confirm('Changer d'onglet ?')
-
-	
-	// Appel du callback avec la décision (true/false)
-	callback(confirmed)
+	callback(window.confirm(message))
 }
 </script>
 				`,

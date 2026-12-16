@@ -86,7 +86,7 @@
 		size="md"
 		:unique-id="uniqueId"
 		:role="role"
-		:aria-labelledby="role ? `${uniqueId}-title` : undefined"
+		:aria-labelledby="role && pageTitle ? `${uniqueId}-title` : undefined"
 		align-center
 	>
 		<VCard

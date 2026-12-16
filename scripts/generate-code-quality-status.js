@@ -217,6 +217,21 @@ function getStorybookTitle(content, fallback = '') {
 
 	return match?.[1] || fallback
 }
+const defaultFigmaUrl
+	= 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?m=auto&node-id=1109-4028&t=xjggswqIQwBbmkTk-1'
+
+// Source unique : `parameters.design.url` du meta des stories (panneau Figma de Storybook).
+// `design: null` signale un composant sans maquette Figma.
+function getFigmaUrl(content) {
+	if (/design\s*:\s*null\b/.test(content)) return ''
+
+	const match = content.match(
+		/design\s*:\s*\{[^}]*?url\s*:\s*['"`](https:\/\/www\.figma\.com\/[^'"`]+)['"`]/,
+	)
+
+	return match?.[1] || defaultFigmaUrl
+}
+
 function main() {
 	const results = componentInfo.results.map((component) => {
 		const componentName
@@ -340,9 +355,6 @@ function main() {
 			(successfulChecks / checks.length) * 100,
 		)
 
-		const defaultFigmaUrl
-  = 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?m=auto&node-id=1109-4028&t=xjggswqIQwBbmkTk-1'
-
 		return {
 			componentName,
 			hasPropsDocumentation: propsDocumentation,
@@ -360,7 +372,7 @@ function main() {
 			functionalVersion: functionalInfo.functionalVersion,
 			functionalDate: functionalInfo.functionalDate,
 			hasA11yTest,
-			figmaUrl: defaultFigmaUrl,
+			figmaUrl: getFigmaUrl(content),
 			score,
 			hasCypressTest,
 			storybookId: `${storyPath}--docs`,

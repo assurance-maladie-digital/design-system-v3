@@ -10,6 +10,7 @@ const meta = {
 	title: 'Composants/Boutons/DownloadBtn',
 	component: DownloadBtn,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=4166-6691' },
 		layout: 'fullscreen',
 		controls: {
 			exclude: ['getFileInfo', 'download', 'state', 'onError', 'onSuccess'],

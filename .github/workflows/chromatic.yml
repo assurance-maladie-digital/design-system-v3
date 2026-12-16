@@ -6,6 +6,9 @@ on:
   push:
     branches:
       - prod
+  # Lancement manuel (onglet Actions), par exemple pour une première publication
+  # ou pour republier sans attendre une mise en production.
+  workflow_dispatch:
 
 # List of jobs
 jobs:

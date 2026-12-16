@@ -56,7 +56,7 @@ Correctif conforme : la valeur correspond au token `grey.base` et à la maquette
 
 ### Tests
 
-- Les tests visuels Cypress passent sur la PR **sans mise à jour des baselines** : `sy-tabs-default` et `sy-tabs-second-active` changent de couleur de texte, mais l'écart reste sous le seuil `failureThreshold: 0.01` (1 % des pixels, `cypress/support/component.ts:102`). Ils ne protègent donc pas cette correction.
+- Les tests visuels Cypress passent sur la PR **sans mise à jour des baselines** : `sy-tabs-default` et `sy-tabs-second-active` changent de couleur de texte, mais l'écart reste sous le seuil `failureThreshold: 0.01` alors en vigueur (1 % des pixels). Ils ne protégeaient donc pas cette correction. Ce constat a conduit à abaisser le seuil à 0,2 % (`failureThreshold: 0.002`, `cypress/support/component.ts:140`, PR #2855).
 - Aucun test unitaire ne vérifie la couleur (happy-dom ne calcule pas les styles).
 - Ajouté dans `SyTabs.visual.cy.ts` : « displays inactive tabs in grey and the active tab in primary (issue #2688) ». Il vérifie la couleur calculée (`have.css 'color'`) de l'onglet actif (`rgb(12, 65, 154)`) et des deux onglets inactifs (`rgb(84, 88, 89)`), sans dépendre du seuil des snapshots ni produire de baseline. Avec l'ancienne valeur (`--v-theme-primary`), il échoue.
 - Régénérer les baselines via le workflow « Update Visual Test Snapshots » pour qu'elles reflètent le nouveau rendu.

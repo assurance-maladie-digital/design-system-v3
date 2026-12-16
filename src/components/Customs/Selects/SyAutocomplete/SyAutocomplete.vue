@@ -519,7 +519,7 @@
 					:id="`${uniqueMenuId}-input`"
 					ref="textFieldRef"
 					:model-value="displayValue"
-					:label="hasChips ? '' : label"
+					:label="label"
 					:placeholder="hasInlineSelections || hasSelectionTextDisplay ? '' : placeholder"
 					:is-active="hasInlineSelections || hasSelectionTextDisplay"
 					:readonly="readonly"

@@ -1,6 +1,8 @@
 import { addons } from 'storybook/manager-api'
 import type { API } from 'storybook/manager-api'
-import { registerConformiteAddon } from './addons/conformite'
+import './addons/conformite/register'
+// Après Conformité : les panneaux s'affichent dans l'ordre d'enregistrement, Figma en dernier
+import './addons/designs/register'
 import cnamTheme from './CnamTheme'
 import paTheme from './PaTheme'
 import apTheme from './ApTheme'
@@ -8,7 +10,6 @@ import ap2026Theme from './Ap2026Theme'
 import { renderSidebarLabel } from './sidebarIcons'
 
 const channel = addons.getChannel()
-registerConformiteAddon()
 
 addons.setConfig({
 	sidebar: { renderLabel: renderSidebarLabel },
@@ -52,6 +53,7 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 		'composants-données-accordion--with-custom-content',
 		'composants-layout-pagecontainer--with-header-and-footer',
 		'guide-du-dev-équivalence-des-composants-amelipro--docs',
+		'guide-du-dev-layout-utiliser-pagelayout',
 	],
 
 	pa: [
@@ -59,6 +61,7 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 		'composants-boutons-usermenubtn--with-ps-info',
 		'composants-données-accordion--with-custom-content',
 		'composants-layout-pagecontainer--with-header-and-footer',
+		'guide-du-dev-layout-utiliser-pagelayout',
 	],
 
 	ap: [
@@ -89,8 +92,9 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 
 const allowedEquivalenceIdsByTheme: Partial<Record<Theme, string[]>> = {
 	ap: [
-			'guide-du-dev-équivalence-des-composants-amelipro',
-		],
+		'guide-du-dev-équivalence-des-composants-amelipro',
+		'composants-layout-pagelayout',
+	],
 
 	pa: [
 		'guide-du-dev-équivalence-des-composants-portail-agent',
@@ -113,6 +117,15 @@ const makeThemeFilter = (theme: Theme) => {
 		}
 
 		if (id.startsWith('guide-du-dev-équivalence-des-composants')) {
+			const allowedIds
+				= allowedEquivalenceIdsByTheme[theme] ?? []
+
+			return allowedIds.some(allowedId =>
+				id.startsWith(allowedId),
+			)
+		}
+
+		if (id.startsWith('composants-layout-pagelayout')) {
 			const allowedIds
 				= allowedEquivalenceIdsByTheme[theme] ?? []
 

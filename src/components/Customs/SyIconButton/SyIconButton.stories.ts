@@ -6,6 +6,9 @@ import { mdiClose, mdiAlert, mdiMagnify } from '@mdi/js'
 const meta = {
 	title: 'Composants/Boutons/SyIconButton',
 	component: SyIconButton,
+	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=16560-4595' },
+	},
 	decorators: [
 		() => ({
 			template: '<div style="padding: 20px;"><story/></div>',

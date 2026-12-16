@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { axe } from 'vitest-axe'
 import { assertNoA11yViolations } from '@tests/unit/accessibility/axeUtils'
@@ -24,6 +24,27 @@ describe('StatusPage – accessibility (axe)', () => {
 
 		const results = await axe(wrapper.element as HTMLElement)
 		assertNoA11yViolations(results, 'StatusPage – default page', {
+			ignoreRules: ['region'],
+		})
+	})
+
+	it('has no obvious axe violations with role="region" and an explicit aria-label', async () => {
+		const wrapper = mount(StatusPage, {
+			props: {
+				role: 'region',
+				message: 'Le service est temporairement indisponible.',
+			},
+			attrs: {
+				'aria-label': 'Statut du service',
+			},
+		})
+
+		// Une région sans titre ne reçoit pas de aria-labelledby : sa cible serait absente du DOM
+		const region = wrapper.find('[role="region"]')
+		expect(region.attributes('aria-labelledby')).toBeUndefined()
+
+		const results = await axe(wrapper.element as HTMLElement)
+		assertNoA11yViolations(results, 'StatusPage – region without title', {
 			ignoreRules: ['region'],
 		})
 	})

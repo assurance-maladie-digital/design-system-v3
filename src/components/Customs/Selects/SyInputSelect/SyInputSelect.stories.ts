@@ -9,6 +9,7 @@ const meta = {
 	title: 'Composants/Formulaires/Selects/SyInputSelect',
 	component: SyInputSelect,
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 		controls: { exclude: ['selectedValue', 'isOpen', 'toggleMenu', 'closeList', 'selectItem', 'selectedItem', 'getItemText'] },
 	},

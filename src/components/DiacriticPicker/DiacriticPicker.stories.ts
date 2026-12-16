@@ -12,6 +12,7 @@ const meta = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=23131-21463' },
 		layout: 'fullscreen',
 		controls: { exclude: ['modelValue'] },
 	},

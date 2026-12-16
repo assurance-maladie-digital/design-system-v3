@@ -5,6 +5,7 @@ const meta: Meta<typeof HeaderLoading> = {
 	title: 'Composants/Structure/HeaderLoading',
 	component: HeaderLoading,
 	parameters: {
+		design: null, // pas de maquette Figma pour ce composant
 		layout: 'fullscreen',
 		controls: { exclude: ['heading', 'itemsNumber', 'row'] },
 	},

@@ -9,6 +9,7 @@ const meta = {
 	title: 'Composants/Formulaires/SyTextArea',
 	component: SyTextArea,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=3830-8990' },
 		docs: {
 			controls: {
 				exclude: ['update:modelValue', 'onUpdate:modelValue'],

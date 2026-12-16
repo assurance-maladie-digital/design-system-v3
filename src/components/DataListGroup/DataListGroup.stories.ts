@@ -6,6 +6,7 @@ const meta: Meta<typeof DataListGroup> = {
 	title: 'Composants/Données/DataListGroup',
 	component: DataListGroup,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=5318-13889' },
 		layout: 'fullscreen',
 		controls: { exclude: ['width', 'minWidth', 'maxWidth'] },
 	},

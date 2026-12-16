@@ -9,6 +9,7 @@ const meta: Meta<typeof SyCheckBoxGroup> = {
 	title: 'Composants/Formulaires/SyCheckBoxGroup/Validation',
 	component: SyCheckBoxGroup,
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=22777-56264' },
 		docs: {
 			description: {
 				component: 'Stories démontrant les différents cas de validation avec SyCheckBoxGroup.',

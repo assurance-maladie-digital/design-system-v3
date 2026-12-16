@@ -110,7 +110,7 @@ describe('StatusPage', () => {
 		expect(wrapper.html()).toContain('illustration')
 	})
 
-	it('ajoute aria-labelledby quand role est défini', () => {
+	it('ajoute aria-labelledby vers le titre quand role et pageTitle sont définis', () => {
 		const wrapper = mount(StatusPage, {
 			props: {
 				headingLevel: 1,
@@ -123,6 +123,37 @@ describe('StatusPage', () => {
 		const container = wrapper.find('[aria-labelledby]')
 		expect(container.exists()).toBe(true)
 		expect(container.attributes('aria-labelledby')).toBe('test-id-title')
+		expect(wrapper.find('#test-id-title').exists()).toBe(true)
+	})
+
+	it('n\'émet pas aria-labelledby quand role est défini sans pageTitle', () => {
+		const wrapper = mount(StatusPage, {
+			props: {
+				message: 'Le service est temporairement indisponible.',
+				role: 'region',
+				uniqueId: 'test-id',
+			},
+		})
+
+		const region = wrapper.find('[role="region"]')
+		expect(region.exists()).toBe(true)
+		expect(region.attributes('aria-labelledby')).toBeUndefined()
+	})
+
+	it('accepte un aria-label explicite pour une région sans titre', () => {
+		const wrapper = mount(StatusPage, {
+			props: {
+				message: 'Le service est temporairement indisponible.',
+				role: 'region',
+			},
+			attrs: {
+				'aria-label': 'Statut du service',
+			},
+		})
+
+		const region = wrapper.find('[role="region"]')
+		expect(region.attributes('aria-label')).toBe('Statut du service')
+		expect(region.attributes('aria-labelledby')).toBeUndefined()
 	})
 
 	it('applique la classe heading correcte pour headingLevel > 1', () => {

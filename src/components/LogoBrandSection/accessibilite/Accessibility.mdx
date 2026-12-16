@@ -28,9 +28,9 @@ import {
 		<CriteriaCard title="Liens et navigation">
 			<ul>
 				<li><strong>Composant dynamique</strong> : Détecte automatiquement <code>router-link</code>, <code>&lt;a&gt;</code> ou <code>&lt;div&gt;</code> selon <code>homeLink</code>. Avec <code>homeLink.to</code> mais sans <code>vue-router</code> enregistré, le repli est un <code>&lt;a href&gt;</code> (et non un <code>&lt;div&gt;</code>) afin de rester focusable et activable au clavier (RGAA 7.3).</li>
-				<li><strong>Label du lien principal</strong> : <code>ariaLabel</code> concaténé avec " Retour vers accueil du site" (le libellé générique seul si <code>ariaLabel</code> n'est pas fourni).</li>
-				<li><strong>Label du logo secondaire</strong> : Calculé avec <code>homeLinkPrefix</code> et <code>alt</code> du logo.</li>
-				<li><strong>Lien secondaire</strong> : Uniquement pour les thèmes <code>ameli-pro</code> et <code>ameli</code>.</li>
+				<li><strong>Nom du lien d’accueil</strong> : Combine <code>homeLink.ariaLabel</code>, la marque du logo secondaire lorsqu’il est regroupé, les textes visibles du logo principal (Sécurité sociale, l’Assurance Maladie, signature ou Risques Professionnels selon la variante), et <code>locales.homeLinkLabel</code>. Les parties sont séparées par une virgule. Une partie déjà présente dans le libellé fourni est omise.</li>
+				<li><strong>Lien unique</strong> : Pour <code>ameli</code>, <code>ameli-pro</code> et <code>compte-ameli</code> mobile, le contenu standard regroupe les deux logos et le séparateur dans un même lien d’accueil. Les deux logos restent cliquables avec un seul arrêt clavier.</li>
+				<li><strong>Personnalisation</strong> : Le slot <code>default</code> reste hors du lien principal. Aucun nom de marque secondaire absent du rendu n’est ajouté au lien. La clé <code>locales.homeLinkPrefix</code> reste acceptée pour compatibilité mais est sans effet.</li>
 			</ul>
 		</CriteriaCard>
 
@@ -48,13 +48,13 @@ import {
 				<li><strong>Séparateur SVG</strong> : <code>focusable="false"</code> et <code>aria-hidden="true"</code>.</li>
 				<li><strong>Couleur du séparateur</strong> : Adaptée selon le thème (secondaire, primaire, #cd545b).</li>
 				<li><strong>Dimensions adaptatives</strong> : Responsive selon <code>mobileVersion</code> et présence logo secondaire.</li>
-				<li><strong>Logo principal</strong> : Props transmises au composant Logo (avatar, taille, signature).</li>
+				<li><strong>Logo principal</strong> : Masqué aux technologies d’assistance dans un lien déjà nommé. Sans lien, il conserve le nom accessible fourni par <code>Logo</code> (sauf avatar décoratif).</li>
 			</ul>
 		</CriteriaCard>
 
 		<CriteriaCard title="Images et logos secondaires">
 			<ul>
-				<li><strong>Logo secondaire</strong> : Balise <code>&lt;img&gt;</code> avec attribut <code>alt</code> descriptif.</li>
+				<li><strong>Logo secondaire</strong> : Son attribut <code>alt</code> est vide lorsqu’il est dans le lien regroupé, qui porte son information. Hors de ce lien, notamment sans destination d’accueil, son alternative reste descriptive et utilise la surcharge <code>locales</code>.</li>
 				<li><strong>Mapping des thèmes</strong> : Association automatique du logo selon <code>secondaryLogoMapping</code>.</li>
 				<li><strong>Avatar conditionnel</strong> : Mode avatar si <code>reduceLogo</code> et logo secondaire présent.</li>
 			</ul>
@@ -82,7 +82,7 @@ import {
 			<li><a href="https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html" target="_blank" rel="noopener noreferrer">WCAG : Titres et étiquettes</a></li>
 			<li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/link/" target="_blank" rel="noopener noreferrer">Guide des pratiques WAI-ARIA : Liens</a></li>
 			<li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.1" target="_blank" rel="noopener noreferrer">RGAA : Structuration de l'information</a></li>
-			<li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.6" target="_blank" rel="noopener noreferrer">RGAA : Liens</a></li>
+			<li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#6.1" target="_blank" rel="noopener noreferrer">RGAA : Liens</a></li>
 		</ul>
 	</ResourcesSection>
 </AccessibilityGuideLayout>

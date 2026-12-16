@@ -1,4 +1,4 @@
-import { Controls, Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Controls, Canvas, Description, Meta, Source } from '@storybook/addon-docs/blocks';
 import * as FilterInlineStories from './FilterInline.stories.ts';
 import * as FilterSideBarStories from '@/components/FilterSideBar/FilterSideBar.stories.ts';
 
@@ -16,6 +16,8 @@ import * as FilterSideBarStories from '@/components/FilterSideBar/FilterSideBar.
 <p className="a11y-version-badge">Dernière mise à jour accessibilité : V1.0.20</p>
 {/* a11y-version-end */}
 <Canvas of={FilterInlineStories.Default} />
+
+<Description of={FilterInlineStories.Default} />
 
 # API
 
@@ -52,7 +54,7 @@ Vous pouvez modifier le formatage des puces en utilisant la propriété `chipFor
 		</script>
 
 		<template>
-			<FiltersInline v-model="filters">
+			<FilterInline v-model="filters">
 				<template #range-slider="{ props }">
 					<RangeField
 						v-bind="props"
@@ -61,7 +63,7 @@ Vous pouvez modifier le formatage des puces en utilisant la propriété `chipFor
 						min="0"
 					/>
 				</template>
-			</FiltersInline>
+			</FilterInline>
 		</template>
 		`
 	}}
@@ -79,7 +81,7 @@ Vous pouvez utiliser plusieurs composants de filtres pour un seul et même filtr
 		code: `
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { FilterSideBar, filterInline, SearchListField, PeriodField } from '@cnamts/synapse'
+import { FilterInline, FilterSideBar, SearchListField, PeriodField } from '@cnamts/synapse'
 import { VDivider, VSelect, VTextField } from 'vuetify/components'
 
 const filters = ref([
@@ -242,3 +244,5 @@ const professionList = [
 		`
 	}}
 />
+
+<Description of={FilterInlineStories.FilterCombination} />

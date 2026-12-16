@@ -161,6 +161,29 @@ describe('SyAutocomplete', () => {
 		expect(chips[0]!.text()).toContain('Option 1')
 	})
 
+	it('keeps the label with its asterisk visible when chips are displayed', async () => {
+		wrapper.unmount()
+		wrapper = mount(SyAutocomplete, {
+			props: {
+				modelValue: ['1'],
+				items,
+				multiple: true,
+				chips: true,
+				required: true,
+				displayAsterisk: true,
+				label: 'Test Chips',
+				menuId,
+			},
+			attachTo: document.body,
+		})
+
+		await wrapper.vm.$nextTick()
+		expect(wrapper.findAll('.v-chip')).toHaveLength(1)
+		const label = wrapper.find(`label[for="${menuId}-input"]`)
+		expect(label.exists()).toBe(true)
+		expect(label.text()).toBe('Test Chips *')
+	})
+
 	it('removes chip when close button is clicked', async () => {
 		wrapper.unmount()
 		wrapper = mount(SyAutocomplete, {

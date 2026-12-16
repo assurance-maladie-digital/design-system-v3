@@ -29,6 +29,7 @@ const meta: Meta<typeof MonthPicker> = {
 		}),
 	],
 	parameters: {
+		design: { url: 'https://www.figma.com/design/m2tWjSODYdgi5POFx0cmJr/Synapse?node-id=17001-17488' },
 		layout: 'fullscreen',
 		docs: {
 			description: {

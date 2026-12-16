@@ -23,7 +23,14 @@ Les charger avant toute tâche relevant de leur domaine :
 - `vitest` (compatible **Vitest 4.1.0**) pour les tests unitaires ;
 - `pnpm` pour la gestion des dépendances et des workspaces ;
 - `antfu` pour l'outillage TypeScript et JavaScript (**les conventions de tests et de hooks Git du dépôt priment** : voir §4 et §11) ;
-- `review` pour les revues de code, de pull requests et de diffs propres à Synapse.
+- `review` pour les revues de code, de pull requests et de diffs propres à Synapse ;
+- `a11y-aria-patterns` pour tout composant ou markup interactif (dialog, menu, listbox, onglets, focus, clavier) ;
+- `a11y-fixes` pour corriger un défaut d'accessibilité (règle axe en échec, nom accessible, icône, liaison d'erreur, focus) ;
+- `a11y-testing` pour écrire ou lancer des tests d'accessibilité (axe, clavier, focus, liaisons ARIA, lecteur d'écran) ;
+- `a11y-contrast` pour toute couleur, opacité, bordure ou indicateur de focus (contrastes, marques, thème sombre) ;
+- `rgaa` pour auditer la conformité RGAA 4.1.2 ou rattacher un constat à un critère.
+
+Les skills `a11y-*` se terminent par des **critères vérifiables** : l'agent qui écrit doit les satisfaire, la revue (`review`, agent `a11y-audit`) contrôle les mêmes. Agents dédiés : `a11y-dev` (édition) et `a11y-audit` (lecture seule), dans `.opencode/agents/`, `.claude/agents/` et `.github/agents/`.
 
 Les instructions ci-dessous ne précisent que les conventions et contraintes propres à Synapse.
 
@@ -101,7 +108,7 @@ pnpm exec eslint <fichiers modifiés> && pnpm vitest run <dossier concerné>
 Ajouter le `*.a11y.spec.ts` du composant si du markup a été modifié.
 Ne lancer `pnpm build` / `pnpm test:unit` complets que si le changement est transverse ou avant un commit important.
 
-> Un hook **Husky** s'exécute au pre-commit : il lance `pnpm run lint:fix` **et** valide le **nom de branche** (voir §10). Le code doit passer lint/format.
+> Un hook **Husky** s'exécute au pre-commit : il passe ESLint (`--fix`) sur les fichiers de `src/` inclus dans le commit **et** valide le **nom de branche** (voir §11). Si ESLint corrige un fichier, le commit est bloqué : vérifier les corrections, les ajouter au commit, puis recommencer.
 
 ---
 
@@ -148,9 +155,9 @@ Règles :
 - **Préfixe `Sy`** pour les composants « custom » maison (`SyAlert`, `SyHeading`, `SyBtnMenu`…).
 - Tout composant public **doit être exporté** dans [src/components/index.ts](src/components/index.ts), rangé dans la bonne catégorie (Structure, Layout, Navigation, Boutons, etc.).
 - Toujours prévoir : stories, tests unitaires, et couverture a11y.
-- Toute **nouvelle prop publique** doit être documentée dans la doc (`*.mdx`) et illustrée dans les stories.
+- Toute **nouvelle prop publique** doit être documentée dans la doc (`*.mdx`) ou dans les `argTypes` de la story, et illustrée dans les stories.
 - Les stories Storybook doivent montrer au moins un **cas d'usage standard** et un **état d'erreur / vide** pertinent.
-- **Logique réutilisable → composable** : extraire l'état et la logique non triviale dans un composable `useXxx` (`ref`/`computed`/`watch`, typé, retournant un objet). Le placer dans `src/composables/` s'il est partagé (et l'exporter via [src/composables/index.ts](src/composables/index.ts)), ou dans le dossier du composant s'il lui est spécifique. Le `.vue` reste ainsi fin et la logique est testable isolément.
+- **Logique réutilisable → composable** : extraire l'état et la logique non triviale dans un composable `useXxx` (`ref`/`computed`/`watch`, typé, retournant un objet). Le placer dans `src/composables/` s'il est partagé entre plusieurs composants, ou dans le dossier du composant s'il lui est spécifique. L'export via [src/composables/index.ts](src/composables/index.ts) est réservé aux composables destinés aux **consommateurs** de la librairie : un composable de câblage interne (ex. `useTextField`) reste non exporté — il n'apparaît alors pas dans l'API publique et n'offre aucune garantie de stabilité. Le `.vue` reste ainsi fin et la logique est testable isolément.
 - **Réactivité** : un composable doit, dans la mesure du possible, gérer des éléments **réactifs**. Accepter les entrées en `ref`/`getter` (les normaliser avec `toRef`/`toValue`), exposer l'état dérivé en `computed`, et retourner des `ref`/`computed` (jamais des valeurs figées désynchronisées de la source). La réactivité doit être préservée de bout en bout.
 
   ```ts
@@ -212,8 +219,8 @@ Règles :
 | Extraits de stories | Vitest + `analyzeSnippet` | `*.snippets.spec.ts` | Code affiché dans la doc (`parameters.sourceCode`), sans montage. Exclus du run unitaire standard, lancés via `pnpm test:snippets` et par le job CI `test-snippets` (en parallèle, hors du chemin du build). Les tests qui montent une story restent dans `*.stories.spec.ts`. Le test générique `tests/stories/storySnippets.snippets.spec.ts` vérifie tous les extraits (syntaxe, identifiants non déclarés) ; les extraits cassés connus sont listés dans `knownBrokenSnippets.ts`, liste à vider au fil des corrections |
 | Visuel | Cypress image snapshot | `*.cy.ts` | **Electron headless** pour la reproductibilité |
 
-⚠️ **Tests visuels & WSL** : les snapshots diffèrent entre WSL et Linux natif.
-Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les **baselines officielles en CI (Ubuntu) ou sur Linux natif**. Ne pas committer de baselines produites sous WSL.
+⚠️ **Tests visuels & baselines** : les snapshots diffèrent d'un environnement à l'autre (macOS, WSL, Linux).
+En local, utiliser `test:visual:open` pour l'inspection seulement ; les **baselines officielles** sont produites par le workflow CI `update-visual-snapshots.yml` (Ubuntu). Ne pas committer de baselines générées en local.
 
 - Prévoir **un test de régression** dédié pour chaque bug corrigé (reprendre le scénario ayant échoué).
 - Si un composant change visuellement, valider manuellement le rendu avant de mettre à jour les **snapshots Cypress**.
@@ -239,11 +246,12 @@ Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les
 | Options Vuetify | `useCustomizableOptions` : *deep-merge* des props des composants Vuetify sous-jacents. L'utiliser plutôt que recâbler les props à la main. | [Composables](doc/Composables/vuetify-options.md) |
 | Validation | Deux modes : `synapse` (sync/async, gestion des race conditions) et `vuetify` (natif). | [Validation](doc/Validation/README.md) |
 | Theming & Tokens | Point d'entrée SCSS `src/assets/settings.scss`, overrides Vuetify, variables CSS `--v-*` (+ shim legacy). | [Theming](doc/Theming/README.md) |
-| DatePicker | Composant le plus complexe (plusieurs modes, nombreux composables). À lire **impérativement** avant toute modif.|
+| DatePicker | Composant le plus complexe (plusieurs modes, nombreux composables). À lire **impérativement** avant toute modif. | [Introduction](src/components/DatePicker/DatePickerOverview.mdx) · [Migration validation](doc/Validation/migration-datepicker.md) |
 | Badges de version | Générés par scripts (a11y / fonctionnel). Ne pas éditer à la main. | [Badges](doc/Badges/release-workflow.md) |
-| Changements de contrat | Tout changement de contrat (props/événements/slots, comportement observable) doit être documenté dans un fichier dédié, `dev/ReleasesAlerts/vX.X.X/<Composant>/<changement>.md`, **avant la fin de la PR**. | [ReleasesAlerts](dev/ReleasesAlerts/README.md) |
-| Directives Vue | Directives a11y à privilégier (cf. §7). | [Directives](doc/Directives/README.md) |
+| Changements de contrat | Tout changement **cassant** — le consommateur qui ne fait rien subit une rupture (compilation/type, exécution, test hors snapshots, usage documenté ; un changement de structure HTML ou de rendu seul — snapshots DOM et visuels — n'est **pas** cassant ; cf. critère complet dans le README) — doit être documenté dans un fichier dédié, `dev/ReleasesAlerts/vX.X.X/<Composant>/<changement>.md`, **avant la fin de la PR**. Un correctif (bug, a11y, visuel) sans rupture pour le consommateur **ne prend pas de fichier** : il passe par le commit et le `CHANGELOG.md`. En cas de doute, poser la question dans la PR avant de créer le fichier. Les composants de `@cnamts/synapse/lab` font exception : leurs changements cassants ne prennent pas de fichier. | [ReleasesAlerts](dev/ReleasesAlerts/README.md) |
+| Directives Vue | Directives a11y à privilégier (cf. §8). | [Directives](doc/Directives/README.md) |
 | Scripts / Utils | Outillage et utilitaires publics. | [Scripts](doc/Scripts/README.md) · [Utils](doc/Utils/README.md) |
+| Review | Charte review et IA : une seule passe IA, faite par l'auteur avant la PR ; commentaires préfixés `bloquant:`, `suggestion:` ou `détail:` ; deux tours écrits maximum. | [Review](doc/Review/README.md) |
 
 ---
 
@@ -252,13 +260,16 @@ Sur WSL, utiliser `test:visual:open` pour l'inspection seulement ; générer les
 Règles à fort impact, non redites ailleurs :
 
 - **pnpm uniquement** (jamais npm/yarn) ; `vue`/`vuetify` restent externes.
-- Ne pas committer de baselines de tests visuels générées sous **WSL** (cf. §6).
+- Ne pas committer de baselines de tests visuels générées **en local** (cf. §7).
 - Ne pas créer de fichiers markdown de documentation « de changement » non demandés.
 - **Pas de code mort** : pas de `console.log`, `debugger`, commentaires temporaires ou branches inatteignables laissés dans le code.
 - **Discipline dépendances** : ne pas ajouter de nouvelle dépendance sans justification explicite. Chaque dep ajoute du poids au bundle des consommateurs. Privilégier une solution locale (composable, utilitaire) à un package externe pour de la logique simple. Les deps ajoutées doivent être en `peerDependencies` si elles sont partagées avec le consommateur (ex. `vue`, `vuetify`), en `dependencies` sinon.
 - **Discipline TypeScript** : `any` est interdit dans le nouveau code (utiliser `unknown` + type guard si besoin). Les assertions de type (`as`) sont à éviter sauf cas justifié (interopérabilité Vuetify). Préférer l'inférence de type aux annotations explicites quand le type est évident. Tout type exporté doit être explicite et documenté.
 - **Sécurité** : `v-html` est **interdit** sauf cas validé en review (contenu statique ou sanitizé). Ne jamais interpoler du contenu utilisateur sans échappement. Les inputs utilisateur doivent être validés avant stockage dans l'état du composant.
 - **Respecter les scopes des états** : conserver l'état au plus près du composant qui l'utilise. Un état doit avoir une seule source de vérité et un unique responsable de sa mutation ; ne le remonter ou ne le partager que lorsque plusieurs consommateurs en ont réellement besoin.
+- **Ce que l'IA ne décide pas** : modifier l'API publique d'un composant (props, événements, slots, exports), modifier un design token ou déprécier un élément. L'assistant propose le changement et explique son impact sur les projets consommateurs ; un humain décide.
+- **Chercher l'existant avant de créer** : avant d'ajouter un composant, un composable, une directive ou un utilitaire, vérifier qu'il n'existe pas déjà dans `src/`.
+- **Expliquer les règles appliquées** : quand une règle de ce fichier, d'une skill ou de `doc/` a orienté le code produit, la nommer en une phrase et citer sa source (section, skill ou fichier). L'auteur doit pouvoir comprendre le choix et l'expliquer à son tour.
 
 ---
 
@@ -269,7 +280,8 @@ Conventions **standard**, appliquées par le hook Husky de pre-commit ([.husky/p
 - **Nom de branche obligatoire** au format `type/description` ; sinon le commit est **rejeté**.
   - Types autorisés : `fix`, `feat`, `chore`, `hotfix`, `refactor`, `release`, `test`.
   - Description : lettres, chiffres et tirets uniquement (`[a-zA-Z0-9-]+`), ex. `feat/sy-alert-dismiss`.
-- Le pre-commit lance `pnpm run lint:fix` : le code doit passer lint/format avant commit.
+- Le pre-commit passe ESLint (`--fix`) sur les fichiers de `src/` inclus dans le commit. S'il applique une correction, le commit est bloqué : vérifier les corrections, les ajouter au commit, puis recommencer.
+- Il refuse tout commit qui inclut `dev/Playground.vue`.
 - **Aucune convention imposée sur le message de commit** ; rester clair et concis.
 ---
 
