@@ -17,18 +17,19 @@ import '../styles/shared.css';
 
 ## Utilisation
 
-Un composant Labs s'importe comme les autres composants du Design System :
+Les composants Labs s'importent depuis le point d'entrée dédié `@cnamts/synapse/lab` :
 
 <Source
 	dark
 	language="ts"
-	code={`import { SyNavList } from '@cnamts/synapse'`}
+	code={`import { SyDatePicker } from '@cnamts/synapse/lab'`}
 />
 
-Contrairement à Vuetify, il n'y a pas de point d'entrée séparé pour les Labs : seul son emplacement dans la documentation, et le bandeau en tête de sa page, le distinguent.
+SyNavList, publié avant la création du point d'entrée, reste importable depuis `@cnamts/synapse` jusqu'à sa migration en V1.3.
 
 ## Composants
 
 | Composant | Description |
 |---|---|
+| [SyDatePicker](/docs/labs-sydate-picker--docs) | Sélecteur de date combinant saisie libre au format JJ/MM/AAAA et sélecteur visuel, avec navigation clavier, modes plage et dates multiples, et validation. |
 | [SyNavList](/docs/labs-synavlist--docs) | Liste de navigation dont chaque entrée mène à une page, peut proposer des actions rapides et ouvrir un sous-niveau. |

@@ -59,6 +59,7 @@ export default defineConfig({
 				'design-system-v3': resolve(__dirname, 'src/main.ts'),
 				'vuetifyConfig': resolve(__dirname, 'src/vuetifyConfig.ts'),
 				'vuetifyOptions': resolve(__dirname, 'src/vuetifyOptions.ts'),
+				'lab': resolve(__dirname, 'src/lab/index.ts'),
 			},
 			name: 'DesignSystemV3',
 			cssFileName: 'synapse',
