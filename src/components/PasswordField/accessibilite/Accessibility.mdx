@@ -14,13 +14,6 @@ import {
 <AccessibilityGuideLayout
 	componentName="PasswordField"
 >
-	<AuditSection>
-		<div>Rapport d’audit manuel : <a href="/audits/PasswordField.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></div>
-		<div style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>
-			Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/898" target="_blank" style={{ color: '#0C41BD' }}>issue #898</a>)
-		</div>
-	</AuditSection>
-
 	<CriteriaSection>
 		<CriteriaCard title="Étiquette des champs">
 			<ul>
@@ -93,6 +86,12 @@ import {
 			<li>Évitez les champs désactivés : même lorsque son contraste est conforme (critère RGAA 3.2), un champ désactivé via la prop <code>disabled</code> crée une charge mentale, l'utilisateur devant chercher comment l'activer. Préférez un champ actif accompagné d'un message expliquant la contrainte, ou n'affichez le champ que lorsqu'il devient utilisable. Si la désactivation est inévitable, indiquez par un texte visible à proximité pourquoi le champ est indisponible et comment l'activer.</li>
 		</ul>
 	</BestPracticesSection>
+	<AuditSection>
+		<div>Rapport d’audit manuel : <a href="/audits/PasswordField.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></div>
+		<div style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>
+			Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/898" target="_blank" style={{ color: '#0C41BD' }}>issue #898</a>)
+		</div>
+	</AuditSection>
 
 	<ResourcesSection>
 		<ul>

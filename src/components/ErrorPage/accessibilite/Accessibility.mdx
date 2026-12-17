@@ -14,12 +14,6 @@ import {
 <AccessibilityGuideLayout
     componentName="ErrorPage"
 >
-
-<div className="audit-section">
-    <p>Rapport d'audit manuel : <a href="/audits/ErrorPage.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/652" target="_blank" style={{color:'#0C41BD'}}>issue #652</a>)</p>
-</div>
-
     <CriteriaSection>
         <CriteriaCard title="Structure sémantique">
             <ul>
@@ -67,6 +61,11 @@ import {
             <li>Utiliser <code>unique-id</code> pour permettre à d'autres éléments de référencer la page d'erreur via <code>aria-labelledby</code> ou <code>aria-describedby</code></li>
         </ul>
     </BestPracticesSection>
+
+<div className="audit-section">
+    <p>Rapport d'audit manuel : <a href="/audits/ErrorPage.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/652" target="_blank" style={{color:'#0C41BD'}}>issue #652</a>)</p>
+</div>
 
     <ResourcesSection>
         <ul>

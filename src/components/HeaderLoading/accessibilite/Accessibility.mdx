@@ -9,6 +9,21 @@ import { AccessibilityGuideLayout } from '@/stories/accessibility/AccessibilityG
   componentName="HeaderLoading"
   title="Accessibilité du chargement d’en-tête"
 >
+  <section className="accessibility-keyboard">
+    <h2>Navigation au clavier</h2>
+    <p>HeaderLoading n’est pas interactif. La navigation clavier concerne le contenu affiché après le chargement et le conteneur qui porte l’état d’attente.</p>
+    <table>
+      <caption>Comportements à vérifier pendant le chargement</caption>
+      <thead>
+        <tr><th scope="col">Élément</th><th scope="col">Résultat attendu</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Tab / Shift+Tab</th><td>Les éléments interactifs restent atteignables dans un ordre logique ; le squelette ne crée aucun arrêt de tabulation.</td></tr>
+        <tr><th scope="row">Lecteur d’écran</th><td>Un message de chargement unique est annoncé en mode autonome ou par le conteneur parent en mode multiple.</td></tr>
+        <tr><th scope="row">Fin du chargement</th><td>Le contenu réel remplace le squelette sans déplacer le focus de manière inattendue.</td></tr>
+      </tbody>
+    </table>
+  </section>
 
   <div className="criteria-section">
     <h2>Critères d’accessibilité</h2>
@@ -129,22 +144,6 @@ import { AccessibilityGuideLayout } from '@/stories/accessibility/AccessibilityG
     </div>
   </div>
 
-  <section className="accessibility-keyboard">
-    <h2>Navigation au clavier</h2>
-    <p>HeaderLoading n’est pas interactif. La navigation clavier concerne le contenu affiché après le chargement et le conteneur qui porte l’état d’attente.</p>
-    <table>
-      <caption>Comportements à vérifier pendant le chargement</caption>
-      <thead>
-        <tr><th scope="col">Élément</th><th scope="col">Résultat attendu</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Tab / Shift+Tab</th><td>Les éléments interactifs restent atteignables dans un ordre logique ; le squelette ne crée aucun arrêt de tabulation.</td></tr>
-        <tr><th scope="row">Lecteur d’écran</th><td>Un message de chargement unique est annoncé en mode autonome ou par le conteneur parent en mode multiple.</td></tr>
-        <tr><th scope="row">Fin du chargement</th><td>Le contenu réel remplace le squelette sans déplacer le focus de manière inattendue.</td></tr>
-      </tbody>
-    </table>
-  </section>
-
   <div className="implementation-section">
     <h2>Modes d'implémentation</h2>
     
@@ -245,16 +244,6 @@ import { AccessibilityGuideLayout } from '@/stories/accessibility/AccessibilityG
     </ul>
   </div>
 
-  <div className="resources-section">
-    <h2>Ressources</h2>
-    <ul>
-      <li><a href="https://adrianroselli.com/2020/11/more-accessible-skeletons.html#Warning" target="_blank" rel="noopener noreferrer">More Accessible Skeletons</a> - Article critique sur l'approche de Vuetify concernant les skeleton loaders</li>
-      <li><a href="https://github.com/vuetifyjs/vuetify/issues/19622" target="_blank" rel="noopener noreferrer">Issue Vuetify #19622</a> - Concernant le support de <code>prefers-reduced-motion</code></li>
-      <li><a href="https://github.com/vuetifyjs/vuetify/issues/10999" target="_blank" rel="noopener noreferrer">Issue Vuetify #10999</a> - Concernant l'accessibilité des skeleton loaders</li>
-      <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/live-region-alert/" target="_blank" rel="noopener noreferrer">Guide WAI-ARIA pour les régions live et alertes</a></li>
-    </ul>
-  </div>
-
   <div className="audit-section">
     <h2>Audit et conformité</h2>
     <div className="legend-container">
@@ -266,5 +255,15 @@ import { AccessibilityGuideLayout } from '@/stories/accessibility/AccessibilityG
 
     </div>
     
+  </div>
+
+  <div className="resources-section">
+    <h2>Ressources</h2>
+    <ul>
+      <li><a href="https://adrianroselli.com/2020/11/more-accessible-skeletons.html#Warning" target="_blank" rel="noopener noreferrer">More Accessible Skeletons</a> - Article critique sur l'approche de Vuetify concernant les skeleton loaders</li>
+      <li><a href="https://github.com/vuetifyjs/vuetify/issues/19622" target="_blank" rel="noopener noreferrer">Issue Vuetify #19622</a> - Concernant le support de <code>prefers-reduced-motion</code></li>
+      <li><a href="https://github.com/vuetifyjs/vuetify/issues/10999" target="_blank" rel="noopener noreferrer">Issue Vuetify #10999</a> - Concernant l'accessibilité des skeleton loaders</li>
+      <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/live-region-alert/" target="_blank" rel="noopener noreferrer">Guide WAI-ARIA pour les régions live et alertes</a></li>
+    </ul>
   </div>
 </AccessibilityGuideLayout>

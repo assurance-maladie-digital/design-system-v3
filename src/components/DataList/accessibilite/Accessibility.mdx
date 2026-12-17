@@ -14,11 +14,6 @@ import {
   componentName="DataList"
   apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
 >
-  <div className="audit-section">
-    <p>Rapport d'audit manuel : <a href="/audits/DataList.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4030" target="_blank" style={{color:'#0C41BD'}}>issue #4030</a>)</p>
-  </div>
-
   <CriteriaSection>
     <CriteriaCard title="Structure sémantique des listes">
       <ul>
@@ -63,6 +58,10 @@ import {
       <li><strong>États de chargement</strong> : Utilisez <code>loading</code> avec <code>DataListLoading</code> pour les données asynchrones</li>
     </ul>
   </BestPracticesSection>
+  <div className="audit-section">
+    <p>Rapport d'audit manuel : <a href="/audits/DataList.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4030" target="_blank" style={{color:'#0C41BD'}}>issue #4030</a>)</p>
+  </div>
 
   <ResourcesSection>
     <ul>

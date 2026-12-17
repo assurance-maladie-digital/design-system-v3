@@ -16,7 +16,6 @@ import {
   apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
   apgLabel="Modèle WAI-ARIA pour les onglets"
 >
-
   <div className="criteria-section">
     <h2>Critères d’accessibilité</h2>
     
@@ -146,12 +145,6 @@ import {
     </div>
   </div>
 
-    <NoticeSection title="Point de vigilance — signalement Tanaguru">
-    <p>
-      Un faux positif (éléments interactifs non atteignables en navigation clavier) est remonté par Tanaguru. En réalité, le composant gère intentionnellement le focus via un <em>roving tabindex</em> dans ses deux modes (Onglets et Navigation) pour une meilleure ergonomie : seul l'élément actif est dans l'ordre de tabulation classique (Tab), les autres éléments étant atteignables via les touches fléchées. Une vérification manuelle au clavier confirme que tous les éléments sont parfaitement accessibles et activables, conformément aux comportements attendus.
-    </p>
-    </NoticeSection>
-
   <BestPracticesSection title="Bonnes pratiques">
     <ul>
       <li>Utilisez des libellés clairs et concis pour chaque onglet, évitez les textes trop longs ou ambiguës</li>
@@ -163,6 +156,12 @@ import {
       <li>Conservez une cohérence dans le comportement et l'apparence des onglets à travers l'application</li>
     </ul>
   </BestPracticesSection>
+
+    <NoticeSection title="Point de vigilance — signalement Tanaguru">
+    <p>
+      Un faux positif (éléments interactifs non atteignables en navigation clavier) est remonté par Tanaguru. En réalité, le composant gère intentionnellement le focus via un <em>roving tabindex</em> dans ses deux modes (Onglets et Navigation) pour une meilleure ergonomie : seul l'élément actif est dans l'ordre de tabulation classique (Tab), les autres éléments étant atteignables via les touches fléchées. Une vérification manuelle au clavier confirme que tous les éléments sont parfaitement accessibles et activables, conformément aux comportements attendus.
+    </p>
+    </NoticeSection>
 
   <ResourcesSection title="Ressources">
     <ul>

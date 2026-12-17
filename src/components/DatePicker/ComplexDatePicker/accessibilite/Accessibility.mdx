@@ -15,7 +15,6 @@ import {
 <AccessibilityGuideLayout
 	componentName="ComplexDatePicker (mode combiné)"
 >
-
 <CriteriaSection>
 	<CriteriaCard title="Structure sémantique" icon="">
 		<ul>
@@ -66,12 +65,6 @@ import {
 - Éviter les champs désactivés : même lorsque son contraste est conforme (critère RGAA 3.2), un champ désactivé via la prop <code>disabled</code> crée une charge mentale : l'utilisateur doit chercher comment l'activer. Préférer un champ actif accompagné d'un message expliquant la contrainte, ou n'afficher le champ que lorsqu'il devient utilisable. Si la désactivation est inévitable, indiquer par un texte visible à proximité pourquoi le champ est indisponible et comment l'activer.
 </BestPracticesSection>
 
-<ResourcesSection>
-- Stories : <code>Default</code>, <code>DateRange</code>, <code>DisablePickerInteraction</code>, <code>AutoFormattingInput</code>, <code>WithTextFieldActivator</code>, <code>ReadonlyMode</code>.
-- Tests : <code>ComplexDatePicker.a11y.spec.ts</code> (axe) et <code>ComplexDatePicker.spec.ts</code> couvrent ouverture, focus et validation combinée.
-- Références : WAI-ARIA combobox + grid pour les schémas combobox + calendrier.
-</ResourcesSection>
-
 <NoticeSection title="Points de vigilance — signalements de l’outillage">
 <h3>Signalement aria-controls</h3>
 <ul>
@@ -89,5 +82,11 @@ import {
 <li>Ce n'est pas un bug du composant : la navigation clavier est fonctionnelle et le contenu est correctement annoncé ; c'est une limite des outils d'audit statiques face à un focus managé en JavaScript.</li>
 </ul>
 </NoticeSection>
+
+<ResourcesSection>
+- Stories : <code>Default</code>, <code>DateRange</code>, <code>DisablePickerInteraction</code>, <code>AutoFormattingInput</code>, <code>WithTextFieldActivator</code>, <code>ReadonlyMode</code>.
+- Tests : <code>ComplexDatePicker.a11y.spec.ts</code> (axe) et <code>ComplexDatePicker.spec.ts</code> couvrent ouverture, focus et validation combinée.
+- Références : WAI-ARIA combobox + grid pour les schémas combobox + calendrier.
+</ResourcesSection>
 
 </AccessibilityGuideLayout>

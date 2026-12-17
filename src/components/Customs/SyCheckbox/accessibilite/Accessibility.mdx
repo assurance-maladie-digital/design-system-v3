@@ -16,12 +16,6 @@ import {
   apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox-mixed/"
   apgLabel="WAI-ARIA pour les cases à cocher tri-état"
 >
-  <AuditSection>
-    <div className="audit-details">
-      <p>Rapport d'audit manuel : <a href="/audits/SyCheckbox.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-    </div>
-  </AuditSection>
-
   <CriteriaSection>
     <CriteriaCard title="Structure sémantique">
       <ul>
@@ -122,6 +116,11 @@ import {
       <li>Évitez les cases à cocher désactivées : même lorsque leur contraste est conforme (critère RGAA 3.2), une case désactivée via la prop <code>disabled</code> crée une charge mentale, l'utilisateur devant chercher comment l'activer. Préférez une case active accompagnée d'un message expliquant la contrainte, ou ne l'affichez que lorsqu'elle devient utilisable. Si la désactivation est inévitable, indiquez par un texte visible à proximité pourquoi elle est indisponible et comment l'activer</li>
     </ul>
   </BestPracticesSection>
+  <AuditSection>
+    <div className="audit-details">
+      <p>Rapport d'audit manuel : <a href="/audits/SyCheckbox.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+    </div>
+  </AuditSection>
 
   <ResourcesSection>
     <ul>

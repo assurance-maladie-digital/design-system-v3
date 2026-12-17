@@ -16,6 +16,10 @@ import {
   apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/"
   apgLabel="Modèle WAI-ARIA pour les combobox avec auto-complétion"
 >
+  <section className="accessibility-keyboard">
+    <h2>Navigation au clavier</h2>
+    <Story of={AccessStories.ComboboxKeyboardNavigation} />
+  </section>
 
   <div className="criteria-section">
     <h2>Critères d’accessibilité</h2>
@@ -63,16 +67,6 @@ import {
     </div>
   </div>
 
-  <section className="accessibility-keyboard">
-    <h2>Navigation au clavier</h2>
-    <Story of={AccessStories.ComboboxKeyboardNavigation} />
-  </section>
-
-  <div className="notice-section">
-    <h2>État de chargement</h2>
-    <Story of={AccessStories.LoadingAccessibility} />
-  </div>
-
   <div className="criteria-section">
     <h2>Spécificités d'implémentation</h2>
     <p>
@@ -95,6 +89,11 @@ import {
       <li>Tester la saisie, la navigation, la sélection et la fermeture du menu avec un clavier et un lecteur d’écran.</li>
     </ul>
   </BestPracticesSection>
+
+  <div className="notice-section">
+    <h2>État de chargement</h2>
+    <Story of={AccessStories.LoadingAccessibility} />
+  </div>
 
   <ResourcesSection>
     <ul>

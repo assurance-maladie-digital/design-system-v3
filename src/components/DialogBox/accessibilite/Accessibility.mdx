@@ -16,7 +16,6 @@ import {
 <AccessibilityGuideLayout
 	componentName="DialogBox"
 >
-
     <section className="accessibility-keyboard">
         <h2>Navigation au clavier</h2>
         <p>Vérifiez le déplacement du focus, la fermeture et la restauration du focus sur le composant.</p>
@@ -33,12 +32,6 @@ import {
             </tbody>
         </table>
     </section>
-    <AuditSection>
-        <div>Rapport d’audit manuel : <a href="/audits/DialogBox.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></div>
-        <div style={{color: 'grey', fontSize: '14px', marginTop: '0px'}}>
-            Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/798" target="_blank" style={{color: '#0C41BD'}}>issue #798</a>)
-        </div>
-    </AuditSection>
     <CriteriaSection>
         <CriteriaCard title="Niveau de titre configurable via la prop headingLevel">
             <ul>
@@ -123,6 +116,12 @@ import {
             <li>Tester l’ouverture, la fermeture, le piège de focus et la restauration du focus sans souris.</li>
         </ul>
     </BestPracticesSection>
+    <AuditSection>
+        <div>Rapport d’audit manuel : <a href="/audits/DialogBox.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></div>
+        <div style={{color: 'grey', fontSize: '14px', marginTop: '0px'}}>
+            Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/798" target="_blank" style={{color: '#0C41BD'}}>issue #798</a>)
+        </div>
+    </AuditSection>
 
     <ResourcesSection>
         <ul>
