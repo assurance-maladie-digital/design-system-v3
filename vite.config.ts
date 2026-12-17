@@ -1,11 +1,10 @@
-import { fileURLToPath, URL } from 'node:url'
-import { resolve } from 'node:path'
-import { defineConfig } from 'vite'
-import { dirname } from 'node:path'
-import dts from 'vite-plugin-dts'
-import vue from '@vitejs/plugin-vue'
-import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import libAssetsPlugin from '@laynezh/vite-plugin-lib-assets'
+import vue from '@vitejs/plugin-vue'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath, URL } from 'node:url'
+import { defineConfig } from 'vite'
+import dts from 'vite-plugin-dts'
+import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import { coverageConfigDefaults } from 'vitest/config'
 
 // https://vitejs.dev/config/
