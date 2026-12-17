@@ -15,7 +15,6 @@ interface KeyboardHandlerDeps {
 	getItemText: (item: unknown) => unknown
 	filteredItems: ComputedRef<ItemType[]>
 	uniqueMenuId: Ref<string>
-	focusListItem: boolean
 	hasPrependItem?: ComputedRef<boolean>
 }
 
@@ -45,7 +44,6 @@ export function useSyAutocompleteKeyboard(
 		selectItem: deps.selectItem,
 		getItemText: deps.getItemText,
 		optionIdPrefix: `${deps.uniqueMenuId.value}-option`,
-		focusListItem: deps.focusListItem,
 		skipInitialFocus,
 	})
 
@@ -84,6 +82,9 @@ export function useSyAutocompleteKeyboard(
 			deps.isOpen.value = true
 		}
 		else if (deps.isOpen.value && deps.hasPrependItem?.value && lastFocusedIndex.value < 0) {
+			const prependEl = document.getElementById(deps.uniqueMenuId.value)?.querySelector<HTMLElement>('.v-list-item')
+			prependEl?.classList.remove('keyboard-focused')
+			prependEl?.setAttribute('tabindex', '-1')
 			setActiveDescendant(0)
 		}
 		else {

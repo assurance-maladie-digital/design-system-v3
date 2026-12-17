@@ -1179,7 +1179,7 @@ describe('SyAutocomplete', () => {
 			await wrapper.vm.$nextTick()
 
 			const firstOption = document.body.querySelector(`#${menuId}-option-0`)
-			expect(firstOption?.classList.contains('keyboard-focused')).toBe(true)
+			expect(firstOption?.classList.contains('sy-autocomplete__option--focused')).toBe(true)
 			expect(document.body.querySelector('.prepend-item-btn')?.classList.contains('keyboard-focused')).toBe(false)
 		})
 
