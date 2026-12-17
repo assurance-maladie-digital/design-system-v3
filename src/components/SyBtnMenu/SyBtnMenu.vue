@@ -378,8 +378,8 @@
 // L'encart garde un espace autour de lui, y compris au-dessus maintenant qu'il est hors de la liste.
 .sy-user-menu-identity {
 	margin: 8px;
-	background: rgba(var(--v-theme-interaction-dark), 0.2);
-	color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity, 0.87));
+	background: rgb(var(--v-theme-interaction-dark), 0.2);
+	color: rgb(var(--v-theme-on-surface), var(--v-high-emphasis-opacity, 0.87));
 
 	// Même arrondi que la liste : Vuetify pose 4px sur `.v-menu > .v-overlay__content` et la
 	// `.v-list` en hérite. `inherit` reprend donc la valeur calculée du parent et suivra

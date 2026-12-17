@@ -80,17 +80,7 @@ const config: StorybookConfig = {
 			define: {
 				__SYNAPSE_SHOW_INTERNAL__: JSON.stringify(showInternal),
 			},
-			esbuild: {
-				supported: {
-					destructuring: true,
-				},
-			},
 			optimizeDeps: {
-				esbuildOptions: {
-					supported: {
-						destructuring: true,
-					},
-				},
 				exclude: [
 					'@storybook/addon-docs',
 					'@storybook/addon-docs/preview',

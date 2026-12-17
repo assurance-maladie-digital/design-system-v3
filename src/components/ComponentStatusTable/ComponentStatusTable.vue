@@ -419,7 +419,7 @@
 		</SyTable>
 	</div>
 </template>
-<style>
+<style lang="scss" scoped>
 .quality-filters {
 	display: grid;
 	grid-template-columns: 260px 1fr auto;
@@ -476,7 +476,7 @@
 	gap: 8px;
 }
 
-.theme-chips :deep(.v-chip) {
+.theme-chips .v-chip {
 	min-width: 120px;
 	justify-content: center;
 	text-decoration: none;

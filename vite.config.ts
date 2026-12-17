@@ -1,10 +1,9 @@
+import libAssetsPlugin from '@laynezh/vite-plugin-lib-assets'
+import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
-import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
-import vue from '@vitejs/plugin-vue'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
-import libAssetsPlugin from '@laynezh/vite-plugin-lib-assets'
 import { coverageConfigDefaults } from 'vitest/config'
 
 // https://vitejs.dev/config/
@@ -29,10 +28,9 @@ export default defineConfig({
 		dts({
 			exclude: ['**/*.stories.ts', '**/*.spec.ts', '**/*.cy.ts', '**/tests/**', 'src/stories/**'],
 			entryRoot: 'src',
-			outDir: 'dist',
 			tsconfigPath: 'tsconfig.dts.json',
-			rollupTypes: false,
-			insertTypesEntry: true,
+			bundleTypes: false,
+			insertTypesEntry: false,
 			copyDtsFiles: true,
 			cleanVueFileName: true,
 			aliasesExclude: [/vuetify/],
@@ -40,6 +38,9 @@ export default defineConfig({
 		vue({
 			template: {
 				transformAssetUrls,
+				compilerOptions: {
+					comments: false,
+				},
 			},
 		}),
 		vuetify({
@@ -56,9 +57,9 @@ export default defineConfig({
 	build: {
 		lib: {
 			entry: {
-				'design-system-v3': resolve(__dirname, 'src/main.ts'),
-				'vuetifyConfig': resolve(__dirname, 'src/vuetifyConfig.ts'),
-				'vuetifyOptions': resolve(__dirname, 'src/vuetifyOptions.ts'),
+				'design-system-v3': fileURLToPath(new URL('./src/main.ts', import.meta.url)),
+				'vuetifyConfig': fileURLToPath(new URL('./src/vuetifyConfig.ts', import.meta.url)),
+				'vuetifyOptions': fileURLToPath(new URL('./src/vuetifyOptions.ts', import.meta.url)),
 			},
 			name: 'DesignSystemV3',
 			cssFileName: 'synapse',
@@ -66,7 +67,7 @@ export default defineConfig({
 			fileName: (format, entryAlias) => `${entryAlias}.js`,
 		},
 		chunkSizeWarningLimit: 4000,
-		rollupOptions: {
+		rolldownOptions: {
 			external: ['vue', 'vue-router', /^vuetify/, '@mdi/js'],
 			output: {
 				globals: {
@@ -74,28 +75,6 @@ export default defineConfig({
 					'vuetify': 'Vuetify',
 					'@mdi/js': 'mdi',
 				},
-			},
-		},
-	},
-	esbuild: {
-		supported: {
-			destructuring: true,
-		},
-	},
-	optimizeDeps: {
-		esbuildOptions: {
-			supported: {
-				destructuring: true,
-			},
-		},
-	},
-	css: {
-		preprocessorOptions: {
-			scss: {
-				api: 'modern-compiler',
-			},
-			sass: {
-				api: 'modern-compiler',
 			},
 		},
 	},
