@@ -1,42 +1,9 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Children, isValidElement } from 'react';
 import { resolveA11yVersion } from './accessibilityVersion';
 import '../styles/shared.css';
 import '../styles/accessibility-guide.css';
 
 <Meta isTemplate />
-
-export const sectionOrder = {
-  'accessibility-keyboard': 30,
-  'criteria-section': 40,
-  'api-section': 40,
-  'implementation-section': 40,
-  'adaptive-mode-section': 40,
-  'automatic-section': 40,
-  'tab-panel-section': 40,
-  'best-practices': 50,
-  'notice-section': 60,
-  'warning-section': 60,
-  'audit-section': 70,
-  'resources-section': 80,
-};
-
-export const getSectionOrder = (node) => {
-  if (!isValidElement(node)) return 10;
-
-  // Les sections composées portent leur ordre en propriété statique (ex. CriteriaSection.sectionOrder).
-  const mappedOrder = typeof node.type === 'function' ? node.type.sectionOrder : undefined;
-  if (mappedOrder !== undefined) return mappedOrder;
-
-  const className = typeof node.props.className === 'string' ? node.props.className : '';
-  const sectionClass = Object.keys(sectionOrder).find((classNamePart) => className.includes(classNamePart));
-  if (sectionClass) return sectionOrder[sectionClass];
-
-  const childOrders = Children.toArray(node.props.children)
-    .map(getSectionOrder)
-    .filter((order) => order !== 10);
-  return childOrders.length ? Math.min(...childOrders) : 10;
-};
 
 export const AccessibilityGuideLayout = ({ componentName, title = `Guide d'Accessibilité du Composant ${componentName}`, a11yVersion, apgHref, apgLabel, className = '', children }) => {
   const resolvedA11yVersion = a11yVersion || resolveA11yVersion(componentName);
@@ -63,22 +30,16 @@ export const AccessibilityGuideLayout = ({ componentName, title = `Guide d'Acces
         </p>
       </div>
 
-      {Children.toArray(children)
-        .map((child, index) => ({ child, index, order: getSectionOrder(child) }))
-        .sort((first, second) => first.order - second.order || first.index - second.index)
-        .map(({ child }) => child)}
+      {children}
     </div>
   );
 };
 
-export const CriteriaSection = Object.assign(
-  ({ title = "Critères d’accessibilité", className = '', children }) => (
-    <div className={`criteria-section ${className}`}>
-      <h2>{title}</h2>
-      {children}
-    </div>
-  ),
-  { sectionOrder: sectionOrder['criteria-section'] },
+export const CriteriaSection = ({ title = "Critères d’accessibilité", className = '', children }) => (
+  <div className={`criteria-section ${className}`}>
+    <h2>{title}</h2>
+    {children}
+  </div>
 );
 
 export const CriteriaCard = ({ icon, title, children }) => (
@@ -91,42 +52,30 @@ export const CriteriaCard = ({ icon, title, children }) => (
   </div>
 );
 
-export const BestPracticesSection = Object.assign(
-  ({ title = "Bonnes pratiques", children }) => (
-    <div className="best-practices">
-      <h2>{title}</h2>
-      {children}
-    </div>
-  ),
-  { sectionOrder: sectionOrder['best-practices'] },
+export const BestPracticesSection = ({ title = "Bonnes pratiques", children }) => (
+  <div className="best-practices">
+    <h2>{title}</h2>
+    {children}
+  </div>
 );
 
-export const ResourcesSection = Object.assign(
-  ({ title = 'Ressources', children }) => (
-    <div className="resources-section">
-      <h2>{title}</h2>
-      {children}
-    </div>
-  ),
-  { sectionOrder: sectionOrder['resources-section'] },
+export const ResourcesSection = ({ title = 'Ressources', children }) => (
+  <div className="resources-section">
+    <h2>{title}</h2>
+    {children}
+  </div>
 );
 
-export const AuditSection = Object.assign(
-  ({ title = 'Audit et suivi', children }) => (
-    <div className="audit-section">
-      <h2>{title}</h2>
-      {children}
-    </div>
-  ),
-  { sectionOrder: sectionOrder['audit-section'] },
+export const AuditSection = ({ title = 'Audit et suivi', children }) => (
+  <div className="audit-section">
+    <h2>{title}</h2>
+    {children}
+  </div>
 );
 
-export const NoticeSection = Object.assign(
-  ({ title = 'Points de vigilance', children }) => (
-    <aside className="notice-section" aria-label={title}>
-      <h2>{title}</h2>
-      {children}
-    </aside>
-  ),
-  { sectionOrder: sectionOrder['notice-section'] },
+export const NoticeSection = ({ title = 'Points de vigilance', children }) => (
+  <aside className="notice-section" aria-label={title}>
+    <h2>{title}</h2>
+    {children}
+  </aside>
 );

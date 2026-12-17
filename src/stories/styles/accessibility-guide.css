@@ -186,7 +186,7 @@ html.theme-ap2026 .accessibility-guide {
 	color: #243746;
 }
 
-/* L'ordre des sections est fixé par le tri du layout (getSectionOrder) ;
+/* L'ordre des sections suit l'ordre d'écriture dans le guide ;
    pas de `order` CSS ici : l'ordre visuel doit rester identique à l'ordre du DOM. */
 .accessibility-page .header {
 	display: flex;
