@@ -105,6 +105,27 @@ describe('SySelect - Focus', () => {
 			wrapper.unmount()
 		}
 	})
+
+	it.each(['Tab', 'Escape'])('closes the menu on %s from the clear button without selecting an option', async (key) => {
+		const wrapper = mount(SySelect, {
+			props: { items, label: 'Option', clearable: true, modelValue: 'a' },
+			attachTo: document.body,
+		})
+		try {
+			const input = wrapper.get('input')
+			input.element.focus()
+			await input.trigger('keydown', { key: 'ArrowDown' })
+			const clear = wrapper.get('.sy-select__clear-button')
+			clear.element.focus()
+			await clear.trigger('keydown', { key })
+			await flushPromises()
+			expect(input.attributes('aria-expanded')).toBe('false')
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+		}
+		finally {
+			wrapper.unmount()
+		}
+	})
 	it('renders the clear button as a focusable native button when clearable with a selection', () => {
 		const wrapper = mount(SySelect, {
 			props: { items, clearable: true, modelValue: 'a', label: 'Option' },

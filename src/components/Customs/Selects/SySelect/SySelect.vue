@@ -573,7 +573,17 @@
 	})
 
 	const handleInputKeydown = (event: KeyboardEvent) => {
-		if (event.target !== textInput.value?.$el?.querySelector('input')) return
+		const field = textInput.value?.$el as HTMLElement | undefined
+		if (event.target !== field?.querySelector('input')) {
+			if (event.target instanceof Node && field?.contains(event.target)) {
+				if (event.key === 'Tab') closeList()
+				if (event.key === 'Escape') {
+					event.preventDefault()
+					handleEscapeKey()
+				}
+			}
+			return
+		}
 
 		switch (event.key) {
 		case 'Enter':

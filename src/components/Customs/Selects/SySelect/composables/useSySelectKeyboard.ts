@@ -21,6 +21,7 @@ export interface UseSySelectKeyboardOptions {
 	 * s'ouvre sur la dernière option parcourue, sinon sur la première.
 	 */
 	getSelectedIndex?: () => number
+	/** Valide l'option active sur Tab lorsque le motif du composant le prévoit. */
 	commitOnTab?: MaybeRefOrGetter<boolean>
 }
 

@@ -75,6 +75,12 @@ export function useSyAutocompleteKeyboard(
 		applyPrependFocusDom()
 	}
 
+	const clearPrependFocus = () => {
+		const prependEl = document.getElementById(deps.uniqueMenuId.value)?.querySelector<HTMLElement>('.v-list-item')
+		prependEl?.classList.remove('keyboard-focused')
+		prependEl?.setAttribute('tabindex', '-1')
+	}
+
 	const wrappedHandleDownKey = () => {
 		if (!deps.isOpen.value && deps.hasPrependItem?.value) {
 			// Ouvrir sans passer par handleDownKey (qui forcerait focus option 0)
@@ -82,9 +88,6 @@ export function useSyAutocompleteKeyboard(
 			deps.isOpen.value = true
 		}
 		else if (deps.isOpen.value && deps.hasPrependItem?.value && lastFocusedIndex.value < 0) {
-			const prependEl = document.getElementById(deps.uniqueMenuId.value)?.querySelector<HTMLElement>('.v-list-item')
-			prependEl?.classList.remove('keyboard-focused')
-			prependEl?.setAttribute('tabindex', '-1')
 			setActiveDescendant(0)
 		}
 		else {
@@ -118,6 +121,10 @@ export function useSyAutocompleteKeyboard(
 		const key = e.key
 		if (['ArrowUp', 'ArrowDown', 'Enter', 'Escape', 'Home', 'End', 'PageUp', 'PageDown'].includes(key)) {
 			e.preventDefault()
+			if (deps.isOpen.value && deps.hasPrependItem?.value && lastFocusedIndex.value < 0
+				&& ['ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(key)) {
+				clearPrependFocus()
+			}
 			const handlers: Record<string, () => void> = {
 				ArrowUp: wrappedHandleUpKey,
 				ArrowDown: wrappedHandleDownKey,

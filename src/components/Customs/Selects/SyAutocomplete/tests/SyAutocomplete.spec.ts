@@ -1121,6 +1121,31 @@ describe('SyAutocomplete', () => {
 	})
 
 	describe('slot prepend-item', () => {
+		it.each(['Home', 'End', 'PageUp', 'PageDown', 'ArrowUp'])(
+			'%s quitte le prepend sans laisser un second focus visuel',
+			async (key) => {
+				wrapper.unmount()
+				wrapper = mount(SyAutocomplete, {
+					props: { modelValue: null, items, label: 'Test prepend navigation', textKey: 'text', valueKey: 'value', menuId },
+					slots: { 'prepend-item': '<li class="v-list-item prepend-item-btn">Tous</li>' },
+					attachTo: document.body,
+				})
+
+				await wrapper.find('input').trigger('click')
+				await flushPromises()
+				const input = document.getElementById(`${menuId}-input`) as HTMLInputElement
+				input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+				await flushPromises()
+
+				const prepend = document.body.querySelector('.prepend-item-btn')
+				expect(prepend?.classList.contains('keyboard-focused')).toBe(false)
+				expect(prepend?.getAttribute('tabindex')).toBe('-1')
+				const activeId = input.getAttribute('aria-activedescendant')
+				expect(activeId).toBeTruthy()
+				expect(document.getElementById(activeId ?? '')?.classList.contains('sy-autocomplete__option--focused')).toBe(true)
+			},
+		)
+
 		it('reçoit le focus en premier à l\'ouverture du menu', async () => {
 			wrapper.unmount()
 			wrapper = mount(SyAutocomplete, {

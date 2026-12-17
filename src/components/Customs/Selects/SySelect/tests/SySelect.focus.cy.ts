@@ -1,6 +1,26 @@
 import SySelect from '../SySelect.vue'
 
 describe('SySelect - combobox focus', () => {
+	it('closes the menu on Tab from the clear button', () => {
+		cy.mountWithVuetify(SySelect, {
+			props: {
+				label: 'Choisir une option',
+				clearable: true,
+				modelValue: 'a',
+				items: [
+					{ text: 'Option A', value: 'a' },
+					{ text: 'Option B', value: 'b' },
+				],
+			},
+		})
+
+		cy.get('input[role="combobox"]').focus().trigger('keydown', { key: 'ArrowDown' })
+		cy.get('input[role="combobox"]').should('have.attr', 'aria-expanded', 'true')
+		cy.get('.sy-select__clear-button').focus().trigger('keydown', { key: 'Tab' })
+		cy.get('input[role="combobox"]').should('have.attr', 'aria-expanded', 'false')
+		cy.get('.sy-select__clear-button').should('be.focused')
+	})
+
 	it('returns focus to the combobox after clicking an option in multiple mode', () => {
 		cy.mountWithVuetify(SySelect, {
 			props: {
