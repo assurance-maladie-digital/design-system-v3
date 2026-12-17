@@ -22,6 +22,45 @@ describe('useDateInputMask', () => {
 		expect(mask.value).toBeUndefined()
 	})
 
+	it('uses a multiple-letter token for localized month names', () => {
+		const mask = useDateInputMask('single', 'D MMMM YYYY', ' - ')
+
+		expect(mask.value).toMatchObject({
+			mask: '#N A ####',
+			tokens: {
+				A: {
+					multiple: true,
+				},
+			},
+		})
+		if (typeof mask.value === 'string' || mask.value === undefined) {
+			throw new Error('Expected a Maska options object')
+		}
+		expect(mask.value.tokens?.A?.pattern.test('é')).toBe(true)
+		expect(mask.value.tokens?.A?.pattern.test('1')).toBe(false)
+	})
+
+	it('uses the localized month token in range mode', () => {
+		const mask = useDateInputMask('range', 'DD MMM YYYY', ' au ')
+
+		expect(mask.value).toMatchObject({
+			mask: '## A #### au ## A ####',
+		})
+	})
+
+	it('allows one or two digits for a single D or M token', () => {
+		const mask = useDateInputMask('single', 'D M YYYY', ' - ')
+
+		expect(mask.value).toMatchObject({
+			mask: '#N #N ####',
+			tokens: {
+				N: {
+					optional: true,
+				},
+			},
+		})
+	})
+
 	it('updates the mask when its reactive inputs change', () => {
 		const mode = ref<SyDatePickerMode>('single')
 		const inputFormat = ref('DD/MM/YYYY')

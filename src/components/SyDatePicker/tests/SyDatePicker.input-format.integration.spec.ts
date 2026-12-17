@@ -25,6 +25,13 @@ const formats = [
 		selectedSingle: '2025-09-04',
 		selectedRange: '2025-09-04 - 2025-09-11',
 	},
+	{
+		format: 'D MMMM YYYY',
+		single: '3 septembre 2025',
+		range: '3 septembre 2025 - 10 septembre 2025',
+		selectedSingle: '4 septembre 2025',
+		selectedRange: '4 septembre 2025 - 11 septembre 2025',
+	},
 ] as const
 
 async function openMenu(wrapper: Awaited<ReturnType<typeof mount>>) {
@@ -80,6 +87,48 @@ describe('SyDatePicker custom input formats', () => {
 
 		singleWrapper.unmount()
 		rangeWrapper.unmount()
+	})
+
+	it('accepts a single-digit day with a localized month name', async () => {
+		const wrapper = mount(SyDatePicker, {
+			props: {
+				label: 'Date',
+				inputFormat: 'D MMMM YYYY',
+			},
+		})
+
+		await wrapper.find('input').setValue('3 septembre 2025')
+
+		expect(wrapper.emitted('update:modelValue')).toEqual([[new Date(2025, 8, 3)]])
+		wrapper.unmount()
+	})
+
+	it('accepts a zero-padded day with a localized month name', async () => {
+		const wrapper = mount(SyDatePicker, {
+			props: {
+				label: 'Date',
+				inputFormat: 'D MMMM YYYY',
+			},
+		})
+
+		await wrapper.find('input').setValue('03 septembre 2025')
+
+		expect(wrapper.emitted('update:modelValue')).toEqual([[new Date(2025, 8, 3)]])
+		wrapper.unmount()
+	})
+
+	it('accepts uppercase localized month names', async () => {
+		const wrapper = mount(SyDatePicker, {
+			props: {
+				label: 'Date',
+				inputFormat: 'D MMMM YYYY',
+			},
+		})
+
+		await wrapper.find('input').setValue('3 SEPTEMBRE 2025')
+
+		expect(wrapper.emitted('update:modelValue')).toEqual([[new Date(2025, 8, 3)]])
+		wrapper.unmount()
 	})
 
 	it.each(formats)('formats single and range dates selected with the visual picker using $format', async ({ format, selectedSingle, selectedRange }) => {

@@ -14,6 +14,21 @@ const isWeekendText = (value: string | undefined): boolean => {
 	return date ? isWeekend(date) : false
 }
 
+const isValidLocalizedMonthInput = (value: string | undefined): boolean =>
+	!value
+	|| parseDate(value.toLowerCase(), 'D MMMM YYYY') !== null
+	|| parseDate(value.toLowerCase(), 'DD MMMM YYYY') !== null
+
+const isValidFlexibleNumericInput = (value: string | undefined): boolean =>
+	!value
+	|| parseDate(value, 'D/M/YYYY') !== null
+	|| parseDate(value, 'DD/MM/YYYY') !== null
+
+const isValidTwoDigitYearInput = (value: string | undefined): boolean =>
+	!value
+	|| parseDate(value, 'D/M/YY') !== null
+	|| parseDate(value, 'DD/MM/YY') !== null
+
 const getEasterMonday = (year: number): Date => {
 	const goldenNumber = year % 19
 	const century = Math.floor(year / 100)
@@ -598,6 +613,7 @@ export const Default: Story = {
 }
 
 export const Range: Story = {
+	tags: ['!dev'],
 	args: {
 		'mode': 'range',
 		'modelValue': [new Date(2025, 8, 3), new Date(2025, 8, 10)],
@@ -665,6 +681,7 @@ export const Range: Story = {
 }
 
 export const Birthday: Story = {
+	tags: ['!dev'],
 	args: {
 		'modelValue': undefined,
 		'label': 'Date de naissance',
@@ -741,6 +758,7 @@ export const Birthday: Story = {
 }
 
 export const CustomDisplayedYears: Story = {
+	tags: ['!dev'],
 	args: {
 		'modelValue': new Date(2025, 10, 11),
 		'label': 'Début du projet',
@@ -805,6 +823,7 @@ export const CustomDisplayedYears: Story = {
 }
 
 export const DisabledWeekends: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Date de rendez-vous',
 		modelValue: new Date(2025, 10, 11),
@@ -883,6 +902,7 @@ export const DisabledWeekends: Story = {
 }
 
 export const DisabledPublicHolidays: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Date de rendez-vous',
 		modelValue: new Date(2025, 10, 12),
@@ -989,6 +1009,7 @@ export const DisabledPublicHolidays: Story = {
 }
 
 export const Required: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Date de début (requis)',
 		modelValue: new Date(2025, 10, 11),
@@ -1047,6 +1068,7 @@ export const Required: Story = {
 }
 
 export const Clearable: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Date de début',
 		modelValue: new Date(2025, 10, 11),
@@ -1105,6 +1127,7 @@ export const Clearable: Story = {
 }
 
 export const Disabled: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Date de début',
 		modelValue: new Date(2025, 10, 11),
@@ -1143,6 +1166,7 @@ export const Disabled: Story = {
 }
 
 export const Readonly: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Date de début',
 		modelValue: new Date(2025, 10, 11),
@@ -1166,6 +1190,7 @@ export const Readonly: Story = {
 }
 
 export const CustomInputFormat: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Date de début',
 		modelValue: new Date(2025, 10, 11),
@@ -1210,7 +1235,242 @@ export const CustomInputFormat: Story = {
 	},
 }
 
+export const LocalizedMonthInputFormat: Story = {
+	tags: ['!dev'],
+	args: {
+		label: 'Date de début',
+		modelValue: new Date(2025, 10, 1),
+		inputFormat: 'D MMMM YYYY',
+		helpText: 'Format J mois AAAA (ex. 8 janvier 2027)',
+		customRules: [{
+			type: 'custom',
+			options: {
+				validate: isValidLocalizedMonthInput,
+				message: 'Le format doit être J mois AAAA (ex. 3 septembre 2025).',
+			},
+		}],
+	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<SyDatePicker
+						v-model="selectedDate"
+						label="Date de début"
+						input-format="D MMMM YYYY"
+						help-text="Format J mois AAAA (ex. 8 janvier 2027)"
+						:custom-rules="customRules"
+					/>
+				</template>`,
+			},
+			{
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { SyDatePicker } from '@cnamts/synapse/lab'
+					import dayjs from 'dayjs'
+					import customParseFormat from 'dayjs/plugin/customParseFormat'
+					import 'dayjs/locale/fr'
+					import { ref } from 'vue'
+
+					dayjs.extend(customParseFormat)
+
+					const selectedDate = ref<Date | undefined>(new Date(2025, 10, 1))
+					const customRules = [{
+						type: 'custom',
+						options: {
+							validate: (value: string | undefined) => !value
+								|| dayjs(value.toLowerCase(), 'D MMMM YYYY', 'fr', true).isValid()
+								|| dayjs(value.toLowerCase(), 'DD MMMM YYYY', 'fr', true).isValid(),
+							message: 'Le format doit être J mois AAAA (ex. 3 septembre 2025).',
+						},
+					}]
+				</script>`,
+			},
+		],
+	},
+}
+
+export const FlexibleNumericInputFormat: Story = {
+	tags: ['!dev'],
+	args: {
+		label: 'Date de naissance',
+		modelValue: new Date(1994, 8, 5),
+		inputFormat: 'D/M/YYYY',
+		helpText: 'Format J/M/AAAA (05/09/1994 accepté)',
+		customRules: [{
+			type: 'custom',
+			options: {
+				validate: isValidFlexibleNumericInput,
+				message: 'Le format doit être J/M/AAAA (ex. 5/9/1994 ou 05/09/1994).',
+			},
+		}],
+	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<SyDatePicker
+						v-model="selectedDate"
+						label="Date de naissance"
+						input-format="D/M/YYYY"
+						help-text="Format J/M/AAAA (05/09/1994 accepté)"
+						:custom-rules="customRules"
+					/>
+				</template>`,
+			},
+			{
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { SyDatePicker } from '@cnamts/synapse/lab'
+					import dayjs from 'dayjs'
+					import customParseFormat from 'dayjs/plugin/customParseFormat'
+					import 'dayjs/locale/fr'
+					import { ref } from 'vue'
+
+					dayjs.extend(customParseFormat)
+
+					const selectedDate = ref<Date | undefined>(new Date(1994, 8, 5))
+					const customRules = [{
+						type: 'custom',
+						options: {
+							validate: (value: string | undefined) => !value
+								|| dayjs(value, 'D/M/YYYY', 'fr', true).isValid()
+								|| dayjs(value, 'DD/MM/YYYY', 'fr', true).isValid(),
+							message: 'Le format doit être J/M/AAAA (ex. 5/9/1994 ou 05/09/1994).',
+						},
+					}]
+				</script>`,
+			},
+		],
+	},
+}
+
+export const TwoDigitYearInputFormat: Story = {
+	tags: ['!dev'],
+	args: {
+		label: 'Date de naissance',
+		modelValue: new Date(1994, 8, 5),
+		inputFormat: 'D/M/YY',
+		helpText: 'Format J/M/AA (05/09/94 accepté)',
+		customRules: [{
+			type: 'custom',
+			options: {
+				validate: isValidTwoDigitYearInput,
+				message: 'Le format doit être J/M/AA (ex. 5/9/94 ou 05/09/94).',
+			},
+		}],
+	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>(args.modelValue as Date | undefined)
+			watch(
+				() => args.modelValue,
+				(nextValue) => {
+					value.value = nextValue as Date | undefined
+				},
+				{ immediate: true },
+			)
+			return { args, value }
+		},
+		template: `
+			<SyDatePicker
+				v-bind="args"
+				v-model="value"
+			/>
+		`,
+	}),
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `
+				<template>
+					<SyDatePicker
+						v-model="selectedDate"
+						label="Date de naissance"
+						input-format="D/M/YY"
+						help-text="Format J/M/AA (05/09/94 accepté)"
+						:custom-rules="customRules"
+					/>
+				</template>`,
+			},
+			{
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { SyDatePicker } from '@cnamts/synapse/lab'
+					import dayjs from 'dayjs'
+					import customParseFormat from 'dayjs/plugin/customParseFormat'
+					import 'dayjs/locale/fr'
+					import { ref } from 'vue'
+
+					dayjs.extend(customParseFormat)
+
+					const selectedDate = ref<Date | undefined>(new Date(1994, 8, 5))
+					const customRules = [{
+						type: 'custom',
+						options: {
+							validate: (value: string | undefined) => !value
+								|| dayjs(value, 'D/M/YY', 'fr', true).isValid()
+								|| dayjs(value, 'DD/MM/YY', 'fr', true).isValid(),
+							message: 'Le format doit être J/M/AA (ex. 5/9/94 ou 05/09/94).',
+						},
+					}]
+				</script>`,
+			},
+		],
+	},
+}
+
 export const CustomRangeSeparator: Story = {
+	tags: ['!dev'],
 	args: {
 		label: 'Période',
 		mode: 'range',
@@ -1258,6 +1518,7 @@ export const CustomRangeSeparator: Story = {
 }
 
 export const Multiple: Story = {
+	tags: ['!dev'],
 	args: {
 		'label': 'Dates de rendez-vous',
 		'mode': 'multiple',

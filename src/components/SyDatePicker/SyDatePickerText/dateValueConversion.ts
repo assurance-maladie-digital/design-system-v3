@@ -17,6 +17,28 @@ function toGeneratedLocale(locale: string, dayjsLocale: DayjsLocale): DayjsLocal
 	return { ...dayjsLocale, name: language(locale) }
 }
 
+function toCaseInsensitiveLocale(locale: string, dayjsLocale: DayjsLocale): DayjsLocale {
+	const generatedLocale = toGeneratedLocale(locale, dayjsLocale)
+	const localeLanguage = language(locale)
+	const lowerCase = (month: string): string => month.toLocaleLowerCase(localeLanguage)
+
+	return {
+		...generatedLocale,
+		months: Array.isArray(generatedLocale.months)
+			? generatedLocale.months.map(lowerCase)
+			: generatedLocale.months,
+		monthsShort: Array.isArray(generatedLocale.monthsShort)
+			? generatedLocale.monthsShort.map(lowerCase)
+			: generatedLocale.monthsShort,
+	}
+}
+
+function toZeroPaddedFormat(format: string): string {
+	return format
+		.replace(/DD|D/g, token => token === 'D' ? 'DD' : token)
+		.replace(/MM|M/g, token => token === 'M' ? 'MM' : token)
+}
+
 function formatDate(date: Date, format: string, locale: string, dayjsLocale: DayjsLocale): string {
 	// Instance-level .locale(object) applies the generated locale without leaking
 	// it into dayjs' global state, and registers it under its language code
@@ -26,8 +48,22 @@ function formatDate(date: Date, format: string, locale: string, dayjsLocale: Day
 function parseDate(value: string, format: string, locale: string, dayjsLocale: DayjsLocale): Date | null {
 	// Register the generated locale before parsing, so month-name tokens resolve
 	// from the `locales` prop instead of a dayjs locale file
+	const localeLanguage = language(locale)
 	dayjs().locale(toGeneratedLocale(locale, dayjsLocale))
-	const parsedDate = dayjs(value, format, language(locale), true)
+	let parsedDate = dayjs(value, format, localeLanguage, true)
+	if (!parsedDate.isValid()) {
+		dayjs().locale(toCaseInsensitiveLocale(locale, dayjsLocale))
+		const normalizedValue = value.toLocaleLowerCase(localeLanguage)
+		parsedDate = dayjs(normalizedValue, format, localeLanguage, true)
+	}
+	const zeroPaddedFormat = toZeroPaddedFormat(format)
+	if (!parsedDate.isValid() && zeroPaddedFormat !== format) {
+		parsedDate = dayjs(value, zeroPaddedFormat, localeLanguage, true)
+		if (!parsedDate.isValid()) {
+			dayjs().locale(toCaseInsensitiveLocale(locale, dayjsLocale))
+			parsedDate = dayjs(value.toLocaleLowerCase(localeLanguage), zeroPaddedFormat, localeLanguage, true)
+		}
+	}
 	if (!parsedDate.isValid()) return null
 
 	return dayjs()

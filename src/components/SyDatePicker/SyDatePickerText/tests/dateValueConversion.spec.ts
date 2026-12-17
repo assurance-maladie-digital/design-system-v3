@@ -9,6 +9,18 @@ describe('dateValueConversion', () => {
 			.toEqual(new Date(2025, 8, 4))
 	})
 
+	it('parses zero-padded days with a single D token', () => {
+		expect(parseValue('single', '03 septembre 2025', 'D MMMM YYYY', ' - ', 'fr-FR', fr))
+			.toEqual(new Date(2025, 8, 3))
+	})
+
+	it('parses localized month names regardless of letter case', () => {
+		expect(parseValue('single', '3 SEPTEMBRE 2025', 'D MMMM YYYY', ' - ', 'fr-FR', fr))
+			.toEqual(new Date(2025, 8, 3))
+		expect(parseValue('single', '4 SEPTEMBER 2025', 'D MMMM YYYY', ' - ', 'en-US', en))
+			.toEqual(new Date(2025, 8, 4))
+	})
+
 	it('formats with the French fallback locale during SSR', () => {
 		expect(formatValue('single', new Date(2025, 8, 3), 'D MMMM YYYY', ' - ', 'fr-FR', fr))
 			.toBe('3 septembre 2025')
