@@ -29,7 +29,7 @@ export default defineConfig({
 			exclude: ['**/*.stories.ts', '**/*.spec.ts', '**/*.cy.ts', '**/tests/**', 'src/stories/**'],
 			entryRoot: 'src',
 			tsconfigPath: 'tsconfig.dts.json',
-			rollupTypes: false,
+			bundleTypes: false,
 			insertTypesEntry: false,
 			copyDtsFiles: true,
 			cleanVueFileName: true,
