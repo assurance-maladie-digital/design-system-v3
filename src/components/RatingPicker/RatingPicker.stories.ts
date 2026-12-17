@@ -105,7 +105,7 @@ const meta = {
 			},
 		},
 		hideAlert: {
-			description: 'Si le champ est en alerte.',
+			description: 'Masque le message de remerciement affiché dès qu’une note est cochée. À activer avec `lock-after-selection="false"` : la note reste modifiable, y compris aux flèches du clavier, et le message de remerciement s’afficherait avant l’envoi. Afficher alors votre propre message après la soumission du formulaire.',
 			control: 'boolean',
 			default: false,
 			table: {
@@ -769,7 +769,7 @@ export const NoLockAfterSelection: Story = {
 
 						<div class="d-flex mt-6">
 							<VBtn v-if="!isSubmitted" class="rating-picker-submit-button" type="submit" color="primary">Transmettre mon avis</VBtn>
-							<SyAlert v-model="isSubmitted" type="success" variant="outlined" :closable="false" style="width: 100%">
+							<SyAlert v-model="isSubmitted" type="success" variant="outlined" :closable="false" role="status" aria-live="polite" style="width: 100%">
 								Merci pour votre réponse
 							</SyAlert>
 						</div>
@@ -813,7 +813,7 @@ export const NoLockAfterSelection: Story = {
 
 			<div class="d-flex">
 				<VBtn v-if="!isSubmitted" class="rating-picker-submit-button" type="submit" color="primary">Transmettre mon avis</VBtn>
-				<SyAlert v-model="isSubmitted" type="success" variant="outlined" :closable="false" style="width: 100%">
+				<SyAlert v-model="isSubmitted" type="success" variant="outlined" :closable="false" role="status" aria-live="polite" style="width: 100%">
 					Merci pour votre réponse
 				</SyAlert>
 			</div>

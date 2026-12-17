@@ -67,6 +67,7 @@ import {
     <CriteriaCard title="Message de confirmation">
         <ul>
             <li>Dans le parcours recommandé, le message s’affiche après validation du formulaire (ex : <code>Merci pour votre réponse</code>).</li>
+            <li>Le message intégré au composant s’affiche dès qu’une note est cochée. Avec <code>lock-after-selection="false"</code>, une simple flèche suffit à cocher une note : utiliser <code>hide-alert</code> et afficher un statut distinct après la soumission du formulaire.</li>
             <li>Ce message doit être annoncé automatiquement, sans déplacer le focus.</li>
             <li>On utilise <code>SyAlert</code> avec <code>role="status"</code> et <code>aria-live="polite"</code>.</li>
             <li>Ne pas utiliser <code>role="alert"</code> pour ce type de message sauf si l’information est réellement urgente.</li>
