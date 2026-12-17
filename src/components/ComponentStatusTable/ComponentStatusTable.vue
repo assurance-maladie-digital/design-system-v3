@@ -461,11 +461,11 @@
 	max-width: none;
 }
 
-.component-status-page .v-table__wrapper {
+.component-status-page :deep(.v-table__wrapper) {
 	overflow-x: auto;
 }
 
-.component-status-page table {
+.component-status-page :deep(table) {
 	min-width: 1600px;
 }
 

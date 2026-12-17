@@ -1,8 +1,8 @@
 # Transverse — versions minimales de navigateur relevées (changement cassant)
 
-La montée de Vite (5 → 8) change la cible de build par défaut appliquée au paquet publié : `build.target` n'est pas figé dans la configuration de la librairie, donc chaque version de Vite applique sa propre valeur par défaut.
+La montée de Vite (6 → 8) change la cible de build par défaut appliquée au paquet publié : `build.target` n'est pas figé dans la configuration de la librairie, donc chaque version de Vite applique sa propre valeur par défaut.
 
-| Navigateur | Avant (Vite 5/6) | Désormais (Vite 8) |
+| Navigateur | Avant (Vite 6) | Désormais (Vite 8) |
 |---|---|---|
 | Chrome | 87 | 111 |
 | Edge | 88 | 111 |
