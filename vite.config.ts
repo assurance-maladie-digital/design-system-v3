@@ -1,6 +1,5 @@
 import libAssetsPlugin from '@laynezh/vite-plugin-lib-assets'
 import vue from '@vitejs/plugin-vue'
-import { dirname, resolve } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
@@ -29,7 +28,6 @@ export default defineConfig({
 		dts({
 			exclude: ['**/*.stories.ts', '**/*.spec.ts', '**/*.cy.ts', '**/tests/**', 'src/stories/**'],
 			entryRoot: 'src',
-			outDir: 'dist',
 			tsconfigPath: 'tsconfig.dts.json',
 			rollupTypes: false,
 			insertTypesEntry: false,
@@ -59,9 +57,9 @@ export default defineConfig({
 	build: {
 		lib: {
 			entry: {
-				'design-system-v3': resolve(dirname(fileURLToPath(import.meta.url)), 'src/main.ts'),
-				'vuetifyConfig': resolve(dirname(fileURLToPath(import.meta.url)), 'src/vuetifyConfig.ts'),
-				'vuetifyOptions': resolve(dirname(fileURLToPath(import.meta.url)), 'src/vuetifyOptions.ts'),
+				'design-system-v3': fileURLToPath(new URL('./src/main.ts', import.meta.url)),
+				'vuetifyConfig': fileURLToPath(new URL('./src/vuetifyConfig.ts', import.meta.url)),
+				'vuetifyOptions': fileURLToPath(new URL('./src/vuetifyOptions.ts', import.meta.url)),
 			},
 			name: 'DesignSystemV3',
 			cssFileName: 'synapse',
