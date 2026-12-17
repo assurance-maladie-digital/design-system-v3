@@ -21,11 +21,11 @@ import {
 
 <Meta of={Stories} />
 
+{/* a11yVersion : résolu automatiquement depuis componentName (component-info.json / a11y-history-data.json).
+    Ne renseigner la prop que pour forcer un libellé différent. */}
 <AccessibilityGuideLayout
   componentName="NomComposant"
   title="Accessibilité de NomComposant"
-  {/* a11yVersion : résolu automatiquement depuis componentName (component-info.json / a11y-history-data.json).
-      Ne renseigner la prop que pour forcer un libellé différent. */}
   apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/..."
   apgLabel="Modèle WAI-ARIA ..."
 >
