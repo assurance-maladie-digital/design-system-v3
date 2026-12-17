@@ -1430,30 +1430,6 @@
 <style lang="scss" scoped>
 :deep(.v-icon__svg) { cursor: default; }
 
-.warning-field {
-	:deep(.v-input__details > .v-icon),
-	:deep(.v-input__prepend > .v-icon),
-	:deep(.v-input__append > .v-icon) {
-		opacity: 1 !important;
-	}
-
-	:deep(.v-field) {
-		color: rgb(var(--v-theme-warning)) !important;
-
-		.v-field__outline {
-			color: rgb(var(--v-theme-warning)) !important;
-		}
-	}
-
-	:deep(.v-messages) {
-		opacity: 1 !important;
-
-		.v-messages__message {
-			color: rgb(var(--v-theme-warning)) !important;
-		}
-	}
-}
-
 .error-field {
 	:deep(.v-input__control),
 	:deep(.v-messages__message) {

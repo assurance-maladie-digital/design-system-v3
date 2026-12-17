@@ -899,7 +899,7 @@
 	}
 
 	:deep(.v-label.v-field-label) {
-		color: rgb(var(--v-theme-border-warning)) !important;
+		color: rgb(var(--v-theme-on-warning-variant)) !important;
 	}
 
 	:deep(.v-field) {
