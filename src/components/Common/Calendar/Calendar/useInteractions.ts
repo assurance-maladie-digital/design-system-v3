@@ -5,6 +5,7 @@ import useRangeSelection from './useRangeSelection'
 
 export default function useInteractions(
 	displayedMonth: Ref<Date | undefined>,
+	selection: Ref<Date[] | undefined>,
 	rootElement: Ref<HTMLElement | undefined>,
 	selectRange: MaybeRefOrGetter<boolean | undefined>,
 	emits: {
@@ -39,9 +40,15 @@ export default function useInteractions(
 	const focusedDay = computed({
 		get: () => {
 			const userDay = userFocusedDay.value
-			return userDay && !isOutsideDisplayedMonth(parseISODatePart(userDay))
-				? userDay
-				: firstDayOfDisplayedMonth.value
+			if (userDay && !isOutsideDisplayedMonth(parseISODatePart(userDay))) {
+				return userDay
+			}
+			const selectedDays = toValue(selection)
+			const selectedDay = selectedDays?.[0]
+			if (selectedDay && !isOutsideDisplayedMonth(selectedDay)) {
+				return getISODatePart(selectedDay)
+			}
+			return firstDayOfDisplayedMonth.value
 		},
 		set: (value: string) => {
 			userFocusedDay.value = value

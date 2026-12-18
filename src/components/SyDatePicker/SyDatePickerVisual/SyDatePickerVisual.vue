@@ -187,6 +187,7 @@
 							:selected-range="selectedDateRange"
 							:select-range="mode === 'range'"
 							:is-date-disabled="props.isDateDisabled"
+							focus-day-on-mount
 							:locale="props.locale"
 							:locales="locales"
 							@click:day="setDay"

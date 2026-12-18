@@ -1,11 +1,11 @@
 <script setup lang="ts">
+	import { useLocales } from '@/composables/useLocales'
+	import { computed, onMounted, ref, useId } from 'vue'
+	import { locales as defaultLocales } from './locales'
+	import useCalendar from './useCalendar'
 	import useInteractions from './useInteractions'
 	import useMonthTransition from './useMonthTransition'
-	import useCalendar from './useCalendar'
 	import useSelectedRange from './useSelectedRange'
-	import { useLocales } from '@/composables/useLocales'
-	import { locales as defaultLocales } from './locales'
-	import { ref, useId } from 'vue'
 
 	const props = defineProps<{
 		selectedDays?: Date[]
@@ -15,6 +15,7 @@
 		locales?: typeof defaultLocales
 		locale?: string
 		isDateDisabled?: (date: Date) => boolean
+		focusDayOnMount?: boolean
 	}>()
 
 	const emits = defineEmits<{
@@ -40,6 +41,7 @@
 		previewedRange,
 	} = useInteractions(
 		displayedMonth,
+		computed(() => props.selectRange ? props.selectedRange : props.selectedDays),
 		rootElement,
 		() => props.selectRange,
 		emits,
@@ -65,6 +67,12 @@
 		() => props.isDateDisabled,
 		locale,
 	)
+
+	onMounted(() => {
+		if (props.focusDayOnMount) {
+			rootElement.value?.querySelector<HTMLElement>('[data-date][tabindex="0"]')?.focus()
+		}
+	})
 
 	const { transitionProps } = useMonthTransition(displayedMonth)
 

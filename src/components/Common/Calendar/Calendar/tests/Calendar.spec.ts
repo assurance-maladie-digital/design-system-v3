@@ -32,9 +32,10 @@ describe('Calendar', () => {
 	async function mountCalendar(
 		props: InstanceType<typeof Calendar>['$props'] = {},
 		slots?: MountingOptions<InstanceType<typeof Calendar>['$props']>['slots'],
+		attachTo?: HTMLElement,
 	) {
 		const { default: Calendar } = await import('../Calendar.vue')
-		wrapper = mount(Calendar, { props, slots })
+		wrapper = mount(Calendar, { props, slots, attachTo })
 		return wrapper
 	}
 
@@ -153,6 +154,50 @@ describe('Calendar', () => {
 		expect(wrapper.find('[data-date="2024-06-01"]').attributes('tabindex')).toBe('-1')
 		expect(wrapper.find('[data-date="2024-06-02"]').attributes('tabindex')).toBe('-1')
 		expect(wrapper.find('[data-date="2024-06-09"]').attributes('tabindex')).toBe('0')
+	})
+
+	it('falls back to the first day when mounting with a selection outside the displayed month', async () => {
+		const wrapper = await mountCalendar(
+			{
+				displayedMonth,
+				selectedDays: [new Date(2024, 0, 15)],
+				focusDayOnMount: true,
+			},
+			undefined,
+			document.body,
+		)
+
+		expect(wrapper.find('[data-date="2024-06-01"]').attributes('tabindex')).toBe('0')
+		expect(document.activeElement).toBe(wrapper.find('[data-date="2024-06-01"]').element)
+	})
+
+	it('focuses the selected day when mounting in the displayed month', async () => {
+		const wrapper = await mountCalendar(
+			{
+				displayedMonth,
+				selectedDays: [new Date(2024, 5, 15)],
+				focusDayOnMount: true,
+			},
+			undefined,
+			document.body,
+		)
+
+		expect(document.activeElement).toBe(wrapper.find('[data-date="2024-06-15"]').element)
+	})
+
+	it('focuses the first day of a selected range when mounting', async () => {
+		const wrapper = await mountCalendar(
+			{
+				displayedMonth,
+				selectedRange: [new Date(2024, 5, 12), new Date(2024, 5, 14)],
+				selectRange: true,
+				focusDayOnMount: true,
+			},
+			undefined,
+			document.body,
+		)
+
+		expect(document.activeElement).toBe(wrapper.find('[data-date="2024-06-12"]').element)
 	})
 
 	it('displays the next month when the navigation leaves the displayed month', async () => {
