@@ -42,6 +42,7 @@
 			isActive: false,
 			baseColor: undefined,
 			bgColor: 'white',
+			readonlyAppearance: true,
 			centerAffix: undefined,
 			counter: false,
 			counterValue: undefined,
@@ -105,6 +106,17 @@
 		error: label => locales.value.errorIcon(label),
 		close: label => locales.value.closeField(label),
 	}
+
+	// Un activateur peut interdire la frappe sans être en consultation.
+	const showReadonlyAppearance = computed(() =>
+		props.readonly && props.readonlyAppearance && !props.disabled,
+	)
+	const isReadonlySurface = computed(() =>
+		showReadonlyAppearance.value && props.bgColor === 'white',
+	)
+	const fieldBackgroundColor = computed(() =>
+		isReadonlySurface.value ? 'rgb(var(--v-theme-surface-bright))' : props.bgColor,
+	)
 
 	const emit = defineEmits([
 		'update:modelValue',
@@ -600,7 +612,13 @@
 </script>
 
 <template>
-	<div class="sy-textfield-container">
+	<div
+		class="sy-textfield-container"
+		:class="{
+			'sy-textfield-readonly': isReadonlySurface,
+			'sy-textfield-readonly-custom-bg': showReadonlyAppearance && !isReadonlySurface,
+		}"
+	>
 		<VTextField
 			:id="props.id"
 			ref="syTextFieldRef"
@@ -612,7 +630,7 @@
 			:aria-invalid="hasError ? 'true' : undefined"
 			:aria-required="props.required ? 'true' : undefined"
 			:base-color="props.baseColor"
-			:bg-color="props.bgColor"
+			:bg-color="fieldBackgroundColor"
 			:center-affix="props.centerAffix"
 			:color="props.color"
 			:counter="props.counter"
@@ -1100,5 +1118,37 @@
 
 .v-input--disabled .help-text-below {
 	opacity: 1;
+}
+
+.sy-textfield-readonly-custom-bg {
+	// Le libellé flottant se trouve dans l'outline. Tous deux doivent hériter
+	// du premier plan contrasté de Vuetify, y compris au focus (bordure épaissie).
+	:deep(.v-input:not(.error-field, .warning-field, .success-field) .v-field__outline),
+	:deep(.v-input:not(.error-field, .warning-field, .success-field) .v-label.v-field-label) {
+		color: inherit !important;
+	}
+}
+
+.sy-textfield-readonly {
+	$neutral-fields: '.v-input:not(.warning-field, .success-field)';
+
+	:deep(input.v-field__input) {
+		color: rgb(var(--v-theme-on-surface));
+	}
+
+	:deep(#{$neutral-fields} .v-field:not(.v-field--focused, .v-field--error) .v-field__outline) {
+		--v-field-border-opacity: 1;
+
+		color: rgb(var(--v-theme-border-variant, var(--v-border-color))) !important;
+	}
+
+	:deep(#{$neutral-fields} .v-field:not(.v-field--error) .v-label.v-field-label) {
+		color: rgb(var(--v-theme-on-surface)) !important;
+		opacity: 1;
+	}
+
+	:deep(#{$neutral-fields} .v-field:not(.v-field--error) .v-label.v-field-label--floating) {
+		color: rgb(var(--v-theme-border-variant, var(--v-border-color))) !important;
+	}
 }
 </style>

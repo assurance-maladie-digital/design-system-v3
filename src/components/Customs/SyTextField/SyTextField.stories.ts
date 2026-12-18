@@ -29,6 +29,11 @@ const meta = {
 		},
 	},
 	argTypes: {
+		'readonlyAppearance': {
+			description: 'Applique l’apparence de consultation lorsque readonly est actif. Désactiver pour un activateur qui interdit la frappe mais permet une sélection.',
+			control: 'boolean',
+			table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
+		},
 		...getValidationDocumentation('string'),
 		'locales': {
 			description: 'Surcharge des chaînes affichées à l\'utilisateur (libellés d\'accessibilité et messages de validation). Les valeurs par défaut sont définies dans le fichier `locales.ts` du composant. La prop accepte un objet partiel : seules les clés renseignées surchargent les valeurs par défaut, le reste est conservé.',
@@ -1482,5 +1487,36 @@ const value = ref('')
 				</div>
 			`,
 		}
+	},
+}
+
+export const ReadonlyAppearance: Story = {
+	args: { label: 'Nom', modelValue: 'Marie', readonly: true, readonlyAppearance: true },
+	render: Default.render,
+	parameters: {
+		sourceCode: [
+			{ name: 'Template', code: `<template>
+	<SyTextField label="Nom" model-value="Marie" readonly />
+</template>` },
+			{ name: 'Script', code: `<script setup lang="ts">
+import { SyTextField } from '@cnamts/synapse'
+</script>` },
+		],
+	},
+}
+
+export const ReadonlyWithoutAppearance: Story = {
+	...ReadonlyAppearance,
+	args: { ...ReadonlyAppearance.args, readonlyAppearance: false },
+	parameters: {
+		docs: { description: { story: 'La saisie reste interdite ; l’apparence reste celle d’un champ utilisable. Ce réglage sert notamment aux activateurs de calendrier.' } },
+		sourceCode: [
+			{ name: 'Template', code: `<template>
+	<SyTextField label="Nom" model-value="Marie" readonly :readonly-appearance="false" />
+</template>` },
+			{ name: 'Script', code: `<script setup lang="ts">
+import { SyTextField } from '@cnamts/synapse'
+</script>` },
+		],
 	},
 }
