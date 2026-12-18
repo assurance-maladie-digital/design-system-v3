@@ -123,6 +123,7 @@ describe('SySelect - Focus', () => {
 			clear.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
 			await flushPromises()
 			expect(input.attributes('aria-expanded')).toBe('false')
+			expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 		}
 		finally {
 			wrapper.unmount()
