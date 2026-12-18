@@ -1,11 +1,9 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as LangBtnStories from '../LangBtn.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 	AuditSection,
@@ -15,14 +13,8 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="LangBtn"
-	iconSrc={AccessibilityIcon}
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
 >
-	<AuditSection>
-		<p>Rapport d’audit manuel : <a href="/audits/LangBtn.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4009" target="_blank" style={{color:'#0C41BD'}}>issue #4009</a>)</p>
-	</AuditSection>
-
 	<CriteriaSection>
 		<CriteriaCard title="Structure sémantique et rôles ARIA (pattern listbox APG)">
 			<ul>
@@ -60,10 +52,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="LangBtn">
-		<Story of={LangBtnStories.Default} />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Personnalisez <code>ariaLabel</code> si le contexte exige un libellé plus précis (ex. « Langue d'affichage du portail »).</li>
@@ -72,6 +60,10 @@ import {
 			<li>Ne surchargez pas les styles du focus (<code>:focus-visible</code>) sans fournir un indicateur au moins aussi visible.</li>
 		</ul>
 	</BestPracticesSection>
+	<AuditSection>
+		<p>Rapport d’audit manuel : <a href="/audits/LangBtn.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4009" target="_blank" style={{color:'#0C41BD'}}>issue #4009</a>)</p>
+	</AuditSection>
 
 	<ResourcesSection>
 		<ul>

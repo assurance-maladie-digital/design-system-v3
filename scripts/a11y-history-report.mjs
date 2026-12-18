@@ -75,6 +75,7 @@ const versionOverrides = {
 	MonthPicker: { version: '1.0.23', date: '25/03/2026' }, // a11y faite dans la PR #1863 (squash)
 	DeclarationAccessibilityPage: { version: '1.0.21', date: '25/02/2026' }, // a11y faite dans la PR #812 (squash)
 	DataListItem: { version: '1.0.23', date: '30/03/2026' }, // sous-composant : hérite de l'a11y de DataList (#858 audit RGAA)
+	SyNavList: { version: '1.2.2', date: '05/11/2026' }, // a11y intégrée dès la création (#2726) : commit sans mot-clé, confiance « faible » ignorée
 }
 
 const keywordRegex = new RegExp(a11yKeywords.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i')

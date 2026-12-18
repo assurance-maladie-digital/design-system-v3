@@ -1,13 +1,12 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks'
+import { Meta } from '@storybook/addon-docs/blocks'
 import * as Stories from '../HeaderBurgerMenu.stories'
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg'
 import '@/stories/styles/shared.css'
 import {
   AccessibilityGuideLayout,
   AuditSection,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
+  BestPracticesSection,
   ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx'
 
@@ -15,7 +14,6 @@ import {
 
 <AccessibilityGuideLayout
   componentName="HeaderBurgerMenu"
-  iconSrc={AccessibilityIcon}
 >
   <CriteriaSection>
     <CriteriaCard title="Structure et sémantique">
@@ -179,9 +177,18 @@ import {
     </CriteriaCard>
   </CriteriaSection>
 
-  <DemoSection componentName="HeaderBurgerMenu">
-    <Story of={Stories.WithAnItem} />
-  </DemoSection>
+  <BestPracticesSection>
+    <ul>
+      <li>Utiliser des libellés explicites pour le bouton d’ouverture et les liens du menu.</li>
+      <li>Vérifier le retour du focus au bouton déclencheur après la fermeture.</li>
+      <li>Tester les sous-menus et les contenus injectés dans les slots au clavier et avec un lecteur d’écran.</li>
+    </ul>
+  </BestPracticesSection>
+
+  <AuditSection>
+    <p>Rapport d’audit manuel : <a href="/audits/HeaderBurgerMenu.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></p>
+    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/646" target="_blank" rel="noopener noreferrer" style={{ color: '#0C41BD' }}>issue #646</a>)</p>
+  </AuditSection>
 
   <ResourcesSection>
     <ul>
@@ -189,9 +196,4 @@ import {
       <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/link/" target="_blank" rel="noopener noreferrer">Modèle de lien — WAI-ARIA Authoring Practices</a></li>
     </ul>
   </ResourcesSection>
-
-  <AuditSection>
-    <p>Rapport d’audit manuel : <a href="/audits/HeaderBurgerMenu.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></p>
-    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/646" target="_blank" rel="noopener noreferrer" style={{ color: '#0C41BD' }}>issue #646</a>)</p>
-  </AuditSection>
 </AccessibilityGuideLayout>
