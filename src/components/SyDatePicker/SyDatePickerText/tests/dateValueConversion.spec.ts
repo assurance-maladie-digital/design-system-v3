@@ -34,6 +34,11 @@ describe('dateValueConversion', () => {
 		expect(parseValue('range', formatted ?? null, 'DD/MM/YYYY', ' - ', 'fr-FR', fr)).toEqual([start, end])
 	})
 
+	it('rejects a range containing more than two parts', () => {
+		expect(parseValue('range', '03/09/2025 - 10/09/2025 - extra', 'DD/MM/YYYY', ' - ', 'fr-FR', fr))
+			.toBeNull()
+	})
+
 	it('formats an incomplete entry to undefined and parses it to null', () => {
 		expect(formatValue('single', null, 'DD/MM/YYYY', ' - ', 'fr-FR', fr)).toBeUndefined()
 		expect(parseValue('single', '25/12/20', 'DD/MM/YYYY', ' - ', 'fr-FR', fr)).toBeNull()

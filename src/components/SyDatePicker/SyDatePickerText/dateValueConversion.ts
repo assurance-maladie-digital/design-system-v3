@@ -106,7 +106,10 @@ export function formatValue(mode: SyDatePickerMode, value: SyDatePickerValue, in
 export function parseValue(mode: SyDatePickerMode, value: string | null, inputFormat: string, separator: string, locale: string, dayjsLocale: DayjsLocale): SyDatePickerValue {
 	if (value === null) return null
 	if (mode === 'range') {
-		const [startStr, endStr] = value.split(separator)
+		const parts = value.split(separator)
+		if (parts.length !== 2) return null
+
+		const [startStr, endStr] = parts
 		const start = startStr ? parseDate(startStr, inputFormat, locale, dayjsLocale) : null
 		const end = endStr ? parseDate(endStr, inputFormat, locale, dayjsLocale) : null
 		return start && end ? [start, end] : null
