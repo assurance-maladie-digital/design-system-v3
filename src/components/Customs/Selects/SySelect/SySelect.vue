@@ -241,6 +241,7 @@
 			// Si l'élément est trouvé, utiliser le système existant pour appliquer le focus visuel
 			if (clickedIndex !== -1) {
 				setActiveDescendant(clickedIndex)
+				nextTick(() => focusInput())
 			}
 		}
 		if (item === null || item === undefined) {
@@ -568,7 +569,59 @@
 		getItemText,
 		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
 		optionIdPrefix: () => `${uniqueMenuId.value}-option`,
+		commitOnTab: () => !props.multiple,
 	})
+
+	const handleInputKeydown = (event: KeyboardEvent) => {
+		// Les touches ne sont traitées que depuis l'input. Exception : Tab, qui valide
+		// l'option active et ferme la liste même depuis un sous-élément du champ
+		// (bouton clear, croix de chip). Échap est couvert par le hotkey global de Vuetify.
+		if (event.target !== textInput.value?.$el?.querySelector('input') && event.key !== 'Tab') return
+
+		switch (event.key) {
+		case 'Enter':
+			event.preventDefault()
+			handleEnterKey()
+			break
+		case ' ':
+			event.preventDefault()
+			handleSpaceKey()
+			break
+		case 'ArrowDown':
+			event.preventDefault()
+			handleDownKey()
+			break
+		case 'ArrowUp':
+			event.preventDefault()
+			handleUpKey()
+			break
+		case 'Escape':
+			event.preventDefault()
+			handleEscapeKey()
+			break
+		case 'Home':
+			event.preventDefault()
+			handleHomeKey()
+			break
+		case 'End':
+			event.preventDefault()
+			handleEndKey()
+			break
+		case 'PageUp':
+			event.preventDefault()
+			handlePageUpKey()
+			break
+		case 'PageDown':
+			event.preventDefault()
+			handlePageDownKey()
+			break
+		case 'Tab':
+			handleTabKey()
+			break
+		default:
+			handleCharacterKey(event)
+		}
+	}
 
 	// The default option ("-choisir-" for example) is the item whose value is `defaultOptionValue`.
 	// It is declared by the consumer: a label never makes an item a default option (#2889).
@@ -806,9 +859,14 @@
 
 		if (newValue) {
 			updateMenuAccessibility()
+			focusInput()
 		}
 		else {
-			focusInput()
+			const activeElement = document.activeElement
+			const listElement = list.value?.$el as HTMLElement | undefined
+			if (activeElement === document.body || (activeElement && listElement?.contains(activeElement))) {
+				focusInput()
+			}
 		}
 	})
 
@@ -1002,17 +1060,7 @@
 							'aria-labelledby': getLabelledBy(),
 						}"
 						@click="toggleMenu"
-						@keydown.enter.prevent="handleEnterKey"
-						@keydown.space.prevent="handleSpaceKey"
-						@keydown.down.prevent="handleDownKey"
-						@keydown.up.prevent="handleUpKey"
-						@keydown.esc.prevent="handleEscapeKey"
-						@keydown.home.prevent="handleHomeKey"
-						@keydown.end.prevent="handleEndKey"
-						@keydown.page-up.prevent="handlePageUpKey"
-						@keydown.page-down.prevent="handlePageDownKey"
-						@keydown.tab="handleTabKey"
-						@keydown="handleCharacterKey"
+						@keydown="handleInputKeydown"
 					>
 						<div
 							v-if="hasChips"
@@ -1151,18 +1199,9 @@
 				tag="ul"
 				bg-color="white"
 				tabindex="-1"
-				@keydown.esc.prevent="closeList"
-				@keydown.tab="handleTabKey"
-				@keydown.enter.prevent="handleEnterKey"
-				@keydown.down.prevent="handleDownKey"
-				@keydown.up.prevent="handleUpKey"
-				@keydown.home.prevent="handleHomeKey"
-				@keydown.end.prevent="handleEndKey"
-				@keydown.page-up.prevent="handlePageUpKey"
-				@keydown.page-down.prevent="handlePageDownKey"
-				@keydown="handleCharacterKey"
-				@click.stop
 			>
+				<!-- Le clavier est géré sur l'input combobox, qui conserve le focus DOM. -->
+				<!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
 				<li
 					v-for="(item, index) in formattedItems"
 					:id="getOptionId(index)"
@@ -1175,11 +1214,10 @@
 					tabindex="-1"
 					:class="{
 						active: isItemSelected(item) || getOptionId(index) === activeDescendantId,
+						'keyboard-focused': getOptionId(index) === activeDescendantId,
 						'v-list-item--selected': isItemSelected(item),
 					}"
 					@click.stop="(event) => selectItem(item, event)"
-					@keydown.enter.prevent="(event) => selectItem(item, event)"
-					@keydown.space.prevent="(event) => selectItem(item, event)"
 				>
 					<div
 						v-if="props.multiple && !isDefaultOption(item)"
