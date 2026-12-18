@@ -116,13 +116,13 @@ Les slots internes de champs text (SyTextField utilisés à l'intérieur du comp
 
 ### Slots du calendrier
 
-Les slots `header`, `footer`, `day` et `day-YYYY-MM-DD` permettent de personnaliser le sélecteur visuel sans remplacer le composant : `header` surcharge l'en-tête (navigation entre mois, bornes d'années), `footer` ajoute un contenu d'action en bas du panneau, `day` surcharge le rendu de chaque case du calendrier, et `day-YYYY-MM-DD` cible une date précise (ex. : `day-2026-09-04`).
+Les slots `header`, `footer`, `day` et `day-YYYY-MM-DD` permettent de personnaliser le sélecteur visuel sans remplacer le composant : `header` surcharge l'en-tête (navigation entre mois, bornes d'années), `footer` ajoute un contenu d'action en bas du panneau, `day` surcharge le rendu de chaque case du calendrier, et `day-YYYY-MM-DD` cible une date précise (ex. : `day-2026-09-04`). Le slot `header` reçoit `titleId` : applique cet identifiant à l'élément qui constitue le titre accessible de l'en-tête.
 
 <Canvas of={SyDatePickerSlotsStories.Calendar} />
 
 ### Slot `menu`
 
-Le slot `menu` remplace entièrement le contenu du popup du sélecteur visuel (le calendrier inclus). Il reçoit le contexte courant : `modelValue` (`null` quand le champ est vide), `locale`, `view` (`'days' | 'months' | 'years'`), `readonly`, `disabled`, `isOpen` et `setOpen` — appelez `setOpen(false)` pour fermer le popup après une action personnalisée.
+Le slot `menu` remplace entièrement le contenu du popup du sélecteur visuel (le calendrier inclus). Il reçoit le contexte courant : `modelValue` (`null` quand le champ est vide), `locale`, `view` (`'days' | 'months' | 'years'`), `readonly`, `disabled`, `isOpen`, `setOpen` et `titleId` — appelez `setOpen(false)` pour fermer le popup après une action personnalisée. Appliquez `titleId` à l'élément qui constitue le titre accessible du menu personnalisé.
 
 <Canvas of={SyDatePickerSlotsStories.Menu} />
 

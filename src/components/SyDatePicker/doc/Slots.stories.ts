@@ -289,10 +289,10 @@ export const Calendar: Story = {
 				v-bind="args"
 				v-model="value"
 			>
-				<template #header="{ previousMonth, nextMonth, currentMonth }">
+				<template #header="{ previousMonth, nextMonth, currentMonth, titleId }">
 					<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; background:rgba(var(--v-theme-primary),0.05); border-bottom:1px solid rgba(var(--v-theme-on-surface),0.08);">
 						<button type="button" style="border:0; background:transparent; cursor:pointer; color:rgb(var(--v-theme-primary));" @click="previousMonth">←</button>
-						<strong style="font-size:0.875rem; text-transform:capitalize;">
+						<strong :id="titleId" style="font-size:0.875rem; text-transform:capitalize;">
 							{{ new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(currentMonth) }}
 						</strong>
 						<button type="button" style="border:0; background:transparent; cursor:pointer; color:rgb(var(--v-theme-primary));" @click="nextMonth">→</button>
@@ -340,10 +340,12 @@ export const Calendar: Story = {
 				code: `
 				<template>
 					<SyDatePicker v-model="selectedDate" label="Date de rendez-vous" clearable>
-						<template #header="{ previousMonth, nextMonth, currentMonth }">
+						<template #header="{ previousMonth, nextMonth, currentMonth, titleId }">
 							<div class="slot-header">
 								<button @click="previousMonth">←</button>
-								{{ new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(currentMonth) }}
+								<strong :id="titleId">
+									{{ new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(currentMonth) }}
+								</strong>
 								<button @click="nextMonth">→</button>
 							</div>
 						</template>
@@ -384,12 +386,12 @@ export const Menu: Story = {
 				v-bind="args"
 				v-model="value"
 			>
-				<template #menu="{ view, modelValue, setOpen }">
+				<template #menu="{ view, modelValue, setOpen, titleId }">
 					<div
 						style="width:320px; display:flex; flex-direction:column; gap:12px; padding:16px; background:rgb(var(--v-theme-surface)); border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,0.14); box-sizing:border-box;"
 					>
 						<div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-							<strong>Calendrier personnalisé</strong>
+							<strong :id="titleId">Calendrier personnalisé</strong>
 						</div>
 						<p
 							role="status"
@@ -455,9 +457,9 @@ export const Menu: Story = {
 				code: `
 				<template>
 					<SyDatePicker v-model="selectedDate" label="Date de début" clearable>
-						<template #menu="{ view, modelValue, setOpen }">
+						<template #menu="{ view, modelValue, setOpen, titleId }">
 							<div class="custom-menu">
-								<strong>Calendrier personnalisé</strong>
+								<strong :id="titleId">Calendrier personnalisé</strong>
 								<p role="status" aria-live="polite">
 									{{ modelValue instanceof Date ? 'Date sélectionnée : ' + formatDate(modelValue) : 'Aucune date sélectionnée' }}
 								</p>

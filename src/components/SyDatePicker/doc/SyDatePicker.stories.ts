@@ -163,6 +163,7 @@ const meta: Meta<typeof SyDatePicker> = {
 	disabled: boolean,
 	isOpen: boolean,
 	setOpen: (value: boolean) => void, // ex. setOpen(false) pour fermer après sélection
+	titleId: string, // à appliquer à l'élément titre du menu personnalisé
 }`,
 				},
 				category: 'slots',
@@ -182,6 +183,7 @@ const meta: Meta<typeof SyDatePicker> = {
 	maxYear: number,
 	previousMonth: () => void,
 	nextMonth: () => void,
+	titleId: string, // à appliquer à l'élément titre de l'en-tête personnalisé
 }`,
 				},
 				category: 'slots',

@@ -104,6 +104,7 @@
 	}
 
 	const id = useId()
+	const titleId = `${id}-title`
 </script>
 
 <template>
@@ -123,7 +124,7 @@
 			'disabled': props.disabled ? 'true' : undefined,
 		}"
 		role="dialog"
-		:aria-labelledby="`${id}-title`"
+		:aria-labelledby="titleId"
 	>
 		<template #default>
 			<slot
@@ -135,6 +136,7 @@
 				:disabled="props.disabled"
 				:is-open="open"
 				:set-open="setOpen"
+				:title-id="titleId"
 			>
 				<div
 					class="sy-date-picker-menu"
@@ -152,12 +154,13 @@
 							:max-year="maxYear"
 							:previous-month="previousMonth"
 							:next-month="nextMonth"
+							:title-id="titleId"
 						>
 							<SyDatePickerHeader
 								v-model:view="view"
 								:model-value="headerDate"
 								:displayed-month="currentMonth"
-								:title-id="`${id}-title`"
+								:title-id="titleId"
 								:locale="props.locale"
 								@previous-month="previousMonth"
 								@next-month="nextMonth"

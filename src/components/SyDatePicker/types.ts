@@ -73,6 +73,8 @@ export interface SyDatePickerMenuSlotProps {
 	disabled: boolean
 	isOpen: boolean
 	setOpen: (value: boolean) => void
+	/** Id to apply to the custom menu's accessible title */
+	titleId: string
 }
 
 /** Slot props for the `header` slot of SyDatePicker */
@@ -84,4 +86,6 @@ export interface SyDatePickerHeaderSlotProps {
 	maxYear: number
 	previousMonth: () => void
 	nextMonth: () => void
+	/** Id to apply to the custom header's accessible title */
+	titleId: string
 }
