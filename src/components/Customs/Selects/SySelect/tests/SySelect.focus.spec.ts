@@ -105,6 +105,58 @@ describe('SySelect - Focus', () => {
 			wrapper.unmount()
 		}
 	})
+
+	it('closes the open list on Escape from the clear button', async () => {
+		const wrapper = mount(SySelect, {
+			props: { items, label: 'Option', clearable: true, modelValue: 'a' },
+			attachTo: document.body,
+		})
+		try {
+			const input = wrapper.get('input')
+			input.element.focus()
+			await input.trigger('keydown', { key: 'ArrowDown' })
+			await flushPromises()
+			expect(input.attributes('aria-expanded')).toBe('true')
+
+			const clear = wrapper.get<HTMLButtonElement>('.sy-select__clear-button')
+			clear.element.focus()
+			clear.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+			await flushPromises()
+			expect(input.attributes('aria-expanded')).toBe('false')
+		}
+		finally {
+			wrapper.unmount()
+		}
+	})
+
+	it('commits the active option on Tab from the clear button', async () => {
+		const next = document.createElement('button')
+		document.body.append(next)
+		const wrapper = mount(SySelect, {
+			props: { items, label: 'Option', clearable: true, modelValue: 'a' },
+			attachTo: document.body,
+		})
+		try {
+			const input = wrapper.get('input')
+			input.element.focus()
+			await input.trigger('keydown', { key: 'ArrowDown' })
+			await input.trigger('keydown', { key: 'ArrowDown' })
+
+			const clear = wrapper.get<HTMLButtonElement>('.sy-select__clear-button')
+			clear.element.focus()
+			clear.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+			next.focus()
+			await flushPromises()
+			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['b'])
+			expect(input.attributes('aria-expanded')).toBe('false')
+			expect(document.activeElement).toBe(next)
+		}
+		finally {
+			wrapper.unmount()
+			next.remove()
+		}
+	})
+
 	it('renders the clear button as a focusable native button when clearable with a selection', () => {
 		const wrapper = mount(SySelect, {
 			props: { items, clearable: true, modelValue: 'a', label: 'Option' },

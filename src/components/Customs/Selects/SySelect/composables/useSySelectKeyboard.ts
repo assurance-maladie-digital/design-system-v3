@@ -21,6 +21,10 @@ export interface UseSySelectKeyboardOptions {
 	 * s'ouvre sur la dernière option parcourue, sinon sur la première.
 	 */
 	getSelectedIndex?: () => number
+	/**
+	 * Quand actif (sélection simple), Tab valide l'option active avant de fermer la liste,
+	 * conformément au motif select-only combobox. Inactif en sélection multiple.
+	 */
 	commitOnTab?: MaybeRefOrGetter<boolean>
 }
 

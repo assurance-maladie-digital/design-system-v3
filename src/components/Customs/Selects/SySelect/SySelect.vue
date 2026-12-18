@@ -573,7 +573,10 @@
 	})
 
 	const handleInputKeydown = (event: KeyboardEvent) => {
-		if (event.target !== textInput.value?.$el?.querySelector('input')) return
+		// Les touches ne sont traitées que depuis l'input. Exception : Tab, qui valide
+		// l'option active et ferme la liste même depuis un sous-élément du champ
+		// (bouton clear, croix de chip). Échap est couvert par le hotkey global de Vuetify.
+		if (event.target !== textInput.value?.$el?.querySelector('input') && event.key !== 'Tab') return
 
 		switch (event.key) {
 		case 'Enter':

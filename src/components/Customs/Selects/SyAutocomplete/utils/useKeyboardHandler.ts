@@ -75,6 +75,20 @@ export function useSyAutocompleteKeyboard(
 		applyPrependFocusDom()
 	}
 
+	// Retire le focus visuel du prepend-item quand la navigation quitte l'option préposée.
+	// Sans prepend-item, le premier .v-list-item est l'option 0 : le nettoyage doit être ignoré.
+	const clearPrependFocus = () => {
+		if (!deps.hasPrependItem?.value) return
+		const prependEl = document.getElementById(deps.uniqueMenuId.value)?.querySelector<HTMLElement>('.v-list-item')
+		prependEl?.classList.remove('keyboard-focused')
+		prependEl?.setAttribute('tabindex', '-1')
+	}
+
+	const withPrependCleanup = (handler: () => void) => () => {
+		clearPrependFocus()
+		handler()
+	}
+
 	const wrappedHandleDownKey = () => {
 		if (!deps.isOpen.value && deps.hasPrependItem?.value) {
 			// Ouvrir sans passer par handleDownKey (qui forcerait focus option 0)
@@ -82,9 +96,7 @@ export function useSyAutocompleteKeyboard(
 			deps.isOpen.value = true
 		}
 		else if (deps.isOpen.value && deps.hasPrependItem?.value && lastFocusedIndex.value < 0) {
-			const prependEl = document.getElementById(deps.uniqueMenuId.value)?.querySelector<HTMLElement>('.v-list-item')
-			prependEl?.classList.remove('keyboard-focused')
-			prependEl?.setAttribute('tabindex', '-1')
+			clearPrependFocus()
 			setActiveDescendant(0)
 		}
 		else {
@@ -97,6 +109,7 @@ export function useSyAutocompleteKeyboard(
 			focusPrepend()
 		}
 		else {
+			clearPrependFocus()
 			handleUpKey()
 		}
 	}
@@ -123,10 +136,10 @@ export function useSyAutocompleteKeyboard(
 				ArrowDown: wrappedHandleDownKey,
 				Enter: wrappedHandleEnterKey,
 				Escape: handleEscapeKey,
-				Home: handleHomeKey,
-				End: handleEndKey,
-				PageUp: handlePageUpKey,
-				PageDown: handlePageDownKey,
+				Home: withPrependCleanup(handleHomeKey),
+				End: withPrependCleanup(handleEndKey),
+				PageUp: withPrependCleanup(handlePageUpKey),
+				PageDown: withPrependCleanup(handlePageDownKey),
 			}
 			handlers[key]?.()
 		}
@@ -149,14 +162,9 @@ export function useSyAutocompleteKeyboard(
 			if (inputEl) {
 				if (!noFocus) {
 					inputEl.focus()
-					if (props.multiple && !props.chips) {
-						const len = inputEl.value?.length ?? 0
-						inputEl.setSelectionRange(len, len)
-					}
-					else {
-						const len = inputEl.value?.length ?? 0
-						inputEl.setSelectionRange(len, len)
-					}
+					// Curseur en fin de texte : évite de resélectionner tout le contenu au focus.
+					const len = inputEl.value?.length ?? 0
+					inputEl.setSelectionRange(len, len)
 				}
 				if (!keydownAdded.get(inputEl)) {
 					inputEl.addEventListener('keydown', handleKeydown)
