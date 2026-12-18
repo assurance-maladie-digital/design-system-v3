@@ -15,7 +15,7 @@ overrides:
   js-yaml: ">=5.2.2"
   parse5: "7.3.0"
   npm: "^11.8.1"
-  minimatch: ">=11.0.7 <12"
+  minimatch: ">=11.0.10 <12"
   immutable: ">=5.1.5"
   flatted: ">=3.4.2"
   handlebars: ">=4.7.10"
