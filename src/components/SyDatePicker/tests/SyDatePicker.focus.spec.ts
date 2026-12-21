@@ -64,23 +64,31 @@ describe('SyDatePicker - Focus', () => {
 		wrapper.unmount()
 	})
 
-	it('names the dialog through an existing header element (aria-labelledby)', async () => {
+	it('links the toggle to the named dialog through ARIA', async () => {
 		const wrapper = mount(SyDatePicker, {
 			props: { label: 'Date', modelValue: new Date(2026, 8, 4) },
 			attachTo: document.body,
 		})
 		await nextTick()
 		await nextTick()
-		await wrapper.find('.sy-date-picker-input__toggle-btn').trigger('click')
+		const toggle = wrapper.find('.sy-date-picker-input__toggle-btn')
+		await toggle.trigger('click')
 		await nextTick()
 
 		const dialog = document.body.querySelector('[role="dialog"]') as HTMLElement | null
 		expect(dialog).not.toBeNull()
+		expect(toggle.attributes('aria-haspopup')).toBe('dialog')
+		expect(toggle.attributes('aria-expanded')).toBe('true')
+		expect(toggle.attributes('aria-controls')).toBe(dialog!.id)
 		const labelledby = dialog!.getAttribute('aria-labelledby')
 		expect(labelledby).toBeTruthy()
 		// The referenced id must resolve to the header date label
 		const title = dialog!.querySelector(`#${labelledby}`)
 		expect(title?.classList.contains('sy-date-picker-header__label')).toBe(true)
+
+		;(document.body.querySelector('.sy-date-picker-menu__close-btn') as HTMLElement).click()
+		await nextTick()
+		expect(toggle.attributes('aria-expanded')).toBe('false')
 
 		wrapper.unmount()
 	})
