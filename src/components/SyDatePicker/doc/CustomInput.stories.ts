@@ -4,23 +4,21 @@ import { vMaska } from 'maska/vue'
 import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 import SyTextField from '@/components/Customs/SyTextField/SyTextField.vue'
 import SyDatePicker from '../SyDatePicker.vue'
+import mainMeta from './SyDatePicker.stories'
 import type { SyDatePickerProps } from '../types'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 
 const meta: Meta<SyDatePickerProps> = {
+	...mainMeta,
 	title: 'Labs/SyDatePicker/CustomInput',
 	component: SyDatePicker,
 	parameters: {
+		...mainMeta.parameters,
 		docs: {
+			...mainMeta.parameters?.docs,
 			description: {
 				component: 'Replacement of the default input field via the `input` slot. The slot is text-only: bind `textValue` on the custom field and report the typed text through `updateTextValue` — validation, parsing (per `inputFormat`/`separator`) and display sync (picker selections, external model updates) remain handled by the component. Declare a custom format through the root `inputFormat`/`separator` props. `inputProps` carries the field props, the validation state and the picker props (`mode`, `locale`, …) to `v-bind` on the custom field; `mode` tells the custom input whether `textValue` holds a single date or a range.',
 			},
-			controls: {
-				exclude: ['onUpdate:modelValue', 'onUpdate:open'],
-			},
-		},
-		controls: {
-			exclude: ['width', 'undefined', 'onUpdate:modelValue', 'onUpdate:open'],
 		},
 	},
 }
@@ -36,6 +34,7 @@ export const CustomInputSyTextField: Story = {
 		label: 'Début du projet',
 		inputFormat: SHORT_DATE_FORMAT,
 		hint: 'Format JJ-MM-AA',
+		helpText: undefined,
 		placeholder: 'JJ-MM-AA',
 		customRules: [{
 			type: 'custom',

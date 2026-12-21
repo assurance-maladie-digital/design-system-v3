@@ -1,4 +1,5 @@
 import SyDatePicker from '../SyDatePicker.vue'
+import mainMeta from './SyDatePicker.stories'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import de from 'dayjs/locale/de'
 import en from 'dayjs/locale/en'
@@ -7,10 +8,12 @@ import { locales as defaultLocales } from '../locales'
 import type { DeepPartial } from '@/utils/locales/mergeLocales'
 
 const meta: Meta<typeof SyDatePicker> = {
+	...mainMeta,
 	title: 'Labs/SyDatePicker/Locales',
-	component: SyDatePicker,
 	parameters: {
+		...mainMeta.parameters,
 		docs: {
+			...mainMeta.parameters?.docs,
 			description: {
 				component: 'Rendu du composant dans différentes langues : la prop `locale` (tag IETF) pilote les libellés du sélecteur visuel via Intl, la prop `locales.dayjsLocale` fournit les noms de mois utilisés par le champ (tokens `MMMM`/`MMM` de `inputFormat`), et une règle de validation `customRules` adaptée à chaque format rejette les saisies hors norme.',
 			},

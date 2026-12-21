@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { VBtn, VForm } from 'vuetify/components'
 import type { SubmitEventPromise } from 'vuetify'
 import SyDatePicker from '../SyDatePicker.vue'
+import mainMeta from './SyDatePicker.stories'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
 import { parseDate } from '@/composables/date/useDateFormatDayjs'
 import type { SyDatePickerProps } from '../types'
@@ -30,14 +31,17 @@ const meta: Meta<SyDatePickerStoryProps> = {
 		}),
 	],
 	parameters: {
+		...mainMeta.parameters,
 		layout: 'fullscreen',
 		docs: {
+			...mainMeta.parameters?.docs,
 			description: {
 				component: 'Exemples de validation pour le composant SyDatePicker.',
 			},
 		},
 	},
 	argTypes: {
+		...mainMeta.argTypes,
 		...getValidationDocumentation('base'),
 		'onUpdate:modelValue': {
 			action: 'update:modelValue',

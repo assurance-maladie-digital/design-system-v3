@@ -1,7 +1,7 @@
 import { fn } from 'storybook/test'
 import { ref, watch } from 'vue'
 import SyDatePicker from '../SyDatePicker.vue'
-import AccessibilityDocs from '../accessibilite/Accessibility.mdx'
+import AccessibilityDocs from './Accessibility.mdx'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
 import { parseDate } from '@/composables/date/useDateFormatDayjs'

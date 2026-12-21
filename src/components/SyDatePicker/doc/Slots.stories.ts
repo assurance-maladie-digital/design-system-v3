@@ -4,12 +4,15 @@ import { ref, watch } from 'vue'
 import SyIcon from '@/components/Customs/SyIcon/SyIcon.vue'
 import SyDatePicker from '../SyDatePicker.vue'
 import SyDatePickerInput from '../SyDatePickerText/SyDatePickerInput.vue'
+import mainMeta from './SyDatePicker.stories'
 
 const meta: Meta<typeof SyDatePicker> = {
+	...mainMeta,
 	title: 'Labs/SyDatePicker/Slots',
-	component: SyDatePicker,
 	parameters: {
+		...mainMeta.parameters,
 		docs: {
+			...mainMeta.parameters?.docs,
 			description: {
 				component: 'Exemples de personnalisation des slots de SyDatePicker. Les slots permettent d’enrichir le champ de saisie, de modifier le menu de sélection et de surcharger le rendu visuel du calendrier sans remplacer tout le comportement du composant.',
 			},
