@@ -3,6 +3,7 @@ import type { API } from 'storybook/manager-api'
 import './addons/conformite/register'
 // Après Conformité : les panneaux s'affichent dans l'ordre d'enregistrement, Figma en dernier
 import './addons/designs/register'
+import { registerVersionsAddon } from './addons/versions'
 import cnamTheme from './CnamTheme'
 import paTheme from './PaTheme'
 import apTheme from './ApTheme'
@@ -10,6 +11,7 @@ import ap2026Theme from './Ap2026Theme'
 import { renderSidebarLabel } from './sidebarIcons'
 
 const channel = addons.getChannel()
+registerVersionsAddon()
 
 addons.setConfig({
 	sidebar: { renderLabel: renderSidebarLabel },
