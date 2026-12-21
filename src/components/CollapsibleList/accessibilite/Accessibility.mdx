@@ -1,11 +1,9 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as CollapsibleListStories from '../CollapsibleList.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 	AuditSection,
@@ -15,16 +13,8 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="CollapsibleList"
-	iconSrc={AccessibilityIcon}
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
 >
-<AuditSection>
-<div class="mt-2">
-<p>Rapport d’audit manuel : <a href="/audits/CollapsibleList.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/792" target="_blank" style={{color:'#0C41BD'}}>issue #792</a>)</p>
-</div>
-
-	</AuditSection>
 	<CriteriaSection>
 <CriteriaCard title="Niveau de titre configurable via la prop headingLevel">
   <ul>
@@ -64,10 +54,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="CollapsibleList">
-		<Story of={CollapsibleListStories.Default} />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Utilisez un titre descriptif pour l'en-tête</li>
@@ -76,6 +62,13 @@ import {
 			<li>Fournissez une alternative non-JavaScript si nécessaire</li>
 		</ul>
 	</BestPracticesSection>
+<AuditSection>
+<div className="audit-details">
+<p>Rapport d’audit manuel : <a href="/audits/CollapsibleList.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/792" target="_blank" style={{color:'#0C41BD'}}>issue #792</a>)</p>
+</div>
+
+	</AuditSection>
 
 	<ResourcesSection>
 		<ul>
@@ -84,6 +77,5 @@ import {
 			<li><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer">Référence rapide WCAG 2.1</a></li>
 		</ul>
 	</ResourcesSection>
-
 
 </AccessibilityGuideLayout>

@@ -1,12 +1,10 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../BackToTopBtn.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -15,16 +13,9 @@ import {
 
 <AccessibilityGuideLayout
     componentName="BackToTopBtn"
-    iconSrc={AccessibilityIcon}
     apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/button/"
     apgLabel="WAI-ARIA Authoring Practices pour les boutons"
 >
-
-<div class="mt-2">
-    <p>Rapport d'audit manuel : <a href="/audits/BackToTopBtn.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4022" target="_blank" style={{color:'#0C41BD'}}>issue #4022</a>)</p>
-</div>
-
     <CriteriaSection>
         <CriteriaCard title="Navigation au clavier">
             <ul>
@@ -62,14 +53,6 @@ import {
         </CriteriaCard>
     </CriteriaSection>
 
-    <DemoSection>
-        <p>
-            Explorez ci-dessous un exemple de BackToTopBtn entièrement accessible.
-            Essayez de modifier les propriétés pour voir comment le composant s'adapte.
-        </p>
-        <Story of={Stories.Default} />
-    </DemoSection>
-
     <BestPracticesSection>
         <ul>
             <li><strong>Rendre les conteneurs accessibles</strong> : Ajouter <code>tabindex="0"</code> sur les conteneurs scrollables pour permettre l'accès au clavier</li>
@@ -81,6 +64,11 @@ import {
             <li><strong>Test mobile</strong> : Vérifier que le bouton reste facilement accessible sur les écrans tactiles</li>
         </ul>
     </BestPracticesSection>
+
+<div className="audit-section">
+    <p>Rapport d'audit manuel : <a href="/audits/BackToTopBtn.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4022" target="_blank" style={{color:'#0C41BD'}}>issue #4022</a>)</p>
+</div>
 
     <ResourcesSection>
         <ul>

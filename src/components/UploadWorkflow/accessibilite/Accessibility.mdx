@@ -1,12 +1,10 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../UploadWorkflow.stories.ts';
 import '@/stories/styles/shared.css';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -14,7 +12,6 @@ import {
 <Meta of={Stories} />
 <AccessibilityGuideLayout
 	componentName="UploadWorkflow"
-  iconSrc={AccessibilityIcon}
 >
   <CriteriaSection>
 
@@ -47,10 +44,6 @@ import {
     </CriteriaCard>
   </CriteriaSection>
 
-  <DemoSection componentName="UploadWorkflow">
-    <Story name="Default" />
-  </DemoSection>
-
   <BestPracticesSection>
     <ul>
       <li><strong>Utiliser dans une balise de formulaire</strong> : Intégrer le composant dans une balise <code>form</code> ou le composant <code>SyForm</code> pour la sémantique et l'accessibilité.</li>
@@ -59,5 +52,13 @@ import {
       <li><strong>Gérer les états de téléchargement</strong> : Fournir des indications visuelles et textuelles pour les différents états de téléchargement, y compris les erreurs et les succès.</li>
     </ul>
   </BestPracticesSection>
+
+  <ResourcesSection>
+    <ul>
+      <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" target="_blank" rel="noopener noreferrer">WAI-ARIA — Boîtes de dialogue modales</a></li>
+      <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" target="_blank" rel="noopener noreferrer">WCAG — Identification des erreurs</a></li>
+      <li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener noreferrer">RGAA — Critères et tests</a></li>
+    </ul>
+  </ResourcesSection>
 
 </AccessibilityGuideLayout>

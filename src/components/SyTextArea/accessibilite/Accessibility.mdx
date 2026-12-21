@@ -1,11 +1,9 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../SyTextArea.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -14,7 +12,6 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="SyTextArea"
-	iconSrc={AccessibilityIcon}
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/textinput/"
 >
 
@@ -55,10 +52,6 @@ import {
 			</ul>
 		</CriteriaCard>
 	</CriteriaSection>
-
-	<DemoSection componentName="SyTextArea">
-		<Primary />
-	</DemoSection>
 
 	<BestPracticesSection>
 		<ul>

@@ -1,11 +1,9 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as LogoBrandSectionStories from '../LogoBrandSection.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 	AuditSection,
@@ -15,14 +13,7 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="LogoBrandSection"
-	iconSrc={AccessibilityIcon}
 >
-	<AuditSection>
-		<div>Rapport d'audit manuel : <a href="/audits/LogoBrandSection.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></div>
-		<div style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>
-			Aucune correction nécessaire.
-		</div>
-	</AuditSection>
 	
 	<CriteriaSection>
 		<CriteriaCard title="Liens et navigation">
@@ -61,10 +52,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="LogoBrandSection">
-		<Story of={LogoBrandSectionStories.Default} />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Fournissez toujours un <code>homeLink.ariaLabel</code> descriptif pour le lien vers l'accueil.</li>
@@ -75,6 +62,12 @@ import {
 			<li>Testez les différents thèmes pour vous assurer que les contrastes sont maintenus.</li>
 		</ul>
 	</BestPracticesSection>
+	<AuditSection>
+		<div>Rapport d'audit manuel : <a href="/audits/LogoBrandSection.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></div>
+		<div style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>
+			Aucune correction nécessaire.
+		</div>
+	</AuditSection>
 
 	<ResourcesSection>
 		<ul>

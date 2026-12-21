@@ -1,12 +1,10 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../ErrorPage.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -15,14 +13,7 @@ import {
 
 <AccessibilityGuideLayout
     componentName="ErrorPage"
-    iconSrc={AccessibilityIcon}
 >
-
-<div class="mt-2">
-    <p>Rapport d'audit manuel : <a href="/audits/ErrorPage.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/652" target="_blank" style={{color:'#0C41BD'}}>issue #652</a>)</p>
-</div>
-
     <CriteriaSection>
         <CriteriaCard title="Structure sémantique">
             <ul>
@@ -59,14 +50,6 @@ import {
         </CriteriaCard>
     </CriteriaSection>
 
-    <DemoSection title="État par défaut" componentName="ErrorPage">
-        <Story of={Stories.Default} />
-    </DemoSection>
-
-    <DemoSection title="Avec rôle et identifiant ARIA" componentName="ErrorPage">
-        <Story of={Stories.WithRole} />
-    </DemoSection>
-
     <BestPracticesSection>
         <ul>
             <li>Les valeurs par défaut de <code>page-title</code>, <code>message</code> et <code>code</code> proviennent du thème — les surcharger uniquement si le contexte métier le nécessite</li>
@@ -78,6 +61,11 @@ import {
             <li>Utiliser <code>unique-id</code> pour permettre à d'autres éléments de référencer la page d'erreur via <code>aria-labelledby</code> ou <code>aria-describedby</code></li>
         </ul>
     </BestPracticesSection>
+
+<div className="audit-section">
+    <p>Rapport d'audit manuel : <a href="/audits/ErrorPage.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+    <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/652" target="_blank" style={{color:'#0C41BD'}}>issue #652</a>)</p>
+</div>
 
     <ResourcesSection>
         <ul>

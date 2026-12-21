@@ -1,11 +1,9 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as SyFormStories from '../SyForm.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
   AccessibilityGuideLayout,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
   BestPracticesSection,
   ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -14,7 +12,6 @@ import {
 
 <AccessibilityGuideLayout
   componentName="SyForm"
-  iconSrc={AccessibilityIcon}
   apgHref="https://www.w3.org/WAI/tutorials/forms/"
   apgLabel="WAI Web Accessibility Tutorials – Forms"
 >
@@ -53,10 +50,6 @@ import {
       </ul>
     </CriteriaCard>
   </CriteriaSection>
-
-  <DemoSection componentName="SyForm">
-    <Story of={SyFormStories.Basic} />
-  </DemoSection>
 
   <BestPracticesSection>
     <ul>

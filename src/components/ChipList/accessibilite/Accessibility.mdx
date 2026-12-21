@@ -1,11 +1,9 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as ChipListStories from '../ChipList.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
   AccessibilityGuideLayout,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
   BestPracticesSection,
   ResourcesSection,
   AuditSection,
@@ -15,15 +13,8 @@ import {
 
 <AccessibilityGuideLayout
   componentName="ChipList"
-  iconSrc={AccessibilityIcon}
   apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
 >
-  <AuditSection>
-    <div class="mt-2">
-      <p>Rapport d'audit manuel : <a href="/audits/ChipList.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-      <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/814" target="_blank" style={{color:'#0C41BD'}}>issue #814</a>)</p>
-    </div>
-  </AuditSection>
   <CriteriaSection>
     <CriteriaCard title="Structure sémantique de liste">
       <ul>
@@ -62,10 +53,6 @@ import {
     </CriteriaCard>
   </CriteriaSection>
 
-  <DemoSection componentName="ChipList">
-    <Story of={ChipListStories.WithOverflow} />
-  </DemoSection>
-
   <BestPracticesSection>
     <ul>
       <li>Utilisez des libellés descriptifs pour la liste via <code>listAriaLabel</code></li>
@@ -76,6 +63,12 @@ import {
       <li>Testez la navigation au clavier sans la souris</li>
     </ul>
   </BestPracticesSection>
+  <AuditSection>
+    <div className="audit-details">
+      <p>Rapport d'audit manuel : <a href="/audits/ChipList.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+      <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/814" target="_blank" style={{color:'#0C41BD'}}>issue #814</a>)</p>
+    </div>
+  </AuditSection>
 
   <ResourcesSection>
     <ul>

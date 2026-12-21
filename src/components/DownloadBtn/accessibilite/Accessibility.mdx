@@ -1,24 +1,17 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks'
+import { Meta } from '@storybook/addon-docs/blocks'
 import * as DownloadBtnStories from '../DownloadBtn.stories'
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg'
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
-    AuditSection
+    AuditSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx'
 
 <Meta of={DownloadBtnStories}/>
 
-<AccessibilityGuideLayout componentName="DownloadBtn" iconSrc={AccessibilityIcon}>
-
-    <AuditSection>
-        <p>Rapport d’audit manuel : <a href="/audits/DownloadBtn.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></p>
-    </AuditSection>
-
+<AccessibilityGuideLayout componentName="DownloadBtn">
     <CriteriaSection>
 
         <CriteriaCard title="Nom accessible explicite">
@@ -52,10 +45,6 @@ import {
 
     </CriteriaSection>
 
-    <DemoSection componentName="DownloadBtn">
-        <Primary/>
-    </DemoSection>
-
     <BestPracticesSection>
         <ul>
             <li>Indiquer le format et le poids du fichier.</li>
@@ -63,6 +52,10 @@ import {
             <li>Désactiver le bouton pendant le chargement.</li>
         </ul>
     </BestPracticesSection>
+
+    <AuditSection>
+        <p>Rapport d’audit manuel : <a href="/audits/DownloadBtn.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></p>
+    </AuditSection>
 
     <ResourcesSection>
         <ul>
