@@ -1,6 +1,7 @@
 import { fn } from 'storybook/test'
 import { ref, watch } from 'vue'
 import SyDatePicker from '../SyDatePicker.vue'
+import AccessibilityDocs from '../accessibilite/Accessibility.mdx'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
 import { parseDate } from '@/composables/date/useDateFormatDayjs'
@@ -78,6 +79,7 @@ const meta: Meta<typeof SyDatePicker> = {
 	component: SyDatePicker,
 	parameters: {
 		docs: {
+			page: AccessibilityDocs,
 			description: {
 				component: 'Sélecteur de date avec saisie libre et ouverture d’un sélecteur visuel. Le composant prend en charge la sélection au clavier, l’ouverture/fermeture, la validation et le comportement accessible sur les boutons de navigation du mois et de l’année.',
 			},

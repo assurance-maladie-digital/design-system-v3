@@ -1,11 +1,9 @@
-import { Meta, Story, Primary } from '@storybook/addon-docs/blocks';
-import * as Stories from './SyDatePicker.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as Stories from '../doc/SyDatePicker.stories.ts';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -14,7 +12,6 @@ import {
 
 <AccessibilityGuideLayout
     componentName="SyDatePicker"
-    iconSrc={AccessibilityIcon}
     apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/"
 >
     <CriteriaSection>
@@ -73,26 +70,25 @@ import {
             </ul>
         </CriteriaCard>
 
-        <DemoSection componentName="SyDatePicker">
-            <Primary />
-        </DemoSection>
-
-        <BestPracticesSection>
-            <ul>
-                <li><strong>Labels clairs</strong> : utiliser un libellé de champ explicite pour faciliter la compréhension de sa fonction.</li>
-                <li><strong>Gestion des erreurs</strong> : fournir des messages d'erreur explicites en cas de saisie ou de sélection invalide, un message d'erreur doit contenir un exemple d'une saisie valide.</li>
-                <li><strong>Champ obligatoire</strong> : activer <code>required</code> et présisez le dans le label pour exposer visuellement l'obligation de saisie.</li>
-                <li><strong>Surcharge des libellés</strong> : adapter les chaînes accessibles au contexte métier via la prop <code>locales</code> plutôt que de les laisser par défaut.</li>
-                <li><strong>Personnalisation du champ</strong> : en cas d'utilisation du slot <code>input</code>, veiller à conserver un bouton d'ouverture natif focusable avec un <code>aria-label</code> équivalent.</li>
-            </ul>
-        </BestPracticesSection>
-
-        <ResourcesSection>
-            <ul>
-                <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/" target="_blank" rel="noopener noreferrer">APG W3C — Exemple de datepicker en dialogue</a></li>
-                <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" target="_blank" rel="noopener noreferrer">APG W3C — Pattern de grille ARIA (roving tabindex)</a></li>
-                <li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener noreferrer">RGAA — Critères et tests</a></li>
-            </ul>
-        </ResourcesSection>
     </CriteriaSection>
+
+    <Story of={Stories.Default} />
+
+    <BestPracticesSection>
+        <ul>
+            <li><strong>Labels clairs</strong> : utiliser un libellé de champ explicite pour faciliter la compréhension de sa fonction.</li>
+            <li><strong>Gestion des erreurs</strong> : fournir des messages d'erreur explicites en cas de saisie ou de sélection invalide, un message d'erreur doit contenir un exemple d'une saisie valide.</li>
+            <li><strong>Champ obligatoire</strong> : activer <code>required</code> et présisez le dans le label pour exposer visuellement l'obligation de saisie.</li>
+            <li><strong>Surcharge des libellés</strong> : adapter les chaînes accessibles au contexte métier via la prop <code>locales</code> plutôt que de les laisser par défaut.</li>
+            <li><strong>Personnalisation du champ</strong> : en cas d'utilisation du slot <code>input</code>, veiller à conserver un bouton d'ouverture natif focusable avec un <code>aria-label</code> équivalent.</li>
+        </ul>
+    </BestPracticesSection>
+
+    <ResourcesSection>
+        <ul>
+            <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/" target="_blank" rel="noopener noreferrer">APG W3C — Exemple de datepicker en dialogue</a></li>
+            <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/" target="_blank" rel="noopener noreferrer">APG W3C — Pattern de grille ARIA (roving tabindex)</a></li>
+            <li><a href="https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/" target="_blank" rel="noopener noreferrer">RGAA — Critères et tests</a></li>
+        </ul>
+    </ResourcesSection>
 </AccessibilityGuideLayout>
