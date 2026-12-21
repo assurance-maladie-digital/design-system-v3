@@ -1,11 +1,9 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks'
+import { Meta } from '@storybook/addon-docs/blocks'
 import * as Stories from '../DeclarationAccessibilityPage.stories.ts'
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg'
 import {
   AccessibilityGuideLayout,
   CriteriaSection,
   CriteriaCard,
-  DemoSection,
   BestPracticesSection,
   ResourcesSection,
   AuditSection,
@@ -15,7 +13,6 @@ import {
 
 <AccessibilityGuideLayout
   componentName="DeclarationAccessibilityPage"
-  iconSrc={AccessibilityIcon}
 >
   <CriteriaSection>
     <CriteriaCard title="Structure et sémantique">
@@ -45,10 +42,6 @@ import {
     </CriteriaCard>
   </CriteriaSection>
 
-  <DemoSection componentName="DeclarationAccessibilityPage">
-    <Primary />
-  </DemoSection>
-
   <BestPracticesSection>
     <ul>
       <li>Fournir au minimum <code>entityName</code>, <code>siteName</code>, <code>siteUrl</code>, <code>contactEmail</code>.</li>
@@ -59,17 +52,17 @@ import {
     </ul>
   </BestPracticesSection>
 
-  <ResourcesSection>
-    <ul>
-      <li><a href="https://accessibilite.numerique.gouv.fr/methodologie/declaration-obligatoire/" target="_blank" rel="noopener noreferrer">Modèle de déclaration d’accessibilité (RGAA)</a></li>
-      <li><a href="https://www.w3.org/WAI/policies/" target="_blank" rel="noopener noreferrer">W3C – Accessibility Statements</a></li>
-    </ul>
-  </ResourcesSection>
-
   <AuditSection>
     <p>Rapport d’audit manuel : <em>en cours de réalisation</em>.</p>
     <p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>
       Correctifs associés : à venir (sera référencé dès publication de l’audit officiel).
     </p>
   </AuditSection>
+
+  <ResourcesSection>
+    <ul>
+      <li><a href="https://accessibilite.numerique.gouv.fr/methodologie/declaration-obligatoire/" target="_blank" rel="noopener noreferrer">Modèle de déclaration d’accessibilité (RGAA)</a></li>
+      <li><a href="https://www.w3.org/WAI/policies/" target="_blank" rel="noopener noreferrer">W3C – Accessibility Statements</a></li>
+    </ul>
+  </ResourcesSection>
 </AccessibilityGuideLayout>

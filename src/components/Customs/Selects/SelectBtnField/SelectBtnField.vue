@@ -425,12 +425,12 @@
 
 	&:hover::before {
 		/* stylelint-disable-next-line custom-property-pattern */
-		background-color: rgba(var(--v-theme-interaction-dark), 0.2);
+		background-color: rgb(var(--v-theme-interaction-dark), 0.2);
 	}
 
 	&--selected:hover::before {
 		/* stylelint-disable-next-line custom-property-pattern */
-		background-color: rgba(var(--v-theme-interaction-lighten), 0.2);
+		background-color: rgb(var(--v-theme-interaction-lighten), 0.2);
 	}
 }
 

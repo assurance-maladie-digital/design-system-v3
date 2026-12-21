@@ -1,13 +1,11 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as SubHeaderStories from '../SubHeader.stories.ts';
 import '@/stories/styles/shared.css';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	AuditSection,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -16,15 +14,7 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="SubHeader"
-	iconSrc={AccessibilityIcon}
 >
-	<AuditSection>
-		<div>Rapport d’audit manuel : <a href="/audits/SubHeader.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></div>
-		<div style={{ color: 'grey', fontSize: '14px' }}>
-			Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/942" target="_blank" style={{ color: '#0C41BD' }}>issue #942</a>)
-		</div>
-	</AuditSection>
-
 	<CriteriaSection>
 		<CriteriaCard title="Niveau de titre configurable via la prop headingLevel">
 			<ul>
@@ -97,10 +87,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="SubHeader">
-		<Story of={SubHeaderStories.DataList} />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Choisissez <code>headingLevel</code> selon la place du composant dans la page ; les titres des listes suivent automatiquement au niveau inférieur.</li>
@@ -111,6 +97,12 @@ import {
 			<li>N’activez <code>renderFixedHeight</code> que sur les écrans larges.</li>
 		</ul>
 	</BestPracticesSection>
+	<AuditSection>
+		<div>Rapport d’audit manuel : <a href="/audits/SubHeader.xlsx" style={{ color: '#0C41BD' }}>Voir le rapport</a></div>
+		<div style={{ color: 'grey', fontSize: '14px' }}>
+			Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/942" target="_blank" style={{ color: '#0C41BD' }}>issue #942</a>)
+		</div>
+	</AuditSection>
 
 	<ResourcesSection>
 		<ul>

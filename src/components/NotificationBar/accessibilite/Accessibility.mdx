@@ -1,26 +1,18 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as NotificationBarStories from '../NotificationBar.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
 <Meta of={NotificationBarStories} />
 
-
 <AccessibilityGuideLayout
 	componentName="NotificationBar"
-	iconSrc={AccessibilityIcon}
 >
-	<div class="mt-8">
-		<p>Rapport d’audit manuel : <a href="/audits/NotificationBar.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4029" target="_blank" style={{color:'#0C41BD'}}>issue #4029</a>)</p>
-	</div>
 	<CriteriaSection>
 		<CriteriaCard title="Annonce et rôles adaptés">
 			<ul>
@@ -36,7 +28,7 @@ import {
 			</ul>
 		</CriteriaCard>
 
-		<CriteriaCard icon="🕒" title="Temps de lecture maîtrisé">
+		<CriteriaCard title="Temps de lecture maîtrisé">
 			<ul>
 				<li><strong>Pas d’expiration forcée</strong> : par défaut <code>timeout=-1</code> pour laisser le temps de lecture ; la temporisation reste configurable.</li>
 				<li><strong>File ou liste</strong> : <code>show-all</code> permet d’afficher toutes les notifications simultanément pour éviter la perte d’information.</li>
@@ -51,10 +43,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="NotificationBar">
-		<Primary />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Privilégiez l’option <code>timeout=-1</code> pour laisser le temps de lecture, surtout pour les messages critiques.</li>
@@ -64,6 +52,10 @@ import {
 			<li>Ne déplacez pas le focus automatiquement sur la notification : laissez l’utilisateur garder son contexte d’interaction.</li>
 		</ul>
 	</BestPracticesSection>
+	<div className="audit-section">
+		<p>Rapport d’audit manuel : <a href="/audits/NotificationBar.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/4029" target="_blank" style={{color:'#0C41BD'}}>issue #4029</a>)</p>
+	</div>
 
 	<ResourcesSection>
 		<ul>

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest'
 import { useSySelectKeyboard, type ItemType } from '../useSySelectKeyboard'
 import { ref, nextTick, type Ref } from 'vue'
 
@@ -14,9 +14,9 @@ describe('useSySelectKeyboard', () => {
 	// Mocks des fonctions et refs
 	let isOpen: ReturnType<typeof ref<boolean>>
 	let formattedItems: ReturnType<typeof ref<ItemType[]>>
-	let toggleMenu: ReturnType<typeof vi.fn>
-	let selectItem: ReturnType<typeof vi.fn>
-	let getItemText: ReturnType<typeof vi.fn>
+	let toggleMenu: Mock<(skipInitialFocus?: boolean) => void>
+	let selectItem: Mock<(item: ItemType | null | undefined, event?: Event) => void>
+	let getItemText: Mock<(item: unknown) => unknown>
 	let keyboard: ReturnType<typeof useSySelectKeyboard>
 
 	// Mock des éléments DOM
@@ -42,10 +42,9 @@ describe('useSySelectKeyboard', () => {
 		// Configurer les refs et mocks
 		isOpen = ref<boolean>(false)
 		formattedItems = ref<ItemType[]>([...mockItems])
-		toggleMenu = vi.fn()
-		selectItem = vi.fn()
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- generic type
-		getItemText = vi.fn((item: any) => item.text)
+		toggleMenu = vi.fn<(skipInitialFocus?: boolean) => void>()
+		selectItem = vi.fn<(item: ItemType | null | undefined, event?: Event) => void>()
+		getItemText = vi.fn<(item: unknown) => unknown>(item => (item as ItemType).text)
 
 		// Mock des méthodes DOM
 		document.getElementById = vi.fn().mockReturnValue(mockElement as unknown as HTMLElement)
@@ -98,7 +97,7 @@ describe('useSySelectKeyboard', () => {
 	// Tests de la fonction findItemStartingWith
 	describe('findItemStartingWith', () => {
 		it('trouve l\'élément commençant par un caractère donné', () => {
-			getItemText.mockImplementation((item: ItemType) => item.text)
+			getItemText.mockImplementation(item => (item as ItemType).text)
 			expect(keyboard.findItemStartingWith('b')).toBe(1) // Banana
 		})
 
@@ -220,6 +219,45 @@ describe('useSySelectKeyboard', () => {
 	})
 
 	describe('handleCharacterKey', () => {
+		const typeKey = (key: string) => keyboard.handleCharacterKey({ key, ctrlKey: false, altKey: false, metaKey: false } as KeyboardEvent)
+
+		it('recherche le préfixe complet et réinitialise après une pause', () => {
+			const clock = vi.spyOn(Date, 'now').mockReturnValue(1000)
+			try {
+				formattedItems.value = [{ text: 'Banane' }, { text: 'Belgique' }, { text: 'Espagne' }]
+				isOpen.value = true
+				typeKey('b')
+				expect(keyboard.activeDescendantId.value).toBe('option-0')
+				clock.mockReturnValue(1100)
+				typeKey('e')
+				expect(keyboard.activeDescendantId.value).toBe('option-1')
+				clock.mockReturnValue(2000)
+				typeKey('e')
+				expect(keyboard.activeDescendantId.value).toBe('option-2')
+			}
+			finally {
+				clock.mockRestore()
+			}
+		})
+
+		it('parcourt les options de même initiale quand la touche est répétée', () => {
+			const clock = vi.spyOn(Date, 'now').mockReturnValue(1000)
+			try {
+				formattedItems.value = [{ text: 'Banane' }, { text: 'Belgique' }, { text: 'Bordeaux' }]
+				isOpen.value = true
+				typeKey('b')
+				clock.mockReturnValue(1100)
+				typeKey('b')
+				expect(keyboard.activeDescendantId.value).toBe('option-1')
+				clock.mockReturnValue(1200)
+				typeKey('b')
+				expect(keyboard.activeDescendantId.value).toBe('option-2')
+			}
+			finally {
+				clock.mockRestore()
+			}
+		})
+
 		it('trouve et sélectionne un élément commençant par le caractère donné', () => {
 			// Menu déjà ouvert, pas besoin d'attendre nextTick
 			isOpen.value = true

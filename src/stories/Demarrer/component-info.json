@@ -15031,8 +15031,8 @@
       "status": "actif",
       "functionalVersion": "1.2.2",
       "functionalDate": "05/11/2026",
-      "a11yVersion": null,
-      "a11yDate": null,
+      "a11yVersion": "1.2.2",
+      "a11yDate": "05/11/2026",
       "commits": [
         {
           "date": "2026-11-05",

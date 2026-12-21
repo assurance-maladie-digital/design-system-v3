@@ -1,12 +1,10 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../PaginatedTable.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
     CriteriaSection,
     CriteriaCard,
-    DemoSection,
     BestPracticesSection,
     ResourcesSection,
     AuditSection,
@@ -16,16 +14,7 @@ import {
 
 <AccessibilityGuideLayout
     componentName="PaginatedTable"
-    iconSrc={AccessibilityIcon}
 >
-    <AuditSection>
-        <div>Rapport d’audit manuel :{' '}
-            <a href="/audits/PaginatedTable.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></div>
-        <div style={{color: 'grey', fontSize: '14px', marginTop: '0px'}}>
-            Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/914" target="_blank" rel="noopener noreferrer" style={{color: '#0C41BD'}}>issue #914</a>)
-        </div>
-    </AuditSection>
-
     <CriteriaSection>
         <CriteriaCard title="Structure et rôles">
             <ul>
@@ -68,7 +57,7 @@ import {
             </ul>
         </CriteriaCard>
 
-        <CriteriaCard icon="💾" title="Persistance et état">
+        <CriteriaCard title="Persistance et état">
             <ul>
                 <li>L’état du tableau (tri, pagination, groupement) peut être sauvegardé dans le localStorage.</li>
                 <li>La restauration de l’état n’altère pas la structure du tableau ni son accessibilité.</li>
@@ -77,10 +66,6 @@ import {
             </ul>
         </CriteriaCard>
     </CriteriaSection>
-
-    <DemoSection componentName="PaginatedTable">
-        <Story of={Stories.Default}/>
-    </DemoSection>
 
     <BestPracticesSection>
         <ul>
@@ -92,6 +77,13 @@ import {
             <li>Assurez une cohérence entre les états visuels et les attributs ARIA.</li>
         </ul>
     </BestPracticesSection>
+    <AuditSection>
+        <div>Rapport d’audit manuel :{' '}
+            <a href="/audits/PaginatedTable.xlsx" style={{color: '#0C41BD'}}>Voir le rapport</a></div>
+        <div style={{color: 'grey', fontSize: '14px', marginTop: '0px'}}>
+            Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/914" target="_blank" rel="noopener noreferrer" style={{color: '#0C41BD'}}>issue #914</a>)
+        </div>
+    </AuditSection>
 
     <ResourcesSection>
         <ul>

@@ -104,7 +104,7 @@
 }
 
 .warning-field .month-picker-input__toggle-btn :deep(svg) {
-	color: rgb(var(--v-theme-warning, 96, 72, 14));
+	color: rgb(var(--v-theme-on-warning-variant, 96, 72, 14));
 }
 
 :deep(.v-field__clearable .v-icon__svg) {

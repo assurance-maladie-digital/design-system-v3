@@ -1,11 +1,9 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../SySelect.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
@@ -14,15 +12,8 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="SySelect"
-	iconSrc={AccessibilityIcon}
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
 >
-
-  	<div class="mt-8">
-		<p>Rapport d’audit manuel : <a href="/audits/SySelect.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/787" target="_blank" style={{color:'#0C41BD'}}>issue #787</a>), (<a href="https://github.com/assurance-maladie-digital/design-system/issues/4028" target="_blank" style={{color:'#0C41BD'}}>issue #931</a>)</p>
-	</div>
-
 	<CriteriaSection>
 		<CriteriaCard title="Accessibilité et Multi-sélection">
 			<p>
@@ -52,11 +43,11 @@ import {
 					<strong>Rôle du composant</strong> : l’input exposé par le composant reçoit
 					le rôle <code>combobox</code> avec les états et propriétés associés
 					(<code>aria-expanded</code>, <code>aria-controls</code>,
-					<code>aria-activedescendant</code>, <code>aria-autocomplete</code>).
+					<code>aria-activedescendant</code>). Le champ est non éditable.
 				</li>
 				<li>
 					<strong>Popup nommée</strong> : la liste déroulante est exposée avec le rôle
-					<code>grid</code> et associée à un libellé caché via
+					<code>listbox</code> et associée à un libellé via
 					<code>aria-labelledby</code>.
 				</li>
 				<li>
@@ -74,11 +65,12 @@ import {
 					le champ avec <kbd>Entrée</kbd>, <kbd>Espace</kbd>, <kbd>Flèche bas</kbd>,
 					<kbd>Flèche haut</kbd>, <kbd>Home</kbd>, <kbd>End</kbd>,
 					<kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Tab</kbd> et
-					<kbd>Échap</kbd>.
+					<kbd>Échap</kbd>. Les caractères saisis rapidement recherchent un préfixe
+					complet. Répéter une initiale parcourt les options correspondantes.
 				</li>
 				<li>
-					<strong>Focus DOM conservé sur le champ</strong> : le focus reste sur l’input
-					et l’option active est exposée via <code>aria-activedescendant</code>.
+					<strong>Option active</strong> : le composant déplace le focus vers l’option
+					et synchronise <code>aria-activedescendant</code> sur le champ.
 				</li>
 				<li>
 					<strong>Focus visible</strong> : un style de focus spécifique est prévu pour
@@ -153,10 +145,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="SySelect">
-		<Primary />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>
@@ -203,6 +191,11 @@ import {
 			</li>
 		</ul>
 	</BestPracticesSection>
+
+	<div className="audit-section">
+		<p>Rapport d’audit manuel : <a href="/audits/SySelect.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+		<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/787" target="_blank" style={{color:'#0C41BD'}}>issue #787</a>), (<a href="https://github.com/assurance-maladie-digital/design-system/issues/4028" target="_blank" style={{color:'#0C41BD'}}>issue #931</a>)</p>
+	</div>
 
 	<ResourcesSection>
 		<ul>

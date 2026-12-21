@@ -687,9 +687,6 @@
 			inputElement.setAttribute('role', 'combobox')
 			inputElement.setAttribute('aria-expanded', isOpenValue ? 'true' : 'false')
 			inputElement.setAttribute('aria-haspopup', 'listbox')
-			// On ajoute aria-autocomplete="list" pour le role combobox
-			inputElement.setAttribute('aria-autocomplete', 'list')
-
 			// On rattache aria-describedby à l'input
 			if (describedBy && describedBy.trim().length > 0) {
 				inputElement.setAttribute('aria-describedby', describedBy)
@@ -1163,6 +1160,7 @@
 				@keydown.end.prevent="handleEndKey"
 				@keydown.page-up.prevent="handlePageUpKey"
 				@keydown.page-down.prevent="handlePageDownKey"
+				@keydown="handleCharacterKey"
 				@click.stop
 			>
 				<li
@@ -1440,8 +1438,7 @@
 /* Permettre le passage à la ligne pour les textes longs dans la liste déroulante */
 .v-list-item-title {
 	white-space: normal;
-	word-wrap: break-word;
-	word-break: break-word;
+	overflow-wrap: anywhere;
 	line-height: 1.2;
 	padding: 4px 0;
 }

@@ -13,6 +13,34 @@ describe('SySelect – accessibility (axe)', () => {
 		Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() })
 	})
 
+	it('n’annonce pas une autocomplétion et parcourt les options par préfixe', async () => {
+		const wrapper = mount(SySelect, {
+			props: { label: 'Pays', items: ['Banane', 'Belgique', 'Espagne'] },
+			attachTo: document.body,
+		})
+
+		try {
+			const input = wrapper.get('input')
+			expect(input.attributes('readonly')).toBeDefined()
+			expect(input.attributes('aria-autocomplete')).toBeUndefined()
+			await input.trigger('keydown', { key: 'b' })
+			await flushPromises()
+			const first = document.querySelector<HTMLElement>('[role="option"].keyboard-focused')
+			expect(first?.textContent).toContain('Banane')
+			first?.dispatchEvent(new KeyboardEvent('keydown', { key: 'e', bubbles: true }))
+			await flushPromises()
+			const activeId = input.attributes('aria-activedescendant')
+			expect(activeId && document.getElementById(activeId)?.textContent).toContain('Belgique')
+
+			// La listbox est ouverte : on couvre aussi cet état avec axe.
+			const results = await axe(document.body)
+			assertNoA11yViolations(results, 'SySelect – navigation clavier par préfixe', { ignoreRules: ['region'] })
+		}
+		finally {
+			wrapper.unmount()
+		}
+	})
+
 	it('does not reference a missing label when only aria-label is provided', async () => {
 		const wrapper = mount(SySelect, {
 			props: { label: '', items: ['5', '10'] },

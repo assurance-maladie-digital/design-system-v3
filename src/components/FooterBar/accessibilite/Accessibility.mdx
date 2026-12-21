@@ -1,11 +1,9 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as FooterBarStories from '../FooterBar.stories';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import {
 	AccessibilityGuideLayout,
 	CriteriaSection,
 	CriteriaCard,
-	DemoSection,
 	BestPracticesSection,
 	ResourcesSection,
 	AuditSection,
@@ -15,7 +13,6 @@ import {
 
 <AccessibilityGuideLayout
 	componentName="FooterBar"
-	iconSrc={AccessibilityIcon}
 	apgHref="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/"
 	apgLabel="Landmarks Guide"
 >
@@ -45,10 +42,6 @@ import {
 		</CriteriaCard>
 	</CriteriaSection>
 
-	<DemoSection componentName="FooterBar">
-		<Story of={FooterBarStories.Default} />
-	</DemoSection>
-
 	<BestPracticesSection>
 		<ul>
 			<li>Utilisez des <code>aria-label</code> descriptifs pour les liens d'icônes</li>
@@ -59,6 +52,10 @@ import {
 		</ul>
 	</BestPracticesSection>
 
+	<AuditSection>
+		<p>Aucun rapport d'audit disponible pour le moment.</p>
+	</AuditSection>
+
 	<ResourcesSection>
 		<ul>
 			<li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/" target="_blank" rel="noopener noreferrer">Guide des landmarks ARIA</a></li>
@@ -66,8 +63,4 @@ import {
 			<li><a href="https://inclusive-components.design/content-sections/" target="_blank" rel="noopener noreferrer">Inclusive Components: Content Sections</a></li>
 		</ul>
 	</ResourcesSection>
-
-	<AuditSection>
-		<p>Aucun rapport d'audit disponible pour le moment.</p>
-	</AuditSection>
 </AccessibilityGuideLayout>

@@ -1,6 +1,5 @@
-import { Meta, Primary } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from '../NirField.stories.ts';
-import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
 import '@/stories/styles/shared.css';
 import {
     AccessibilityGuideLayout,
@@ -8,21 +7,13 @@ import {
     CriteriaCard,
     BestPracticesSection,
     ResourcesSection,
-    DemoSection
 } from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
 
 <Meta of={Stories} />
 
 <AccessibilityGuideLayout
     componentName="NirField"
-    iconSrc={AccessibilityIcon}
 >
-
-<div class="mt-2">
-<p>Rapport d’audit manuel : <a href="/audits/NirField.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
-	<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/897" target="_blank" style={{color:'#0C41BD'}}>issue #897</a>)</p>
-</div>
-
 <CriteriaSection>
 <CriteriaCard title="Regroupement du NIR et de sa clé">
     <ul>
@@ -92,9 +83,6 @@ import {
     </ul>
 </CriteriaCard>
 </CriteriaSection>
-    <DemoSection componentName="NirField">
-      <Primary />
-    </DemoSection>
 
 <BestPracticesSection>
     <ul>
@@ -108,6 +96,11 @@ import {
         <li>Éviter les champs désactivés : même lorsque leur contraste est conforme (critère RGAA 3.2), des champs désactivés via la prop <code>disabled</code> créent une charge mentale, l'utilisateur devant chercher comment les activer. Préférer des champs actifs accompagnés d'un message expliquant la contrainte, ou n'afficher le composant que lorsqu'il devient utilisable. Si la désactivation est inévitable, indiquer par un texte visible à proximité pourquoi les champs sont indisponibles et comment les activer</li>
     </ul>
 </BestPracticesSection>
+
+<div className="audit-section">
+<p>Rapport d’audit manuel : <a href="/audits/NirField.xlsx" style={{ color:'#0C41BD' }}>Voir le rapport</a></p>
+	<p style={{ color: 'grey', fontSize: '14px', marginTop: '0px' }}>Correctifs associés (<a href="https://github.com/assurance-maladie-digital/design-system-v3/issues/897" target="_blank" style={{color:'#0C41BD'}}>issue #897</a>)</p>
+</div>
 
 <ResourcesSection>
     <ul>
