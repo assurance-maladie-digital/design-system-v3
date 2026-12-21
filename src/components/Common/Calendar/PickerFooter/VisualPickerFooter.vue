@@ -69,7 +69,7 @@
 	margin-bottom: 2px;
 
 	&:hover {
-		background-color: rgba(var(--v-theme-primary, 12, 65, 154), 0.08);
+		background-color: rgb(var(--v-theme-primary, 12, 65, 154), 0.08);
 	}
 
 	&:focus-visible {

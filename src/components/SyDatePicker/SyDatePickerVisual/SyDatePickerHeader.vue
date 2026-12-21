@@ -206,7 +206,7 @@
 	transition: background-color 0.2s ease;
 
 	&:hover {
-		background-color: rgba(var(--v-theme-primary, 12, 65, 154), 0.08);
+		background-color: rgb(var(--v-theme-primary, 12, 65, 154), 0.08);
 	}
 
 	&:disabled {
@@ -241,11 +241,11 @@
 	transition: background-color 0.2s ease, opacity 0.2s ease;
 
 	&:hover {
-		background-color: rgba(var(--v-theme-primary, 12, 65, 154), 0.08);
+		background-color: rgb(var(--v-theme-primary, 12, 65, 154), 0.08);
 	}
 
 	&[aria-pressed='true'] {
-		background-color: rgba(var(--v-theme-primary, 12, 65, 154), 0.08);
+		background-color: rgb(var(--v-theme-primary, 12, 65, 154), 0.08);
 		border-color: transparent;
 	}
 

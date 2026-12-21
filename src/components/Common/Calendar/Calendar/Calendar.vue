@@ -200,7 +200,7 @@
 	padding-block: 8px 4px;
 	font-size: var(--v-typography-caption-font-size, 0.875rem);
 	font-weight: 400;
-	color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+	color: rgb(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
 }
 
 .sy-calendar__day {
@@ -228,7 +228,7 @@
 }
 
 .sy-calendar__day:hover > .sy-calendar__day-content {
-	background-color: rgba(var(--v-theme-primary, 12, 65, 154), 0.12);
+	background-color: rgb(var(--v-theme-primary, 12, 65, 154), 0.12);
 	color: rgb(var(--v-theme-primary, 12, 65, 154));
 }
 
