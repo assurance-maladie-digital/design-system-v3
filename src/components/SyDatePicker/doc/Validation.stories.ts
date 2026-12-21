@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { fn } from 'storybook/test'
 import { ref } from 'vue'
 import { VBtn, VForm } from 'vuetify/components'
+import type { SubmitEventPromise } from 'vuetify'
 import SyDatePicker from '../SyDatePicker.vue'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
 import { parseDate } from '@/composables/date/useDateFormatDayjs'
@@ -251,30 +252,30 @@ export const VFormValidation: Story = {
 	parameters: {
 		sourceCode: [{
 			name: 'Template',
-			code: `<VForm @submit.prevent="onSubmit">\n\t<SyDatePicker ref="datePicker" v-model="selectedDate" label="Date de début" required display-asterisk />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</VForm>`,
+			code: `<VForm @submit.prevent="onSubmit">\n\t<SyDatePicker v-model="selectedDate" label="Date de début" required display-asterisk />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</VForm>`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst datePicker = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)\nconst result = ref('')\nconst onSubmit = async () => {\n\tresult.value = await datePicker.value?.validateOnSubmit() ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\nimport type { SubmitEventPromise } from 'vuetify'\n\nconst selectedDate = ref<Date | undefined>()\nconst result = ref('')\nconst onSubmit = async (event: SubmitEventPromise) => {\n\tconst validation = await event\n\tresult.value = validation.valid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
 		}],
 	},
 	render: args => ({
 		components: { SyDatePicker, VBtn, VForm },
 		setup() {
 			const value = ref<Date | undefined>()
-			const datePicker = ref<{ validateOnSubmit: () => Promise<boolean> } | null>(null)
 			const result = ref('')
 			const updateValue = (nextValue: Date | undefined) => {
 				value.value = nextValue
 				args['onUpdate:modelValue']?.(nextValue)
 			}
-			const onSubmit = async () => {
-				result.value = await datePicker.value?.validateOnSubmit() ? 'Formulaire valide.' : 'Formulaire invalide.'
+			const onSubmit = async (event: SubmitEventPromise) => {
+				const validation = await event
+				result.value = validation.valid ? 'Formulaire valide.' : 'Formulaire invalide.'
 			}
-			return { args, value, datePicker, result, updateValue, onSubmit }
+			return { args, value, result, updateValue, onSubmit }
 		},
 		template: `
 			<VForm @submit.prevent="onSubmit">
-				<SyDatePicker ref="datePicker" v-bind="args" :model-value="value" label="Date de début" required display-asterisk @update:model-value="updateValue" />
+				<SyDatePicker v-bind="args" :model-value="value" label="Date de début" required display-asterisk @update:model-value="updateValue" />
 				<VBtn class="mt-4" color="primary" type="submit">Soumettre</VBtn>
 				<p v-if="result" class="mt-2">{{ result }}</p>
 			</VForm>
@@ -320,30 +321,29 @@ export const VFormAndVuetifyValidation: Story = {
 	parameters: {
 		sourceCode: [{
 			name: 'Template',
-			code: `<VForm ref="form" @submit.prevent="onSubmit">\n\t<SyDatePicker v-model="selectedDate" label="Date de début" />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</VForm>`,
+			code: `<VForm @submit.prevent="onSubmit">\n\t<SyDatePicker v-model="selectedDate" label="Date de début" />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</VForm>`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()\nconst form = ref<InstanceType<typeof VForm> | null>(null)\nconst result = ref('')\nconst onSubmit = async () => {\n\tconst validation = await form.value?.validate()\n\tresult.value = validation?.valid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\nimport type { SubmitEventPromise } from 'vuetify'\n\nconst selectedDate = ref<Date | undefined>()\nconst result = ref('')\nconst onSubmit = async (event: SubmitEventPromise) => {\n\tconst validation = await event\n\tresult.value = validation.valid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
 		}],
 	},
 	render: args => ({
 		components: { SyDatePicker, VBtn, VForm },
 		setup() {
 			const value = ref<Date | undefined>()
-			const form = ref<InstanceType<typeof VForm> | null>(null)
 			const result = ref('')
 			const updateValue = (nextValue: Date | undefined) => {
 				value.value = nextValue
 				args['onUpdate:modelValue']?.(nextValue)
 			}
-			const onSubmit = async () => {
-				const validation = await form.value?.validate()
-				result.value = validation?.valid ? 'Formulaire valide.' : 'Formulaire invalide.'
+			const onSubmit = async (event: SubmitEventPromise) => {
+				const validation = await event
+				result.value = validation.valid ? 'Formulaire valide.' : 'Formulaire invalide.'
 			}
-			return { args, value, form, result, updateValue, onSubmit }
+			return { args, value, result, updateValue, onSubmit }
 		},
 		template: `
-			<VForm ref="form" @submit.prevent="onSubmit">
+			<VForm @submit.prevent="onSubmit">
 				<SyDatePicker v-bind="args" :model-value="value" label="Date de début" @update:model-value="updateValue" />
 				<VBtn class="mt-4" color="primary" type="submit">Soumettre</VBtn>
 				<p v-if="result" class="mt-2">{{ result }}</p>
