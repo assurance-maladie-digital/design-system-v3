@@ -280,7 +280,7 @@
 	color: rgb(var(--v-theme-secondary));
 }
 
-.sy-page-layout :deep(.header) {
+.sy-page-layout > .header {
 	margin-bottom: 0;
 }
 

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import PageLayout from './PageLayout.vue'
 import type { PageLayoutFooterInfos, PageLayoutHeaderInfos } from './types'
+import { VCard } from 'vuetify/components'
 
 const headerInfos: PageLayoutHeaderInfos = {
 	serviceName: 'PAM',
@@ -176,6 +177,43 @@ export const Default: Story = {
 		components: { PageLayout },
 		setup: () => ({ args }),
 		template: '<PageLayout v-bind="args" />',
+	}),
+}
+
+export const WithContent: Story = {
+	parameters: {
+		sourceCode: [
+			{
+				name: 'Template',
+				code: `<template>
+	<PageLayout :header-infos="headerInfos" :footer-infos="footerInfos">
+	  <VCard>
+            <h2>Tableau de bord</h2>
+            <p>Retrouvez ici les informations principales de votre activité.</p>
+            <section aria-labelledby="appointments-title">
+                <h3 id="appointments-title">Prochains rendez-vous</h3>
+                <p>Vous n'avez aucun rendez-vous prévu aujourd'hui.</p>
+            </section>
+		</VCard>
+	</PageLayout>
+</template>`,
+			},
+		],
+	},
+	args: { headerInfos, footerInfos },
+	render: args => ({
+		components: { PageLayout, VCard },
+		setup: () => ({ args }),
+		template: `<PageLayout v-bind="args">
+          <VCard>
+            <h2>Tableau de bord</h2>
+            <p>Retrouvez ici les informations principales de votre activité.</p>
+            <section aria-labelledby="appointments-title">
+              <h3 id="appointments-title">Prochains rendez-vous</h3>
+              <p>Vous n'avez aucun rendez-vous prévu aujourd'hui.</p>
+            </section>
+          </VCard>
+	</PageLayout>`,
 	}),
 }
 
