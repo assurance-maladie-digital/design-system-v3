@@ -1,3 +1,347 @@
+## v1.2.3 (15-12-2026)
+
+> **⚠️ Changements de comportement**
+>
+> Ces changements sont des corrections ou des améliorations, mais un projet existant peut devoir adapter son code, ses tests ou ses baselines visuelles.
+>
+> **SySelect** ([#2890](https://github.com/assurance-maladie-digital/design-system-v3/pull/2890))
+> - **L'option par défaut se déclare avec `defaultOptionValue`** (`filterDefaultOptionValue` dans les filtres select de `SyTable` / `SyServerTable`) : la détection d'après le libellé (`-choisir-`, `- Sélectionner -`) est supprimée. Sans cette prop, une telle option devient sélectionnable et sa valeur est émise.
+>
+> **UserMenuBtn** ([#2838](https://github.com/assurance-maladie-digital/design-system-v3/pull/2838))
+> - **Le slot par défaut ne remplace plus que l'option de déconnexion** : migrez les actions vers `menuItems` et réservez le nouveau slot `menu-header` aux informations.
+> - **`vuetifyOptions.identityListItem` s'applique à une `div`** située hors du `ul[role="menu"]` : adaptez les attributs et sélecteurs qui supposaient un `li`.
+>
+> **DialogBox** ([#2877](https://github.com/assurance-maladie-digital/design-system-v3/pull/2877))
+> - **`retainFocus` est retirée du type public et ignorée** : supprimez-la de vos usages, DialogBox gère elle-même le focus.
+> - **`scrim` est une prop officielle** : une valeur passée est désormais appliquée, y compris avec `draggable`.
+>
+> **SyTable / SyServerTable** ([#2862](https://github.com/assurance-maladie-digital/design-system-v3/pull/2862))
+> - **Les `order` des headers ne sont plus renumérotés au montage** : avec `enableColumnControls`, une colonne sans `order` s'affiche en premier. Renseignez `order` sur toutes les colonnes ou sur aucune.
+>
+> **vue-router** ([#2836](https://github.com/assurance-maladie-digital/design-system-v3/pull/2836))
+> - **`vue-router` devient une peerDependency optionnelle (`^4.4.0`)** et n'est plus importé dans le bundle. Avec une version 4 antérieure à 4.4, mettez-le à jour pour que les types des props `to` se résolvent.
+> - **`to` des liens de `FooterBar` est typé `RouteLocationRaw`** : une valeur qui n'est pas une route valide est désormais signalée au typecheck. `AmeliproPagination` et `ServiceMenu` acceptent aussi un objet de route.
+>
+> **ChipList, NirField** ([#2847](https://github.com/assurance-maladie-digital/design-system-v3/pull/2847), [#2848](https://github.com/assurance-maladie-digital/design-system-v3/pull/2848))
+> - **Le bouton de suppression d'un filtre de `ChipList` s'appelle « Supprimer le filtre Paris »**, sans guillemets simples : adaptez les tests qui le ciblent par son nom.
+> - **Les messages d'erreur par défaut de `NirField` sont reformulés** : mettez à jour les tests qui vérifient ces textes, ou surchargez-les via `customLocale`.
+>
+> **Ajustements visuels, sans impact sur le code** ([#2815](https://github.com/assurance-maladie-digital/design-system-v3/pull/2815), [#2822](https://github.com/assurance-maladie-digital/design-system-v3/pull/2822), [#2843](https://github.com/assurance-maladie-digital/design-system-v3/pull/2843), [#2814](https://github.com/assurance-maladie-digital/design-system-v3/pull/2814))
+> - Opacité « medium emphasis » portée à 75 % dans les thèmes `cnam`, `pa` et `ap` (texte secondaire plus foncé, y compris dans les composants Vuetify), fond de `FooterBar` en thème `ap`, image du `Captcha` adaptée aux conteneurs étroits, message de `FileList`. Seuls les tests de captures d'écran concernés sont à mettre à jour.
+
+### 🚀 Features
+
+<table>
+  <thead>
+    <tr style="vertical-align: top;">
+      <th style="width: 100%">Synapse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="vertical-align: top;">
+      <td>- PageLayout: add component for Amelipro
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2894">#2894</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SyNavList (Labs): navigation list with actions and sub-levels, published in the new Labs section
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2841">#2841</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SySelect: declare the default option with the defaultOptionValue prop (filterDefaultOptionValue for table filters)
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2890">#2890</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SySelect: open the list on the selected option
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2892">#2892</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- UserMenuBtn: allow multi-line display, add the menu-header and header-list-item slots
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2838">#2838</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- UploadWorkflow: add a read-only PDF preview
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2884">#2884</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- DialogBox: support the scrim prop
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2877">#2877</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- FooterBar: add the phone visual for Amelipro
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2822">#2822</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Types: export StateEnum and the table and list types
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2833">#2833</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+### 🔧 Bug Fixes
+
+<table>
+  <thead>
+    <tr style="vertical-align: top;">
+      <th style="width: 100%">Synapse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="vertical-align: top;">
+      <td>- DatePicker: reset the validation states
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2911">#2911</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- DatePicker: keep the native cursor when the field is not activated
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2915">#2915</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SySelect: options whose label contains « choisir » or « sélectionner » stay selectable
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2890">#2890</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SyAutocomplete: keep the visible label with multiple and chips
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2859">#2859</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SyTextField: hide the clear button in read-only mode
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2864">#2864</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SyTable/SyServerTable: fix column reordering in the column management dialog
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2862">#2862</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SyTablePagination: align colors with the theme and strengthen the navigation buttons
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2910">#2910</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- DialogBox: fix props typing and lock retainFocus
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2877">#2877</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Captcha: the image no longer overflows narrow containers
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2843">#2843</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Core: declare vue-router as an optional peer dependency, remove its import from the bundle and type to props as RouteLocationRaw
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2836">#2836</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Core: handle SSR by providing fallbacks for navigator and document
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2875">#2875</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+### ♿ Accessibility
+
+<table>
+  <thead>
+    <tr style="vertical-align: top;">
+      <th style="width: 100%">Synapse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="vertical-align: top;">
+      <td>- SySelect: set the combobox semantics on mount
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2914">#2914</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SySelect/SyBtnMenu: unique ids per instance for menus and their options
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2887">#2887</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SyBtnMenu: remove aria-owns from the activator so the open menu is no longer part of the button name
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2868">#2868</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- StatusPage: only emit aria-labelledby when the title is rendered
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2879">#2879</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Form fields and themes: medium emphasis opacity at 75% and theme tokens instead of hardcoded colors
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2815">#2815</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- FooterBar: improve the background contrast in the AmeliPro theme
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2822">#2822</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- SocialMediaLinks: make the icons readable in the light theme
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2858">#2858</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- FileList: make the « Document facultatif » message readable
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2814">#2814</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- NirField: improve the validation error messages
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2848">#2848</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- ChipList/filters: externalize hardcoded strings and remove quotes from the remove button name
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2847">#2847</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- rgaaSvgFix: add focusable="false" to aria-hidden SVGs for older browsers
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2823">#2823</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+### 🔒 Security
+
+<table>
+  <thead>
+    <tr style="vertical-align: top;">
+      <th style="width: 100%">Synapse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="vertical-align: top;">
+      <td>- Dependencies: fix the Dependabot alerts on css-what and glob
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2913">#2913</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Dependencies: fix the Dependabot alerts on cross-spawn, glob and minimatch, and the ws vulnerability
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2874">#2874</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+### 🧹 Chore
+
+<table>
+  <thead>
+    <tr style="vertical-align: top;">
+      <th style="width: 100%">Synapse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="vertical-align: top;">
+      <td>- CI: run story snippet tests in a dedicated job with a generic test
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2817">#2817</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Netlify: remove the inert NODE_OPTIONS variable
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2880">#2880</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+### 📝 Documentation
+
+<table>
+  <thead>
+    <tr style="vertical-align: top;">
+      <th style="width: 100%">Synapse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="vertical-align: top;">
+      <td>- Docs: fix stories and MDX examples (Captcha, SyAutocomplete, NirField, PeriodField, PhoneField)
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2919">#2919</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Form fields: fix story inconsistencies and copyable snippets
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2864">#2864</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2857">#2857</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2816">#2816</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2812">#2812</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2821">#2821</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2818">#2818</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2813">#2813</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2819">#2819</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Tables and filters: fix story inconsistencies
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2830">#2830</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2800">#2800</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2866">#2866</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2844">#2844</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Layout and navigation: fix story imports and snippets
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2860">#2860</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2852">#2852</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2837">#2837</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2803">#2803</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- CopyBtn/FileUpload/FileList: bind args and make snippets copyable
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2806">#2806</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2797">#2797</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2814">#2814</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Captcha: add a deprecation banner to the documentation
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2870">#2870</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Storybook: add the Figma panel to stories
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2861">#2861</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Storybook: add the MCP server to the documentation
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2755">#2755</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Color mapping: reference version and token changes since v1.0.27
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2883">#2883</a>
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2882">#2882</a>
+      </td>
+    </tr>
+    <tr style="vertical-align: top;">
+      <td>- Developer guide: align the theme configuration with the Starter Kit
+        <a href="https://github.com/assurance-maladie-digital/design-system-v3/pull/2840">#2840</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 ## v1.2.2 (17-11-2026)
 
 > **⚠️ Changements de comportement**

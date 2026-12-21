@@ -143,9 +143,11 @@ import {
 					retirée via son contrôle de fermeture avec un libellé dédié.
 				</li>
 				<li>
-					<strong>Cas particulier de l’option par défaut</strong> : une option
-					placeholder de type « choisir / sélectionner » est traitée spécifiquement
-					pour éviter une sélection non pertinente.
+					<strong>Cas particulier de l’option par défaut</strong> : l’option désignée
+					par la prop <code>defaultOptionValue</code> (par exemple « -choisir- ») est
+					traitée spécifiquement pour éviter une sélection non pertinente. En sélection
+					simple, elle ne peut pas être choisie et porte <code>aria-disabled="true"</code> ;
+					en sélection multiple, elle vide la sélection.
 				</li>
 			</ul>
 		</CriteriaCard>

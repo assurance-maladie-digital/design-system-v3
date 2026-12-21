@@ -441,10 +441,8 @@
 				}
 
 				&.disabled {
-					color: rgb(0 0 0 / 60%);
-
-					/* Increased from 40% to 60% for better contrast */
-					border-color: rgb(0 0 0 / 20%);
+					color: rgb(var(--v-theme-on-disabled));
+					border-color: rgb(var(--v-theme-disabled));
 					pointer-events: none;
 				}
 			}

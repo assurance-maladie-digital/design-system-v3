@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as PageLayoutStories from '../PageLayout.stories.ts';
+import AccessibilityIcon from '@/common/imgs/accessibility-svgrepo-com.svg';
+import {
+	AccessibilityGuideLayout,
+	CriteriaSection,
+	CriteriaCard,
+	BestPracticesSection,
+} from '@/stories/accessibility/AccessibilityGuideLayout.mdx';
+
+<Meta of={PageLayoutStories} />
+
+<AccessibilityGuideLayout
+	componentName="PageLayout"
+	iconSrc={AccessibilityIcon}
+>
+
+	<CriteriaSection>
+		<CriteriaCard title="Structure de la page">
+			<ul>
+				<li><strong>Repères uniques</strong> : le composant rend un seul <code>header</code> (via <code>HeaderBar</code>), un seul <code>main</code> et un seul <code>footer</code> (via <code>FooterBar</code>)</li>
+				<li><strong>Contenu principal</strong> : le slot par défaut est rendu dans <code>&lt;main&gt;</code>, dont l'identifiant est fourni par la prop <code>mainId</code> (<code>main</code> par défaut)</li>
+				<li><strong>Titre de niveau 1</strong> : la prop <code>headerInfos.serviceName</code> est rendue en <code>h1</code> dans le bandeau du téléservice</li>
+				<li><strong>Images</strong> : le logo du header et le numéro 3608 ont une alternative textuelle ; le séparateur est décoratif</li>
+			</ul>
+		</CriteriaCard>
+
+		<CriteriaCard title="Lien d'évitement (RGAA 12.7)">
+			<ul>
+				<li>Un <code>SkipLink</code> est rendu en premier dans l'ordre de tabulation et cible le <code>main</code> via <code>mainId</code></li>
+				<li>Le <code>main</code> porte <code>tabindex="-1"</code> : l'activation du lien y déplace le focus</li>
+				<li>Le libellé est personnalisable via la prop <code>locales</code> (<code>skipLinkLabel</code>)</li>
+			</ul>
+		</CriteriaCard>
+
+		<CriteriaCard title="Menu utilisateur">
+			<ul>
+				<li>Sur mobile, <code>UserMenuBtn</code> reste affiché en mode icône : l'accès au compte et à la déconnexion est conservé</li>
+				<li>Le menu ouvert ne contient que des informations et deux boutons (« Mon compte », « Déconnexion ») : le bouton qui l'ouvre s'annonce comme un bouton qui ouvre un panneau, et non comme un menu</li>
+			</ul>
+		</CriteriaCard>
+	</CriteriaSection>
+
+	<BestPracticesSection>
+		<ul>
+			<li>Ne pas ajouter de <code>&lt;main&gt;</code> ni de <code>role="main"</code> dans le slot par défaut</li>
+			<li>Ne pas désactiver le lien d'évitement (<code>hideSkipLink</code>) sauf si la page en fournit déjà un</li>
+			<li>Garder un seul titre de niveau 1 par page : avec <code>headerInfos.serviceName</code>, ne pas ajouter de <code>h1</code> dans le contenu ; sans <code>headerInfos.serviceName</code>, en fournir un dans le contenu</li>
+		</ul>
+	</BestPracticesSection>
+</AccessibilityGuideLayout>

@@ -9,7 +9,7 @@ const componentsDir = path.join(__dirname, '..', 'src', 'components');
 const reportPath = path.join(__dirname, 'data', 'a11y-status-report.md');
 
 // Components or folders to ignore
-const ignoreFolders = ['Amelipro', 'Common', 'Usages', 'System', 'AccessibilityProgressPage', 'stories', 'ComponentStatusTable', 'DataListItem'];
+const ignoreFolders = ['Amelipro', 'Common', 'Usages', 'System', 'AccessibilityProgressPage', 'stories', 'ComponentStatusTable', 'DataListItem', 'PageLayout'];
 
 function findFilesRecursively(dir, pattern, fileList = []) {
   if (!fs.existsSync(dir)) return fileList;

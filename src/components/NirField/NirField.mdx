@@ -11,7 +11,7 @@ import NirField from './NirField.vue';
 </div>
 
 {/* func-version-start */}
-<p className="func-version-badge">Dernière mise à jour fonctionnelle : V1.2.2</p>
+<p className="func-version-badge">Dernière mise à jour fonctionnelle : V1.2.3</p>
 {/* func-version-end */}
 {/* a11y-version-start */}
 <p className="a11y-version-badge">Dernière mise à jour accessibilité : V1.2.2</p>
@@ -36,7 +36,7 @@ import NirField from './NirField.vue';
 
 <Source dark code={`
 <script lang="ts" setup>
-    import { NirField } from '@cnamts/synapse'
+  import { NirField } from '@cnamts/synapse'
 	import { ref } from 'vue'
 
 	const model = ref('')
@@ -139,10 +139,7 @@ Pour les regles de gestion personnalisées, vous pouvez utiliser les règles de 
       validate: (value: string) => value.startsWith('123'),
       message: 'Le NIR est invalide.',
       successMessage: 'Le NIR est valide.',
-},
-
-    `}/>
-`}/>
+},`}/>
 
 ### Custom Rules Precedence
 

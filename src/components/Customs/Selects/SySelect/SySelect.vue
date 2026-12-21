@@ -46,6 +46,7 @@
 			hideDetails?: boolean
 			width?: string
 			multiple?: boolean
+			defaultOptionValue?: string | number | boolean | null
 			chips?: boolean
 			helpText?: string
 			allowHtml?: boolean
@@ -78,6 +79,7 @@
 			hideDetails: false,
 			width: 'undefined',
 			multiple: false,
+			defaultOptionValue: undefined,
 			chips: false,
 			helpText: '',
 			allowHtml: false,
@@ -191,7 +193,8 @@
 	const liveRegionId = computed(() => `${inputId.value}-live`)
 
 	// Generate unique menu ID for each component instance to avoid conflicts and validation issues
-	const uniqueMenuId = ref(props.menuId === 'sy-select-menu' ? `sy-select-menu-${useId()}` : props.menuId)
+	const menuUid = useId()
+	const uniqueMenuId = computed(() => props.menuId === 'sy-select-menu' ? `sy-select-menu-${menuUid}` : props.menuId)
 
 	function getLabelledBy() {
 		const externalLabel = attrs['aria-labelledby']
@@ -543,6 +546,7 @@
 	// Utilisation du composable pour la gestion clavier
 	const {
 		activeDescendantId,
+		getOptionId,
 		setActiveDescendant,
 		handleEnterKey,
 		handleSpaceKey,
@@ -563,17 +567,15 @@
 		selectItem,
 		getItemText,
 		getSelectedIndex: () => formattedItems.value.findIndex(item => isItemSelected(item)),
+		optionIdPrefix: () => `${uniqueMenuId.value}-option`,
 	})
 
-	// Function to check if an item is the default option (e.g., "-choisir-")
+	// The default option ("-choisir-" for example) is the item whose value is `defaultOptionValue`.
+	// It is declared by the consumer: a label never makes an item a default option (#2889).
 	const isDefaultOption = (item: ItemType | string | number | boolean) => {
-		// Normalize string/number items to objects for consistent access
-		const itemObj = typeof item === 'string' || typeof item === 'number' || typeof item === 'boolean'
-			? { [props.textKey]: item, [props.valueKey]: item }
-			: item
-		// Check if this is the first item and has a placeholder-like text
-		const itemText = itemObj[props.textKey] as string
-		return typeof itemText === 'string' && itemText.includes('-') && (itemText.includes('choisir') || itemText.includes('sélectionner'))
+		if (props.defaultOptionValue === undefined) return false
+		const itemValue = typeof item === 'object' ? item[props.valueKey] : item
+		return itemValue === props.defaultOptionValue
 	}
 
 	// Function to check if an item is selected
@@ -775,6 +777,9 @@
 	}
 
 	onMounted(() => {
+		// Synchrone : le rôle combobox est présent dès le montage
+		setupAriaAttributes()
+
 		nextTick(() => {
 			setupAriaAttributes()
 
@@ -924,10 +929,16 @@
 
 		return {
 			...activatorProps,
-			onKeydown: undefined,
-			onClick: undefined,
+			// Les attributs ARIA de VMenu (aria-expanded sans rôle) ne sont pas rendus :
+			// setupAriaAttributes pose la sémantique combobox complète sur l'input.
+			'aria-haspopup': undefined,
+			'aria-expanded': undefined,
+			'aria-controls': undefined,
+			'aria-owns': undefined,
+			'onKeydown': undefined,
+			'onClick': undefined,
 			// the ref is needed by Vuetify to position the menu and by us for accessibility
-			ref: (el) => {
+			'ref': (el) => {
 				textInput.value = el
 				activatorProps.ref?.(el)
 			},
@@ -1156,15 +1167,16 @@
 			>
 				<li
 					v-for="(item, index) in formattedItems"
-					:id="`option-${index}`"
+					:id="getOptionId(index)"
 					:key="index"
 					:ref="'options-' + index"
 					role="option"
 					:aria-selected="isItemSelected(item)"
+					:aria-disabled="!props.multiple && isDefaultOption(item) ? 'true' : undefined"
 					class="v-list-item sy-select-grid__row"
 					tabindex="-1"
 					:class="{
-						active: isItemSelected(item) || `option-${index}` === activeDescendantId,
+						active: isItemSelected(item) || getOptionId(index) === activeDescendantId,
 						'v-list-item--selected': isItemSelected(item),
 					}"
 					@click.stop="(event) => selectItem(item, event)"

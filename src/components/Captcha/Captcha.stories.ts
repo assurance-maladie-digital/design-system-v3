@@ -178,7 +178,7 @@ export default {
 			control: false,
 			table: {
 				type: { summary: 'string' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		'reset': {
@@ -186,7 +186,7 @@ export default {
 			control: false,
 			table: {
 				type: { summary: '() => void' },
-				category: 'expose',
+				category: 'exposed',
 			},
 		},
 		...getValidationDocumentation(),

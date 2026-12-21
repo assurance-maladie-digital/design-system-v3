@@ -8,6 +8,12 @@
 - Deux tours écrits maximum, puis on s'appelle dix minutes.
 - Les règles évoluent pendant le créneau technique hebdomadaire.
 
+## Le déroulé
+
+![Schéma du déroulé d'une review en trois étapes. Avant la PR, l'auteur fait la passe IA une seule fois, trie les constats, relit et teste son code, puis ouvre la PR. Au tour 1, le reviewer relit en humain et préfixe chaque commentaire : sans bloquant, il approuve. Au tour 2, si besoin, l'auteur corrige les bloquants et le reviewer revérifie ; si la PR reste bloquée, on s'appelle dix minutes.](./schema-deroule-review.svg)
+
+La suite de la page détaille chaque étape.
+
 ## Pourquoi cette charte
 
 Une PR doit avoir une ligne d'arrivée connue de tous : c'est ce que cette charte fixe. Sans règle commune, chacun relance sa propre IA sur les PR des autres : chaque passe trouve de nouvelles remarques, les reviews s'allongent et on se parle moins.
@@ -22,7 +28,7 @@ Cette charte s'adresse à l'équipe du design system. Pour une PR venue d'une é
 
 La passe IA a lieu une seule fois, avant l'ouverture de la PR, et c'est l'auteur qui la fait.
 
-- L'auteur lance la review IA avec la configuration partagée, versionnée dans le dépôt : la skill [`review`](../../.agents/skills/review/SKILL.md), référencée dans [AGENTS.md](../../AGENTS.md).
+- L'auteur lance la review IA avec la configuration partagée, versionnée dans le dépôt : la skill [`review`](./SkillReview.md), référencée dans [AGENTS.md](../../AGENTS.md).
 - Il traite les remarques pertinentes et écarte les autres, sans avoir à s'en justifier.
 - Il a relu, compris et testé le code avant d'ouvrir la PR, qu'il soit généré ou non : il doit pouvoir expliquer chaque ligne.
 - Il ouvre la PR avec la checklist remplie et une description courte, qui suit le [gabarit de PR](../../.github/PULL_REQUEST_TEMPLATE.md) et dit ce qui est volontairement laissé de côté.

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { mount, shallowMount } from '@vue/test-utils'
+import { defineComponent, h } from 'vue'
 
 import CopyBtn from '../CopyBtn.vue'
 
@@ -168,6 +169,25 @@ describe('CopyBtn', () => {
 		await wrapper.find('[data-test-id="copy-btn"]').trigger('click')
 
 		expect(copy).toHaveBeenCalledWith('FR7630004000')
+	})
+
+	// RGAA : deux instances posées sur le même écran ne doivent pas partager l'id
+	// du conteneur. useId() étant propre à chaque app, les deux instances sont
+	// montées dans le même composant hôte pour reproduire le cas réel.
+	it('generates a unique container id per instance', () => {
+		const wrapper = mount(defineComponent({
+			setup: () => () => [
+				h(CopyBtn, { textToCopy: 'a' }),
+				h(CopyBtn, { textToCopy: 'b' }),
+			],
+		}))
+
+		const ids = wrapper.findAll('.sy-copy-btn').map(el => el.attributes('id'))
+		expect(ids).toHaveLength(2)
+		expect(ids.every(id => id?.startsWith('copy-btn-'))).toBe(true)
+		expect(new Set(ids).size).toBe(2)
+
+		wrapper.unmount()
 	})
 })
 

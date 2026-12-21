@@ -53,6 +53,7 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 		'composants-données-accordion--with-custom-content',
 		'composants-layout-pagecontainer--with-header-and-footer',
 		'guide-du-dev-équivalence-des-composants-amelipro--docs',
+		'guide-du-dev-layout-utiliser-pagelayout',
 	],
 
 	pa: [
@@ -60,6 +61,7 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 		'composants-boutons-usermenubtn--with-ps-info',
 		'composants-données-accordion--with-custom-content',
 		'composants-layout-pagecontainer--with-header-and-footer',
+		'guide-du-dev-layout-utiliser-pagelayout',
 	],
 
 	ap: [
@@ -90,8 +92,9 @@ const hiddenIdsByTheme: Record<Theme, string[]> = {
 
 const allowedEquivalenceIdsByTheme: Partial<Record<Theme, string[]>> = {
 	ap: [
-			'guide-du-dev-équivalence-des-composants-amelipro',
-		],
+		'guide-du-dev-équivalence-des-composants-amelipro',
+		'composants-layout-pagelayout',
+	],
 
 	pa: [
 		'guide-du-dev-équivalence-des-composants-portail-agent',
@@ -114,6 +117,15 @@ const makeThemeFilter = (theme: Theme) => {
 		}
 
 		if (id.startsWith('guide-du-dev-équivalence-des-composants')) {
+			const allowedIds
+				= allowedEquivalenceIdsByTheme[theme] ?? []
+
+			return allowedIds.some(allowedId =>
+				id.startsWith(allowedId),
+			)
+		}
+
+		if (id.startsWith('composants-layout-pagelayout')) {
 			const allowedIds
 				= allowedEquivalenceIdsByTheme[theme] ?? []
 

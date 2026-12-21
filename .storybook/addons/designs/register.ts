@@ -12,10 +12,10 @@ const isPanelEnabled = () =>
 // L'addon nomme son panneau « Design » (« Design (1) » avec une maquette).
 // On l'affiche « Figma », sans compteur pour une seule maquette ; « (n) » reste si n > 1.
 // Ce callback est enregistré après celui de l'addon, il s'exécute donc une fois le panneau ajouté.
-// Il retire aussi le panneau hors Storybook local (voir isPanelEnabled).
+// Il retire aussi le panneau en prod (voir isPanelEnabled).
 addons.register('synapse/figma-panel-title', () => {
 	const panels = addons.getElements(types.PANEL)
-	// Hors Storybook local, le panneau est retiré : l'addon l'enregistre dès son import.
+	// En prod, le panneau est retiré : l'addon l'enregistre dès son import.
 	if (!isPanelEnabled()) {
 		delete panels[DESIGNS_PANEL_ID]
 		return

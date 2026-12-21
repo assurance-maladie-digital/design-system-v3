@@ -933,6 +933,33 @@ describe('ComplexDatePicker.clean', () => {
 		expect(wrapper.vm.isDatePickerVisible).toBe(false)
 	})
 
+	it.each([
+		{ start: 3, end: 3, selection: 'caret' },
+		{ start: 3, end: 5, selection: 'month selection' },
+	])('preserves the mouse $selection while editing a combined date', async ({ start, end }) => {
+		const wrapper = mountComponent({
+			label: 'Date de rendez-vous',
+			format: 'DD/MM/YYYY',
+			modelValue: '15/06/2026',
+		}, { attachTo: document.body })
+		await flushPromises()
+
+		const input = wrapper.get('input')
+		input.element.focus()
+		await flushPromises()
+		input.element.setSelectionRange(start, end)
+
+		await input.trigger('mousedown')
+		await flushPromises()
+
+		expect(input.attributes('aria-expanded')).toBe('false')
+		expect(document.querySelector('[role="dialog"]')).toBeNull()
+		expect(document.activeElement).toBe(input.element)
+		expect(input.element.selectionStart).toBe(start)
+		expect(input.element.selectionEnd).toBe(end)
+		expect(input.element.value).toBe('15/06/2026')
+	})
+
 	it('opens calendar when the calendar icon is clicked', async () => {
 		const wrapper = mountComponent({
 			label: 'Date Field',

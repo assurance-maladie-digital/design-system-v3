@@ -2,6 +2,7 @@ import 'vuetify/styles'
 import './storybook.css'
 import type { Preview } from '@storybook/vue3-vite'
 import { setup } from '@storybook/vue3-vite'
+import { watch } from 'vue'
 import { createVuetifyInstance } from '../src/vuetifyConfig'
 import {
 	useComponentStatus,
@@ -9,7 +10,23 @@ import {
 } from '../src/composables/useComponentStatus'
 import { controlMatchers } from './controlMatchers'
 const vuetify = createVuetifyInstance()
-const isDev = process.env.NODE_ENV === 'development'
+
+// Une page de doc sans story (Markdown seul) ne monte aucune app Vue : Vuetify n'injecte alors jamais
+// sa feuille de thème, et les variables --v-* dont dépend la typographie des titres restent indéfinies.
+// On la pose donc dès le chargement de la preview ; Vuetify la reprend ensuite par son id.
+if (typeof document !== 'undefined') {
+	const themeStylesheetId = 'vuetify-theme-stylesheet'
+	const themeStylesheet = document.getElementById(themeStylesheetId)
+		?? document.head.appendChild(Object.assign(document.createElement('style'), { id: themeStylesheetId }))
+
+	watch(vuetify.theme.styles, (styles) => {
+		themeStylesheet.textContent = styles
+	}, { immediate: true })
+}
+
+// Contenus internes (local, site de dev, deploy previews) : décidé dans main.ts, injecté au build.
+declare const __SYNAPSE_SHOW_INTERNAL__: boolean
+const showInternal = __SYNAPSE_SHOW_INTERNAL__
 
 let currentTheme: string | null = null
 let initialized = false
@@ -53,7 +70,7 @@ setup((app, { globals }) => {
 const themeItems = [
 	{ value: 'cnam', title: 'Thème CNAM' },
 	{ value: 'pa', title: 'Thème PA' },
-	...(!isDev
+	...(!showInternal
 		? []
 		: [{ value: 'ap2026', title: 'Thème AmeliPro 2026' }]
 	),
@@ -197,8 +214,8 @@ const preview: Preview = {
 						'Migration', ['Depuis Bridge (Vue3)', 'Depuis Vue2', 'Breaking changes'],
 						'Équivalence des composants', ['Portail Agent', 'Amelipro'],
 					],
-					// Rubrique interne, visible dans le Storybook local seulement : toujours en dernier.
-					'Équipe DS',
+					// Rubrique interne, absente de la prod (voir showInternal dans main.ts) : toujours en dernier.
+					'Équipe DS', ['Charte review et IA', 'Skill review', 'Skill Synapse', 'Études'],
 				],
 			},
 		},
