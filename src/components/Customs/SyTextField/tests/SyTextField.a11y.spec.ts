@@ -26,6 +26,18 @@ describe('SyTextField – accessibility (axe)', () => {
 		})
 	})
 
+	it.each([true, false])('keeps readonly semantics accessible with readonlyAppearance=%s', async (readonlyAppearance) => {
+		const wrapper = mount(SyTextField, {
+			props: { label: 'Nom', modelValue: 'Marie', readonly: true, readonlyAppearance },
+		})
+		expect(wrapper.get('input').attributes('readonly')).toBeDefined()
+		expect(wrapper.get('input').attributes('disabled')).toBeUndefined()
+		assertNoA11yViolations(await axe(wrapper.element as HTMLElement), 'SyTextField – readonly', {
+			ignoreRules: ['region'],
+		})
+		wrapper.unmount()
+	})
+
 	it('has no obvious axe violations when loading is true', async () => {
 		const wrapper = mount(SyTextField, {
 			props: {
