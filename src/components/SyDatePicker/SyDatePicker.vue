@@ -138,6 +138,7 @@
 		disabled: toRef(props, 'disabled'),
 		required: toRef(props, 'required'),
 		isValidateOnBlur: toRef(props, 'isValidateOnBlur'),
+		validateOn: toRef(props, 'validateOn'),
 		showSuccessMessages: toRef(props, 'showSuccessMessages'),
 		disableErrorHandling: toRef(props, 'disableErrorHandling'),
 		useVuetifyValidation: toRef(props, 'useVuetifyValidation'),

@@ -1,5 +1,5 @@
 import type { ValidationRule as SyValidationRule } from '@/composables/validation/useValidation'
-import { useValidation } from '@/composables/unifyValidation/useValidation'
+import { useValidation, type ValidateOn } from '@/composables/unifyValidation/useValidation'
 import { computed, nextTick, watch, type Ref } from 'vue'
 import type { ValidationRule as VuetifyValidationRule } from 'vuetify'
 import type { locales } from '../locales'
@@ -13,6 +13,8 @@ export function useDatePickerValidation(args: {
 	disabled: Ref<boolean>
 	required: Ref<boolean>
 	isValidateOnBlur: Ref<boolean>
+	/** Vuetify mode only: replaces `isValidateOnBlur` when provided (same precedence as `useValidation`) */
+	validateOn?: Ref<ValidateOn | undefined>
 	showSuccessMessages: Ref<boolean>
 	disableErrorHandling: Ref<boolean>
 	useVuetifyValidation: Ref<boolean>
@@ -71,6 +73,7 @@ export function useDatePickerValidation(args: {
 		disabled: args.disabled,
 		required: args.required,
 		isValidateOnBlur: args.isValidateOnBlur,
+		validateOn: args.validateOn,
 		showSuccessMessages: args.showSuccessMessages,
 		disableErrorHandling: args.disableErrorHandling,
 		useVuetifyValidation: args.useVuetifyValidation,
@@ -89,13 +92,23 @@ export function useDatePickerValidation(args: {
 		focused: args.focused,
 	})
 
-	// Calendar selections and external model updates change the picker value without
-	// a focus/blur cycle on the text field: validation must run once the text synced.
-	// Typed text also updates the model, but while the field is focused — the blur
-	// cycle validates it, so it must not trigger validation at input time.
-	// In validate-on-input mode the textValue watcher inside useValidation already covers it.
+	/**
+	 * `useValidation` only reacts to the text field events (blur, input, submit). The component
+	 * model can also change without any of them: a date picked in the calendar, or an external
+	 * `v-model` update. In blur mode, such a change would stay unvalidated until the user
+	 * focuses and leaves the field.
+	 */
 	watch(args.pickerValue, async () => {
-		if (!args.isValidateOnBlur.value || args.focused.value) return
+		// Blur mode only. Every other mode must stay untouched here
+		const validatesOnBlur = args.useVuetifyValidation.value && args.validateOn?.value
+			? args.validateOn.value.includes('blur')
+			: args.isValidateOnBlur.value
+
+		if (!validatesOnBlur) return
+		// Field focused: the change comes from typing, and blur will validate it.
+		if (args.focused.value) return
+
+		// The text field mirrors the new model only after the next render: validate once synced.
 		await nextTick()
 		await validation.validate()
 	})

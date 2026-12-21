@@ -7,6 +7,7 @@ import SyDatePicker from '../SyDatePicker.vue'
 import mainMeta from './SyDatePicker.stories'
 import { getValidationDocumentation } from '@/composables/unifyValidation/documentationValidationProps'
 import { parseDate } from '@/composables/date/useDateFormatDayjs'
+import { isNotAfterTodayFn } from '@/utils/rules/isNotAfterToday'
 import type { SyDatePickerProps } from '../types'
 import SyForm from '@/components/Customs/SyForm/SyForm.vue'
 
@@ -21,6 +22,8 @@ const requiredCompleteDateRule = (value: unknown) => {
 		? true
 		: 'La date doit être au format JJ/MM/AAAA.'
 }
+
+const notAfterTodayRule = isNotAfterTodayFn({ default: 'La date ne peut pas être dans le futur.' })
 
 const meta: Meta<SyDatePickerStoryProps> = {
 	title: 'Labs/SyDatePicker/Validation',
@@ -196,26 +199,96 @@ export const CustomRules: Story = {
 	}),
 }
 
-export const NoValidateOnBlur: Story = {
+export const ValidateOnInput: Story = {
 	args: {
 		label: 'Date de début',
 		required: true,
 		isValidateOnBlur: false,
+		rules: [requiredCompleteDateRule, notAfterTodayRule],
 	},
 	parameters: {
 		docs: {
 			description: {
-				story: 'Avec `isValidateOnBlur: false`, la validation est déclenchée dès la modification de la valeur.',
+				story: 'Avec `isValidateOnBlur: false`, la validation est déclenchée dès la modification de la valeur. La règle `isNotAfterTodayFn` interdit les dates dans le futur.',
 			},
 		},
 		sourceCode: [{
 			name: 'Template',
-			code: `<SyDatePicker v-model="selectedDate" label="Date de début" required :is-validate-on-blur="false" />`,
+			code: `<SyDatePicker v-model="selectedDate" label="Date de début" required :is-validate-on-blur="false" :rules="rules" />`,
 		}, {
 			name: 'Script',
-			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\n\nconst selectedDate = ref<Date | undefined>()`,
+			code: `import { isNotAfterTodayFn } from '@cnamts/synapse'
+import { SyDatePicker } from '@cnamts/synapse/lab'
+import { ref } from 'vue'
+
+const selectedDate = ref<Date | undefined>()
+const rules = [
+	(value: string) => {
+		if (!value) return 'La date est requise.'
+		return /^(0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/\\d{4}$/.test(value) ? true : 'La date doit être au format JJ/MM/AAAA.'
+	},
+	isNotAfterTodayFn({ default: 'La date ne peut pas être dans le futur.' }),
+]`,
 		}],
 	},
+	render: args => ({
+		components: { SyDatePicker },
+		setup() {
+			const value = ref<Date | undefined>()
+			const updateValue = (nextValue: Date | undefined) => {
+				value.value = nextValue
+				args['onUpdate:modelValue']?.(nextValue)
+			}
+			return { args, value, updateValue }
+		},
+		template: `
+			<SyDatePicker v-bind="args" :model-value="value" label="Date de début" @update:model-value="updateValue" />
+		`,
+	}),
+}
+
+export const ValidateOnSubmit: Story = {
+	args: {
+		label: 'Date de début',
+		validateOn: 'submit',
+	},
+	parameters: {
+		docs: {
+			description: {
+				story: 'En mode Vuetify, `validate-on="submit"` remplace `isValidateOnBlur` : ni la saisie, ni le blur du champ, ni une sélection dans le sélecteur visuel ne déclenchent les règles. Elles ne sont évaluées qu’à la soumission du formulaire (bouton « Soumettre »).',
+			},
+		},
+		sourceCode: [{
+			name: 'Template',
+			code: `<VForm @submit.prevent="onSubmit">\n\t<SyDatePicker v-model="selectedDate" label="Date de début" use-vuetify-validation validate-on="submit" :rules="rules" />\n\t<VBtn type="submit">Soumettre</VBtn>\n\t<p v-if="result">{{ result }}</p>\n</VForm>`,
+		}, {
+			name: 'Script',
+			code: `import { SyDatePicker } from '@cnamts/synapse/lab'\nimport { ref } from 'vue'\nimport type { SubmitEventPromise } from 'vuetify'\n\nconst selectedDate = ref<Date | undefined>()\nconst result = ref('')\nconst rules = [\n\t(value: string) => {\n\t\tif (!value) return 'La date est requise.'\n\t\treturn /^(0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/\\d{4}$/.test(value) ? true : 'La date doit être au format JJ/MM/AAAA.'\n\t},\n]\nconst onSubmit = async (event: SubmitEventPromise) => {\n\tconst validation = await event\n\tresult.value = validation.valid ? 'Formulaire valide.' : 'Formulaire invalide.'\n}`,
+		}],
+	},
+	render: args => ({
+		components: { SyDatePicker, VBtn, VForm },
+		setup() {
+			const value = ref<Date | undefined>()
+			const result = ref('')
+			const updateValue = (nextValue: Date | undefined) => {
+				value.value = nextValue
+				args['onUpdate:modelValue']?.(nextValue)
+			}
+			const onSubmit = async (event: SubmitEventPromise) => {
+				const validation = await event
+				result.value = validation.valid ? 'Formulaire valide.' : 'Formulaire invalide.'
+			}
+			return { args, value, result, updateValue, onSubmit }
+		},
+		template: `
+			<VForm @submit.prevent="onSubmit">
+				<SyDatePicker v-bind="args" :model-value="value" label="Date de début" @update:model-value="updateValue" />
+				<VBtn class="mt-4" color="primary" type="submit">Soumettre</VBtn>
+				<p v-if="result" class="mt-2">{{ result }}</p>
+			</VForm>
+		`,
+	}),
 }
 
 export const SyFormValidation: Story = {
