@@ -45,7 +45,7 @@ const config: StorybookConfig = {
 		sidebarOnboardingChecklist: false,
 		// Needed by '@storybook/addon-mcp'
 		componentsManifest: true,
-		experimentalDocgenServer: true,
+		docgenServer: true,
 	},
 	// Le manager est bundlé à part : la décision lui passe par le <head>.
 	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}">`,
@@ -90,5 +90,59 @@ const config: StorybookConfig = {
 			},
 		})
 	},
+	storySorts: [{
+		method: 'alphabetical',
+		locales: 'fr-FR',
+		order: [
+			'Démarrer',
+			['Accueil', 'Introduction', 'Politique de confidentialité', 'Roadmap', 'Releases', 'Process', 'Signaler une anomalie', 'Enrichir le Design System', 'Suivi des composants'],
+			'Accessibilité',
+			[
+				'Introduction',
+				'Acculturation', ['Sensibilisation à l’accessibilité numérique'],
+				'Kit de pré-audit', ['Introduction', 'Échantillonnage', 'Pré-audit', 'Outils', ['Introduction', 'Tanaguru', ['Utilisation', 'Faux positifs']]],
+				'Audit', ['RGAA'],
+				'Design System', ['Audit du Design System', 'Avancement', 'Vuetify'],
+			],
+			'Éco-conception',
+			[
+				'Introduction',
+				'Bonnes pratiques',
+				'Auto-évaluation Dev Front',
+				'Auto-évaluation UX',
+			],
+			'Design Tokens',
+			['Introduction', 'Utilisation', 'Couleurs', ['*', 'Correspondances couleurs'], 'Couleurs Amelipro', 'Typographie', 'Styles typographiques', 'Conteneurs de page', 'Espacements', 'Arrondis', 'Elévations'],
+			'Composants',
+			// Use alphabetical order for components but keep categories grouped in this order
+			[
+				'Vue d\'ensemble',
+				'Matrice de conformité',
+				'Structure', ['FooterBar', 'FooterWrapper', 'HeaderBar', 'HeaderLoading', 'HeaderToolbar', 'SubHeader'],
+				'Layout', ['PageContainer'],
+				'Navigation', ['ContextualMenu', 'ExternalLinks', 'SkipLink', 'SocialMediaLinks', 'SyPagination', 'SyTabs'],
+				'Boutons', ['BackBtn', 'BackToTopBtn', 'CopyBtn', 'DownloadBtn', 'FranceConnectBtn', 'LangBtn', 'UserMenuBtn'],
+				'Formulaires', ['Captcha', 'DatePicker', ['Introduction', 'CalendarMode', 'CombinedMode', 'DateInput', 'Validation'], 'DiacriticPicker', 'FileUpload', 'NirField', 'PasswordField', 'PeriodField', 'PhoneField', 'RangeField', 'Selects', ['Introduction', 'SelectBtnField', 'SyInputSelect', 'SySelect'], 'SyCheckBox', 'SyCheckBoxGroup', 'SyRadioGroup', 'SyTextArea', 'SyTextField', 'UploadWorkflow'],
+				'Tableaux', ['PaginatedTable', 'SyServerTable', 'SyTable', 'TableToolbar'],
+				'Filtres', ['FilterInline', 'FilterSideBar', 'SearchListField'],
+				'Données', ['Accordion', 'ChipList', 'CollapsibleList', 'DataList', 'DataListGroup', 'FileList', 'FilePreview', 'Logo', 'LogoBrandSection'],
+				'Feedback', ['CookieBanner', 'DialogBox', 'NotificationBar', 'RatingPicker', 'SyAlert'],
+				'Composants Vuetify', ['Introduction', 'VBreadcrumbs', 'VBtn', 'VCard', 'VCarousel', 'VNavigationDrawer', 'VOtpInput', 'VSkeletonLoader', 'VSlideGroup', 'VStepper', 'VSwitch', 'VTooltip'],
+			],
+			'Labs', ['Introduction', '*'],
+			'Templates', ['Vue d\'ensemble', 'ErrorPage', 'MaintenancePage', 'NotFoundPage', 'StatusPage'],
+			'Guide Du Dev', [
+				'Démarrage', ['Installation', 'Configuration du thème', 'Prop vuetifyOptions'],
+				'Formulaires & Validation', ['Guide des formulaires', 'Guide technique'],
+				'Utilitaires', ['Vue d\'ensemble', 'Stockage', 'Formatage', 'Validation', 'DOM & Navigateur', 'Données', 'Règles de validation'],
+				'Services', ['useNotificationService'],
+				'Directives', ['v-rgaa-svg-fix'],
+				'Migration', ['Depuis Bridge (Vue3)', 'Depuis Vue2', 'Breaking changes'],
+				'Équivalence des composants', ['Portail Agent', 'Amelipro'],
+			],
+			// Rubrique interne, absente de la prod (voir showInternal dans main.ts) : toujours en dernier.
+			'Équipe DS', ['Charte review et IA', 'Skill review', 'Skill Synapse', 'Études'],
+		],
+	}],
 }
 export default config

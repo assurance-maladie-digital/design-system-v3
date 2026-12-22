@@ -136,29 +136,49 @@ const meta = {
 		'placeholder': {
 			control: 'text',
 			description: 'Exemple de saisie affiché lorsque le champ est vide. Il ne remplace jamais le libellé ni le `helpText` (RGAA 11.1, 11.2).',
-			defaultValue: 'JJ/MM/AAAA',
+			table: {
+				defaultValue: {
+					summary: 'JJ/MM/AAAA',
+				},
+			},
 		},
 		'format': {
 			control: 'select',
 			options: ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'],
 			description: 'Format d\'affichage de la date dans le champ (ex: DD/MM/YYYY pour jour/mois/année)',
-			defaultValue: 'DD/MM/YYYY',
+			table: {
+				defaultValue: {
+					summary: 'DD/MM/YYYY',
+				},
+			},
 		},
 		'dateFormatReturn': {
 			control: 'select',
 			options: ['', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'],
 			description: 'Format de la date émise par le v-model. Si vide, utilise le même format que la prop "format"',
-			defaultValue: '',
+			table: {
+				defaultValue: {
+					summary: '\'',
+				},
+			},
 		},
 		'validateWithReturnFormat': {
 			control: 'boolean',
 			description: 'Opt-in : transmet au `validate` des règles personnalisées la saisie au format `dateFormatReturn` (comme le v-model) au lieu du format d\'affichage. Désactivé par défaut.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'label': {
 			control: 'text',
 			description: 'Libellé du champ affiché au-dessus ou dans le champ de saisie. RGAA 11.1 et 11.2 : utiliser un intitulé court, explicite et distinct pour chaque champ (ex : « Date de naissance »). Ne pas y répéter le format attendu, à placer dans `helpText`.',
-			defaultValue: 'Date',
+			table: {
+				defaultValue: {
+					summary: 'Date',
+				},
+			},
 		},
 		'helpText': {
 			control: 'text',
@@ -171,123 +191,219 @@ const meta = {
 		'persistentHint': {
 			control: 'boolean',
 			description: 'Garde le `hint` visible en permanence (sinon il n\'apparaît qu\'au focus).',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'required': {
 			control: 'boolean',
 			description: 'Définit si le champ est obligatoire et active la validation correspondante',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'disabled': {
 			control: 'boolean',
 			description: 'Désactive le champ, empêchant toute interaction utilisateur et appliquant un style grisé. ⚠️ Incompatible avec readonly.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'readonly': {
 			control: 'boolean',
 			description: 'Rend le champ en lecture seule, la valeur peut être affichée mais pas modifiée par l\'utilisateur. ⚠️ Désactive toutes les validations (required, customRules, customWarningRules). Incompatible avec disabled.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'isOutlined': {
 			control: 'boolean',
 			description: 'Affiche le champ avec un contour complet (style outlined de Vuetify) plutôt qu\'un souligné simple',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		'displayIcon': {
 			control: 'boolean',
 			description: 'Contrôle l\'affichage de l\'icône calendrier, à utiliser en conjonction avec displayPrependIcon ou displayAppendIcon. ⚠️ Sans effet si noIcon est true.',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		'displayAppendIcon': {
 			control: 'boolean',
 			description: 'Affiche l\'icône calendrier à la fin du champ (à droite). ⚠️ Sans effet si displayIcon est false ou si noIcon est true. Prioritaire sur displayPrependIcon si les deux sont true.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'clearable': {
 			control: 'boolean',
 			description: 'Affiche le bouton d\'effacement du champ (jamais affiché en readonly). Mettre à false sur petit écran (RGAA 10.4) : `const { mobile } = useDisplay()` (Vuetify) puis `:clearable="!mobile"`.',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		'noIcon': {
 			control: 'boolean',
 			description: 'Masque toutes les icônes du composant, remplace les props displayIcon, displayAppendIcon et displayPrependIcon. ⚠️ Incompatible avec displayIcon, displayAppendIcon et displayPrependIcon.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'customRules': {
 			control: 'object',
 			description: 'Règles de validation personnalisées pour la date saisie, affichant des erreurs si non respectées',
-			defaultValue: [],
+			table: {
+				defaultValue: {
+					summary: '[]',
+				},
+			},
 		},
 		'customWarningRules': {
 			control: 'object',
 			description: 'Règles d\'avertissement pour afficher des messages d\'attention sans bloquer la validation',
-			defaultValue: [],
+			table: {
+				defaultValue: {
+					summary: '[]',
+				},
+			},
 		},
 		'errorMessages': {
 			control: 'object',
 			description: 'Messages d\'erreur injectés depuis le parent',
-			defaultValue: null,
+			table: {
+				defaultValue: {
+					summary: 'null',
+				},
+			},
 		},
 		'warningMessages': {
 			control: 'object',
 			description: 'Messages d\'avertissement injectés depuis le parent',
-			defaultValue: null,
+			table: {
+				defaultValue: {
+					summary: 'null',
+				},
+			},
 		},
 		'successMessages': {
 			control: 'object',
 			description: 'Messages de succès injectés depuis le parent',
-			defaultValue: null,
+			table: {
+				defaultValue: {
+					summary: 'null',
+				},
+			},
 		},
 		'displayPrependIcon': {
 			control: 'boolean',
 			description: 'Affiche l\'icône calendrier au début du champ (à gauche). ⚠️ Sans effet si displayIcon est false, si noIcon est true, ou si displayAppendIcon est true.',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		'disableErrorHandling': {
 			control: 'boolean',
 			description: 'Désactive la gestion interne des erreurs, permettant à l\'application parente de gérer les validations. ⚠️ Peut créer une incohérence si showSuccessMessages est true.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'showSuccessMessages': {
 			control: 'boolean',
 			description: 'Affiche les messages de succès quand la validation est passée avec succès',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'bgColor': {
 			control: 'color',
 			description: 'Couleur de fond du champ de saisie (ex: white, transparent, #f5f5f5)',
-			defaultValue: 'white',
+			table: {
+				defaultValue: {
+					summary: 'white',
+				},
+			},
 		},
 		'displayRange': {
 			control: 'boolean',
 			description: 'Active la sélection de plage de dates (date début - date fin), le v-model retournera un tableau de deux dates. ⚠️ Nécessite que modelValue soit un tableau de deux dates [startDate, endDate] pour fonctionner correctement.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'autoClamp': {
 			control: 'boolean',
 			description: 'Active la mise en forme automatique lors de la saisie (ajout des séparateurs automatiquement). ⚠️ Peut court-circuiter certaines validations manuelles.',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'displayAsterisk': {
 			control: 'boolean',
 			description: 'Affiche un astérisque (*) à côté du label pour indiquer visuellement que le champ est obligatoire',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'width': {
 			control: 'text',
 			description: 'Largeur du champ (peut être en px, %, em, rem ou toute unité CSS valide)',
-			defaultValue: '100%',
+			table: {
+				defaultValue: {
+					summary: '100%',
+				},
+			},
 		},
 		'isValidateOnBlur': {
 			control: 'boolean',
 			description: 'Active la validation automatique lorsque le champ perd le focus (onBlur)',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		'density': {
 			control: 'select',
 			options: ['default', 'comfortable', 'compact'],
 			description: 'Densité du champ, affecte l\'espacement interne et la hauteur (standard Vuetify)',
-			defaultValue: 'default',
+			table: {
+				defaultValue: {
+					summary: 'default',
+				},
+			},
 		},
 		'title': {
 			control: 'text',
