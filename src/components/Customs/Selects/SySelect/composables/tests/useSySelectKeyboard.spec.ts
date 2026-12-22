@@ -68,7 +68,7 @@ describe('useSySelectKeyboard', () => {
 			expect(keyboard.activeDescendantId.value).toBe('option-1')
 			expect(document.getElementById).toHaveBeenCalledWith('option-1')
 			expect(mockElement.scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' })
-			expect(mockElement.classList.add).toHaveBeenCalledWith('keyboard-focused')
+			expect(mockElement.focus).not.toHaveBeenCalled()
 		})
 
 		it('réinitialise activeDescendantId pour un index invalide', () => {

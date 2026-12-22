@@ -69,17 +69,19 @@ import {
 					complet. Répéter une initiale parcourt les options correspondantes.
 				</li>
 				<li>
-					<strong>Option active</strong> : le composant déplace le focus vers l’option
-					et synchronise <code>aria-activedescendant</code> sur le champ.
+					<strong>Option active</strong> : le focus DOM reste sur le champ
+					<code>combobox</code>. <code>aria-activedescendant</code> désigne l’option
+					active, qui est défilée dans la zone visible et distinguée visuellement.
 				</li>
 				<li>
 					<strong>Focus visible</strong> : un style de focus spécifique est prévu pour
 					les éléments interactifs et pour les lignes actives de la liste.
 				</li>
 				<li>
-					<strong>Pas de suppression arbitraire du focus</strong> : à la fermeture, le
-					composant peut restaurer le focus sur l’input afin de conserver un parcours
-					clavier cohérent.
+					<strong>Fermeture</strong> : <kbd>Entrée</kbd> ou <kbd>Espace</kbd> valide
+					l’option active ; <kbd>Échap</kbd> ferme sans changer la valeur. En sélection
+					simple, <kbd>Tab</kbd> valide l’option active et laisse le focus passer au
+					contrôle suivant.
 				</li>
 				<li>
 					<strong>Bouton de réinitialisation</strong> : le bouton de suppression de la
