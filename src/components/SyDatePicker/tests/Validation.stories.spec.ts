@@ -8,12 +8,12 @@ import * as validationStories from '../doc/Validation.stories'
 vi.mock('../doc/Accessibility.mdx', () => ({ default: {} }))
 
 /**
- * Régression : la story NoValidateOnBlur ne gérait pas de modèle local. La valeur saisie
+ * Régression : la story ValidateOnInput ne gérait pas de modèle local. La valeur saisie
  * n'était jamais réinjectée dans le composant, le calendrier restait donc figé sur la
  * valeur initiale et une date choisie dans le calendrier ne mettait pas à jour le champ.
  */
 
-const { NoValidateOnBlur } = composeStories(validationStories)
+const { ValidateOnInput } = composeStories(validationStories)
 
 enableAutoUnmount(afterEach)
 
@@ -29,8 +29,8 @@ afterEach(() => {
 })
 
 describe('SyDatePicker validation stories', () => {
-	it('NoValidateOnBlur : une date saisie au clavier est reportée dans le calendrier', async () => {
-		const wrapper = mount(NoValidateOnBlur(), { attachTo: document.body })
+	it('ValidateOnInput : une date saisie au clavier est reportée dans le calendrier', async () => {
+		const wrapper = mount(ValidateOnInput, { attachTo: document.body })
 		const input = wrapper.find('input')
 
 		await input.trigger('focus')
@@ -46,8 +46,8 @@ describe('SyDatePicker validation stories', () => {
 		expect(wrapper.findComponent({ name: 'Calendar' }).find('[data-date="2020-09-04"]').exists()).toBe(true)
 	})
 
-	it('NoValidateOnBlur : une date choisie dans le calendrier met à jour le champ', async () => {
-		const wrapper = mount(NoValidateOnBlur(), { attachTo: document.body })
+	it('ValidateOnInput : une date choisie dans le calendrier met à jour le champ', async () => {
+		const wrapper = mount(ValidateOnInput, { attachTo: document.body })
 
 		await vi.runAllTimersAsync()
 		await flushPromises()
