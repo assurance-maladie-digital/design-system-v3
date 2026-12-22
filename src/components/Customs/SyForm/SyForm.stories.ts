@@ -22,7 +22,11 @@ export default {
 		'validateOnSubmit': {
 			control: 'boolean',
 			description: 'Active ou désactive la validation automatique lors de la soumission',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		'default': {
 			description: 'Contenu du formulaire, généralement des champs de formulaire comme SyTextField, SySelect, etc.',
