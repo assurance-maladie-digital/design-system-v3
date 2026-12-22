@@ -1,47 +1,101 @@
 {
-  "version": 1,
   "skills": {
     "antfu": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/antfu/SKILL.md",
-      "computedHash": "0aada58e7385bcc85abfd1d184ed7cf3757e1eb9e23d018e44ee6022093c5726"
+      "source": "antfu/skills",
+      "sourceType": "github"
+    },
+    "component-docs": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "c0ff93cd23de5f55a3159aa70688595cbe3237ca98af50340074ecbcb05f4f1b",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/component-docs/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
     },
     "pnpm": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/pnpm/SKILL.md",
-      "computedHash": "2ec08c851c6f901d4ed72c21b826416ed074a487db65662b36249418afd728bf"
+      "source": "antfu/skills",
+      "sourceType": "github"
     },
     "rgaa": {
-      "source": "etalab-ia/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/rgaa/SKILL.md",
-      "computedHash": "8995375b549154e6bb7fb6b42a7996c470cb10998d3ffa08e9e2af8f6254f7f3"
+      "source": "etalab-ia/skills",
+      "sourceType": "github"
+    },
+    "storybook-setup": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "41d758cf7860913be2f647bb19bee576bdb1af6af3464ede6b0cacf9712f8f72",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/storybook-setup/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "storybook-upgrade": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "66a62772f2e86c4e5482d50a1acd14a5e34abfe3cd85be55985c6ee890d2b729",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/storybook-upgrade/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "test-stories": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "4a5f46345c391cd65249f36a669e942ea142bdb513125b6c882b2a494ad53b1b",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/test-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "ui-review": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "815d054e688fa19e6b4b77421a8d9a0f74aabd55b7ca835c14379912bb82b2a4",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
     },
     "vite": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/vite/SKILL.md",
-      "computedHash": "867ff66238f3152e9c494339ad08dc432dd0df5bcf5cc7a00b61a72b580eb908"
+      "source": "antfu/skills",
+      "sourceType": "github"
     },
     "vitest": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "computedHash": "f9125ac2bc936894e78858037d05ba83d5b211dfa90a6717a3f710586d963a18",
       "skillPath": "skills/vitest/SKILL.md",
-      "computedHash": "943d436114c677802426741980146c07560bf375297666b03062444f4b98a785"
+      "source": "antfu/skills",
+      "sourceType": "github"
     },
     "vue": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "computedHash": "4c80a8d88bcc5c3e57b890ce00c70d12799d56bd58b90ef6a96b377f93a48509",
       "skillPath": "skills/vue/SKILL.md",
-      "computedHash": "9c241141e07e836e4f0537c63e8f929fba3767c2997250be38e699f19b75e3f2"
+      "source": "antfu/skills",
+      "sourceType": "github"
     },
     "vue-best-practices": {
-      "source": "antfu/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/vue-best-practices/SKILL.md",
-      "computedHash": "d7d22c8cb343583c3904692c4d1d7b50382945e433e4f6e053f4aabb9846cbc3"
+      "source": "antfu/skills",
+      "sourceType": "github"
+    },
+    "write-stories": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "05567f5a8d34cd182f1388ccab05a11cff7419240e290489324cbec446947279",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/write-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

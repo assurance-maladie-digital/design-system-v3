@@ -73,24 +73,40 @@ const meta = {
 		placeholder: {
 			control: 'text',
 			description: 'Texte indicatif',
-			defaultValue: 'JJ/MM/AAAA - JJ/MM/AAAA',
+			table: {
+				defaultValue: {
+					summary: 'JJ/MM/AAAA - JJ/MM/AAAA',
+				},
+			},
 		},
 		format: {
 			control: 'select',
 			options: ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'],
 			description: 'Format d\'affichage de la date',
-			defaultValue: 'DD/MM/YYYY',
+			table: {
+				defaultValue: {
+					summary: 'DD/MM/YYYY',
+				},
+			},
 		},
 		dateFormatReturn: {
 			control: 'select',
 			options: ['', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'],
 			description: 'Format de la date pour la valeur de retour',
-			defaultValue: '',
+			table: {
+				defaultValue: {
+					summary: '\'',
+				},
+			},
 		},
 		label: {
 			control: 'text',
 			description: 'Libellé du champ',
-			defaultValue: 'Période',
+			table: {
+				defaultValue: {
+					summary: 'Période',
+				},
+			},
 		},
 		helpText: {
 			control: 'text',
@@ -99,83 +115,147 @@ const meta = {
 		required: {
 			control: 'boolean',
 			description: 'Champ obligatoire',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		disabled: {
 			control: 'boolean',
 			description: 'Désactive le champ',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		readonly: {
 			control: 'boolean',
 			description: 'Le champ est en lecture seule',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		isOutlined: {
 			control: 'boolean',
 			description: 'Affiche le champ en contour',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		displayIcon: {
 			control: 'boolean',
 			description: 'Affiche l\'icône calendrier',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		displayAppendIcon: {
 			control: 'boolean',
 			description: 'Icône à la fin du champ',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		noIcon: {
 			control: 'boolean',
 			description: 'Masque toutes les icônes',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		customRules: {
 			control: 'object',
 			description: 'Règles de validation',
-			defaultValue: [],
+			table: {
+				defaultValue: {
+					summary: '[]',
+				},
+			},
 		},
 		customWarningRules: {
 			control: 'object',
 			description: 'Règles d\'avertissement',
-			defaultValue: [],
+			table: {
+				defaultValue: {
+					summary: '[]',
+				},
+			},
 		},
 		displayPrependIcon: {
 			control: 'boolean',
 			description: 'Icône au début du champ',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		disableErrorHandling: {
 			control: 'boolean',
 			description: 'Désactive la gestion des erreurs par le composant',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		showSuccessMessages: {
 			control: 'boolean',
 			description: 'Affiche les messages de succès',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		bgColor: {
 			control: 'color',
 			description: 'Couleur de fond',
-			defaultValue: 'white',
+			table: {
+				defaultValue: {
+					summary: 'white',
+				},
+			},
 		},
 		displayRange: {
 			control: 'boolean',
 			description: 'Sélection de plage de dates',
-			defaultValue: true,
+			table: {
+				defaultValue: {
+					summary: 'true',
+				},
+			},
 		},
 		noCalendar: {
 			control: 'boolean',
 			description: 'Masque le calendrier',
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		density: {
 			control: 'select',
 			options: ['default', 'comfortable', 'compact'],
 			description: 'Densité du champ, affecte l\'espacement interne et la hauteur (standard Vuetify)',
-			defaultValue: 'default',
+			table: {
+				defaultValue: {
+					summary: 'default',
+				},
+			},
 		},
 		title: {
 			control: 'text',

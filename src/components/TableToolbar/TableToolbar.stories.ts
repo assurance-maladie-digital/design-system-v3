@@ -46,7 +46,11 @@ const meta = {
 			control: {
 				type: 'text',
 			},
-			defaultValue: 'Rechercher',
+			table: {
+				defaultValue: {
+					summary: 'Rechercher',
+				},
+			},
 		},
 		'showAddButton': {
 			description: 'Affiche le bouton d\'ajout',
@@ -61,7 +65,11 @@ const meta = {
 			control: {
 				type: 'text',
 			},
-			defaultValue: 'Ajouter',
+			table: {
+				defaultValue: {
+					summary: 'Ajouter',
+				},
+			},
 		},
 		'loading': {
 			description: 'Désactive les éléments interactifs',
@@ -69,7 +77,11 @@ const meta = {
 			control: {
 				type: 'boolean',
 			},
-			defaultValue: false,
+			table: {
+				defaultValue: {
+					summary: 'false',
+				},
+			},
 		},
 		'vuetifyOptions': {
 			control: 'object',

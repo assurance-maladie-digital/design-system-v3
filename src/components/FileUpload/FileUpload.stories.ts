@@ -48,8 +48,10 @@ const meta = {
 				type: {
 					summary: 'boolean',
 				},
+				defaultValue: {
+					summary: 'false',
+				},
 			},
-			defaultValue: false,
 		},
 		'multiple': {
 			description: 'Autorise l\'envoi de plusieurs fichiers',
@@ -58,8 +60,10 @@ const meta = {
 				type: {
 					summary: 'boolean',
 				},
+				defaultValue: {
+					summary: 'false',
+				},
 			},
-			defaultValue: false,
 		},
 		'fileSizeMax': {
 			description: 'Taille maximale des fichiers en octets',
@@ -68,8 +72,10 @@ const meta = {
 				type: {
 					summary: 'number',
 				},
+				defaultValue: {
+					summary: '10485760',
+				},
 			},
-			defaultValue: 10485760,
 		},
 		'fileSizeUnits': {
 			description: 'Unité de taille des fichiers',
