@@ -6,7 +6,7 @@ import { locales as defaultLocales } from './locales'
 import type { DeepPartial } from '@/utils/locales/mergeLocales'
 import type { SyDatePickerVisualProps } from './SyDatePickerVisual/SyDatePickerVisualProps'
 
-export type SyDatePickerRange = [Date, Date]
+export type SyDatePickerRange = [Date, Date | undefined]
 export type SyDatePickerMultiple = Date[]
 export type SyDatePickerMode = 'single' | 'range' | 'multiple'
 // The model's empty value follows the Vuetify convention: a cleared field emits `null`.

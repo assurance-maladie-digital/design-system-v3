@@ -9,7 +9,7 @@ import type { FeaturedDaysInWeek } from './useCalendar'
  */
 export default function useSelectedRange(
 	selectRange: MaybeRefOrGetter<boolean | undefined>,
-	selectedRange: MaybeRefOrGetter<[Date, Date] | undefined>,
+	selectedRange: MaybeRefOrGetter<[Date | undefined, Date | undefined] | undefined>,
 	locales: ComputedRef<typeof defaultLocales>,
 	locale: MaybeRefOrGetter<string>,
 ) {
@@ -26,7 +26,7 @@ export default function useSelectedRange(
 	/** Screen reader announcement of the selected range */
 	const rangeAnnouncement = computed(() => {
 		const range = toValue(selectedRange)
-		if (!range) return ''
+		if (!range || !range[0] || !range[1]) return ''
 		const [start, end] = range
 		return locales.value.rangeSelected(
 			start.toLocaleDateString(toValue(locale)),

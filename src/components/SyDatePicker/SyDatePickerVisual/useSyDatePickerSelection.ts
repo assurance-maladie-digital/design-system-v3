@@ -1,11 +1,5 @@
-import { computed, type Ref } from 'vue'
+import { computed, ref, watch, type Ref } from 'vue'
 import type { SyDatePickerMode, SyDatePickerRange, SyDatePickerValue } from '../types'
-
-function isDateRange(value: unknown): value is SyDatePickerRange {
-	return Array.isArray(value)
-		&& value.length === 2
-		&& value.every(date => date instanceof Date)
-}
 
 export interface UseSyDatePickerSelectionParams {
 	modelValue: Ref<SyDatePickerValue>
@@ -25,14 +19,24 @@ export function useSyDatePickerSelection({
 		return Array.isArray(value) ? value[0] : (value ?? undefined)
 	})
 
-	/**
-	 * `selectedDateRange` exposes the actual range only when the component is in range mode.
-	 * It keeps the list shape expected by the calendar for range highlighting.
-	 */
-	const selectedDateRange = computed<SyDatePickerRange | undefined>(() => {
-		const value = modelValue.value
-		return mode.value === 'range' && isDateRange(value) ? value : undefined
-	})
+	function isRange(value: unknown): value is SyDatePickerRange {
+		return Array.isArray(value) && value.length === 2 && (value[0] instanceof Date) && (value[1] instanceof Date || value[1] === undefined)
+	}
+
+	const selectedDateRange = ref<SyDatePickerRange | undefined>(undefined)
+
+	watch(
+		modelValue,
+		(value) => {
+			if (mode.value === 'range' && isRange(value)) {
+				selectedDateRange.value = value
+			}
+			else {
+				selectedDateRange.value = undefined
+			}
+		},
+		{ immediate: true },
+	)
 
 	/**
 	 * `selectedDates` is the flattened form expected by the day cell selection logic.
@@ -40,10 +44,11 @@ export function useSyDatePickerSelection({
 	 */
 	const selectedDates = computed<Date[]>(() => {
 		if (mode.value === 'range') {
-			return selectedDateRange.value ? [...selectedDateRange.value] : []
+			return selectedDateRange.value ? [...selectedDateRange.value.filter((date): date is Date => date instanceof Date)] : []
 		}
 		if (mode.value === 'multiple') {
-			return Array.isArray(modelValue.value) ? [...modelValue.value] : []
+			const value: unknown = modelValue.value
+			return Array.isArray(value) ? value.filter((date): date is Date => date instanceof Date) : []
 		}
 		return selectedDate.value ? [selectedDate.value] : []
 	})

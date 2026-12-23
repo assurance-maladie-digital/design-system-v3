@@ -1,16 +1,19 @@
 import { computed, nextTick, ref, toValue, type MaybeRefOrGetter } from 'vue'
 import type { Ref } from 'vue'
 import { getISODatePart, parseISODatePart } from './utils'
-import useRangeSelection from './useRangeSelection'
+import useRangeSelection, { type RangeSelection } from './useRangeSelection'
 
+/**
+ * Handle keyboard navigation, focus management and range selection interactions for a calendar grid.
+ */
 export default function useInteractions(
 	displayedMonth: Ref<Date | undefined>,
-	selection: Ref<Date[] | undefined>,
+	selection: Ref<Date[] | RangeSelection | undefined>,
 	rootElement: Ref<HTMLElement | undefined>,
 	selectRange: MaybeRefOrGetter<boolean | undefined>,
 	emits: {
 		(event: 'click:day', value: Date): void
-		(event: 'update:selectedRange', value: [Date, Date]): void
+		(event: 'update:selectedRange', value: RangeSelection): void
 	},
 	isDateDisabled: MaybeRefOrGetter<((date: Date) => boolean) | undefined> = undefined,
 ) {
@@ -55,8 +58,8 @@ export default function useInteractions(
 		},
 	})
 
-	/** Focus a day, displaying its month if it is outside the displayed one */
-	function focusDay(date: Date) {
+	/** Set the cursor on the given day, displaying its month if it is outside the displayed one */
+	function setCursor(date: Date) {
 		focusedDay.value = getISODatePart(date)
 		if (isOutsideDisplayedMonth(date)) {
 			displayedMonth.value = date
@@ -66,13 +69,13 @@ export default function useInteractions(
 	function moveFocusedDayBy(days: number) {
 		const currentFocusedDate = parseISODatePart(focusedDay.value)
 		currentFocusedDate.setDate(currentFocusedDate.getDate() + days)
-		focusDay(currentFocusedDate)
+		setCursor(currentFocusedDate)
 		moveFocusToFocusedDay()
 	}
 
 	function firstDay() {
 		const date = parseISODatePart(firstDayOfDisplayedMonth.value)
-		focusDay(date)
+		setCursor(date)
 		moveFocusToFocusedDay()
 	}
 
@@ -80,7 +83,7 @@ export default function useInteractions(
 		const date = parseISODatePart(firstDayOfDisplayedMonth.value)
 		date.setMonth(date.getMonth() + 1)
 		date.setDate(0)
-		focusDay(date)
+		setCursor(date)
 		moveFocusToFocusedDay()
 	}
 
@@ -104,11 +107,12 @@ export default function useInteractions(
 		isSelecting,
 		previewedRange,
 		previewRange,
-		selectDay,
-		cancelSelection,
+		selectDay: selectDayOfRange,
 	} = useRangeSelection(
 		selectRange,
-		range => emits('update:selectedRange', range),
+		selection,
+		onSelect => emits('update:selectedRange', onSelect),
+		setFocusOnDay,
 	)
 
 	/** Arrows move the focus: the pending range preview follows it (focusin binding) */
@@ -126,7 +130,6 @@ export default function useInteractions(
 		'Escape': (event) => {
 			if (!isSelecting.value) return
 			event.stopPropagation()
-			cancelSelection()
 		},
 	}
 
@@ -141,14 +144,22 @@ export default function useInteractions(
 
 	function click(date: Date) {
 		if (toValue(isDateDisabled)?.(date) ?? false) return
-		focusDay(date)
+		setCursor(date)
 		emits('click:day', date)
-		selectDay(date)
+		selectDayOfRange(date)
+	}
+
+	/**
+	 * Set the cursor on the given day, displaying its month if it is outside the displayed one and focusing the cell.
+	 */
+	function setFocusOnDay(date: Date) {
+		setCursor(date)
+		moveFocusToFocusedDay()
 	}
 
 	return {
 		focusedDay,
-		focusDay,
+		setFocusOnDay,
 		firstDayOfDisplayedMonth,
 		keyboardInteractions,
 		click,

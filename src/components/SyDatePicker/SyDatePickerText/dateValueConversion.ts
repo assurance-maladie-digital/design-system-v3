@@ -39,7 +39,8 @@ function toZeroPaddedFormat(format: string): string {
 		.replace(/MM|M/g, token => token === 'M' ? 'MM' : token)
 }
 
-function formatDate(date: Date, format: string, locale: string, dayjsLocale: DayjsLocale): string {
+function formatDate(date: Date | undefined, format: string, locale: string, dayjsLocale: DayjsLocale): string {
+	if (!date) return ''
 	// Instance-level .locale(object) applies the generated locale without leaking
 	// it into dayjs' global state, and registers it under its language code
 	return dayjs(date).locale(toGeneratedLocale(locale, dayjsLocale)).format(format)
@@ -84,7 +85,8 @@ function isDateValue(value: unknown): value is Date {
 function isDateRange(value: unknown): value is SyDatePickerRange {
 	return Array.isArray(value)
 		&& value.length === 2
-		&& value.every(isDateValue)
+		&& value[0] instanceof Date
+		&& (value[1] instanceof Date || value[1] === undefined)
 }
 
 function isDateMultiple(value: unknown): value is SyDatePickerMultiple {
@@ -123,7 +125,7 @@ export function parseValue(mode: SyDatePickerMode, value: string | null, inputFo
 
 export function sameValue(mode: SyDatePickerMode, a: SyDatePickerValue, b: SyDatePickerValue): boolean {
 	if (mode === 'range') {
-		return isDateRange(a) && isDateRange(b) && a[0].getTime() === b[0].getTime() && a[1].getTime() === b[1].getTime()
+		return isDateRange(a) && isDateRange(b) && a[0].getTime() === b[0].getTime() && a[1]?.getTime() === b[1]?.getTime()
 	}
 	if (mode === 'multiple') {
 		return isDateMultiple(a) && isDateMultiple(b) && a.length === b.length && a.every((date, index) => {

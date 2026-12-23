@@ -6,10 +6,11 @@
 	import useInteractions from './useInteractions'
 	import useMonthTransition from './useMonthTransition'
 	import useSelectedRange from './useSelectedRange'
+	import type { RangeSelection } from './useRangeSelection'
 
 	const props = defineProps<{
 		selectedDays?: Date[]
-		selectedRange?: [Date, Date]
+		selectedRange?: RangeSelection
 		ariaLabelledby?: string
 		selectRange?: boolean
 		locales?: typeof defaultLocales
@@ -20,7 +21,7 @@
 
 	const emits = defineEmits<{
 		'click:day': [value: Date]
-		'update:selectedRange': [value: [Date, Date]]
+		'update:selectedRange': [value: RangeSelection]
 	}>()
 
 	const displayedMonth = defineModel<Date | undefined>('displayedMonth')

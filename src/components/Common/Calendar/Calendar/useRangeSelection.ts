@@ -1,5 +1,7 @@
-import { computed, ref, toValue, type MaybeRefOrGetter } from 'vue'
+import { computed, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
 import { getISODatePart, type ISODate } from './utils'
+
+export type RangeSelection = [Date, Date | undefined]
 
 /**
  * Managing the state of an in-progress date range selection: pending
@@ -7,10 +9,24 @@ import { getISODatePart, type ISODate } from './utils'
  */
 export default function useRangeSelection(
 	enabled: MaybeRefOrGetter<boolean | undefined>,
-	onSelect: (range: [Date, Date]) => void,
+	currentSelection: Ref<Date[] | RangeSelection | undefined>,
+	onSelect: (range: RangeSelection) => void,
+	setFocusOnDay: (date: Date) => void,
 ) {
 	/** First boundary picked by the user, while the selection is in progress */
-	const anchor = ref<Date | null>(null)
+	const anchor = computed<Date | null>(() => {
+		if (!toValue(enabled)) return null
+		const selection = toValue(currentSelection)
+		if (!selection || selection.length === 0 || !selection[0] || selection[1]) return null
+		return selection[0]
+	})
+
+	/** If the anchor is externaly updated, set the view and the focus on it */
+	watch(anchor, (newAnchor) => {
+		if (newAnchor) {
+			setFocusOnDay(newAnchor)
+		}
+	})
 
 	/** Day previewed as the second boundary, under the pointer or the keyboard focus */
 	const previewedDay = ref<Date | null>(null)
@@ -31,22 +47,20 @@ export default function useRangeSelection(
 		previewedDay.value = day
 	}
 
-	/** Cancel the pending range selection, no-op if none is in progress */
-	function cancelSelection() {
-		anchor.value = null
-		previewedDay.value = null
-	}
-
-	/** First call sets the range anchor, second call emits the ordered range */
+	/** Select the bondaries of the range */
 	function selectDay(date: Date) {
-		if (!toValue(enabled)) return
-		const start = anchor.value
-		if (!start) {
-			anchor.value = date
+		if (!toValue(enabled)) {
 			return
 		}
-		onSelect(date < start ? [date, start] : [start, date])
-		cancelSelection()
+		if (anchor.value) {
+			const start = anchor.value
+			const end = date
+			onSelect(start <= end ? [start, end] : [end, start])
+		}
+		else {
+			onSelect([date, undefined])
+		}
+		previewRange(null)
 	}
 
 	return {
@@ -54,6 +68,5 @@ export default function useRangeSelection(
 		previewedRange,
 		previewRange,
 		selectDay,
-		cancelSelection,
 	}
 }

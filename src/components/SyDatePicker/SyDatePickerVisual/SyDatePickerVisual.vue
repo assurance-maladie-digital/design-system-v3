@@ -87,6 +87,8 @@
 		modelValue: toRef(props, 'modelValue'),
 		readonly: toRef(props, 'readonly'),
 		disabled: toRef(props, 'disabled'),
+		isDateDisabled: toRef(props, 'isDateDisabled'),
+		selectedDateRange: selectedDateRange,
 		onUpdateModelValue: value => emits('update:modelValue', value),
 		close: () => { open.value = false },
 	})
