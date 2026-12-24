@@ -160,8 +160,7 @@
 		return items
 			.filter(item => !item.hidden)
 			.filter(item =>
-				!vuetifyTheme.name.value || !item.theme || item.theme === vuetifyTheme.name.value,
-			)
+				!vuetifyTheme.name.value || !item.theme || item.theme === vuetifyTheme.name.value)
 	}
 
 	const fontStyle = computed(() => ({

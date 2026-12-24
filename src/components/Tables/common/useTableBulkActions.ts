@@ -58,8 +58,7 @@ export function useTableBulkActions({
 	const showBulkActions = computed<boolean>(() =>
 		toValue(showSelect) === true
 		&& selectedItems.value.length > 0
-		&& toValue(hasBulkActionsSlot) === true,
-	)
+		&& toValue(hasBulkActionsSlot) === true)
 
 	return {
 		selectedItems,

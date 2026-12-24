@@ -85,13 +85,11 @@ export function useTableEditing({ getItemValue, headers, editable, hasEditSlot }
 	const editableHeaderColumns = computed<string[]>(() =>
 		(toValue(headers) ?? [])
 			.filter(header => header.editable && (header.key ?? header.value))
-			.map(header => String(header.key ?? header.value)),
-	)
+			.map(header => String(header.key ?? header.value)))
 
 	// Colonnes éditables en inline (uniquement si le tableau est `editable`)
 	const editableColumns = computed<string[]>(() =>
-		toValue(editable) ? editableHeaderColumns.value : [],
-	)
+		toValue(editable) ? editableHeaderColumns.value : [])
 
 	// Colonnes déjà signalées (évite de spammer la console à chaque édition)
 	const warnedColumns = new Set<string>()

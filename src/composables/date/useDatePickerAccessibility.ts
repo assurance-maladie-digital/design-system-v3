@@ -493,8 +493,7 @@ const applyOptionGridStructure = (
 
 	const activeIndex = gridcells.findIndex(cell =>
 		cell.getAttribute('aria-selected') === 'true'
-		|| cell.querySelector('.v-btn--active') !== null,
-	)
+		|| cell.querySelector('.v-btn--active') !== null)
 	const fallbackIndex = activeIndex >= 0 ? activeIndex : 0
 
 	gridcells.forEach((cell, index) => {
@@ -549,12 +548,10 @@ const applyGridSemantics = (pickerEl: HTMLElement) => {
 		)
 
 		const weekdayCells = allChildren.filter(cell =>
-			cell.classList.contains('v-date-picker-month__weekday'),
-		)
+			cell.classList.contains('v-date-picker-month__weekday'))
 
 		const dayCells = allChildren.filter(cell =>
-			!cell.classList.contains('v-date-picker-month__weekday'),
-		)
+			!cell.classList.contains('v-date-picker-month__weekday'))
 
 		const colCount = weekdayCells.length || 7
 

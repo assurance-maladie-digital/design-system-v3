@@ -98,8 +98,7 @@ export function useFormValidation() {
 		// Valider tous les composants et collecter les résultats
 		const results = await Promise.all(
 			validatableComponents.value.map(component =>
-				Promise.resolve(component.validateOnSubmit()),
-			),
+				Promise.resolve(component.validateOnSubmit())),
 		)
 
 		// Retourner true uniquement si tous les composants sont valides
@@ -134,8 +133,7 @@ export function useFormValidation() {
 	 * le recalcul du v-model.
 	 */
 	const hasDisplayedError = computed<boolean>(() => validatableComponents.value.some(component =>
-		component.valide === false && component.isPristine === false,
-	))
+		component.valide === false && component.isPristine === false))
 
 	/**
 	 * Calcule la valeur globale du formulaire en combinant les validations custom et Vuetify.

@@ -19,8 +19,7 @@ const accessibleSySelectStub = {
 			</select>
 		</div>
 	`,
-	props: ['modelValue', 'label', 'items', 'clearable', 'density', 'hideDetails', 'hideMessages',
-		'disableErrorHandling', 'variant', 'bgColor', 'multiple', 'chips'],
+	props: ['modelValue', 'label', 'items', 'clearable', 'density', 'hideDetails', 'hideMessages', 'disableErrorHandling', 'variant', 'bgColor', 'multiple', 'chips'],
 	emits: ['update:modelValue', 'click:clear'],
 	setup() {
 		const inputId = `select-stub-${useId()}`

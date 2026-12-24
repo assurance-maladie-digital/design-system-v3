@@ -27,8 +27,7 @@ export function useCaptchaValidation(params: {
 	validateOn?: Ref<ValidateOn | undefined>
 	focused: Ref<boolean>
 	locales: Ref<typeof defaultLocales>
-},
-) {
+}) {
 	const defaultRules = computed<SyValidationRule[]>(() => params.required.value
 		? [{
 				type: 'required',
@@ -37,8 +36,7 @@ export function useCaptchaValidation(params: {
 					fieldIdentifier: params.label.value,
 				},
 			}]
-		: [],
-	)
+		: [])
 
 	// Un captcha rempli n'est pas « valide » pour autant : la réponse doit être vérifiée.
 	// On n'autorise donc le succès que s'il existe une source de succès explicite
@@ -48,8 +46,7 @@ export function useCaptchaValidation(params: {
 		(params.customSuccessRules.value?.length ?? 0) > 0
 		|| (params.customRules.value ?? []).some(rule => !!rule.options?.successMessage)
 		|| (params.successMessages.value?.length ?? 0) > 0
-		|| params.hasSuccessProp.value,
-	)
+		|| params.hasSuccessProp.value)
 
 	const { validate, clearValidation, errors, warnings, successes, hasError, hasWarning, hasSuccess } = useValidation({
 		modelValue: params.modelValue,

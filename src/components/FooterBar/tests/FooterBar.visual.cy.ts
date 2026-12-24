@@ -67,14 +67,12 @@ describe('FooterBar - Visual regression tests', () => {
 		// et des couleurs du thème Vuetify ap (classe v-theme--ap).
 		cy.mountWithVuetify(defineComponent({
 			setup() {
-				return () => h('div', { class: 'v-theme--ap theme-ap' },
-					h(FooterBar, null, {
-						prepend: () => h('li', { class: 'd-flex mx-4' }, h('img', {
-							src: imgUrl,
-							alt: 'au 3608 : Service gratuit + prix appel',
-						})),
-					}),
-				)
+				return () => h('div', { class: 'v-theme--ap theme-ap' }, h(FooterBar, null, {
+					prepend: () => h('li', { class: 'd-flex mx-4' }, h('img', {
+						src: imgUrl,
+						alt: 'au 3608 : Service gratuit + prix appel',
+					})),
+				}))
 			},
 		}))
 

@@ -72,8 +72,7 @@
 	})
 
 	const generatedLabel = computed(() =>
-		(props.label || '') + (props.displayAsterisk ? ' *' : ''),
-	)
+		(props.label || '') + (props.displayAsterisk ? ' *' : ''))
 
 	// Utilisation du composable de validation dédié
 	const {
@@ -88,8 +87,7 @@
 	} = useSyRadioGroupValidation(props, model, focused, locales)
 
 	const hasMessages = computed(() =>
-		errors.value.length > 0 || warnings.value.length > 0 || successes.value.length > 0,
-	)
+		errors.value.length > 0 || warnings.value.length > 0 || successes.value.length > 0)
 
 	const showHelpTextAsMessage = computed(() => !!props.helpText && !hasMessages.value)
 	const showHelpTextBelow = computed(() => !!props.helpText && hasMessages.value && props.hideDetails !== true)

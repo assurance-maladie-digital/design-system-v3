@@ -1,14 +1,52 @@
 // Liste blanche : tout ce qui n'y figure pas est retiré. Le HTML des notes de release
 // vient de l'API GitHub et ne doit jamais pouvoir exécuter de script dans Storybook.
 const ALLOWED_TAGS = new Set([
-	'a', 'b', 'blockquote', 'br', 'code', 'del', 'details', 'em', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-	'hr', 'i', 'img', 'li', 'ol', 'p', 'pre', 's', 'strong', 'summary', 'table', 'tbody', 'td',
-	'th', 'thead', 'tr', 'ul',
+	'a',
+	'b',
+	'blockquote',
+	'br',
+	'code',
+	'del',
+	'details',
+	'em',
+	'h1',
+	'h2',
+	'h3',
+	'h4',
+	'h5',
+	'h6',
+	'hr',
+	'i',
+	'img',
+	'li',
+	'ol',
+	'p',
+	'pre',
+	's',
+	'strong',
+	'summary',
+	'table',
+	'tbody',
+	'td',
+	'th',
+	'thead',
+	'tr',
+	'ul',
 ])
 
 // Supprimées avec leur contenu, qui n'a pas de sens une fois la balise retirée.
 const DROPPED_TAGS = new Set([
-	'iframe', 'math', 'noscript', 'object', 'embed', 'script', 'style', 'svg', 'template', 'textarea', 'title',
+	'iframe',
+	'math',
+	'noscript',
+	'object',
+	'embed',
+	'script',
+	'style',
+	'svg',
+	'template',
+	'textarea',
+	'title',
 ])
 
 const ALLOWED_ATTRIBUTES = new Set(['align', 'alt', 'colspan', 'href', 'rowspan', 'src', 'title'])

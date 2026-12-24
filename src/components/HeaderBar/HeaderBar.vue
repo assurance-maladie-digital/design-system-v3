@@ -36,30 +36,29 @@
 	}>()
 
 	const props = withDefaults(defineProps<{
-			/** Keep the header visible */
-			sticky?: boolean
-			/**
-			 * Show the header at sticky only when the user scroll up in mobile
-			 * Need 'sticky' at true,
-			 */
-			hideWhenDown?: boolean
-			homeLink?: {
-				'aria-label'?: string
-				'to'?: RouteLocationRaw
-				'href'?: string
-			}
-			width?: string | number
-		} & LogoProps>(),
-		{
-			sticky: true,
-			hideWhenDown: false,
-			homeAriaLabel: locales.homeAriaLabel,
-			serviceTitle: undefined,
-			serviceSubtitle: undefined,
-			homeLink: undefined,
-			width: '1712px',
-			headingLevelTitle: 1,
-		})
+		/** Keep the header visible */
+		sticky?: boolean
+		/**
+		 * Show the header at sticky only when the user scroll up in mobile
+		 * Need 'sticky' at true,
+		 */
+		hideWhenDown?: boolean
+		homeLink?: {
+			'aria-label'?: string
+			'to'?: RouteLocationRaw
+			'href'?: string
+		}
+		width?: string | number
+	} & LogoProps>(), {
+		sticky: true,
+		hideWhenDown: false,
+		homeAriaLabel: locales.homeAriaLabel,
+		serviceTitle: undefined,
+		serviceSubtitle: undefined,
+		homeLink: undefined,
+		width: '1712px',
+		headingLevelTitle: 1,
+	})
 
 	function registerHeaderMenu(childMenuStatus: DeepReadonly<Ref<boolean>>) {
 		watch(childMenuStatus, (newVal) => {

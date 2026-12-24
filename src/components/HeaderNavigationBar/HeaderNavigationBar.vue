@@ -10,54 +10,53 @@
 	import type { NavigationItem } from './types'
 
 	const props = withDefaults(defineProps<CustomizableOptions & {
-			homeAriaLabel?: string
-			serviceTitle?: string
-			serviceSubtitle?: string
-			homeLink?: {
-				ariaLabel?: string
-				to?: RouteLocationRaw
-				href?: string
-			}
-			/** Keep the header visible */
-			sticky?: boolean
-			/**
-			 * Show the header at sticky only when the user scroll up in mobile
-			 * Need 'sticky' at true,
-			 */
-			hideWhenDown?: boolean
-			/**
-			 * The number of item to shown in the horizontal menu before using
-			 * the Burger menu (default: 6)
-			 */
-			maxHorizontalMenuItems?: number
-			/**
-			 * The items to show in the horizontal menu
-			 */
-			items?: NavigationItem[]
-			/** Si activé, une confirmation sera demandée avant de changer d'onglet */
-			confirmTabChange?: boolean
-			/** Message affiché dans la boîte de dialogue de confirmation (accepte un booléen pour rétrocompatibilité) */
-			confirmationMessage?: string | boolean
-			/** Largeur interne */
-			width?: string
-			headingLevelTitle?: 1 | 2 | 3 | 4 | 5 | 6
-		}>(),
-		{
-			// Confirmation related defaults
-			confirmTabChange: false,
-			confirmationMessage: undefined,
-			// Navigation related defaults
-			homeAriaLabel: undefined,
-			serviceTitle: undefined,
-			serviceSubtitle: undefined,
-			homeLink: undefined,
-			sticky: true,
-			hideWhenDown: false,
-			maxHorizontalMenuItems: 6,
-			items: undefined,
-			width: '1712px',
-			headingLevelTitle: 1,
-		})
+		homeAriaLabel?: string
+		serviceTitle?: string
+		serviceSubtitle?: string
+		homeLink?: {
+			ariaLabel?: string
+			to?: RouteLocationRaw
+			href?: string
+		}
+		/** Keep the header visible */
+		sticky?: boolean
+		/**
+		 * Show the header at sticky only when the user scroll up in mobile
+		 * Need 'sticky' at true,
+		 */
+		hideWhenDown?: boolean
+		/**
+		 * The number of item to shown in the horizontal menu before using
+		 * the Burger menu (default: 6)
+		 */
+		maxHorizontalMenuItems?: number
+		/**
+		 * The items to show in the horizontal menu
+		 */
+		items?: NavigationItem[]
+		/** Si activé, une confirmation sera demandée avant de changer d'onglet */
+		confirmTabChange?: boolean
+		/** Message affiché dans la boîte de dialogue de confirmation (accepte un booléen pour rétrocompatibilité) */
+		confirmationMessage?: string | boolean
+		/** Largeur interne */
+		width?: string
+		headingLevelTitle?: 1 | 2 | 3 | 4 | 5 | 6
+	}>(), {
+		// Confirmation related defaults
+		confirmTabChange: false,
+		confirmationMessage: undefined,
+		// Navigation related defaults
+		homeAriaLabel: undefined,
+		serviceTitle: undefined,
+		serviceSubtitle: undefined,
+		homeLink: undefined,
+		sticky: true,
+		hideWhenDown: false,
+		maxHorizontalMenuItems: 6,
+		items: undefined,
+		width: '1712px',
+		headingLevelTitle: 1,
+	})
 
 	// Définition des événements émis
 	const emit = defineEmits(['confirm-tab-change'])

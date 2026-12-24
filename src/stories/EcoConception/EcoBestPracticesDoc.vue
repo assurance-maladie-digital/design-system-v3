@@ -9,13 +9,13 @@
 	import SyCheckBoxGroup from '@/components/Customs/SyCheckBoxGroup/SyCheckBoxGroup.vue'
 	import SyPagination from '@/components/Customs/SyPagination/SyPagination.vue'
 
-	type Audience
-		= | 'UX / UI'
-			| 'Dev Front'
-			| 'Dev Back'
-			| 'Stratégie'
-			| 'Cadrage / Architecture'
-			| 'Run / Maintenance'
+	type Audience =
+		| 'UX / UI'
+		| 'Dev Front'
+		| 'Dev Back'
+		| 'Stratégie'
+		| 'Cadrage / Architecture'
+		| 'Run / Maintenance'
 	type PracticeLevel = 'level1' | 'level2'
 
 	type PlaceholderLevel = 'level1' | 'level2'
@@ -94,9 +94,7 @@
 					h(block.list ? 'li' : 'span', line.split(/(\*\*[^*]+\*\*)/g).map((part) => {
 						const strong = part.startsWith('**') && part.endsWith('**')
 						return strong ? h('strong', part.slice(2, -2)) : part
-					})),
-				)),
-			))
+					}))))))
 		},
 	})
 
@@ -282,8 +280,7 @@
 
 		return audiences.length > 0
 			&& audiences.every(audience =>
-				audiencesWithoutPractices.includes(audience),
-			)
+				audiencesWithoutPractices.includes(audience))
 	})
 
 	const placeholderCards = computed<PlaceholderCard[]>(() => {

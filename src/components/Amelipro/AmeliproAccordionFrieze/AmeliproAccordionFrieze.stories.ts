@@ -235,8 +235,7 @@ export const Default: Story = {
 			const items = args.items ?? []
 
 			const slotNames = items.map((item, index) =>
-				`amelipro-accordion-frieze-id-slot-slide-${index}-item-${item.uniqueId}`,
-			)
+				`amelipro-accordion-frieze-id-slot-slide-${index}-item-${item.uniqueId}`)
 
 			return { slotNames, args }
 		},

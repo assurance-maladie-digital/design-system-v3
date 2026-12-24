@@ -484,7 +484,8 @@ export const DefaultSlot: Story = {
 		'hideAlert': false,
 		'modelValue': 2,
 		'freeTextLabel': 'Pouvez-vous nous en dire plus ?',
-		'onUpdate:modelValue': fn() },
+		'onUpdate:modelValue': fn(),
+	},
 	render: (args) => {
 		return {
 			components: { RatingPicker, RecommendedAccessibilityStoryNotice, VBtn, VSpacer, SyTextArea },

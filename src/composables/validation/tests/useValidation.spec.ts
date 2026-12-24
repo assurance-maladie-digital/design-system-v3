@@ -33,7 +33,9 @@ describe('useValidation', () => {
 			resolveRule = resolve
 		})
 		const rule = { type: 'custom', options: {
-			validate: () => pending, message: 'Message obsolète', successMessage: 'Succès obsolète',
+			validate: () => pending,
+			message: 'Message obsolète',
+			successMessage: 'Succès obsolète',
 		} }
 		const validation = useValidation({ showSuccessMessages: true })
 		const result = validation.validateField('date', [], kind === 'warning' ? [rule] : [], kind === 'success' ? [rule] : [])

@@ -55,7 +55,8 @@ const meta = {
 		},
 		'dialCodeModel': {
 			control: 'string',
-			description: 'Valeur de l\'indicatif pays sélectionné. Peut être une chaîne (ex : "+33") ou un objet indicatif complet (ex : { code: "+33", country: "France", abbreviation: "FR" }).' },
+			description: 'Valeur de l\'indicatif pays sélectionné. Peut être une chaîne (ex : "+33") ou un objet indicatif complet (ex : { code: "+33", country: "France", abbreviation: "FR" }).',
+		},
 		'outlined': {
 			control: 'boolean',
 			description: 'Affiche les champs avec une bordure.',
@@ -94,7 +95,8 @@ const meta = {
 	mask?: string
 	phoneLength?: number
 }[]
-` },
+`,
+				},
 			},
 			control: 'object',
 			description: 'Permet d\'ajouter des indicatifs à la liste pre-existante',

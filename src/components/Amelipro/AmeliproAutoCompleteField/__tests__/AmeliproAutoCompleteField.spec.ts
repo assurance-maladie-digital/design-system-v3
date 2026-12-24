@@ -174,7 +174,8 @@ describe('AmeliproAutoCompleteField', () => {
 
 		beforeEach(() => {
 			vueWrapper = shallowMount(AmeliproAutoCompleteField, {
-				props: requiredPropValues(), global: {
+				props: requiredPropValues(),
+				global: {
 					stubs: { VAutocomplete: VAutocompleteMock },
 				},
 			})

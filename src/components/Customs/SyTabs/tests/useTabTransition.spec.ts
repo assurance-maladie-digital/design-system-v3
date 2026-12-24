@@ -71,7 +71,15 @@ describe('useTabTransition', () => {
 		it('remet xPosition et width à 0 si aucun bouton actif n\'existe', async () => {
 			const container = document.createElement('div')
 			vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
-				left: 0, width: 500, top: 0, right: 500, bottom: 0, height: 0, x: 0, y: 0, toJSON: () => ({}),
+				left: 0,
+				width: 500,
+				top: 0,
+				right: 500,
+				bottom: 0,
+				height: 0,
+				x: 0,
+				y: 0,
+				toJSON: () => ({}),
 			} as DOMRect)
 
 			const wrapper = mount(makeComponent(container))
@@ -109,13 +117,37 @@ describe('useTabTransition', () => {
 			btn1.classList.add('sy-tabs__button--active')
 
 			vi.spyOn(btn1, 'getBoundingClientRect').mockReturnValue({
-				left: 50, width: 100, top: 0, right: 150, bottom: 0, height: 0, x: 50, y: 0, toJSON: () => ({}),
+				left: 50,
+				width: 100,
+				top: 0,
+				right: 150,
+				bottom: 0,
+				height: 0,
+				x: 50,
+				y: 0,
+				toJSON: () => ({}),
 			} as DOMRect)
 			vi.spyOn(btn2, 'getBoundingClientRect').mockReturnValue({
-				left: 200, width: 150, top: 0, right: 350, bottom: 0, height: 0, x: 200, y: 0, toJSON: () => ({}),
+				left: 200,
+				width: 150,
+				top: 0,
+				right: 350,
+				bottom: 0,
+				height: 0,
+				x: 200,
+				y: 0,
+				toJSON: () => ({}),
 			} as DOMRect)
 			vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
-				left: 0, width: 500, top: 0, right: 500, bottom: 0, height: 0, x: 0, y: 0, toJSON: () => ({}),
+				left: 0,
+				width: 500,
+				top: 0,
+				right: 500,
+				bottom: 0,
+				height: 0,
+				x: 0,
+				y: 0,
+				toJSON: () => ({}),
 			} as DOMRect)
 
 			container.appendChild(btn1)
@@ -165,7 +197,15 @@ describe('useTabTransition', () => {
 
 			const btn = el.querySelector('.sy-tabs__button--active') as HTMLButtonElement
 			vi.spyOn(btn, 'getBoundingClientRect').mockReturnValue({
-				left: 100, width: 200, top: 0, right: 300, bottom: 0, height: 0, x: 100, y: 0, toJSON: () => ({}),
+				left: 100,
+				width: 200,
+				top: 0,
+				right: 300,
+				bottom: 0,
+				height: 0,
+				x: 100,
+				y: 0,
+				toJSON: () => ({}),
 			} as DOMRect)
 
 			window.dispatchEvent(new Event('resize'))
