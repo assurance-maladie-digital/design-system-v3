@@ -26,8 +26,7 @@ export function useSyAutocompleteValidation(
 						allowFalse: true,
 					},
 				}]
-			: [],
-	)
+			: [])
 
 	const { validate, clearValidation, errors, warnings, successes, hasError, hasWarning, hasSuccess } = useValidation({
 		modelValue,

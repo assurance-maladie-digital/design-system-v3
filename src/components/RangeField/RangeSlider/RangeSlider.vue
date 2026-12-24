@@ -24,7 +24,8 @@
 				step?: number | string
 				minLabel?: string
 				maxLabel?: string
-			}>(),
+			}
+		>(),
 		{
 			modelValue: () => [],
 			min: 0,

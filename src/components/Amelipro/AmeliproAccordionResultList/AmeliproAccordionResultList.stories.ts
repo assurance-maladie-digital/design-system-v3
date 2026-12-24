@@ -491,9 +491,7 @@ function onSortChange(val: 'asc' | 'desc') {
 			const sortOrder = ref<'asc' | 'desc'>('asc')
 			const sortedItems = computed(() =>
 				[...items].sort((a, b) =>
-					sortOrder.value === 'asc' ? a.id - b.id : b.id - a.id,
-				),
-			)
+					sortOrder.value === 'asc' ? a.id - b.id : b.id - a.id))
 			function onSortChange(val: 'asc' | 'desc') {
 				sortOrder.value = val
 			}

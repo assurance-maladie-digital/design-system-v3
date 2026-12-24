@@ -209,8 +209,7 @@
 	})
 
 	const isRulesType = computed(() =>
-		props.type === 'password' || props.type === 'email',
-	)
+		props.type === 'password' || props.type === 'email')
 
 	const rulesTitle = computed(() => {
 		if (props.type === 'password') return 'Votre mot de passe doit respecter les règles suivantes :'

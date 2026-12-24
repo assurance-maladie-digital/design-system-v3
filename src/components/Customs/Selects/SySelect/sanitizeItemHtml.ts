@@ -10,7 +10,17 @@ const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
 
 // Supprimées avec leur contenu, qui n'a pas de sens une fois la balise retirée.
 const DROPPED_TAGS = new Set([
-	'embed', 'iframe', 'math', 'noscript', 'object', 'script', 'style', 'svg', 'template', 'textarea', 'title',
+	'embed',
+	'iframe',
+	'math',
+	'noscript',
+	'object',
+	'script',
+	'style',
+	'svg',
+	'template',
+	'textarea',
+	'title',
 ])
 
 function rebuildChildren(source: Node, target: Node): void {

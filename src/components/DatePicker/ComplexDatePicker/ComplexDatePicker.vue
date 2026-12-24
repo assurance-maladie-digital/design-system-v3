@@ -1293,8 +1293,7 @@
 			syncOptionProxySelection('year', selectedYear)
 			const yearButtons = Array.from(rootEl.querySelectorAll<HTMLElement>('.v-date-picker-years [data-sy-date-picker-option="year"], .v-date-picker-years .v-btn'))
 			const selectedYearButton = yearButtons.find(button =>
-				(button.getAttribute('aria-label') ?? button.textContent?.trim() ?? '') === selectedYear,
-			)
+				(button.getAttribute('aria-label') ?? button.textContent?.trim() ?? '') === selectedYear)
 			if (selectedYearButton) {
 				selectedYearButton.focus({ preventScroll: true })
 				return true

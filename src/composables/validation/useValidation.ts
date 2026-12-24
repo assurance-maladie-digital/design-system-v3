@@ -17,11 +17,11 @@ type builtInDateRuleType
 type BuiltInNumberRuleType = 'min' | 'max'
 type BuiltInStringRuleType = 'minLength' | 'maxLength' | 'exactLength' | 'email' | 'matchPattern'
 type BuiltInRuleGeneralType = 'required' | 'custom'
-export type BuiltInRuleType
-	= | BuiltInRuleGeneralType
-		| BuiltInNumberRuleType
-		| BuiltInStringRuleType
-		| builtInDateRuleType
+export type BuiltInRuleType =
+	| BuiltInRuleGeneralType
+	| BuiltInNumberRuleType
+	| BuiltInStringRuleType
+	| builtInDateRuleType
 
 interface CustomValidationRule {
 	type: 'custom'
@@ -77,11 +77,9 @@ export function useValidation(options: ValidationOptions = { showSuccessMessages
 	const hasError = computed(() => errors.value.length > 0)
 	const hasWarning = computed(() => warnings.value.length > 0)
 	const hasSuccess = computed(() =>
-		successState.value && !hasError.value && !hasWarning.value,
-	)
+		successState.value && !hasError.value && !hasWarning.value)
 	const displaySuccesses = computed(() =>
-		unref(options.showSuccessMessages) !== false ? successes.value : [],
-	)
+		unref(options.showSuccessMessages) !== false ? successes.value : [])
 
 	const clearValidation = () => {
 		currentValidationToken++
@@ -146,8 +144,7 @@ export function useValidation(options: ValidationOptions = { showSuccessMessages
 	): ValidationResult | Promise<ValidationResult> => {
 		if (value instanceof Promise) {
 			return value.then(resolved =>
-				token !== currentValidationToken ? buildResult() : fn(resolved),
-			)
+				token !== currentValidationToken ? buildResult() : fn(resolved))
 		}
 		return fn(value)
 	}

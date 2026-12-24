@@ -744,7 +744,8 @@ export const WithWarning: Story = {
 		modelValue: { from: '20/12/2023', to: '21/12/2023' },
 		customWarningRules: [
 			{
-				type: 'notBeforeDate', options: {
+				type: 'notBeforeDate',
+				options: {
 					warningMessage: 'Attention : les dates sont antérieures au 02/01/2031',
 					date: '02/01/2031',
 					isWarning: true,

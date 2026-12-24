@@ -31,9 +31,20 @@ function setupValidation() {
 	const wrapper = mount(defineComponent({
 		setup() {
 			controller = useCustomValidation(
-				modelValue, customRules, ref([]), ref([]), errors, warnings, successes,
-				ref(true), ref('Date'), ref(false), ref(true), disableErrorHandling,
-				readonly, disabled,
+				modelValue,
+				customRules,
+				ref([]),
+				ref([]),
+				errors,
+				warnings,
+				successes,
+				ref(true),
+				ref('Date'),
+				ref(false),
+				ref(true),
+				disableErrorHandling,
+				readonly,
+				disabled,
 			)
 			return () => null
 		},

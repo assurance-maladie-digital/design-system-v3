@@ -170,8 +170,7 @@ const meta = {
 			control: 'text',
 			table: {
 				category: 'props',
-				type: { summary: 'string',
-				},
+				type: { summary: 'string' },
 				defaultValue: {
 					summary: 'Supprimer le fichier',
 				},

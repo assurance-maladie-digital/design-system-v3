@@ -54,8 +54,7 @@ const getFocusableElements = (root: HTMLElement): HTMLElement[] => {
 	return allFocusable.filter(el =>
 		!el.hasAttribute('disabled')
 		&& el.getAttribute('aria-hidden') !== 'true'
-		&& el.tabIndex !== -1,
-	)
+		&& el.tabIndex !== -1)
 }
 
 const getDayGridFocusTarget = (root: HTMLElement, getInitialFocusDate?: () => Date): HTMLElement | null => {
@@ -160,14 +159,12 @@ export function useDatePickerFocusTrap(options: UseDatePickerFocusTrapOptions) {
 		const targetYear = String(targetDate.getFullYear())
 		const yearButtons = Array.from(root.querySelectorAll<HTMLElement>(`.v-date-picker-years ${YEAR_PROXY_SELECTOR}`))
 		const matchingProxy = yearButtons.find(button =>
-			(button.getAttribute('aria-label') ?? button.textContent ?? '').trim() === targetYear,
-		)
+			(button.getAttribute('aria-label') ?? button.textContent ?? '').trim() === targetYear)
 		if (focusElement(matchingProxy ?? null)) return true
 
 		const fallbackButtons = Array.from(root.querySelectorAll<HTMLElement>('.v-date-picker-years .v-btn'))
 		const matchingYear = fallbackButtons.find(button =>
-			(button.getAttribute('aria-label') ?? button.textContent ?? '').trim() === targetYear,
-		)
+			(button.getAttribute('aria-label') ?? button.textContent ?? '').trim() === targetYear)
 		return focusElement(matchingYear ?? null)
 			|| focusElement(
 				root.querySelector<HTMLElement>('.v-date-picker-years [aria-selected="true"]')
@@ -260,12 +257,10 @@ export function useDatePickerFocusTrap(options: UseDatePickerFocusTrapOptions) {
 
 		if (currentIndex === -1 && active) {
 			const preceding = focusables.filter(el =>
-				Boolean(active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING),
-			)
+				Boolean(active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING))
 
 			const following = focusables.filter(el =>
-				Boolean(active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
-			)
+				Boolean(active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING))
 
 			if (event.shiftKey) {
 				const prev = preceding.at(-1) ?? lastFocusable

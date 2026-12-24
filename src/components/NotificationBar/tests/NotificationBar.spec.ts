@@ -124,9 +124,7 @@ describe('NotificationBar.vue', () => {
 		notificationServiceMock.notificationQueue.value = [notification]
 
 		// Mount the component
-		const wrapper = mount(NotificationBar,
-			{ props: { showAll: true } },
-		)
+		const wrapper = mount(NotificationBar, { props: { showAll: true } })
 		vi.runAllTimers()
 		await nextTick()
 

@@ -17,15 +17,7 @@ const accessibleDatePickerStub = {
 			<input :id="inputId" type="text" :aria-label="label" v-bind="$attrs" />
 		</div>
 	`,
-	props: ['modelValue', 'label', 'clearable', 'density', 'hideDetails', 'hideMessages',
-		'disableErrorHandling', 'variant', 'bgColor', 'placeholder', 'useCombinedMode',
-		'showWeekNumber', 'textFieldClasses', 'isValidateOnBlur',
-		'displayIcon', 'displayAppendIcon', 'noIcon', 'period', 'dateFormatReturn',
-		'format', 'headingLevel', 'formats', 'customRules', 'customWarningRules',
-		'customRulesSuccessMessage',
-		'showSuccessMessages', 'readOnly', 'disabled', 'required', 'displayError',
-		'displayPersistentErrorMessage', 'width', 'displayTodayButton',
-		'displayWeekendDays', 'displayHolidayDays', 'useTextFieldActivator'],
+	props: ['modelValue', 'label', 'clearable', 'density', 'hideDetails', 'hideMessages', 'disableErrorHandling', 'variant', 'bgColor', 'placeholder', 'useCombinedMode', 'showWeekNumber', 'textFieldClasses', 'isValidateOnBlur', 'displayIcon', 'displayAppendIcon', 'noIcon', 'period', 'dateFormatReturn', 'format', 'headingLevel', 'formats', 'customRules', 'customWarningRules', 'customRulesSuccessMessage', 'showSuccessMessages', 'readOnly', 'disabled', 'required', 'displayError', 'displayPersistentErrorMessage', 'width', 'displayTodayButton', 'displayWeekendDays', 'displayHolidayDays', 'useTextFieldActivator'],
 	emits: ['update:modelValue', 'focus', 'blur'],
 	setup() {
 		const inputId = `datepicker-stub-${useId()}`

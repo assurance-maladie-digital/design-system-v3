@@ -170,8 +170,7 @@
 	} = useSyTextAreaValidation(props, { internalValue, hasInteracted }, locales)
 
 	const computedLabel = computed(() =>
-		props.displayAsterisk && props.required ? `${props.label} *` : props.label,
-	)
+		props.displayAsterisk && props.required ? `${props.label} *` : props.label)
 
 	const hasMessages = computed(() => hasError.value || hasWarning.value || hasSuccess.value)
 
@@ -185,8 +184,7 @@
 	const counter = computed(() => props.counter === false ? undefined : props.counter)
 
 	const showClear = computed(() =>
-		props.clearable && !props.disabled && !props.readonly && !!internalValue.value,
-	)
+		props.clearable && !props.disabled && !props.readonly && !!internalValue.value)
 
 	function clearField() {
 		internalValue.value = ''

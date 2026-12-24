@@ -12,7 +12,7 @@ describe('useMouseSlide', () => {
 			const thumb = ref<HTMLElement | null>(null)
 
 			onMounted(() => {
-				const mockRect = vi.spyOn((track.value as HTMLElement), 'getBoundingClientRect')
+				const mockRect = vi.spyOn(track.value as HTMLElement, 'getBoundingClientRect')
 				mockRect.mockReturnValue({
 					left: 0,
 					width: 200,

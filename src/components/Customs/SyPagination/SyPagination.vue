@@ -145,8 +145,7 @@
 
 		// Remove any duplicate page numbers
 		const uniquePages = pages.filter((page, index, self) =>
-			typeof page === 'string' || self.indexOf(page) === index,
-		)
+			typeof page === 'string' || self.indexOf(page) === index)
 
 		return uniquePages
 	})

@@ -353,9 +353,7 @@ function onSortChange(val: 'asc' | 'desc') {
 				[...(args.items ?? [])].sort((a, b) =>
 					sortOrder.value === 'asc'
 						? String(a.name).localeCompare(String(b.name))
-						: String(b.name).localeCompare(String(a.name)),
-				),
-			)
+						: String(b.name).localeCompare(String(a.name))))
 			function onSortChange(val: 'asc' | 'desc') {
 				sortOrder.value = val
 			}

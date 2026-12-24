@@ -93,8 +93,7 @@
 		}
 
 		const themesArray = Array.from(themeSet.values()).sort((a, b) =>
-			a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' }),
-		)
+			a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' }))
 		return themesArray
 	})
 

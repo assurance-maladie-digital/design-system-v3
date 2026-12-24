@@ -182,7 +182,8 @@ export const Default: Story = {
 					/>
 				</template>
 				`,
-			}, {
+			},
+			{
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
@@ -242,7 +243,8 @@ export const MobileAccessibilityGuideline: Story = {
 					/>
 				</template>
 				`,
-			}, {
+			},
+			{
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
@@ -282,7 +284,8 @@ export const Required: Story = {
 					/>
 				</template>
 				`,
-			}, {
+			},
+			{
 				name: 'Script',
 				code: `
 				<script setup lang="ts">
@@ -321,7 +324,8 @@ export const CustomDisplayedYears: Story = {
 					/>
 				</template>
 				`,
-			}, {
+			},
+			{
 				name: 'Script',
 				code: `
 				<script setup lang="ts">

@@ -55,12 +55,10 @@ export function usePinnedColumns({
 	})
 
 	const pinnedLeftKeys = computed(() =>
-		normalizedPinnedColumns.value.filter(c => c.side !== 'right').map(c => c.key),
-	)
+		normalizedPinnedColumns.value.filter(c => c.side !== 'right').map(c => c.key))
 
 	const pinnedRightKeys = computed(() =>
-		normalizedPinnedColumns.value.filter(c => c.side === 'right').map(c => c.key),
-	)
+		normalizedPinnedColumns.value.filter(c => c.side === 'right').map(c => c.key))
 
 	const stickySelectActive = computed(() => Boolean(stickySelect.value) && (showSelect.value || showSelectSingle.value))
 	const hasPinnedSelectLeft = computed(() => pinnedLeftKeys.value.includes('data-table-select') || stickySelectActive.value)

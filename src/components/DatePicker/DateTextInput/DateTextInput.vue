@@ -200,8 +200,7 @@
 
 	const warningMessages = computed(() => bridgedWarningMessages.value)
 	const successMessages = computed((): string[] =>
-		bridgedSuccessMessages.value ?? [],
-	)
+		bridgedSuccessMessages.value ?? [])
 
 	// Agrégation des erreurs internes et externes avec déduplication
 	// Évite les doublons quand les mêmes customRules sont exécutées par le parent et l'enfant
@@ -1366,13 +1365,11 @@
 	 */
 	const isOnError = computed(() => bridgeHasError.value)
 	const isOnWarning = computed(() =>
-		bridgeHasWarning.value && !bridgeHasError.value,
-	)
+		bridgeHasWarning.value && !bridgeHasError.value)
 	const isOnSuccess = computed(() =>
 		bridgeHasSuccess.value
 		&& !bridgeHasError.value
-		&& !bridgeHasWarning.value,
-	)
+		&& !bridgeHasWarning.value)
 
 	// Props du SyTextField rendu par DateTextInput
 	const textFieldProps = computed(() => buildDateTextInputTextFieldProps(

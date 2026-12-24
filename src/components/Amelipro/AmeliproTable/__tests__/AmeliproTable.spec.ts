@@ -316,7 +316,10 @@ describe('AmeliproTable', () => {
 						...requiredPropValues(),
 						dataList: [
 							{
-								email: 'test@example.com', firstname: 'Test', id: 1, name: 'User',
+								email: 'test@example.com',
+								firstname: 'Test',
+								id: 1,
+								name: 'User',
 							},
 						],
 						headers: [{
@@ -384,7 +387,10 @@ describe('AmeliproTable', () => {
 						...requiredPropValues(),
 						dataList: [
 							{
-								email: 'test@example.com', firstname: 'Test', id: 1, name: 'User',
+								email: 'test@example.com',
+								firstname: 'Test',
+								id: 1,
+								name: 'User',
 							},
 						],
 						headers: [{
@@ -423,7 +429,10 @@ describe('AmeliproTable', () => {
 						...requiredPropValues(),
 						dataList: [
 							{
-								email: 'test@example.com', firstname: 'Test', id: 1, name: 'User',
+								email: 'test@example.com',
+								firstname: 'Test',
+								id: 1,
+								name: 'User',
 							},
 						],
 						headers: [{

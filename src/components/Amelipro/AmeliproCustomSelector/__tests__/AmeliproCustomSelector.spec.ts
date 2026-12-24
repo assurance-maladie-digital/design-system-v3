@@ -161,8 +161,7 @@ describe('AmeliproCustomSelector', () => {
 	describe('Events', () => {
 		it.skip('should react to change:selected event for unique', async () => {
 			const wrapper = shallowMount(AmeliproCustomSelector, { props: modifiedPropValues() })
-			let inputWrappers = wrapper.findAll('.amelipro-custom-selector__item input')
-			inputWrappers = wrapper.findAll('input')
+			const inputWrappers = wrapper.findAll('input')
 
 			expect(wrapper.emitted('change:selected')).toBeUndefined()
 			inputWrappers.at(0)?.trigger('input')
@@ -178,8 +177,7 @@ describe('AmeliproCustomSelector', () => {
 		it.skip('should react to change:selected event for multiple', async () => {
 			const wrapper = shallowMount(AmeliproCustomSelector, { props: modifiedPropValues() })
 			await wrapper.setProps({ unique: false })
-			let inputWrappers = wrapper.findAll('.amelipro-custom-selector__item input')
-			inputWrappers = wrapper.findAll('input')
+			const inputWrappers = wrapper.findAll('input')
 			await wrapper.vm.$nextTick()
 			await inputWrappers.at(0)?.trigger('input')
 			expect(wrapper.emitted('change:selected')).toStrictEqual([[

@@ -560,8 +560,7 @@ describe('NirField.vue', () => {
 			const ourKeydownCalls = handleNumberKeydownSpy.mock.calls.filter(call =>
 				call[0] === 'keydown'
 				&& call[1]
-				&& call[1].toString().includes('handleNumberKeydown'),
-			)
+				&& call[1].toString().includes('handleNumberKeydown'))
 			expect(ourKeydownCalls).toHaveLength(0)
 
 			handleNumberKeydownSpy.mockRestore()
