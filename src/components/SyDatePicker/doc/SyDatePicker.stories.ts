@@ -15,6 +15,12 @@ const isWeekendText = (value: string | undefined): boolean => {
 	return date ? isWeekend(date) : false
 }
 
+const DATE_PATTERN = '(0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/\\d{4}'
+
+/** Field text of a range mode picker: both bounds in JJ/MM/AAAA, the end being optional while the range is in progress */
+const isValidRangeInput = (value: string | undefined, separator: string): boolean =>
+	new RegExp(`^${DATE_PATTERN}${separator}(${DATE_PATTERN})?$`).test(value ?? '')
+
 const isValidLocalizedMonthInput = (value: string | undefined): boolean =>
 	!value
 	|| parseDate(value.toLowerCase(), 'D MMMM YYYY') !== null
@@ -623,6 +629,13 @@ export const Range: Story = {
 		'modelValue': [new Date(2025, 8, 3), new Date(2025, 8, 10)],
 		'label': 'Période',
 		'helpText': 'Format JJ/MM/AAAA - JJ/MM/AAAA',
+		'customRules': [{
+			type: 'custom',
+			options: {
+				validate: (value: string | undefined) => isValidRangeInput(value, ' - '),
+				message: 'Chaque date doit être au format JJ/MM/AAAA (ex: 03/09/2025 - 10/09/2025).',
+			},
+		}],
 		'onUpdate:modelValue': fn(),
 		'onUpdate:open': fn(),
 		'onUpdate:view': fn(),
@@ -663,6 +676,7 @@ export const Range: Story = {
 						mode="range"
 						label="Période"
 						help-text="Format JJ/MM/AAAA - JJ/MM/AAAA"
+						:custom-rules="rules"
 					/>
 				</template>
 				`,
@@ -677,6 +691,15 @@ export const Range: Story = {
 						new Date(2025, 8, 3),
 						new Date(2025, 8, 10),
 					])
+
+					const rules = [{
+						type: 'custom',
+						options: {
+							// La borne de fin peut rester vide tant que la plage est en cours de sélection
+							validate: (value: string | undefined) => /^(0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/\\d{4} - ((0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/\\d{4})?$/.test(value ?? ''),
+							message: 'Chaque date doit être au format JJ/MM/AAAA (ex: 03/09/2025 - 10/09/2025).',
+						},
+					}]
 				</script>
 				`,
 			},
@@ -1481,6 +1504,14 @@ export const CustomRangeSeparator: Story = {
 		modelValue: [new Date(2025, 10, 11), new Date(2025, 10, 21)],
 		separator: ' au ',
 		helpText: 'Format JJ/MM/AAAA au JJ/MM/AAAA',
+		customRules: [{
+			type: 'custom',
+			options: {
+				// The format rule follows the custom separator
+				validate: (value: string | undefined) => isValidRangeInput(value, ' au '),
+				message: 'Chaque date doit être au format JJ/MM/AAAA (ex: 11/11/2025 au 21/11/2025).',
+			},
+		}],
 	},
 	render: args => ({
 		components: { SyDatePicker },
@@ -1514,8 +1545,30 @@ export const CustomRangeSeparator: Story = {
 						label="Période"
 						separator=" au "
 						help-text="Format JJ/MM/AAAA au JJ/MM/AAAA"
+						:custom-rules="rules"
 					/>
 				</template>`,
+			}, {
+				name: 'Script',
+				code: `
+				<script setup lang="ts">
+					import { SyDatePicker } from '@cnamts/synapse/lab'
+					import { ref } from 'vue'
+
+					const selectedRange = ref<[Date, Date] | undefined>([
+						new Date(2025, 10, 11),
+						new Date(2025, 10, 21),
+					])
+
+					const rules = [{
+						type: 'custom',
+						options: {
+							// La borne de fin peut rester vide tant que la plage est en cours de sélection
+							validate: (value: string | undefined) => /^(0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/\\d{4} au ((0[1-9]|[12]\\d|3[01])\\/(0[1-9]|1[0-2])\\/\\d{4})?$/.test(value ?? ''),
+							message: 'Chaque date doit être au format JJ/MM/AAAA (ex: 11/11/2025 au 21/11/2025).',
+						},
+					}]
+				</script>`,
 			},
 		],
 	},
