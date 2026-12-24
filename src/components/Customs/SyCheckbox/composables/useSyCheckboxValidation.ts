@@ -48,13 +48,11 @@ export function useSyCheckboxValidation(
 						fieldIdentifier: props.label,
 					},
 				}]
-			: [],
-	)
+			: [])
 
 	// Vuetify ne gère pas les messages de succès : on les désactive en mode Vuetify
 	const effectiveShowSuccessMessages = computed(() =>
-		props.useVuetifyValidation ? false : (props.showSuccessMessages ?? false),
-	)
+		props.useVuetifyValidation ? false : (props.showSuccessMessages ?? false))
 
 	const {
 		validate,

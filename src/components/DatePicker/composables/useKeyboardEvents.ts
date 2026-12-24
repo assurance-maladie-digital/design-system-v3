@@ -41,10 +41,21 @@ export const useKeyboardEvents = (options: KeyboardEventsOptions = {}) => {
    * Liste des touches spéciales toujours autorisées
    */
 	const SPECIAL_KEYS = [
-		'Backspace', 'Delete',
-		'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
-		'Home', 'End', 'Tab', 'Escape', 'Enter',
-		'Control', 'Alt', 'Shift', 'Meta',
+		'Backspace',
+		'Delete',
+		'ArrowLeft',
+		'ArrowRight',
+		'ArrowUp',
+		'ArrowDown',
+		'Home',
+		'End',
+		'Tab',
+		'Escape',
+		'Enter',
+		'Control',
+		'Alt',
+		'Shift',
+		'Meta',
 	]
 
 	/**

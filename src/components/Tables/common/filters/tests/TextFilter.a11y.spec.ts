@@ -17,8 +17,7 @@ const accessibleSyTextFieldStub = {
 			<input :id="inputId" type="text" :aria-label="label" v-bind="$attrs" />
 		</div>
 	`,
-	props: ['modelValue', 'label', 'clearable', 'density', 'hideDetails', 'hideMessages',
-		'disableErrorHandling', 'variant', 'bgColor'],
+	props: ['modelValue', 'label', 'clearable', 'density', 'hideDetails', 'hideMessages', 'disableErrorHandling', 'variant', 'bgColor'],
 	emits: ['update:modelValue'],
 	setup() {
 		const inputId = `textfield-stub-${useId()}`

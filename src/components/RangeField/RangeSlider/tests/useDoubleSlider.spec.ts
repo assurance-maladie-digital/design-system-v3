@@ -10,7 +10,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([25, 75])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		expect(range.rangeMin.value).toBe(0)
@@ -27,7 +30,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([25, 75])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		expect(range.rangeMin.value).toBe(0)
@@ -57,7 +63,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([25, 75])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		value.value = [-50, 100]
@@ -76,7 +85,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([25, 75])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		expect(range.rangeMin.value).toBe(-100)
@@ -90,7 +102,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([25, 75])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		value.value = [NaN, NaN]
@@ -116,7 +131,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([25, 75])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		value.value = [-50, 150]
@@ -134,7 +152,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([25, 75])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		min.value = NaN
@@ -169,7 +190,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([10, 90])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		min.value = 20
@@ -188,7 +212,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([10, 20])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		min.value = 40
@@ -206,7 +233,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([80, 90])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		max.value = 60
@@ -224,7 +254,10 @@ describe('useDoubleSlider', () => {
 		const value = ref([80, 90])
 
 		const range = useDoubleSlider(
-			min, max, step, value,
+			min,
+			max,
+			step,
+			value,
 		)
 
 		step.value = NaN

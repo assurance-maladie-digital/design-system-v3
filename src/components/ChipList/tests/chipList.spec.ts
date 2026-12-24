@@ -142,8 +142,7 @@ describe('ChipList', () => {
 
 		// Vérifie que le nombre de chips visibles est correct
 		const visibleChips = wrapper.findAll('.v-chip').filter(chip =>
-			!chip.classes().includes('overflow-chip'),
-		)
+			!chip.classes().includes('overflow-chip'))
 		expect(visibleChips).toHaveLength(2) // overflowLimit - 1
 
 		// Vérifie la présence du chip de débordement

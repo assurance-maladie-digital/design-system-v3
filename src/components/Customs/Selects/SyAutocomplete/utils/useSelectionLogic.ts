@@ -29,8 +29,7 @@ export function useSelectionLogic(
 		const index = arr.findIndex(val =>
 			props.returnObject
 				? (val as ItemType)[props.valueKey] === valueKeyValue
-				: val === valueKeyValue,
-		)
+				: val === valueKeyValue)
 		if (index >= 0) {
 			arr.splice(index, 1)
 		}

@@ -151,7 +151,8 @@ describe('AmeliproCaptcha', () => {
 
 		beforeEach(() => {
 			wrapper = shallowMount(AmeliproCaptcha, {
-				props: requiredPropValues(), global: {
+				props: requiredPropValues(),
+				global: {
 					stubs: { AmeliproCard: AmeliproCardMock },
 				},
 			})
@@ -237,7 +238,8 @@ describe('AmeliproCaptcha', () => {
 
 			beforeEach(() => {
 				wrapper = shallowMount(AmeliproCaptcha, {
-					props: requiredPropValues(), global: {
+					props: requiredPropValues(),
+					global: {
 						stubs: { AmeliproCard: AmeliproCardMock },
 					},
 				})

@@ -112,8 +112,7 @@ describe('SyPagination', () => {
 		const pageLinks = wrapper.findAll('a').filter(a =>
 			!a.text().includes('Précédent')
 			&& !a.text().includes('Suivant')
-			&& !a.text().includes('…'),
-		)
+			&& !a.text().includes('…'))
 		expect(pageLinks.length).toBe(5) // First, 4, 5, 6, Last
 	})
 

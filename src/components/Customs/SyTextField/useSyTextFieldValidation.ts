@@ -37,8 +37,7 @@ export function useSyTextFieldValidation(params: {
 						fieldIdentifier: params.label.value,
 					},
 				}]
-			: [],
-	)
+			: [])
 
 	const { validate, errors, warnings, successes, hasError, hasWarning, hasSuccess, state, clearValidation } = useValidation({
 		modelValue: params.modelValue,

@@ -89,8 +89,7 @@
 
 	/** Sélection réelle : la sentinelle « tout » n'est pas un composant. */
 	const selectedComponentNames = computed(() =>
-		filters.selectedComponents.filter(value => value !== ALL_OPTION),
-	)
+		filters.selectedComponents.filter(value => value !== ALL_OPTION))
 
 	// `ALL_OPTION` est conservée dans le modèle tant que tous les composants sont
 	// sélectionnés : sans elle, l'option « Sélectionner tous » ne se cochait jamais,
@@ -226,8 +225,7 @@
 	// Le filtre unique s'applique aux deux onglets : `__ALL__` et l'absence de choix
 	// laissent l'historique complet.
 	const activeVersion = computed(() =>
-		filters.versionFilter === ALL_OPTION ? '' : filters.versionFilter,
-	)
+		filters.versionFilter === ALL_OPTION ? '' : filters.versionFilter)
 
 	const visibleCommits = (item: ComponentInfo, tab: TrackingTab): ComponentCommit[] => {
 		const commits = commitsOf(item, tab)
@@ -254,8 +252,7 @@
 		`ci-tab ${activeTab === tab ? 'active' : ''} ${tab === 'a11y' ? 'a11y' : ''}`
 
 	const hasActiveFilter = computed(() =>
-		selectedComponentNames.value.length > 0 || activeVersion.value !== '',
-	)
+		selectedComponentNames.value.length > 0 || activeVersion.value !== '')
 
 	// Keyboard navigation for cards
 	const focusedCardIndex = ref<number>(-1)

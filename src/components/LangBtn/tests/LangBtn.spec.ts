@@ -155,8 +155,7 @@ describe('LangBtn', () => {
 		expect(listItems.length).toBe(languages.length)
 
 		const renderedLanguages = Array.from(listItems).map(item =>
-			item?.textContent?.trim(),
-		)
+			item?.textContent?.trim())
 		const expectedLanguages = languages.map(
 			code => ISO6391.getNativeName(code) || code,
 		)

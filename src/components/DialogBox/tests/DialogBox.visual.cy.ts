@@ -95,8 +95,7 @@ describe('DialogBox - Visual regression tests', () => {
 				default: () => h(
 					'div',
 					Array.from({ length: 20 }, (_, index) =>
-						h('p', { class: 'mb-4' }, `Ligne de contenu numéro ${index + 1}`),
-					),
+						h('p', { class: 'mb-4' }, `Ligne de contenu numéro ${index + 1}`)),
 				),
 			},
 		})
@@ -141,8 +140,7 @@ describe('DialogBox - Visual regression tests', () => {
 				default: () => h(
 					'div',
 					Array.from({ length: 20 }, (_, index) =>
-						h('p', { class: 'mb-4' }, `Ligne de contenu numéro ${index + 1}`),
-					),
+						h('p', { class: 'mb-4' }, `Ligne de contenu numéro ${index + 1}`)),
 				),
 			},
 		})

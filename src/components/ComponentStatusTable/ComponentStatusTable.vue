@@ -56,9 +56,7 @@
 			.filter(item =>
 				!item.componentName?.toLowerCase().startsWith('amelipro')
 				&& !item.storybookTitle?.toLowerCase().includes('amelipro')
-				&& item.category?.toLowerCase() !== 'amelipro',
-			),
-	)
+				&& item.category?.toLowerCase() !== 'amelipro'))
 
 	const categories = computed(() => [
 		'Toutes',
@@ -160,15 +158,13 @@
 				))
 				&& (!activeFilters.value.missingPlayground || !item.hasInteractivePlayground)
 				&& (!activeFilters.value.criticalOnly || Boolean(item.criticality))
-		}),
-	)
+		}))
 
 	const categoryItems = computed(() =>
 		categories.value.map(category => ({
 			text: category,
 			value: category,
-		})),
-	)
+		})))
 	function getFigmaUrl(item: unknown): string {
 		const componentItem = item as Partial<ComponentStatusItem>
 

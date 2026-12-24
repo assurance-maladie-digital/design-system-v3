@@ -37,8 +37,7 @@
 	const attrs = useAttrs()
 	// Exclure width de la  div il reste transmis au champ via inputProps.
 	const rootAttrs = computed(() =>
-		Object.fromEntries(Object.entries(attrs).filter(([name]) => name !== 'width')),
-	)
+		Object.fromEntries(Object.entries(attrs).filter(([name]) => name !== 'width')))
 	const textInput = ref<ComponentPublicInstance<typeof MonthPickerInput> | null>(null)
 	const toggleBtn = computed(() => textInput.value?.toggleBtn)
 

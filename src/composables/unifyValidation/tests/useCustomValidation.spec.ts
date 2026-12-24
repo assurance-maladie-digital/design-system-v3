@@ -53,8 +53,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		expect(typeof result.validate).toBe('function')
 	})
 
@@ -75,8 +74,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		await result.validate()
 		expect(args.errors.value).toContain('Requis')
 	})
@@ -98,8 +96,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		await result.validate()
 		expect(args.errors.value).toEqual([])
 	})
@@ -130,8 +127,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		await result.validate()
 		expect(args.warnings.value.length).toBeGreaterThan(0)
 	})
@@ -154,8 +150,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		expect(result).toBeDefined()
 
 		args.focused.value = false
@@ -183,8 +178,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		args.focused.value = false
 		await nextTick()
 		expect(args.errors.value).toEqual([])
@@ -209,8 +203,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 
 		args.focused.value = false
 		await nextTick()
@@ -238,8 +231,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		// Change to empty value — should trigger error
 		args.modelValue.value = ''
 		await nextTick()
@@ -264,8 +256,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		args.modelValue.value = ''
 		await nextTick()
 		// Errors should NOT be populated since we validate on blur
@@ -291,8 +282,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		args.modelValue.value = ''
 		await nextTick()
 		expect(args.errors.value).toEqual([])
@@ -319,8 +309,7 @@ describe('useCustomValidation', () => {
 				undefined,
 				undefined,
 				{ reactiveValidation: false },
-			),
-		)
+			))
 
 		args.focused.value = false
 		args.modelValue.value = ''
@@ -579,8 +568,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		// Make the field dirty by validating first
 		await result.validate()
 		expect(args.errors.value).toEqual([])
@@ -614,8 +602,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		await result.validate()
 		const successBefore = [...args.successes.value]
 		expect(successBefore.some(s => s.includes('Nouveau champ'))).toBe(false)
@@ -645,8 +632,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		// Validation should report errors
 		await result.validate()
 		expect(args.errors.value).toContain('Requis')
@@ -677,8 +663,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 
 		await result.validate()
 		expect(args.successes.value.length).toBeGreaterThan(0)
@@ -708,8 +693,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		const validationResult = await result.validate()
 
 		expect(validationResult).toHaveProperty('hasError')
@@ -738,8 +722,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		await result.validate()
 		expect(args.successes.value.length).toBeGreaterThan(0)
 		expect(args.errors.value).toEqual([])
@@ -763,8 +746,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		const validationResult = await result.validate()
 		expect(validationResult.hasSuccess).toBe(true)
 		expect(args.successes.value).toEqual([])
@@ -787,8 +769,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		await result.validate()
 		expect(args.errors.value).toEqual([])
 	})
@@ -811,8 +792,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		args.focused.value = true
 		await nextTick()
 		// Should not trigger validation when gaining focus
@@ -836,8 +816,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		// Don't validate first — field is pristine
 		expect(args.errors.value).toEqual([])
 
@@ -868,8 +847,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		const validationResult = await result.validate()
 		expect(validationResult.hasError).toBe(true)
 	})
@@ -891,8 +869,7 @@ describe('useCustomValidation', () => {
 				args.focused,
 				args.isValidateOnBlur,
 				args.disableErrorHandling,
-			),
-		)
+			))
 		const validationResult = await result.validate()
 		expect(validationResult.hasError).toBe(false)
 	})
@@ -923,8 +900,7 @@ describe('useCustomValidation', () => {
 					args.focused,
 					args.isValidateOnBlur,
 					args.disableErrorHandling,
-				),
-			)
+				))
 
 			// Lance la validation async (lente)
 			const slowPromise = result.validate()
@@ -975,8 +951,7 @@ describe('useCustomValidation', () => {
 					args.focused,
 					args.isValidateOnBlur,
 					args.disableErrorHandling,
-				),
-			)
+				))
 
 			const firstPromise = result.validate()
 
@@ -1025,8 +1000,7 @@ describe('useCustomValidation', () => {
 					args.focused,
 					args.isValidateOnBlur,
 					args.disableErrorHandling,
-				),
-			)
+				))
 
 			const slowPromise = result.validate()
 
@@ -1066,8 +1040,7 @@ describe('useCustomValidation', () => {
 					args.isValidateOnBlur,
 					args.disableErrorHandling,
 					readonly,
-				),
-			)
+				))
 
 			const slowPromise = result.validate()
 
@@ -1119,8 +1092,7 @@ describe('useCustomValidation', () => {
 					// Désactive la validation silencieuse au montage : elle consommerait un
 					// premier appel de la règle custom et décalerait les indices de `resolvers`.
 					{ reactiveValidation: false },
-				),
-			)
+				))
 
 			const p1 = result.validate()
 			args.modelValue.value = 'b'

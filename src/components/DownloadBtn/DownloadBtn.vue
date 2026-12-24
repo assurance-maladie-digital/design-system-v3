@@ -91,7 +91,9 @@
 	}
 
 	defineExpose({
-		getFileInfo, download, state,
+		getFileInfo,
+		download,
+		state,
 	})
 
 </script>

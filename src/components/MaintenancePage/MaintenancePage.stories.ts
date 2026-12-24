@@ -28,7 +28,8 @@ export const Default: Story = {
 					</div>
 				</template>
 				`,
-			}, {
+			},
+			{
 				name: 'Script',
 				code: `
 				<script setup lang="ts">

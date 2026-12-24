@@ -12,7 +12,7 @@ describe('useTrack', () => {
 			setup() {
 				const track = ref<HTMLElement | null>(null)
 				onMounted(() => {
-					const mockRect = vi.spyOn((track.value as HTMLElement), 'getBoundingClientRect')
+					const mockRect = vi.spyOn(track.value as HTMLElement, 'getBoundingClientRect')
 					mockRect.mockReturnValue({
 						left: 0,
 						width: 200,
@@ -73,7 +73,7 @@ describe('useTrack', () => {
 			setup() {
 				const track = ref<HTMLElement | null>(null)
 				onMounted(() => {
-					const mockRect = vi.spyOn((track.value as HTMLElement), 'getBoundingClientRect')
+					const mockRect = vi.spyOn(track.value as HTMLElement, 'getBoundingClientRect')
 					mockRect.mockReturnValue({
 						left: 0,
 						width: 200,
@@ -124,7 +124,7 @@ describe('useTrack', () => {
 			setup() {
 				const track = ref<HTMLElement | null>(null)
 				onMounted(() => {
-					const mockRect = vi.spyOn((track.value as HTMLElement), 'getBoundingClientRect')
+					const mockRect = vi.spyOn(track.value as HTMLElement, 'getBoundingClientRect')
 					mockRect.mockReturnValue({
 						left: 0,
 						width: 200,
@@ -182,7 +182,7 @@ describe('useTrack', () => {
 				const track = ref<HTMLElement | null>(null)
 				const disable = toRef(props, 'disable')
 				onMounted(() => {
-					const mockRect = vi.spyOn((track.value as HTMLElement), 'getBoundingClientRect')
+					const mockRect = vi.spyOn(track.value as HTMLElement, 'getBoundingClientRect')
 					mockRect.mockReturnValue({
 						left: 0,
 						width: 200,
@@ -248,7 +248,7 @@ describe('useTrack', () => {
 			setup() {
 				const track = ref<HTMLElement | null>(null)
 				onMounted(() => {
-					const mockRect = vi.spyOn((track.value as HTMLElement), 'getBoundingClientRect')
+					const mockRect = vi.spyOn(track.value as HTMLElement, 'getBoundingClientRect')
 					mockRect.mockReturnValue({
 						left: 0,
 						width: 200,

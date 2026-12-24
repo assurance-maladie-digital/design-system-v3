@@ -207,8 +207,7 @@ export const CustomValidation: Story = {
 			}
 
 			const validityLabel = computed(() =>
-				isFormValid.value === null ? 'statut indisponible' : (isFormValid.value ? 'valide' : 'invalide'),
-			)
+				isFormValid.value === null ? 'statut indisponible' : (isFormValid.value ? 'valide' : 'invalide'))
 
 			return { username, password, confirmPassword, isFormValid, validityLabel, passwordRules, confirmPasswordRules, form, onSubmit, validateManually, args }
 		},

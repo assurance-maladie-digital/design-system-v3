@@ -50,8 +50,7 @@ describe('useVuetifyValidation', () => {
 				args.label,
 				args.readonly,
 				args.validateOn,
-			),
-		)
+			))
 		expect(result).toBeDefined()
 		expect(typeof result.validate).toBe('function')
 	})
@@ -73,8 +72,7 @@ describe('useVuetifyValidation', () => {
 				args.label,
 				args.readonly,
 				args.validateOn,
-			),
-		)
+			))
 		expect(result.isPristine.value).toBe(true)
 	})
 
@@ -95,8 +93,7 @@ describe('useVuetifyValidation', () => {
 				args.label,
 				args.readonly,
 				args.validateOn,
-			),
-		)
+			))
 		await nextTick()
 		expect(args.errors.value).toEqual([])
 	})
@@ -119,8 +116,7 @@ describe('useVuetifyValidation', () => {
 				args.label,
 				args.readonly,
 				args.validateOn,
-			),
-		)
+			))
 		await result.validate()
 		await nextTick()
 		expect(args.errors.value).toContain('Ce champ est requis')
@@ -143,8 +139,7 @@ describe('useVuetifyValidation', () => {
 				args.label,
 				args.readonly,
 				args.validateOn,
-			),
-		)
+			))
 		await result.validate()
 		await nextTick()
 		expect(args.errors.value).toEqual(['La valeur est invalide.'])
@@ -168,8 +163,7 @@ describe('useVuetifyValidation', () => {
 				args.label,
 				args.readonly,
 				args.validateOn,
-			),
-		)
+			))
 		await result.validate()
 		await nextTick()
 		expect(args.errors.value).toEqual([])
@@ -193,8 +187,7 @@ describe('useVuetifyValidation', () => {
 				args.label,
 				args.readonly,
 				args.validateOn,
-			),
-		)
+			))
 
 		await result.validate()
 		await nextTick()

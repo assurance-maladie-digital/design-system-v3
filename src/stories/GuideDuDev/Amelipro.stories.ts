@@ -36,19 +36,19 @@ export const AmeliproComponents: StoryObj = {
 					? 'http://localhost:6006/?path=/docs/'
 					: 'https://cnam-design-system.netlify.app/?path=/docs/'
 
-				type ComponentType
-					= | 'composants vuetify'
-						| 'structure'
-						| 'layout'
-						| 'navigation'
-						| 'boutons'
-						| 'formulaires'
-						| 'formulaires selects'
-						| 'tableaux'
-						| 'données'
-						| 'feedback'
-						| 'filtres'
-						| 'templates'
+				type ComponentType =
+					| 'composants vuetify'
+					| 'structure'
+					| 'layout'
+					| 'navigation'
+					| 'boutons'
+					| 'formulaires'
+					| 'formulaires selects'
+					| 'tableaux'
+					| 'données'
+					| 'feedback'
+					| 'filtres'
+					| 'templates'
 
 				const getComponentUrl = (item: { name: string, type: ComponentType }) => {
 					const normalizedType = item.type.trim().toLowerCase()
@@ -89,7 +89,8 @@ export const AmeliproComponents: StoryObj = {
 							{ name: 'labelLeft', reason: 'Faisable côté projet' },
 							{ name: 'requiredErrorMessage', reason: 'Géré par la validation' },
 						],
-					}, {
+					},
+					{
 						title: 'AmeliproCheckboxGroup',
 						synapse: {
 							name: 'SyCheckboxGroup',
@@ -99,7 +100,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproCheckboxGroup',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-checkbox-group',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproBadge',
 						synapse: {
 							name: 'ChipList',
@@ -109,7 +111,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproBadge',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-badge',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproBtn',
 						synapse: {
 							name: 'VBtn',
@@ -187,7 +190,8 @@ export const AmeliproComponents: StoryObj = {
 							{ name: 'titleColor', reason: 'Géré par Vuetify' },
 							{ name: 'titleLevel', reason: 'Géré par Vuetify' },
 						],
-					}, {
+					},
+					{
 						title: 'AmeliproContentLayout',
 						synapse: {
 							name: 'PageContainer',
@@ -197,7 +201,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproContentLayout',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-content-layout',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproDialog',
 						synapse: {
 							name: 'DialogBox',
@@ -219,7 +224,8 @@ export const AmeliproComponents: StoryObj = {
 							{ name: 'noClickOutside', reason: 'Géré par Vuetify' },
 							{ name: 'noFooter', reason: 'Non utilisé' },
 						],
-					}, {
+					},
+					{
 						title: 'AmeliproErrorTemplate',
 						synapse: {
 							name: 'ErrorPage',
@@ -251,7 +257,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproFooter',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-footer',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproHeader',
 						synapse: {
 							name: 'HeaderBar',
@@ -261,7 +268,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproHeader',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-header',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproHeaderBar',
 						synapse: {
 							name: 'HeaderBar',
@@ -271,7 +279,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproHeaderBar',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-header-bar',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproHeaderBrandSection',
 						synapse: {
 							name: 'HeaderBar',
@@ -281,7 +290,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproHeaderBrandSection',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-header-brand-section',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproIcon',
 						synapse: {
 							name: 'SyIcon',
@@ -291,7 +301,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproIcon',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-icon',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproIconBtn',
 						synapse: {
 							name: 'SyIconButton',
@@ -526,7 +537,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproAutoCompleteField',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-auto-complete-field',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproBreadcrumb',
 						synapse: {
 							name: 'VBreadcrumbs',
@@ -536,7 +548,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproBreadcrumb',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-breadcrumb',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproChips',
 						synapse: {
 							name: 'ChipList',
@@ -592,8 +605,7 @@ export const AmeliproComponents: StoryObj = {
 						}, {
 							name: 'VBtn',
 							type: 'composants vuetify',
-						},
-						],
+						}],
 						amelipro: {
 							name: 'AmeliproMailTile',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-mail-tile',
@@ -655,7 +667,8 @@ export const AmeliproComponents: StoryObj = {
 							name: 'AmeliproPagination',
 							url: 'https://p2-design-system-dev.app.ge-4.digital.ramage/composants/amelipro-pagination',
 						},
-					}, {
+					},
+					{
 						title: 'AmeliproPaginationBtn',
 						synapse: {
 							name: 'SyPagination',
@@ -761,7 +774,8 @@ export const AmeliproComponents: StoryObj = {
 							{ name: 'noTabDefaultStyle', reason: 'Deux composants totalement différents' },
 							{ name: 'pills', reason: 'Deux composants totalement différents' },
 						],
-					}, {
+					},
+					{
 						title: 'AmeliproTextArea',
 						synapse: {
 							name: 'SyTextArea',
@@ -781,7 +795,8 @@ export const AmeliproComponents: StoryObj = {
 							{ name: 'labelMinWidth', reason: 'Géré par Vuetify' },
 							{ name: 'classes', reason: 'Non utilisé' },
 						],
-					}, {
+					},
+					{
 						title: 'AmeliproTextField',
 						synapse: {
 							name: 'SyTextField',
@@ -1023,8 +1038,7 @@ export const AmeliproComponents: StoryObj = {
 						}, {
 							name: 'NirField',
 							type: 'formulaires ',
-						},
-						{
+						}, {
 							name: 'SyIcon',
 							type: 'données',
 						}, {
@@ -1089,11 +1103,9 @@ export const AmeliproComponents: StoryObj = {
 					return apComponents
 						.filter(component =>
 							!term
-							|| component.title.toLowerCase().includes(term),
-						)
+							|| component.title.toLowerCase().includes(term))
 						.sort((a, b) =>
-							a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' }),
-						)
+							a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' }))
 				})
 
 				const headers = ref([

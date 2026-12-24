@@ -246,8 +246,7 @@
 	const resultsId = `${uniqueTableId.value}-results`
 	const paginationLabel = computed(() => props.caption
 		? locales.tablePagination(props.caption)
-		: locales.pagination.paginationNavAriaLabel,
-	)
+		: locales.pagination.paginationNavAriaLabel)
 
 	const { accessibilityRowCheckboxes } = useTableRowCheckboxAccessibility({
 		uniqueTableId: uniqueTableId.value,

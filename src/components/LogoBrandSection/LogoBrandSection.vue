@@ -29,7 +29,8 @@
 			headingLevelTitle?: 1 | 2 | 3 | 4 | 5 | 6
 			headingLevelSubtitle?: 1 | 2 | 3 | 4
 			locales?: DeepPartial<typeof defaultLocales>
-		}>(), {
+		}>(),
+		{
 			theme: 'default',
 			serviceTitle: undefined,
 			serviceSubTitle: undefined,
@@ -41,7 +42,8 @@
 				href: '/',
 			}),
 			locales: () => ({}),
-		})
+		},
+	)
 
 	const locales = useLocales(defaultLocales, () => props.locales)
 

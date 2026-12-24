@@ -96,12 +96,10 @@ export function useDisplayMessages(options: UseDisplayMessagesOptions) {
 	})
 
 	const displayHasError = computed(() =>
-		displayErrors.value.length > 0 || Boolean(toValue(options.hasErrorProp)),
-	)
+		displayErrors.value.length > 0 || Boolean(toValue(options.hasErrorProp)))
 
 	const displayHasWarning = computed(() =>
-		displayWarnings.value.length > 0 || Boolean(toValue(options.hasWarningProp)),
-	)
+		displayWarnings.value.length > 0 || Boolean(toValue(options.hasWarningProp)))
 
 	const displayHasSuccess = computed(() => (
 		(

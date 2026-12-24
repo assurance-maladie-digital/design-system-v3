@@ -14,11 +14,22 @@
 		modelValue: '',
 		btnTitle: 'éÉ',
 		diacritics: () => [
-			'é', 'è', 'ê', 'ë',
-			'à', 'â', 'ä', 'æ',
-			'î', 'ï',
-			'ô', 'ö', 'œ',
-			'ù', 'û', 'ü',
+			'é',
+			'è',
+			'ê',
+			'ë',
+			'à',
+			'â',
+			'ä',
+			'æ',
+			'î',
+			'ï',
+			'ô',
+			'ö',
+			'œ',
+			'ù',
+			'û',
+			'ü',
 			'ÿ',
 			'ç',
 		],
@@ -135,8 +146,7 @@
 		const currentChar = props.modelValue.charAt(start - 1)
 		const isUpper = currentChar === currentChar.toUpperCase()
 		const diacriticChars = (isUpper ? diacritics.value.upper : diacritics.value.lower).filter(c =>
-			c.normalize('NFD').replace(/[\u0300-\u036f]/g, '') === currentChar.normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
-		)
+			c.normalize('NFD').replace(/[\u0300-\u036f]/g, '') === currentChar.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
 
 		if (diacriticChars.length > 0) {
 			const currentIndex = diacriticChars.indexOf(currentChar)
