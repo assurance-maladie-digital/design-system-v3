@@ -21,7 +21,12 @@ export default function useRangeSelection(
 		return selection[0]
 	})
 
-	/** If the anchor is externaly updated, set the view and the focus on it */
+	/**
+	 * Set the view and the focus on the anchor, whoever set it: the owner of the
+	 * range, or a pick in this calendar. A pick on a day of an adjacent month
+	 * slides the grid: the cell that held the focus leaves with it, so the
+	 * focus has to be moved to the anchor.
+	 */
 	watch(anchor, (newAnchor) => {
 		if (newAnchor) {
 			setFocusOnDay(newAnchor)
@@ -47,7 +52,7 @@ export default function useRangeSelection(
 		previewedDay.value = day
 	}
 
-	/** Select the bondaries of the range */
+	/** Select the boundaries of the range */
 	function selectDay(date: Date) {
 		if (!toValue(enabled)) {
 			return

@@ -42,12 +42,12 @@ export function useSyDatePickerDateSelection({
 		close()
 	}
 
-	function handleRangeSelected(value: SyDatePickerRange) {
-		if (!readonly.value && !disabled.value) {
-			onUpdateModelValue(value)
-			if (value?.[0] && value[1]) {
-				close()
-			}
+	// `selectedRange` is an optional v-model of the calendar: it may report an empty value
+	function handleRangeSelected(value: SyDatePickerRange | undefined) {
+		if (readonly.value || disabled.value || !value) return
+		onUpdateModelValue(value)
+		if (value[0] && value[1]) {
+			close()
 		}
 	}
 
@@ -56,22 +56,16 @@ export function useSyDatePickerDateSelection({
 			return
 		}
 		if (mode.value === 'range') {
-			if (!selectedDateRange.value || selectedDateRange.value[1]) {
-				selectedDateRange.value = [value, undefined]
+			// The calendar guards its disabled days itself: "today" is not one of its days
+			if (isDateDisabled.value?.(value)) {
+				return
 			}
-			else if (selectedDateRange.value && !selectedDateRange.value[1]) {
-				const startDate = selectedDateRange.value[0]
-				if (startDate && value < startDate) {
-					selectedDateRange.value = [value, startDate]
-				}
-				else {
-					selectedDateRange.value = [startDate, value]
-				}
-				onUpdateModelValue(selectedDateRange.value)
-				if (selectedDateRange.value?.[0] && selectedDateRange.value?.[1]) {
-					close()
-				}
-			}
+			// "Today" picks a range boundary like a calendar day would: it goes through the model,
+			// which carries the range in progress and reports it back to the owner
+			const [start, end] = selectedDateRange.value ?? []
+			handleRangeSelected(start && !end
+				? (value < start ? [value, start] : [start, value])
+				: [value, undefined])
 		}
 		else {
 			setDay(value)

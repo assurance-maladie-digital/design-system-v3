@@ -155,7 +155,11 @@ describe('SyDatePicker custom input formats', () => {
 
 		expect(singleWrapper.emitted('update:modelValue')).toEqual([[new Date(2025, 8, 4)]])
 		expect(singleWrapper.find('input').element.value).toBe(selectedSingle)
-		expect(rangeWrapper.emitted('update:modelValue')).toEqual([[[new Date(2025, 8, 4), new Date(2025, 8, 11)]]])
+		// The model carries the range in progress, then the complete range
+		expect(rangeWrapper.emitted('update:modelValue')).toEqual([
+			[[new Date(2025, 8, 4), undefined]],
+			[[new Date(2025, 8, 4), new Date(2025, 8, 11)]],
+		])
 		expect(rangeWrapper.find('input').element.value).toBe(selectedRange)
 
 		singleWrapper.unmount()

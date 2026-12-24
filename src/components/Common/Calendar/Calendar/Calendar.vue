@@ -10,7 +10,6 @@
 
 	const props = defineProps<{
 		selectedDays?: Date[]
-		selectedRange?: RangeSelection
 		ariaLabelledby?: string
 		selectRange?: boolean
 		locales?: typeof defaultLocales
@@ -21,10 +20,10 @@
 
 	const emits = defineEmits<{
 		'click:day': [value: Date]
-		'update:selectedRange': [value: RangeSelection]
 	}>()
 
 	const displayedMonth = defineModel<Date | undefined>('displayedMonth')
+	const selectedRange = defineModel<RangeSelection>('selectedRange')
 
 	const rootElement = ref<HTMLElement>()
 
@@ -42,10 +41,11 @@
 		previewedRange,
 	} = useInteractions(
 		displayedMonth,
-		computed(() => props.selectRange ? props.selectedRange : props.selectedDays),
+		computed(() => props.selectRange ? selectedRange.value : props.selectedDays),
 		rootElement,
 		() => props.selectRange,
-		emits,
+		selectedRange,
+		date => emits('click:day', date),
 		() => props.isDateDisabled,
 	)
 
@@ -55,7 +55,7 @@
 		getAriaLabelForRange,
 	} = useSelectedRange(
 		() => props.selectRange,
-		() => props.selectedRange,
+		selectedRange,
 		locales,
 		locale,
 	)
@@ -281,6 +281,10 @@
 	border-radius: 0 999px 999px 0;
 	background-color: rgb(var(--v-theme-primary, 12, 65, 154));
 	color: white;
+}
+
+.sy-calendar__day--start-range.sy-calendar__day--end-range > .sy-calendar__day-content {
+	border-radius: 0;
 }
 
 .sy-calendar__day--start-range > .sy-calendar__day-content,

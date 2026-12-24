@@ -11,10 +11,8 @@ export default function useInteractions(
 	selection: Ref<Date[] | RangeSelection | undefined>,
 	rootElement: Ref<HTMLElement | undefined>,
 	selectRange: MaybeRefOrGetter<boolean | undefined>,
-	emits: {
-		(event: 'click:day', value: Date): void
-		(event: 'update:selectedRange', value: RangeSelection): void
-	},
+	selectedRange: Ref<RangeSelection | undefined>,
+	onDayClick: (date: Date) => void,
 	isDateDisabled: MaybeRefOrGetter<((date: Date) => boolean) | undefined> = undefined,
 ) {
 	/** The month displayed by the calendar, falling back to the current month */
@@ -104,18 +102,24 @@ export default function useInteractions(
 	}
 
 	const {
-		isSelecting,
 		previewedRange,
 		previewRange,
 		selectDay: selectDayOfRange,
 	} = useRangeSelection(
 		selectRange,
-		selection,
-		onSelect => emits('update:selectedRange', onSelect),
+		// The range selection reads and writes the same range model
+		computed(() => toValue(selectRange) ? selectedRange.value : selection.value),
+		(onSelect) => {
+			selectedRange.value = onSelect
+		},
 		setFocusOnDay,
 	)
 
-	/** Arrows move the focus: the pending range preview follows it (focusin binding) */
+	/**
+	 * Arrows move the focus: the pending range preview follows it (focusin binding).
+	 * Escape is not handled: neither prevented nor stopped, it always reaches an embedding
+	 * picker (e.g. to close its menu), even while a range is pending.
+	 */
 	const keyboardActions: Record<string, (event: KeyboardEvent) => void> = {
 		'ArrowRight': () => moveFocusedDayBy(1),
 		'ArrowLeft': () => moveFocusedDayBy(-1),
@@ -125,12 +129,6 @@ export default function useInteractions(
 		'End': lastDay,
 		' ': () => click(parseISODatePart(focusedDay.value)),
 		'Enter': () => click(parseISODatePart(focusedDay.value)),
-		// Stops the propagation only when a selection is actually cancelled, so
-		// an embedding picker still receives Escape when there is nothing to cancel
-		'Escape': (event) => {
-			if (!isSelecting.value) return
-			event.stopPropagation()
-		},
 	}
 
 	const keyboardInteractions = {
@@ -145,7 +143,7 @@ export default function useInteractions(
 	function click(date: Date) {
 		if (toValue(isDateDisabled)?.(date) ?? false) return
 		setCursor(date)
-		emits('click:day', date)
+		onDayClick(date)
 		selectDayOfRange(date)
 	}
 

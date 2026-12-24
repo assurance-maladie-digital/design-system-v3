@@ -18,7 +18,7 @@ interface DedupScenario {
 	typedText: string
 	/** Days clicked in the calendar */
 	pickerDates: string[]
-	/** Value changes expected for the clicks above (range: 1 full selection = 1 change) */
+	/** Value changes expected for the clicks above (range: each boundary picked = 1 change) */
 	expectedGuiChanges: number
 	/** Value injected from the parent through modelValue */
 	externalValue: Date | SyDatePickerRange | SyDatePickerMultiple
@@ -39,7 +39,7 @@ const scenarios: DedupScenario[] = [
 		mode: 'range',
 		typedText: '03/09/2025 - 10/09/2025',
 		pickerDates: ['2025-09-04', '2025-09-11'],
-		expectedGuiChanges: 1,
+		expectedGuiChanges: 2,
 		externalValue: [new Date(2025, 9, 1), new Date(2025, 9, 7)],
 	},
 	{

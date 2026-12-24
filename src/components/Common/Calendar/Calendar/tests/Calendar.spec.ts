@@ -1,8 +1,9 @@
 /* eslint-disable vue/one-component-per-file */
-import { mount, type MountingOptions, type VueWrapper } from '@vue/test-utils'
+import { flushPromises, mount, type MountingOptions, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { defineComponent, nextTick } from 'vue'
+import { defineComponent, nextTick, ref } from 'vue'
 import type Calendar from '../Calendar.vue'
+import type { RangeSelection } from '../useRangeSelection'
 
 const displayedMonth = new Date(2024, 5, 15, 12)
 const today = new Date(2024, 5, 15, 12)
@@ -233,13 +234,14 @@ describe('Calendar', () => {
 		expect(wrapper.find('[data-date="2024-05-27"]').attributes('tabindex')).toBe('0')
 	})
 
-	it('starts a range on the first Space press without completing it', async () => {
+	it('reduces its range model to the picked start on the first Space press, without completing it', async () => {
 		const wrapper = await mountCalendar({ displayedMonth, selectRange: true })
 
 		// No user interaction yet: the first day of the month is the focused day
 		await wrapper.find('[data-date="2024-06-01"]').trigger('keydown', { key: ' ' })
 
-		expect(wrapper.emitted('update:selectedRange')).toBeUndefined()
+		// The start alone is written to the range model, so that its owner knows a selection started
+		expect(wrapper.emitted('update:selectedRange')).toEqual([[[new Date(2024, 5, 1), undefined]]])
 		expect(wrapper.find('[data-date="2024-06-01"]').classes()).toContain('sy-calendar__day--preview')
 		// Single-day preview: the day is both boundaries of the pending range
 		expect(wrapper.find('[data-date="2024-06-01"]').classes()).toContain('sy-calendar__day--preview-start')
@@ -251,9 +253,91 @@ describe('Calendar', () => {
 
 		const emitted = wrapper.emitted('update:selectedRange')
 		const { getISODatePart } = await import('../utils')
-		expect(emitted).toHaveLength(1)
-		expect((emitted![0]![0] as [Date, Date]).map(getISODatePart))
+		expect(emitted).toHaveLength(2)
+		expect((emitted![1]![0] as [Date, Date]).map(getISODatePart))
 			.toEqual(['2024-06-01', '2024-06-03'])
+	})
+
+	it('previews the selection in progress of an incomplete range given through its range model', async () => {
+		const wrapper = await mountCalendar({
+			displayedMonth,
+			selectRange: true,
+			selectedRange: [new Date(2024, 5, 10), undefined],
+		})
+
+		expect(wrapper.find('[data-date="2024-06-10"]').classes()).toContain('sy-calendar__day--preview-start')
+		// An incomplete range is not a committed one
+		expect(wrapper.find('.sy-calendar__day--start-range').exists()).toBe(false)
+		expect(wrapper.find('.sy-calendar__day--in-range').exists()).toBe(false)
+
+		await wrapper.find('[data-date="2024-06-15"]').trigger('mouseenter')
+
+		expect(wrapper.find('[data-date="2024-06-15"]').classes()).toContain('sy-calendar__day--preview-end')
+		// Merely previewing never writes the range model
+		expect(wrapper.emitted('update:selectedRange')).toBeUndefined()
+	})
+
+	it('keeps its range model on Escape, without completing the selection', async () => {
+		const wrapper = await mountCalendar({ displayedMonth, selectRange: true })
+
+		await wrapper.find('[data-date="2024-06-10"]').trigger('click')
+		await wrapper.find('[data-date="2024-06-10"]').trigger('keydown', { key: 'Escape' })
+
+		// Escape is left to the host (e.g. to close its menu): the picked start is still the range model
+		expect(wrapper.emitted('update:selectedRange')).toEqual([
+			[[new Date(2024, 5, 10), undefined]],
+		])
+		expect(wrapper.find('[data-date="2024-06-10"]').classes()).toContain('sy-calendar__day--preview')
+	})
+
+	it('drives the range selection through its two-way range model', async () => {
+		const { default: Calendar } = await import('../Calendar.vue')
+		const { getISODatePart } = await import('../utils')
+		const range = ref<RangeSelection | undefined>()
+		const host = defineComponent({
+			components: { Calendar },
+			setup: () => ({ range }),
+			template: '<Calendar v-model:selected-range="range" select-range />',
+		})
+		wrapper = mount(host)
+		const day = (isoDate: string) => wrapper!.find(`[data-date="${isoDate}"]`)
+
+		await day('2024-06-10').trigger('click')
+		expect(range.value).toEqual([new Date(2024, 5, 10), undefined])
+		expect(day('2024-06-10').classes()).toContain('sy-calendar__day--preview-start')
+
+		await day('2024-06-03').trigger('click')
+		expect(range.value?.map(getISODatePart)).toEqual(['2024-06-03', '2024-06-10'])
+		expect(day('2024-06-03').classes()).toContain('sy-calendar__day--start-range')
+		expect(day('2024-06-10').classes()).toContain('sy-calendar__day--end-range')
+
+		// The owner discards the selection: the calendar follows its range model
+		range.value = undefined
+		await nextTick()
+		expect(day('2024-06-03').classes()).not.toContain('sy-calendar__day--start-range')
+	})
+
+	it('keeps the focus on the range start picked in an adjacent month', async () => {
+		const { default: Calendar } = await import('../Calendar.vue')
+		const range = ref<RangeSelection | undefined>()
+		const month = ref<Date | undefined>(displayedMonth)
+		const host = defineComponent({
+			components: { Calendar },
+			setup: () => ({ range, month }),
+			template: '<Calendar v-model:selected-range="range" v-model:displayed-month="month" select-range />',
+		})
+		wrapper = mount(host, { attachTo: document.body })
+
+		// 2024-05-27 is displayed in the June grid as an overflow day
+		const start = wrapper.find('[data-date="2024-05-27"]')
+		// A mouse click focuses the cell before activating it
+		start.element.focus()
+		await start.trigger('click')
+		await flushPromises()
+
+		expect(range.value).toEqual([new Date(2024, 4, 27), undefined])
+		// The leaving grid holds the focused cell: the focus must follow into the displayed month
+		expect(document.activeElement).toBe(wrapper.find('[data-date="2024-05-27"]').element)
 	})
 
 	it('marks the boundaries of the previewed range', async () => {
