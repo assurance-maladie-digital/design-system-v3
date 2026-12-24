@@ -16,13 +16,12 @@ export const defaultFileUploadErrorParams = (): IFileUploadRuleParams => ({
 
 // check that the list length doesn't pass over authorized max file number
 export const fileUploadMaxFileNumberRule = (fileList: File[], maxItems: number, errorMessages: ErrorMessages = {}): ValidationRule => (files): ValidationResult => {
-	let valid: ValidationResult = true
 	const localFiles = Array.isArray(files) ? files : [files]
 	const results: ValidationResult[] = []
 	localFiles.forEach((file) => {
 		results.push(fileUploadMaxFileNumberRuleFn(fileList, maxItems, errorMessages, file as File))
 	})
-	valid = results.every(elem => elem === true)
+	const valid = results.every(elem => elem === true)
 	return valid || String(results.filter(elem => elem !== true))
 }
 
@@ -49,13 +48,12 @@ const fileUploadMaxFileNumberRuleFn = (fileList: File[], maxItems: number, error
 
 // check that the list doesn't contain duplicated file
 export const fileUploadDuplicationRule = (fileList: File[], errorMessages: ErrorMessages = {}): ValidationRule => (files): ValidationResult => {
-	let valid: ValidationResult = true
 	const localFiles = Array.isArray(files) ? files : [files]
 	const results: ValidationResult[] = []
 	localFiles.forEach((file) => {
 		results.push(fileUploadDuplicationRuleFn(fileList, errorMessages, file as File))
 	})
-	valid = results.every(elem => elem === true)
+	const valid = results.every(elem => elem === true)
 	return valid || String(results.filter(elem => elem !== true))
 }
 
@@ -83,13 +81,12 @@ const fileUploadDuplicationRuleFn = (fileList: File[], errorMessages: ErrorMessa
 
 // check that the list doesn't contain wrong format file
 export const fileUploadFormatRule = (fileTypeAccepted: string[], errorMessages: ErrorMessages = {}): ValidationRule => (files): ValidationResult => {
-	let valid: ValidationResult = true
 	const localFiles = Array.isArray(files) ? files : [files]
 	const results: ValidationResult[] = []
 	localFiles.forEach((file) => {
 		results.push(fileUploadFormatRuleFn(fileTypeAccepted, errorMessages, file as File))
 	})
-	valid = results.every(elem => elem === true)
+	const valid = results.every(elem => elem === true)
 	return valid || String(results.filter(elem => elem !== true))
 }
 

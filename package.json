@@ -84,7 +84,7 @@
   },
   "license": "ISC",
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@jls-digital/storybook-addon-code": "^2.3.0",
     "@laynezh/vite-plugin-lib-assets": "^2.2.0",
     "@mdi/js": "^7.4.47",
@@ -112,7 +112,7 @@
     "chromatic": "^18.14.2",
     "cross-env": "^10.1.0",
     "cypress": "^15.13.0",
-    "eslint": "^9.13.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-storybook": "10.6.5",
     "eslint-plugin-vue": "^10.0.0",
     "eslint-plugin-vuejs-accessibility": "^2.4.1",
