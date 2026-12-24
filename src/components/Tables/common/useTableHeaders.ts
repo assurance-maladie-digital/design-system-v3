@@ -63,7 +63,7 @@ export function useTableHeaders({
 		}
 
 		// Fusion logique entre storedHeaders et incoming
-		let headers: DataTableHeaders[] = []
+		let headers: DataTableHeaders[]
 
 		if (stored && incoming) {
 			// Fusionne les headers existants avec les nouveaux

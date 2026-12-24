@@ -19,7 +19,7 @@ export function useMobileRightMenu() {
 			? items.findIndex(el => el.id === mobileActiveDescendantId.value!)
 			: -1
 
-		let newIndex = currentIdx
+		let newIndex: number
 		switch (event.key) {
 			case 'ArrowDown':
 				event.preventDefault()
