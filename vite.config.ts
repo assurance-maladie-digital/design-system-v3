@@ -60,6 +60,7 @@ export default defineConfig({
 				'design-system-v3': fileURLToPath(new URL('./src/main.ts', import.meta.url)),
 				'vuetifyConfig': fileURLToPath(new URL('./src/vuetifyConfig.ts', import.meta.url)),
 				'vuetifyOptions': fileURLToPath(new URL('./src/vuetifyOptions.ts', import.meta.url)),
+				'lab': fileURLToPath(new URL('./src/lab/index.ts', import.meta.url)),
 			},
 			name: 'DesignSystemV3',
 			cssFileName: 'synapse',

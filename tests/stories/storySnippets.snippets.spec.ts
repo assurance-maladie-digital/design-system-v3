@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { analyzeSnippet, type SourceCodeTab } from '@tests/helpers/storySnippets'
 import { knownBrokenSnippets } from './knownBrokenSnippets'
 
-// SyAutocomplete.stories importe un fichier .mdx, non chargeable par Vitest :
-// ses stories de validation restent couvertes par SyAutocomplete.snippets.spec.ts.
+// Ces stories importent un fichier .mdx, non chargeable par Vitest.
+// Les stories de validation de SyAutocomplete restent couvertes par son test dédié.
 const storyModules = import.meta.glob<Record<string, unknown>>([
 	'/src/**/*.stories.ts',
 	'!/src/components/Customs/Selects/SyAutocomplete/SyAutocomplete.stories.ts',
+	'!/src/components/SyDatePicker/doc/*.stories.ts',
 ], { eager: true })
 
 interface Snippet {

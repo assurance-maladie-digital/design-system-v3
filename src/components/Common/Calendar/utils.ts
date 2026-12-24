@@ -1,8 +1,12 @@
+import { DEFAULT_LOCALE } from '@/constants/locales'
+
 /**
  * Formats a Date object into a string in the format "Month Year" (e.g., "January 2024") using the user's locale.
+ * Falls back to the design system default locale when the browser language is unavailable (SSR).
  */
 export function dateToString(date: Date): string {
-	return new Intl.DateTimeFormat(navigator.language, { month: 'long', year: 'numeric' }).format(date)
+	const locale = typeof navigator === 'undefined' ? DEFAULT_LOCALE : navigator.language
+	return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date)
 }
 
 /**
