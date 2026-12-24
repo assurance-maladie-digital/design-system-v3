@@ -62,7 +62,7 @@ export const Field: Story = {
 				<template #append>
 					<button
 						type="button"
-						style="border:1px solid rgba(var(--v-theme-primary),0.32); border-radius:999px; padding:4px 10px; background:transparent; color:rgb(var(--v-theme-primary)); cursor:pointer; font-weight:600;"
+						style="border:1px solid rgba(var(--v-theme-primary),0.32); border-radius:999px; padding:4px 10px; margin-right: 16px; background:transparent; color:rgb(var(--v-theme-primary)); cursor:pointer; font-weight:600;"
 						@click="value = new Date(2025, 9, 15)"
 					>
 						Aujourd'hui
