@@ -275,9 +275,12 @@
 
 // Bouton dans le flux du titre (align-start) : centré sur la première ligne du titre par défaut
 // (`text-h4`, hauteur de ligne 26px), sans agrandir l'en-tête : (26px - 32px) / 2.
+// Maquette : bouton de 44px aligné sur le bord du contenu. Le nôtre fait 32px, on le rentre donc de
+// (44px - 32px) / 2 pour garder la croix à la même position.
 .sy-dialog-box-close-btn {
 	flex-shrink: 0;
 	margin-block: -3px;
+	margin-inline-end: 6px;
 }
 
 h2 {
