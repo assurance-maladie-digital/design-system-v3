@@ -13,6 +13,11 @@
         color: white;
     }
 
+    /* Storybook 11 : masque les repères d'indentation du menu (attribut interne à Storybook) */
+    #storybook-explorer-tree [data-indent-line] {
+        display: none;
+    }
+
     /* Remove skip links and their spacing completely */
     a[href="#storybook-preview-wrapper"] {
         display: none !important;
