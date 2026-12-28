@@ -46,8 +46,7 @@
 	}
 
 	const alignClass = computed(() =>
-		getAlignmentClass(header.value?.align, props.headerPropsRaw?.class),
-	)
+		getAlignmentClass(header.value?.align, props.headerPropsRaw?.class))
 
 	// Extract inline style passed via headerProps.style
 	const headerStyle = computed<Record<string, string | number> | undefined>(() => props.headerPropsRaw?.style)

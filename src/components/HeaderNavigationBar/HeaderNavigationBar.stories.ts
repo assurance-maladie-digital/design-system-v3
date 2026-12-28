@@ -24,7 +24,7 @@ const meta = {
 			},
 			control: { type: 'boolean' },
 			description:
-        'État du menu burger. Controllable avec `v-model:burger-menu`.',
+				'État du menu burger. Controllable avec `v-model:burger-menu`.',
 		},
 		'onUpdate:burgerMenu': {
 			action: 'update:burgerMenu',
@@ -76,7 +76,7 @@ const meta = {
 		'homeLink': {
 			control: { type: 'object' },
 			description:
-        'Le lien de retour vers la page d\'accueil. Renseigner soit `href` soit `to` pour avoir un lien de type `<a>` ou `<router-link>`.',
+				'Le lien de retour vers la page d\'accueil. Renseigner soit `href` soit `to` pour avoir un lien de type `<a>` ou `<router-link>`.',
 			table: {
 				type: {
 					summary: `{
@@ -111,7 +111,7 @@ const meta = {
 		'maxHorizontalMenuItems': {
 			control: { type: 'number' },
 			description:
-        'Nombre maximum d\'items dans le menu horizontal avant de basculer sur le menu burger.',
+				'Nombre maximum d\'items dans le menu horizontal avant de basculer sur le menu burger.',
 			table: {
 				type: {
 					summary: 'number',
@@ -135,7 +135,7 @@ const meta = {
 		'logo-brand-content': {
 			control: { type: 'text' },
 			description:
-        'Le contenu a droite du logo de l\'assurance maladie. Peut être utilisé pour accoler un autre logo par exemple.',
+				'Le contenu a droite du logo de l\'assurance maladie. Peut être utilisé pour accoler un autre logo par exemple.',
 			table: {
 				type: {
 					summary: `{ 
@@ -150,7 +150,7 @@ const meta = {
 		'header-side': {
 			control: { type: 'text' },
 			description:
-        'Contenu a droite du header. Utile pour ajouter un menu secondaire par exemple.',
+				'Contenu a droite du header. Utile pour ajouter un menu secondaire par exemple.',
 			table: {
 				type: {
 					summary: '{ menu-open: boolean }',
@@ -227,7 +227,7 @@ const meta = {
 		'vuetifyOptions': {
 			control: { type: 'object' },
 			description:
-        'Permet de personaliser les props des composants vuetify `VSheet`, `VTabs` et `VTab` utilisés en interne.',
+				'Permet de personaliser les props des composants vuetify `VSheet`, `VTabs` et `VTab` utilisés en interne.',
 			table: {
 				category: 'props',
 				type: {

@@ -21,7 +21,7 @@ const meta = {
 		},
 		'default': {
 			description:
-        'slot permettant de remplacer la property `tileTitle`, ce slot ne doit contenir que des balises span',
+				'slot permettant de remplacer la property `tileTitle`, ce slot ne doit contenir que des balises span',
 		},
 		'disabled': { description: 'désactive la tuile' },
 		'href': { description: 'Url de destination du lien' },

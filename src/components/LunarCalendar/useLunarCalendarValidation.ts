@@ -87,8 +87,7 @@ export function useLunarCalendarValidation(
 					fieldIdentifier: props.label,
 				},
 			}]
-		: [],
-	)
+		: [])
 
 	const { validate, clearValidation, errors, warnings, successes, hasError, hasWarning, hasSuccess } = useValidation({
 		modelValue,

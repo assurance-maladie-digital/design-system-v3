@@ -223,8 +223,7 @@
 				fieldIdentifier: props.label,
 			},
 		}]
-		: [],
-	)
+		: [])
 
 	const validateField = async (value: unknown) => {
 		// Un champ désactivé ou en lecture seule ne peut pas être corrigé : il ne

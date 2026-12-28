@@ -31,8 +31,7 @@ export function useSelectBtnFieldValidation(
 					allowFalse: true,
 				},
 			}]
-		: [],
-	)
+		: [])
 
 	const { validate, clearValidation, errors, warnings, successes, hasError, hasWarning, hasSuccess } = useValidation({
 		// Écrite par le reset du SyForm / VForm : passe par l'émission `update:modelValue`
@@ -73,8 +72,7 @@ export function useSelectBtnFieldValidation(
 		(props.customSuccessRules?.length ?? 0) > 0
 		|| (props.customRules ?? []).some(rule => !!rule.options?.successMessage)
 		|| (props.successMessages?.length ?? 0) > 0
-		|| (props.hasSuccess ?? false),
-	)
+		|| (props.hasSuccess ?? false))
 
 	const effectiveHasSuccess = computed(() => hasExplicitSuccessSource.value && hasSuccess.value)
 	const effectiveSuccesses = computed(() => hasExplicitSuccessSource.value ? successes.value : [])

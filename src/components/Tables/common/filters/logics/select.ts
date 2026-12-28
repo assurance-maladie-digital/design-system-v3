@@ -9,9 +9,7 @@ export default function filter(itemValue: unknown, filterValue: unknown): boolea
 					// Handle both primitive values and objects
 					typeof fv === 'object' && fv !== null && typeof iv === 'object' && iv !== null
 						? JSON.stringify(fv) === JSON.stringify(iv)
-						: fv === iv,
-				),
-			)
+						: fv === iv))
 		}
 		else {
 			// If itemValue is a single value, check if it's included in filterValue

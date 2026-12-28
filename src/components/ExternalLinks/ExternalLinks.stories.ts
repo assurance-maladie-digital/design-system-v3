@@ -104,7 +104,7 @@ const meta = {
 		'vuetifyOptions': {
 			control: { type: 'object' },
 			description:
-        'Permet de personnaliser les props des composants vuetify `VMenu`, `VBtn`, `VIcon`, `VList`, `VListItem` et `VSheet` utilisés en interne.',
+				'Permet de personnaliser les props des composants vuetify `VMenu`, `VBtn`, `VIcon`, `VList`, `VListItem` et `VSheet` utilisés en interne.',
 			table: {
 				category: 'props',
 				type: {

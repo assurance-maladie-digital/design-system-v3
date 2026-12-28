@@ -136,13 +136,11 @@
 				...props.customRules,
 				...props.customFromRules,
 			]
-			: [],
-	)
+			: [])
 
 	// Variable réactive pour contrôler l'affichage des messages de succès
 	const showSuccessMessagesActual = computed(() =>
-		props.disableErrorHandling ? false : props.showSuccessMessages,
-	)
+		props.disableErrorHandling ? false : props.showSuccessMessages)
 
 	// Règles de validation pour la date de fin
 	const toDateRules = computed<ValidationRule[]>(() =>
@@ -185,8 +183,7 @@
 				...props.customRules,
 				...props.customToRules,
 			]
-			: [],
-	)
+			: [])
 
 	// Suivi réactif de l'état d'erreur des DatePickers enfants
 	const fromDateErrors = ref<string[]>([])

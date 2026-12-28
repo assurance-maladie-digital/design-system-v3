@@ -89,8 +89,7 @@
 		&& props.hideDetails !== true
 		&& !hasError.value
 		&& !hasWarning.value
-		&& !(hasSuccess.value && props.showSuccessMessages),
-	)
+		&& !(hasSuccess.value && props.showSuccessMessages))
 
 	// Réinitialisation (appelée par SyForm via useValidatable)
 	const reset = () => {

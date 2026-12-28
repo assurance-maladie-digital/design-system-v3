@@ -13,14 +13,7 @@ export function parseDate(value: string, format = 'DD/MM/YYYY'): dayjs.Dayjs {
 	/** Timezone offset in minutes */
 	const timezoneOffset = (new Date()).getTimezoneOffset()
 
-	let offset = '00'
-
-	if (timezoneOffset > 0) {
-		offset = '14'
-	}
-	else {
-		offset = '04'
-	}
+	const offset = timezoneOffset > 0 ? '14' : '04'
 
 	const dateWithTime = `${value} ${offset}:00:00`
 	const formatWithTime = `${format} HH:mm:ss`

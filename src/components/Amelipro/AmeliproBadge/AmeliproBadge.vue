@@ -30,8 +30,8 @@
 		},
 	})
 
-	const style = computed <IndexedObject>(() => ({ backgroundColor: convertToHex(props.badgeColor) }))
-	const styleText = computed <IndexedObject>(() => ({ color: convertToHex(props.badgeTextColor) }))
+	const style = computed<IndexedObject>(() => ({ backgroundColor: convertToHex(props.badgeColor) }))
+	const styleText = computed<IndexedObject>(() => ({ color: convertToHex(props.badgeTextColor) }))
 </script>
 
 <template>

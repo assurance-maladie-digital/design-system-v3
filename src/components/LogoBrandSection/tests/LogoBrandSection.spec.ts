@@ -7,7 +7,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -28,7 +29,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with service computed', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -44,7 +46,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with service computed', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -58,7 +61,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with height', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -80,7 +84,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with showServiceSubTitle', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -96,7 +101,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with no showServiceSubTitle', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -112,7 +118,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with default theme', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -128,7 +135,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with cnam theme', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -145,7 +153,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with compte entreprise theme', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -162,7 +171,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with risquePro if no reduceLogo', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -178,7 +188,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with risquePro', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -193,7 +204,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with isCompteEntreprise', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -207,7 +219,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with isCompteAmeliMobile', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -224,7 +237,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly without signature', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -239,7 +253,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly without hideSignature', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -254,7 +269,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with secondaryLogo', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -268,7 +284,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with logoContainerComponent', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -285,7 +302,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly RouterLink with logoContainerComponent', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -302,7 +320,8 @@ describe('LogoBrandSection', () => {
 	it('renders correctly with logoContainerComponent', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -320,7 +339,8 @@ describe('LogoBrandSection', () => {
 	it('renders the main logo without a secondary logo', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -334,7 +354,8 @@ describe('LogoBrandSection', () => {
 	it('groups both standard logos in one home link', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,
@@ -350,7 +371,8 @@ describe('LogoBrandSection', () => {
 	it('keeps the secondary logo informative without a home link', () => {
 		const wrapper = mount(LogoBrandSection, {
 			global: {
-				stubs: ['RouterLink', 'Logo'] },
+				stubs: ['RouterLink', 'Logo'],
+			},
 			props: {
 				headingLevelTitle: 1,
 				headingLevelSubtitle: 2,

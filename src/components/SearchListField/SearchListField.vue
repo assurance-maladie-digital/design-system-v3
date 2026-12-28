@@ -60,7 +60,8 @@
 		() => props.modelValue,
 		(newValue) => {
 			internalValue.value = Array.isArray(newValue) ? [...newValue] : []
-		}, { immediate: true },
+		},
+		{ immediate: true },
 	)
 
 	const filteredItems = computed(() => {

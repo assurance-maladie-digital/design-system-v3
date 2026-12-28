@@ -48,7 +48,8 @@ describe('DateTextInput synchronization', () => {
 	it('validates each range boundary once on blur after typing has settled', async () => {
 		const validate = vi.fn(async () => true)
 		const wrapper = mount(DateTextInput, { props: {
-			label: 'Période', displayRange: true,
+			label: 'Période',
+			displayRange: true,
 			customRules: [{ type: 'custom', options: { validate, message: 'Date indisponible' } }],
 		} })
 		await wrapper.get('input').setValue(validRange)
@@ -89,7 +90,9 @@ describe('DateTextInput synchronization', () => {
 			resolveRule = resolve
 		})
 		const wrapper = mount(DateTextInput, { props: {
-			label: 'Date', modelValue: '10/01/2024', useVuetifyValidation,
+			label: 'Date',
+			modelValue: '10/01/2024',
+			useVuetifyValidation,
 			customRules: [{ type: 'custom', options: { validate: () => pending, message: 'Ancienne règle' } }],
 			rules: [async () => await pending ? true : 'Ancienne règle'],
 		} })
@@ -121,7 +124,9 @@ describe('DateTextInput synchronization', () => {
 		const validate = vi.fn(() => pending)
 		const vuetifyRule = vi.fn(async () => await pending ? true : 'Validation obsolète')
 		const wrapper = mount(DateTextInput, { props: {
-			label: 'Date', displayRange, useVuetifyValidation,
+			label: 'Date',
+			displayRange,
+			useVuetifyValidation,
 			rules: [vuetifyRule],
 			customRules: [{ type: 'custom', options: { validate, message: 'Validation obsolète' } }],
 		} })

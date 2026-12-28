@@ -171,7 +171,8 @@ const meta = {
 			description: 'Définit la période sélectionnable dans le calendrier avec des dates min et max (au format d\'affichage, ex: DD/MM/YYYY). Les dates hors de cette période seront désactivées',
 			table: {
 				defaultValue: {
-					summary: 'object', detail: `{ min: '', max: '' }`,
+					summary: 'object',
+					detail: `{ min: '', max: '' }`,
 				},
 			},
 		},

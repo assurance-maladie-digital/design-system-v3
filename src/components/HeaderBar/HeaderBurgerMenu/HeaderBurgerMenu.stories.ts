@@ -641,17 +641,17 @@ export const Generated: Story = {
 											},
 											{
 												title:
-                          'Indemnités journalières maladie, maternité, paternité',
+													'Indemnités journalières maladie, maternité, paternité',
 												href: 'https://www.ameli.fr/assure/remboursements/indemnites-journalieres-maladie-maternite-paternite',
 											},
 											{
 												title:
-                          'Accident du travail : prise en charge et indemnités journalières',
+													'Accident du travail : prise en charge et indemnités journalières',
 												href: 'https://www.ameli.fr/assure/remboursements/accident-travail',
 											},
 											{
 												title:
-                          'Maladie professionnelle : prise en charge et indemnités journalières',
+													'Maladie professionnelle : prise en charge et indemnités journalières',
 												href: 'https://www.ameli.fr/assure/remboursements/maladie-professionnelle',
 											},
 											{
@@ -664,7 +664,7 @@ export const Generated: Story = {
 											},
 											{
 												title:
-                          'Complémentaire santé solidaire : vous n\'avez rien à payer dans la plupart des cas ',
+													'Complémentaire santé solidaire : vous n\'avez rien à payer dans la plupart des cas ',
 												href: 'https://www.ameli.fr/assure/remboursements/cmu-aides-financieres/complementaire-sante-solidaire',
 											},
 											{
@@ -719,7 +719,7 @@ export const Generated: Story = {
 											},
 											{
 												title:
-                          'Certificat médical : dans quels cas et pour qui est-il obligatoire ?',
+													'Certificat médical : dans quels cas et pour qui est-il obligatoire ?',
 												href: 'https://www.ameli.fr/assure/sante/certificat-medical-quand-et-pour-qui',
 											},
 											{
@@ -754,7 +754,7 @@ export const Generated: Story = {
 							{
 								title: 'Contacter l\'Assurance Maladie',
 								subtitle:
-                  'obtenir une attestation, envoyer une feuille de soins, contacter sa caisse, etc.',
+									'obtenir une attestation, envoyer une feuille de soins, contacter sa caisse, etc.',
 								href: 'https://www.ameli.fr/assure/adresses-contacts',
 							},
 							{

@@ -206,8 +206,7 @@ export const useCalendarKeyboardNavigation = (options: CalendarKeyboardNavigatio
 
 		const targetYear = String(getInitialDialogDate().getFullYear())
 		return buttons.find(button =>
-			(button.getAttribute('aria-label') ?? button.textContent ?? '').includes(targetYear),
-		) ?? null
+			(button.getAttribute('aria-label') ?? button.textContent ?? '').includes(targetYear)) ?? null
 	}
 
 	const updateLastFocusedDialogButton = (target: EventTarget | null) => {

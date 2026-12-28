@@ -25,8 +25,7 @@ const accessibleSyAutocompleteStub = {
 			/>
 		</div>
 	`,
-	props: ['modelValue', 'label', 'items', 'clearable', 'density', 'hideDetails',
-		'disableErrorHandling', 'variantStyle', 'bgColor', 'multiple', 'chips', 'filter'],
+	props: ['modelValue', 'label', 'items', 'clearable', 'density', 'hideDetails', 'disableErrorHandling', 'variantStyle', 'bgColor', 'multiple', 'chips', 'filter'],
 	emits: ['update:modelValue', 'click:clear'],
 	setup() {
 		const inputId = `autocomplete-stub-${useId()}`

@@ -57,8 +57,7 @@
 	})
 
 	const zIndexStyle = computed(() =>
-		props.zIndex != null ? { zIndex: props.zIndex } : undefined,
-	)
+		props.zIndex != null ? { zIndex: props.zIndex } : undefined)
 
 	const drawerRef = ref<VNavigationDrawer | null>(null)
 	const drawerBtnRef = ref<VBtn | null>(null)

@@ -631,8 +631,7 @@ export const WithCustomContent: Story = {
 			const close = mdiCloseCircleOutline
 
 			const hasError = computed(() =>
-				steps.some(s => s.error),
-			)
+				steps.some(s => s.error))
 			return { args, step, close, steps, hasError }
 		},
 		template: `

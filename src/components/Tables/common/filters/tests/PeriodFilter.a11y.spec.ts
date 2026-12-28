@@ -20,8 +20,7 @@ const accessiblePeriodFieldStub = {
 			<input :id="toId" type="text" />
 		</fieldset>
 	`,
-	props: ['modelValue', 'label', 'clearable', 'density', 'hideDetails', 'hideMessages',
-		'disableErrorHandling', 'variant', 'bgColor', 'format'],
+	props: ['modelValue', 'label', 'clearable', 'density', 'hideDetails', 'hideMessages', 'disableErrorHandling', 'variant', 'bgColor', 'format'],
 	emits: ['update:modelValue'],
 	setup() {
 		const fromId = `period-from-${useId()}`

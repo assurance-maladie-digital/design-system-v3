@@ -611,8 +611,7 @@ export const List = {
 
 				const filteredReleases = computed(() => selectedVersion.value === ALL_VERSIONS
 					? releases.value
-					: releases.value.filter(release => String(release.id) === selectedVersion.value),
-				)
+					: releases.value.filter(release => String(release.id) === selectedVersion.value))
 
 				const pageCount = computed(() => Math.ceil(filteredReleases.value.length / PAGE_SIZE))
 
@@ -653,8 +652,7 @@ export const List = {
 
 				const getReleaseAlerts = (release: GitHubRelease) => {
 					return releaseAlerts.filter(alert =>
-						[release.name, release.tag_name].some(value => value?.includes(alert.releaseVersion)),
-					)
+						[release.name, release.tag_name].some(value => value?.includes(alert.releaseVersion)))
 				}
 
 				onMounted(() => {

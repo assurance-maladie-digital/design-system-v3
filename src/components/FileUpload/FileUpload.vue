@@ -80,7 +80,11 @@
 			files = files.slice(0, 1)
 		}
 		const { errors, validFiles } = validateFiles(
-			files, props.fileSizeMax, props.allowedExtensions, resolvedFileSizeUnits.value, locales.value,
+			files,
+			props.fileSizeMax,
+			props.allowedExtensions,
+			resolvedFileSizeUnits.value,
+			locales.value,
 		)
 
 		if (errors.length) {

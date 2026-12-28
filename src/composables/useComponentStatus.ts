@@ -139,9 +139,9 @@ export function useComponentStatus(
 			generatedStatus.themeStatus,
 
 		themeMode:
-				context.globals?.theme
-				?? generatedStatus.themeModeStatus
-				?? 'Non défini',
+			context.globals?.theme
+			?? generatedStatus.themeModeStatus
+			?? 'Non défini',
 
 		playground:
 			generatedStatus.hasInteractivePlayground
@@ -151,5 +151,6 @@ export function useComponentStatus(
 		criticality:
 			generatedStatus.criticality || 'RAS',
 
-		score: generatedStatus.score	}
+		score: generatedStatus.score,
+	}
 }

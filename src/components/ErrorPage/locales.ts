@@ -16,7 +16,7 @@ export const locales = {
 	ap: {
 		pageTitle: 'Les services amelipro sont indisponibles !',
 		message:
-      'Nous mettons en œuvre les mesures nécessaires pour rétablir rapidement votre accès. Veuillez nous excuser pour la gêne occasionnée.',
+			'Nous mettons en œuvre les mesures nécessaires pour rétablir rapidement votre accès. Veuillez nous excuser pour la gêne occasionnée.',
 		src: imgUrlAp,
 		code: '500',
 	},

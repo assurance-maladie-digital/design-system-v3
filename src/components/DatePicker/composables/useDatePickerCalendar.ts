@@ -141,8 +141,7 @@ export const useDatePickerCalendar = (options: UseDatePickerCalendarOptions): Us
 			if (monthLabel) {
 				const monthButtons = Array.from(rootEl.querySelectorAll<HTMLElement>('.v-date-picker-months [data-sy-date-picker-option="month"], .v-date-picker-months .v-btn'))
 				const target = monthButtons.find(button =>
-					(button.getAttribute('aria-label') ?? button.textContent?.trim() ?? '') === monthLabel,
-				)
+					(button.getAttribute('aria-label') ?? button.textContent?.trim() ?? '') === monthLabel)
 				target?.focus({ preventScroll: true })
 				return
 			}
@@ -150,8 +149,7 @@ export const useDatePickerCalendar = (options: UseDatePickerCalendarOptions): Us
 			if (yearLabel) {
 				const yearButtons = Array.from(rootEl.querySelectorAll<HTMLElement>('.v-date-picker-years [data-sy-date-picker-option="year"], .v-date-picker-years .v-btn'))
 				const target = yearButtons.find(button =>
-					(button.getAttribute('aria-label') ?? button.textContent?.trim() ?? '') === yearLabel,
-				)
+					(button.getAttribute('aria-label') ?? button.textContent?.trim() ?? '') === yearLabel)
 				target?.focus({ preventScroll: true })
 			}
 		})
