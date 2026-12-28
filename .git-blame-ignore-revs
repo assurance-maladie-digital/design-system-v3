@@ -1,0 +1,7 @@
+# Commits de mise en forme à ignorer dans `git blame`.
+# GitHub lit ce fichier automatiquement. En local, à lancer une fois :
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# N'ajouter que des commits présents dans dev (hash complet, après le merge).
+
+# Reformatage lié à la montée d'ESLint 10 (#2942)
+2f0d491ad188398c967cb9d8a55bf653ee85b305
