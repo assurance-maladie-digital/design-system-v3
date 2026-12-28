@@ -178,7 +178,7 @@
 					<SyHeading
 						v-if="title"
 						:id="id"
-						:class="headingLevel === 2 ? 'text-h4 mr-6 font-weight-bold' : 'mr-6 font-weight-bold'"
+						:class="headingLevel === 2 ? 'text-h4 font-weight-bold' : 'font-weight-bold'"
 						:level="headingLevel"
 					>
 						{{ props.title }}
@@ -271,8 +271,13 @@
 
 .v-btn--icon {
 	color: rgb(var(--v-theme-primary));
-	position: absolute;
-	right: 24px;
+}
+
+// Bouton dans le flux du titre (align-start) : centré sur la première ligne du titre par défaut
+// (`text-h4`, hauteur de ligne 26px), sans agrandir l'en-tête : (26px - 32px) / 2.
+.sy-dialog-box-close-btn {
+	flex-shrink: 0;
+	margin-block: -3px;
 }
 
 h2 {
