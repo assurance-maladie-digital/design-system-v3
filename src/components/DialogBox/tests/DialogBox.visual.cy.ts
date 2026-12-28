@@ -152,4 +152,38 @@ describe('DialogBox - Visual regression tests', () => {
 		focusVisible('.sy-dialog-box-content--scrollable')
 		cy.matchImageSnapshot('dialog-box-scrollable-focus')
 	})
+
+	// Régression #2941 : la croix de fermeture est centrée sur la première ligne du titre.
+	// Capture serrée sur l'en-tête : sur la vue globale, un décalage de quelques pixels
+	// de l'icône reste sous le seuil de différence.
+	it('aligns the close button with the title', () => {
+		cy.mountWithVuetify(DialogBox, {
+			...dialogTransitionOptions,
+			props: {
+				'modelValue': true,
+				'title': 'Confirmer la suppression',
+				'onUpdate:modelValue': () => {},
+			},
+		})
+
+		cy.get('.v-dialog').should('be.visible')
+		waitForDialogTransitionEnd()
+		cy.matchImageSnapshot('dialog-box-title', cy.get('.sy-dialog-box-title'))
+	})
+
+	it('aligns the close button with the first line of a long title', () => {
+		cy.mountWithVuetify(DialogBox, {
+			...dialogTransitionOptions,
+			props: {
+				'modelValue': true,
+				'title': 'Un titre de boîte de dialogue suffisamment long pour passer sur plusieurs lignes',
+				'width': '400px',
+				'onUpdate:modelValue': () => {},
+			},
+		})
+
+		cy.get('.v-dialog').should('be.visible')
+		waitForDialogTransitionEnd()
+		cy.matchImageSnapshot('dialog-box-title-long', cy.get('.sy-dialog-box-title'))
+	})
 })
