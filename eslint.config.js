@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import { defineConfig } from 'eslint/config'
 import eslintPluginVue from 'eslint-plugin-vue'
 import eslintpluginStorybook from 'eslint-plugin-storybook'
 import ts from 'typescript-eslint'
@@ -6,7 +7,7 @@ import stylistic from '@stylistic/eslint-plugin'
 import pluginVueA11y from 'eslint-plugin-vuejs-accessibility'
 import storyTemplateComponentCasing from './eslint-rules/story-template-component-casing.js'
 
-export default ts.config(
+export default defineConfig(
 	// Parser
 	{
 		files: ['*.vue', '**/*.vue'],
