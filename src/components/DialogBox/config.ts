@@ -9,7 +9,7 @@ export const config = {
 		elevation: 0,
 		width: '32px',
 		height: '32px',
-		class: 'mt-n2 mr-n2 ml-4',
+		class: 'mr-n2 ml-4',
 	},
 	cardActions: {
 		class: 'd-flex flex-wrap mt-6 px-6',
