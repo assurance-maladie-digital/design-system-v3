@@ -95,7 +95,7 @@ const meta = {
 			description: 'Format de la date pour la valeur de retour',
 			table: {
 				defaultValue: {
-					summary: '\'',
+					summary: '\'\'',
 				},
 			},
 		},

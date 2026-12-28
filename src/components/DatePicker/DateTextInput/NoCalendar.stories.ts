@@ -158,7 +158,7 @@ const meta = {
 			description: 'Format de la date émise par le v-model. Si vide, utilise le même format que la prop "format"',
 			table: {
 				defaultValue: {
-					summary: '\'',
+					summary: '\'\'',
 				},
 			},
 		},
