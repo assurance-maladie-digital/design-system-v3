@@ -12,6 +12,10 @@ const showInternal = isDev || process.env.SYNAPSE_INTERNAL === 'true'
 const showConformitePanel = showInternal
 // Panneau Figma : maquettes de travail, non publiées.
 const showFigmaPanel = showInternal
+// Docgen server expérimental (données de @storybook/addon-mcp) : il double la mémoire du build
+// (~11 Go contre ~6 Go mesurés en local), ce qui sature les builds Netlify. Coupé sur Netlify,
+// qui définit NETLIFY=true ; conservé en local et sur les autres environnements.
+const enableDocgenServer = process.env.NETLIFY !== 'true'
 
 // Composants internes (matrice de conformité) et documentation de l'équipe (doc/).
 const internalComponents = ['ComponentStatusTable']
@@ -45,7 +49,7 @@ const config: StorybookConfig = {
 		sidebarOnboardingChecklist: false,
 		// Needed by '@storybook/addon-mcp'
 		componentsManifest: true,
-		experimentalDocgenServer: true,
+		experimentalDocgenServer: enableDocgenServer,
 	},
 	// Le manager est bundlé à part : la décision lui passe par le <head>.
 	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}">`,
