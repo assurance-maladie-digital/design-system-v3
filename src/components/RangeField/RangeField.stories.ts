@@ -38,11 +38,13 @@ const meta = {
 		'modelValue': {
 			control: 'object',
 			description: 'Valeur du champ',
-			defaultValue: [0, 0],
 			table: {
 				category: 'props',
 				type: {
 					summary: '[number, number]',
+				},
+				defaultValue: {
+					summary: '[0, 0]',
 				},
 			},
 		},

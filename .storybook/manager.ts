@@ -170,7 +170,7 @@ const updateTheme = (api: API, themeValue?: string) => {
 		theme: getThemeConfig(theme),
 	})
 
-	api.experimental_setFilter(
+	api.setFilter(
 		'theme',
 		makeThemeFilter(theme),
 	)
