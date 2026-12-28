@@ -108,7 +108,7 @@
     "@vue/tsconfig": "~0.9.0",
     "auto-changelog": "^2.4.0",
     "axe-core": "^4.14.0",
-    "axios": "^1.14.0",
+    "axios": "^1.22.0",
     "chromatic": "^18.14.2",
     "cross-env": "^10.1.0",
     "cypress": "^15.13.0",
