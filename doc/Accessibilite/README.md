@@ -206,6 +206,7 @@ Ces erreurs Tanaguru ont été analysées et ne sont **pas** de vraies violation
 | `DialogBox` | Éléments obligatoires | `aria-modal="true"` est requis sur une modale selon le pattern W3C — ce n'est pas une erreur |
 | `RatingPicker` | Éléments obligatoires | `role="radiogroup"` + `aria-disabled` sont corrects selon le pattern W3C Rating |
 | `Tabs` | Navigation | `tabindex="-1"` sur les onglets inactifs est conforme au pattern W3C Tabs (le focus revient à 0 sur l'onglet actif) |
+| `SyPagination` (et les tableaux qui l'utilisent) | Couleurs | « Précédent » / « Suivant » désactivés (`aria-disabled="true"`) : un composant inactif est exempté du contraste minimum (RGAA 3.2) |
 
 ---
 

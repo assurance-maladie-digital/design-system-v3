@@ -96,15 +96,7 @@ it('connects the column controls button to its open dialog', async () => {
 	expect(document.getElementById(panel!.getAttribute('aria-labelledby')!)?.textContent).toContain('Gestion des colonnes')
 	const result = await axe(document.body, { runOnly: ['aria-valid-attr-value', 'aria-prohibited-attr'] })
 	expect(result.violations).toEqual([])
-	// axe requests manual review for aria-controls + aria-haspopup even when the
-	// target exists. The assertions above verify the target and its dialog role.
-	for (const finding of result.incomplete) {
-		expect(finding.id).toBe('aria-valid-attr-value')
-		for (const node of finding.nodes) {
-			expect(node.html).toContain(`aria-controls="${panel!.id}"`)
-			expect(node.failureSummary).toContain('while using aria-haspopup')
-		}
-	}
+	expect(result.incomplete).toEqual([])
 	await button.trigger('click')
 	await flushPromises()
 	expect(button.attributes('aria-expanded')).toBe('false')

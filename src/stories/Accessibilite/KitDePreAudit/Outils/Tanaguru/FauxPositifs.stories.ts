@@ -34,6 +34,12 @@ export const FauxPositifsCards: StoryObj = {
 						component: 'Tabs',
 						explanation: 'D\'après le motif de conception \'Tabs\' du W3C, les onglets (autre que celui actif) doivent bien avoir un tabindex="-1". En revanche, il faudra s\'assurer que ce tabindex passe bien à 0 lorsque l\'onglet devient actif.',
 					},
+					{
+						tanaguruCategory: 'colors',
+						tanaguruIssue: 'Texte visible dont le contraste est inférieur à 4.5:1.',
+						component: 'SyPagination',
+						explanation: 'Sur la première ou la dernière page, « Précédent » ou « Suivant » est désactivé avec aria-disabled="true". Le texte d’un composant inactif est exempté du contraste minimum (critère 3.2 du RGAA). Les tableaux qui utilisent la pagination sont aussi concernés.',
+					},
 				]
 
 				const tanaguruCategories = {
@@ -214,7 +220,7 @@ export const FauxPositifsCards: StoryObj = {
 						<div class="d-flex pa-2 justify-space-between">
 							<div class="text-caption">Total : {{ totalItems }} </div>
 							<div class="text-caption text-right">
-								Dernière mise à jour: 05/08/2025
+								Dernière mise à jour: 29/12/2026
 							</div>
 						</div>
 					</div>
