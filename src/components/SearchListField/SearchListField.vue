@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-	import { ref, computed, watch } from 'vue'
+	import { ref, computed, shallowRef, toRaw, watch } from 'vue'
 	import { mdiMagnify } from '@mdi/js'
 	import { useId } from 'vue'
 	import type { PropType } from 'vue'
@@ -54,7 +54,7 @@
 	const emit = defineEmits(['update:modelValue'])
 
 	const search = ref<string | null>(null)
-	const internalValue = ref<(SearchListItem | unknown)[]>([])
+	const internalValue = shallowRef<(SearchListItem | unknown)[]>([])
 
 	watch(
 		() => props.modelValue,
@@ -74,27 +74,19 @@
 		})
 	})
 
+	const getItemValue = (item: SearchListItem) => props.returnObject ? item : item.value
+
+	// The parent may pass reactive or plain objects: compare the raw ones
+	const isSameValue = (a: unknown, b: unknown) => toRaw(a) === toRaw(b)
+
+	const isSelected = (item: SearchListItem) =>
+		internalValue.value.some(el => isSameValue(el, getItemValue(item)))
+
 	function toggleCheckbox(item: SearchListItem, state: boolean) {
-		if (state) {
-			if (props.returnObject) {
-				internalValue.value.push(item)
-			}
-			else {
-				internalValue.value.push(item.value)
-			}
-		}
-		else {
-			if (props.returnObject) {
-				internalValue.value = internalValue.value.filter(
-					el => el !== item,
-				)
-			}
-			else {
-				internalValue.value = internalValue.value.filter(
-					el => el !== item.value,
-				)
-			}
-		}
+		const value = getItemValue(item)
+		internalValue.value = state
+			? [...internalValue.value, value]
+			: internalValue.value.filter(el => !isSameValue(el, value))
 		emitChangeEvent(internalValue.value)
 	}
 
@@ -162,7 +154,7 @@
 					v-ripple
 					class="suggestion-item"
 					:class="{
-						'suggestion-item--selected': !!internalValue.find(el => el === (props.returnObject ? item : item.value)),
+						'suggestion-item--selected': isSelected(item),
 					}"
 				>
 					<!-- eslint-disable-next-line vuejs-accessibility/label-has-for -->
@@ -176,7 +168,7 @@
 							hide-details
 							density="compact"
 							class="ml-2"
-							:model-value="!!internalValue.find(el => el === (props.returnObject ? item : item.value))"
+							:model-value="isSelected(item)"
 							@update:model-value="(e: boolean)=>toggleCheckbox(item, e)"
 						/>
 						<span>

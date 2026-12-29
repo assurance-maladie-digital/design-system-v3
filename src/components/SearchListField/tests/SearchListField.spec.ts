@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils'
 import SearchListField from '../SearchListField.vue'
 import { describe, it, expect } from 'vitest'
+import { defineComponent, h, ref } from 'vue'
 
 describe('SearchListField.vue', () => {
 	it('renders the password field', () => {
@@ -442,6 +443,34 @@ describe('SearchListField.vue', () => {
 			await wrapper.vm.$nextTick()
 
 			expect(emittedEvents![1]).toEqual([[]])
+		})
+	})
+
+	describe('items declared without reactivity by the parent', () => {
+		it.each([true, false])('deselects an item whose value is an object (returnObject: %s)', async (returnObject) => {
+			const items = [
+				{ label: 'First Item', value: { id: 1 } },
+				{ label: 'Second Item', value: { id: 2 } },
+			]
+			const selection = ref<unknown[]>([])
+			const wrapper = mount(defineComponent({
+				setup: () => () => h(SearchListField, {
+					'label': 'Filtrer la liste des Items',
+					items,
+					returnObject,
+					'modelValue': selection.value,
+					'onUpdate:modelValue': (value: unknown[]) => {
+						selection.value = value
+					},
+				}),
+			}))
+			const checkbox = wrapper.find('input[type="checkbox"]')
+
+			await checkbox.setValue(true)
+			expect(selection.value).toEqual([returnObject ? items[0] : items[0]!.value])
+
+			await checkbox.setValue(false)
+			expect(selection.value).toEqual([])
 		})
 	})
 

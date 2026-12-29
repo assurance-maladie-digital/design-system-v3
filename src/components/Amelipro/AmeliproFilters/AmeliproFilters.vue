@@ -38,16 +38,6 @@
 		},
 	})
 
-	const selectedValue = computed<string | null>(() => {
-		const checkedItem = currentValue.value.filter(e => e.isChecked)
-
-		if (checkedItem.length === 1) {
-			return checkedItem[0]!.value
-		}
-
-		return null
-	})
-
 	const emitChangeEvent = (item: AmeliproFilterItem): void => {
 		currentValue.value = currentValue.value.map((currentItem: AmeliproFilterItem) => {
 			if (currentItem.value === item.value) {
@@ -58,7 +48,7 @@
 			}
 			return currentItem
 		})
-		emit('change:selected', selectedValue.value, props.groupId)
+		emit('change:selected', item.value, props.groupId)
 	}
 
 	const updateItems = (item: AmeliproFilterItem, isChecked: boolean) => {
