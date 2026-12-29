@@ -1,4 +1,4 @@
-import type { AutoCompleteItem } from '../AmeliproAutoCompleteField/types'
+import type { AutoCompleteItem } from '../../AmeliproAutoCompleteField/types'
 
 export interface InputPostalAddressCityRowGroup {
 	postalCode: string | AutoCompleteItem | undefined
