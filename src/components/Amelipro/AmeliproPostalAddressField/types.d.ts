@@ -1,4 +1,4 @@
-import type { InputPostalAddressAutoCompleteItem } from '../AmeliproPostalAddressCityRow/types'
+import type { InputPostalAddressAutoCompleteItem } from './AmeliproPostalAddressCityRow/types'
 
 export interface InputPostalAddressField {
 	errorMessages: string[]
