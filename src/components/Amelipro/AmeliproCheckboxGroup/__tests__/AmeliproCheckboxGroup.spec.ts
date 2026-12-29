@@ -5,7 +5,7 @@ import type { AmeliproCheckboxGroupItem } from '../types'
 import { AmeliproMessage } from '@/components'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import type { ExpectedPropOptions } from '@tests/types'
-import type { PropType } from 'vue'
+import { reactive, type PropType } from 'vue'
 import TestHelper from '@tests/helpers/TestHelper'
 import { attachToApp } from '@tests/helpers/utils'
 
@@ -254,7 +254,8 @@ describe('AmeliproCheckboxGroup', () => {
 			vueWrapper = shallowMount(AmeliproCheckboxGroup, {
 				props: {
 					...requiredPropValues(),
-					modelValue: modifiedPropValues().modelValue,
+					// The component updates the items in place, as with a parent `ref`
+					modelValue: reactive(modifiedPropValues().modelValue),
 				},
 			})
 		})
