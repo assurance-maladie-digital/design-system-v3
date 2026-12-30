@@ -3,6 +3,7 @@
 	import SyHeading from '@/components/SyHeading/SyHeading.vue'
 	import { computed } from 'vue'
 	import { useTheme } from 'vuetify'
+	import { toKebabCase } from '@/designTokens/utils'
 	import { VContainer, VRow, VCol, VCard, VCardTitle, VCardSubtitle } from 'vuetify/components'
 
 	interface Props {
@@ -32,6 +33,13 @@
 		}
 		return props.cnamColors
 	})
+
+	// Un token `onX` est une couleur de texte : on l'affiche sur son fond `X`, s'il existe dans le thème
+	const getBackground = (name: string) => {
+		if (!/^on[A-Z]/.test(name)) return undefined
+		const background = toKebabCase(name).replace(/^on-/, '')
+		return theme.current.value.colors[background] as string | undefined
+	}
 
 	const titleKebabCase = props.colorTitle.toLocaleLowerCase().replace(' ', '-')
 	const isEmptyObject = (obj: Record<string, string>) => {
@@ -137,7 +145,17 @@
 							height="70px"
 							class="color"
 						>
-							<div :style="{ backgroundColor: color, height: '100%', width: '100%' }" />
+							<div
+								v-if="getBackground(name)"
+								class="on-color"
+								:style="{ backgroundColor: getBackground(name), color }"
+							>
+								Texte
+							</div>
+							<div
+								v-else
+								:style="{ backgroundColor: color, height: '100%', width: '100%' }"
+							/>
 						</VCard>
 					</VCard>
 				</VCol>
@@ -155,5 +173,13 @@
 <style lang="scss" scoped>
 	.v-card--variant-elevated.color {
 		background: transparent !important;
+	}
+
+	.on-color {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		font-weight: 700;
 	}
 </style>

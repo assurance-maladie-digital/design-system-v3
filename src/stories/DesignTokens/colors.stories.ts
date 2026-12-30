@@ -120,7 +120,7 @@ export const MainColors: StoryObj = {
 			setup() {
 				const colorTitle = 'Couleurs Principales'
 				const colorTitleLevel = 3
-				const colorDescription = 'Fond et texte (sous condition de contraste) un texte pourrait être en : On-surface ou On-surface variant ...'
+				const colorDescription = 'Fond et texte (sous condition de contraste) un texte pourrait être en : On-surface ou On-background variant ...'
 				const cnamColors = {
 					primary: cnamLightTheme.primary,
 					primaryVariant: cnamLightTheme.primaryVariant,
@@ -243,14 +243,17 @@ export const Interaction: StoryObj = {
 				const cnamColors = {
 					interactionDark: cnamLightTheme.interactionDark,
 					interactionDarken: cnamLightTheme.interactionDarken,
+					interactionLighten: cnamLightTheme.interactionLighten,
 				}
 				const paColors = {
 					interactionDark: paLightTheme.interactionDark,
 					interactionDarken: paLightTheme.interactionDarken,
+					interactionLighten: paLightTheme.interactionLighten,
 				}
 				const apColors = {
 					interactionDark: apLightTheme.interactionDark,
 					interactionDarken: apLightTheme.interactionDarken,
+					interactionLighten: apLightTheme.interactionLighten,
 				}
 				const apColors2026 = {}
 				return {
@@ -287,17 +290,23 @@ export const Disabled: StoryObj = {
 			components: { ColorDisplay },
 			setup() {
 				const colorTitle = 'Disabled'
-				const colorDescription = 'Fond et container des éléments désactivés'
+				const colorDescription = 'Fond, container et texte/icône des éléments désactivés'
 				const displayEmptyColors = false
 				const colorTitleLevel = 3
 				const cnamColors = {
 					disabled: cnamLightTheme.disabled,
+					onDisabled: cnamLightTheme.onDisabled,
+					onDisabledVariant: cnamLightTheme.onDisabledVariant,
 				}
 				const paColors = {
 					disabled: paLightTheme.disabled,
+					onDisabled: paLightTheme.onDisabled,
+					onDisabledVariant: paLightTheme.onDisabledVariant,
 				}
 				const apColors = {
 					disabled: apLightTheme.disabled,
+					onDisabled: apLightTheme.onDisabled,
+					onDisabledVariant: apLightTheme.onDisabledVariant,
 				}
 				const apColors2026 = {}
 				return {
@@ -445,18 +454,21 @@ export const Surfaces: StoryObj = {
 					surface: cnamLightTheme.surface,
 					surfaceDim: cnamLightTheme.surfaceDim,
 					surfaceBright: cnamLightTheme.surfaceBright,
+					surfaceVariant: cnamLightTheme.surfaceVariant,
 					inverseSurface: cnamLightTheme.inverseSurface,
 				}
 				const paColors = {
 					surface: paLightTheme.surface,
 					surfaceDim: paLightTheme.surfaceDim,
 					surfaceBright: paLightTheme.surfaceBright,
+					surfaceVariant: paLightTheme.surfaceVariant,
 					inverseSurface: paLightTheme.inverseSurface,
 				}
 				const apColors = {
 					surface: apLightTheme.surface,
 					surfaceDim: apLightTheme.surfaceDim,
 					surfaceBright: apLightTheme.surfaceBright,
+					surfaceVariant: apLightTheme.surfaceVariant,
 					inverseSurface: apLightTheme.inverseSurface,
 				}
 				const apColors2026 = {}
@@ -493,7 +505,7 @@ export const OnSurfaces: StoryObj = {
 			components: { ColorDisplay },
 			setup() {
 				const colorTitle = 'On-Surfaces'
-				const colorDescription = 'Texte/icône sur une surface '
+				const colorDescription = 'Texte/icône sur une surface. onSurfaceVariant est réservé au fond foncé surfaceVariant : sur un fond clair, utiliser onBackgroundVariant.'
 				const colorTitleLevel = 3
 				const cnamColors = {
 					onSurface: cnamLightTheme.onSurface,
@@ -685,32 +697,47 @@ export const Feedback: StoryObj = {
 				const cnamColors = {
 					error: cnamLightTheme.error,
 					errorVariant: cnamLightTheme.errorVariant,
+					errorVariantLighten: cnamLightTheme.errorVariantLighten,
+					errorVariantDarken: cnamLightTheme.errorVariantDarken,
 					success: cnamLightTheme.success,
 					successVariant: cnamLightTheme.successVariant,
+					successVariantLighten: cnamLightTheme.successVariantLighten,
 					warning: cnamLightTheme.warning,
 					warningVariant: cnamLightTheme.warningVariant,
+					warningVariantLighten: cnamLightTheme.warningVariantLighten,
 					info: cnamLightTheme.info,
 					infoVariant: cnamLightTheme.infoVariant,
+					infoVariantLighten: cnamLightTheme.infoVariantLighten,
 				}
 				const paColors = {
 					error: paLightTheme.error,
 					errorVariant: paLightTheme.errorVariant,
+					errorVariantLighten: paLightTheme.errorVariantLighten,
+					errorVariantDarken: paLightTheme.errorVariantDarken,
 					success: paLightTheme.success,
 					successVariant: paLightTheme.successVariant,
+					successVariantLighten: paLightTheme.successVariantLighten,
 					warning: paLightTheme.warning,
 					warningVariant: paLightTheme.warningVariant,
+					warningVariantLighten: paLightTheme.warningVariantLighten,
 					info: paLightTheme.info,
 					infoVariant: paLightTheme.infoVariant,
+					infoVariantLighten: paLightTheme.infoVariantLighten,
 				}
 				const apColors = {
 					error: apLightTheme.error,
 					errorVariant: apLightTheme.errorVariant,
+					errorVariantLighten: apLightTheme.errorVariantLighten,
 					success: apLightTheme.success,
 					successVariant: apLightTheme.successVariant,
+					successVariantLighten: apLightTheme.successVariantLighten,
+					successVariantDarken: apLightTheme.successVariantDarken,
 					warning: apLightTheme.warning,
 					warningVariant: apLightTheme.warningVariant,
+					warningVariantLighten: apLightTheme.warningVariantLighten,
 					info: apLightTheme.info,
 					infoVariant: apLightTheme.infoVariant,
+					infoVariantLighten: apLightTheme.infoVariantLighten,
 				}
 				const apColors2026 = {}
 				return {
