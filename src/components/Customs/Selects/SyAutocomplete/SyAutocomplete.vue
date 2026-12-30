@@ -334,7 +334,6 @@
 		getItemText,
 		filteredItems,
 		uniqueMenuId,
-		focusListItem: false,
 		hasPrependItem,
 	})
 

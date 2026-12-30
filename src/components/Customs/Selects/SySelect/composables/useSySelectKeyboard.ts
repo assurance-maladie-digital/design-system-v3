@@ -14,7 +14,6 @@ export interface UseSySelectKeyboardOptions {
 	 * Préfixe des ids d'options. Accepte une ref ou un getter pour suivre un id de liste réactif.
 	 */
 	optionIdPrefix?: MaybeRefOrGetter<string>
-	focusListItem?: boolean
 	skipInitialFocus?: Ref<boolean>
 	/**
 	 * Index de l'option sélectionnée (-1 si aucune). S'il est fourni, la liste s'ouvre sur cette
@@ -22,6 +21,11 @@ export interface UseSySelectKeyboardOptions {
 	 * s'ouvre sur la dernière option parcourue, sinon sur la première.
 	 */
 	getSelectedIndex?: () => number
+	/**
+	 * Quand actif (sélection simple), Tab valide l'option active avant de fermer la liste,
+	 * conformément au motif select-only combobox. Inactif en sélection multiple.
+	 */
+	commitOnTab?: MaybeRefOrGetter<boolean>
 }
 
 export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
@@ -32,9 +36,9 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 		selectItem,
 		getItemText,
 		optionIdPrefix = 'option',
-		focusListItem = true,
 		skipInitialFocus,
 		getSelectedIndex,
+		commitOnTab = false,
 	} = options
 
 	const getOptionId = (index: number) => `${toValue(optionIdPrefix)}-${index}`
@@ -99,26 +103,10 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 			// Stocker l'index pour référence future
 			lastFocusedIndex.value = index
 
-			// Appliquer les changements visuels au prochain cycle de rendu
+			// L'input conserve le focus DOM ; seule l'option active défile dans la liste.
 			nextTick(() => {
 				const element = document.getElementById(getOptionId(index))
-				if (element) {
-					// Supprimer le focus visuel des autres éléments
-					const allItems = document.querySelectorAll('.v-list-item')
-					allItems.forEach((item) => {
-						if (item !== element) {
-							item.classList.remove('keyboard-focused')
-							item.setAttribute('tabindex', '-1')
-						}
-					})
-
-					element.setAttribute('tabindex', focusListItem ? '0' : '-1')
-					if (focusListItem) {
-						element.focus()
-					}
-					element.classList.add('keyboard-focused')
-					element.scrollIntoView({ block: 'nearest' })
-				}
+				element?.scrollIntoView({ block: 'nearest' })
 			})
 		}
 		else {
@@ -133,15 +121,6 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	const clearActiveDescendant = () => {
 		activeDescendantId.value = ''
 		lastFocusedIndex.value = -1
-
-		// Supprimer la classe de focus visuel de tous les éléments
-		nextTick(() => {
-			const allItems = document.querySelectorAll('.v-list-item')
-			allItems.forEach((item) => {
-				item.setAttribute('tabindex', '-1')
-				item.classList.remove('keyboard-focused')
-			})
-		})
 	}
 
 	/**
@@ -150,14 +129,6 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	 */
 	const clearVisualFocus = () => {
 		activeDescendantId.value = ''
-
-		// Supprimer la classe de focus visuel de tous les éléments
-		nextTick(() => {
-			const allItems = document.querySelectorAll('.v-list-item')
-			allItems.forEach((item) => {
-				item.classList.remove('keyboard-focused')
-			})
-		})
 	}
 
 	/**
@@ -344,13 +315,14 @@ export function useSySelectKeyboard(options: UseSySelectKeyboardOptions) {
 	}
 
 	const handleTabKey = () => {
-		// Fermer le menu (la navigation Tab normale continuera après)
 		if (isOpen.value) {
+			const index = findSelectedItemIndex()
+			if (toValue(commitOnTab) && index >= 0) {
+				selectItem(formattedItems.value[index])
+			}
 			isOpen.value = false
 			clearActiveDescendant()
 		}
-		// Ne pas empêcher le comportement par défaut de Tab pour permettre
-		// la navigation vers l'élément suivant focusable
 	}
 
 	// Watch activeDescendantId pour synchroniser lastFocusedIndex

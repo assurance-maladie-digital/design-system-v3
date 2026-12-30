@@ -21,16 +21,19 @@ describe('SySelect – accessibility (axe)', () => {
 
 		try {
 			const input = wrapper.get('input')
+			input.element.focus()
 			expect(input.attributes('readonly')).toBeDefined()
 			expect(input.attributes('aria-autocomplete')).toBeUndefined()
 			await input.trigger('keydown', { key: 'b' })
 			await flushPromises()
 			const first = document.querySelector<HTMLElement>('[role="option"].keyboard-focused')
 			expect(first?.textContent).toContain('Banane')
-			first?.dispatchEvent(new KeyboardEvent('keydown', { key: 'e', bubbles: true }))
+			await input.trigger('keydown', { key: 'e' })
 			await flushPromises()
 			const activeId = input.attributes('aria-activedescendant')
 			expect(activeId && document.getElementById(activeId)?.textContent).toContain('Belgique')
+			expect(document.activeElement).toBe(input.element)
+			expect(document.getElementById(activeId ?? '')?.getAttribute('role')).toBe('option')
 
 			// La listbox est ouverte : on couvre aussi cet état avec axe.
 			const results = await axe(document.body)

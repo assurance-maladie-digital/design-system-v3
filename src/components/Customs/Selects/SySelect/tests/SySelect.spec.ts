@@ -1298,7 +1298,7 @@ describe('SySelect.vue', () => {
 			const wrapper = mountSelect('2')
 
 			await open(wrapper, 'click')
-			await wrapper.findComponent(VList).trigger('keydown', { key: 'ArrowDown' })
+			await wrapper.find('input').trigger('keydown', { key: 'ArrowDown' })
 			await flushPromises()
 
 			expect(focusedOption()).toBe('Option 3')
@@ -1383,7 +1383,12 @@ describe('SySelect.vue', () => {
 				await option.trigger('click')
 			}
 			else {
-				await option.trigger('keydown', { key: interaction === 'Space' ? ' ' : 'Enter' })
+				const input = wrapper.get('input')
+				await input.trigger('keydown', { key: 'Home' })
+				for (let step = 0; step < index; step++) {
+					await input.trigger('keydown', { key: 'ArrowDown' })
+				}
+				await input.trigger('keydown', { key: interaction === 'Space' ? ' ' : 'Enter' })
 			}
 
 			expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([expected])
@@ -1780,23 +1785,21 @@ describe('SySelect.vue', () => {
 			await wrapper.find('.v-field').trigger('click')
 			await wrapper.vm.$nextTick()
 
-			const list = wrapper.findComponent(VList).find('.v-list')!
-
 			// expect the first item to be highlighted
 			const firstItem = wrapper.findComponent(VList).findAll('.v-list-item').at(0)
 
 			await wrapper.vm.$nextTick()
 			expect(firstItem?.classes()).toContain('active')
-			expect(firstItem?.attributes('tabindex')).toBe('0')
+			expect(firstItem?.attributes('tabindex')).toBe('-1')
 
-			await list.trigger('keydown.down')
+			await wrapper.find('input').trigger('keydown', { key: 'ArrowDown' })
 			await wrapper.vm.$nextTick()
 
 			const secondItem = wrapper.findComponent(VList).findAll('.v-list-item').at(1)
 			expect(firstItem?.classes()).not.toContain('keyboard-focused')
 			expect(firstItem?.attributes('tabindex')).toBe('-1')
 			expect(secondItem?.classes()).toContain('keyboard-focused')
-			expect(secondItem?.attributes('tabindex')).toBe('0')
+			expect(secondItem?.attributes('tabindex')).toBe('-1')
 
 			wrapper.unmount()
 		})
@@ -1820,10 +1823,9 @@ describe('SySelect.vue', () => {
 			await wrapper.find('.v-field').trigger('click')
 			await wrapper.vm.$nextTick()
 
-			const list = wrapper.findComponent(VList).find('.v-list')!
-			await list.trigger('keydown.down')
+			await wrapper.find('input').trigger('keydown', { key: 'ArrowDown' })
 			await wrapper.vm.$nextTick()
-			await list.trigger('keydown.enter')
+			await wrapper.find('input').trigger('keydown', { key: 'Enter' })
 			await wrapper.vm.$nextTick()
 
 			expect(wrapper.emitted()['update:modelValue']).toEqual([['2']])
