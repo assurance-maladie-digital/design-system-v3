@@ -281,6 +281,10 @@
 			opacity: 1 !important;
 			border-inline-start-width: 4px;
 		}
+
+		.v-alert__prepend > .v-icon {
+			background: rgb(var(--v-theme-surface));
+		}
 	}
 
 	&.alert--#{$type}.v-alert--variant-outlined {
@@ -290,13 +294,15 @@
 			border-color: map.get($map, 'border') !important;
 			opacity: 1 !important;
 		}
+
+		.v-alert__prepend > .v-icon {
+			background: map.get($map, 'background');
+		}
 	}
 
 	&.alert--#{$type},
 	&.text-#{$type} {
 		.v-alert__prepend > .v-icon {
-			background: map.get($map, 'icon-bg');
-
 			:deep(svg) {
 				fill: map.get($map, 'icon');
 			}
@@ -317,7 +323,6 @@
 			'accent': rgb(var(--v-theme-on-warning-variant)),
 			'border': rgb(var(--v-theme-on-warning-variant)),
 			'icon': rgb(var(--v-theme-on-warning-variant)),
-			'icon-bg': rgb(var(--v-theme-warning-variant-lighten)),
 		)
 	);
 	@include redesign(
@@ -327,7 +332,6 @@
 			'accent': rgb(var(--v-theme-on-success-variant)),
 			'border': rgb(var(--v-theme-on-success-variant)),
 			'icon':rgb(var(--v-theme-on-success-variant)),
-			'icon-bg': rgb(var(--v-theme-success-variant-lighten)),
 		)
 	);
 	@include redesign(
@@ -337,7 +341,6 @@
 			'accent': rgb(var(--v-theme-error)),
 			'border': rgb(var(--v-theme-error)),
 			'icon':rgb(var(--v-theme-error)),
-			'icon-bg': rgb(var(--v-theme-error-variant-lighten)),
 		)
 	);
 	@include redesign(
@@ -347,7 +350,6 @@
 			'accent': rgb(var(--v-theme-info)),
 			'border': rgb(var(--v-theme-info)),
 			'icon':rgb(var(--v-theme-info)),
-			'icon-bg': rgb(var(--v-theme-info-variant-lighten)),
 		)
 	);
 }
