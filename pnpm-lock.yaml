@@ -56,7 +56,7 @@ importers:
         version: 3.1.7
       maska:
         specifier: ^3.0.3
-        version: 3.2.2
+        version: 3.3.1
       pdfjs-dist:
         specifier: 6.2.108
         version: 6.2.108
@@ -3590,8 +3590,8 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
-  maska@3.2.2:
-    resolution: {integrity: sha512-qhhoeKXYLsDOxfB70nybuGJmB+XsNb/xhKBBQGMMnT5Hw4+lhdeQmgwlkHYoMIUcppcnLHW6LppPPpGewrv9WQ==}
+  maska@3.3.1:
+    resolution: {integrity: sha512-TRIC6vqzUv8WaJc4+q3qS0oGoynE4H+C8m0miFKQKDhqDwIPkdxaFJV/xqgjo/ZmTdnHGuCh6Gg8bJR7lRyzwg==}
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -8236,7 +8236,7 @@ snapshots:
 
   marked@16.4.2: {}
 
-  maska@3.2.2: {}
+  maska@3.3.1: {}
 
   math-intrinsics@1.1.0: {}
 
