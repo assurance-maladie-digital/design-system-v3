@@ -28,7 +28,7 @@ export const getExpectedVersions = (versions, version, previous) => [
 const formatVersions = versions =>
 	`[\n${versions.map(({ version, url }) => `\t{ "version": "${version}", "url": "${url}" }`).join(',\n')}\n]`
 
-export const buildChecklist = ({ version, previous, versions, changelog, releasesPage, hasDocsBranch }) => {
+export const buildChecklist = ({ version, previous, versions, changelog, releasesPage, componentInfo, hasDocsBranch }) => {
 	if (version === previous || !RELEASE_VERSION.test(version) || !RELEASE_VERSION.test(previous)) return ''
 
 	const expected = getExpectedVersions(versions, version, previous)
@@ -44,14 +44,14 @@ export const buildChecklist = ({ version, previous, versions, changelog, release
 			line(releasesPage.includes(`'v${version}'`), `Page Releases (\`Releases.stories.ts\`) : \`v${version}\`, s'il y a des changements à signaler`),
 			line(hasDocsBranch, `Documentation de la ${previous} : branche \`${docsBranch(previous)}\``),
 			line(isUpToDate, `Sélecteur de version : \`.storybook/public/versions.json\``),
-			'- ⬜ Badges de version et suivi des composants : `pnpm docs:update` (non vérifié ici)',
+			line(componentInfo.includes(`"${version}"`), 'Badges de version et suivi des composants : `pnpm docs:update`, après le changement de version'),
 		].join('\n'),
 	]
 
 	if (!hasDocsBranch) {
 		parts.push(
-			`**Garder la documentation de la ${previous} en ligne**, puis relancer ce rappel :`,
-			`\`\`\`bash\ngit push origin "v${previous}^{commit}:refs/heads/${docsBranch(previous)}"\n\`\`\``,
+			`**Garder la documentation de la ${previous} en ligne**, avant de mettre à jour \`prod\` :`,
+			`\`\`\`bash\ngit fetch origin\ngit push origin origin/prod:refs/heads/${docsBranch(previous)}\n\`\`\``,
 		)
 	}
 	if (!isUpToDate) {
@@ -60,7 +60,7 @@ export const buildChecklist = ({ version, previous, versions, changelog, release
 			`\`\`\`json\n${formatVersions(expected)}\n\`\`\``,
 		)
 	}
-	parts.push('Détails : `doc/VersionsDocumentation/README.md` et `doc/Badges/release-workflow.md`.')
+	parts.push('Toutes les étapes : `doc/Release/README.md`.')
 
 	return parts.join('\n\n')
 }
@@ -79,6 +79,7 @@ const main = () => {
 		versions: JSON.parse(readFileSync('.storybook/public/versions.json', 'utf8')),
 		changelog: readFileSync('CHANGELOG.md', 'utf8'),
 		releasesPage: readFileSync('src/stories/Demarrer/Releases.stories.ts', 'utf8'),
+		componentInfo: readFileSync('src/stories/Demarrer/component-info.json', 'utf8'),
 		hasDocsBranch: RELEASE_VERSION.test(previous) && branchExists(docsBranch(previous)),
 	}))
 }

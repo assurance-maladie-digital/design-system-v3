@@ -18,16 +18,17 @@ Chaque version publiée de Synapse peut garder sa propre documentation en ligne.
 
 ## À chaque release
 
-Un commentaire automatique rappelle ces étapes dans la PR de release, avec la commande et le contenu à copier (`.github/workflows/release-checklist.yml`).
+Toutes les étapes d'une release sont dans [Publier une version](../Release/README.md). Un commentaire automatique rappelle celles de la documentation dans la PR de release, avec la commande et le contenu à copier (`.github/workflows/release-checklist.yml`).
 
 Ces deux étapes ne bloquent pas la release. En cas d'oubli, la documentation principale s'affiche normalement ; il manque seulement la version précédente dans le sélecteur.
 
 Exemple pour la sortie de la 1.3.0, quand la dernière version est la 1.2.3 :
 
-1. Avant la release, créer la branche de l'ancienne version depuis son tag, puis attendre sa publication par Netlify :
+1. Avant de mettre à jour `prod`, créer la branche de l'ancienne version à partir de `prod`, puis attendre sa publication par Netlify :
 
    ```bash
-   git push origin "v1.2.3^{commit}:refs/heads/docs-1.2.3"
+   git fetch origin
+   git push origin origin/prod:refs/heads/docs-1.2.3
    ```
 
 2. Dans la PR de release, mettre à jour `versions.json` : ajouter la 1.3.0 en tête et donner à la 1.2.3 sa nouvelle adresse.
@@ -39,7 +40,7 @@ Exemple pour la sortie de la 1.3.0, quand la dernière version est la 1.2.3 :
    ]
    ```
 
-Jusqu'à la 1.2.3 incluse, le code publié ne contient pas le sélecteur. Il a été ajouté à la main dans `docs-1.2.2` et `docs-1.2.3` : ne pas recréer ces branches depuis leur tag.
+Jusqu'à la 1.2.3 incluse, le code publié ne contient pas le sélecteur. Il a été ajouté à la main dans `docs-1.2.2` et `docs-1.2.3` : ne pas recréer ces branches.
 
 Un test vérifie le format des adresses.
 

@@ -25,7 +25,7 @@ effectué — ce qui laisse `docs:update` estampiller la version en préparation
 
 ### À chaque release (tous les composants)
 
-Exécuter dans l'ordre après avoir mergé tous les commits de la release :
+À faire dans la [PR de release](../Release/README.md), une fois tous les changements mergés et la version changée dans `package.json`. Exécuter dans l'ordre :
 
 ```bash
 # 1. Regénérer les données depuis git (long — ~5-10 min selon l'historique)
@@ -81,7 +81,7 @@ pnpm docs:check NomComposant1 NomComposant2
 ## Exemple de release complète
 
 ```bash
-# Après merge de la PR de release
+# Dans la PR de release, après le changement de version
 
 # Option 1 : commande unique (recommandée si < 50 composants modifiés)
 pnpm docs:update AccordionBtn SyCheckbox DatePicker SyTextField
