@@ -5,3 +5,20 @@
 [build.environment]
   # Version de Node lue depuis .nvmrc
   NODE_OPTIONS = "--max-old-space-size=4096"
+
+# Lus par la documentation des autres versions, publiées à d'autres adresses
+[[headers]]
+  for = "/versions.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/index.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+# Ancienne version : seule la dernière doit apparaître dans les moteurs de recherche
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

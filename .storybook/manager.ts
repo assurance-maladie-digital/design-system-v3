@@ -1,5 +1,6 @@
 import { addons } from 'storybook/manager-api'
 import type { API } from 'storybook/manager-api'
+import './addons/versions/register'
 import { registerConformiteAddon } from './addons/conformite'
 import cnamTheme from './CnamTheme'
 import paTheme from './PaTheme'
