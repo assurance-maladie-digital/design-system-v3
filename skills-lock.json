@@ -7,6 +7,15 @@
       "skillPath": "skills/antfu/SKILL.md",
       "computedHash": "0aada58e7385bcc85abfd1d184ed7cf3757e1eb9e23d018e44ee6022093c5726"
     },
+    "component-docs": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "c0ff93cd23de5f55a3159aa70688595cbe3237ca98af50340074ecbcb05f4f1b",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/component-docs/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
     "pnpm": {
       "source": "antfu/skills",
       "sourceType": "github",
@@ -18,6 +27,42 @@
       "sourceType": "github",
       "skillPath": "skills/rgaa/SKILL.md",
       "computedHash": "8995375b549154e6bb7fb6b42a7996c470cb10998d3ffa08e9e2af8f6254f7f3"
+    },
+    "storybook-setup": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "41d758cf7860913be2f647bb19bee576bdb1af6af3464ede6b0cacf9712f8f72",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/storybook-setup/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "storybook-upgrade": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "66a62772f2e86c4e5482d50a1acd14a5e34abfe3cd85be55985c6ee890d2b729",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/storybook-upgrade/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "test-stories": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "4a5f46345c391cd65249f36a669e942ea142bdb513125b6c882b2a494ad53b1b",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/test-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "ui-review": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "815d054e688fa19e6b4b77421a8d9a0f74aabd55b7ca835c14379912bb82b2a4",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
     },
     "vite": {
       "source": "antfu/skills",
@@ -42,6 +87,15 @@
       "sourceType": "github",
       "skillPath": "skills/vue-best-practices/SKILL.md",
       "computedHash": "d7d22c8cb343583c3904692c4d1d7b50382945e433e4f6e053f4aabb9846cbc3"
+    },
+    "write-stories": {
+      "commit": "6a726c184a03ae893da636443b232474280c3b1c",
+      "computedHash": "05567f5a8d34cd182f1388ccab05a11cff7419240e290489324cbec446947279",
+      "installMode": "copy",
+      "ref": "v11.1.0-alpha.3",
+      "skillPath": "skills/write-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
     }
   }
 }
