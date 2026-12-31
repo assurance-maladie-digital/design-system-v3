@@ -13,7 +13,7 @@ overrides:
   glob: ">=15.0.14 <16"
   css-what: ">=8.1.0"
   js-yaml: ">=5.2.2"
-  parse5: "7.3.0"
+  parse5: ">=8.1.1 <9"
   npm: "^11.8.1"
   minimatch: ">=11.0.25 <12"
   immutable: ">=5.1.5"
@@ -34,6 +34,7 @@ overrides:
   "ws@>=8.0.0 <8.23.4": ">=8.23.4 <9"
   postcss-selector-parser: ">=7.1.8 <8"
   "domutils@>=4.0.0 <4.1.0": ">=4.1.0 <5"
+  "semver@>=7.0.0 <7.8.6": ">=7.8.6 <8"
 
 patchedDependencies:
   vuetify@3.12.2: patches/vuetify@3.12.2.patch
