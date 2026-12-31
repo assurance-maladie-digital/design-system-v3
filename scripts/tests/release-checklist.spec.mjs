@@ -13,6 +13,7 @@ const release = {
 	versions: before,
 	changelog: '## v1.2.3 (15-12-2026)\n',
 	releasesPage: 'releaseVersion: \'v1.2.3\'',
+	componentInfo: '{ "version": "1.2.3" }',
 	hasDocsBranch: false,
 }
 
@@ -26,8 +27,8 @@ describe('release-checklist', () => {
 		const comment = buildChecklist(release)
 
 		expect(comment.startsWith(MARKER)).toBe(true)
-		expect(comment.match(/❌/g)).toHaveLength(4)
-		expect(comment).toContain('git push origin "v1.2.3^{commit}:refs/heads/docs-1.2.3"')
+		expect(comment.match(/❌/g)).toHaveLength(5)
+		expect(comment).toContain('git push origin origin/prod:refs/heads/docs-1.2.3')
 		const json = comment.match(/```json\n([\s\S]+?)\n```/)?.[1]
 		expect(JSON.parse(json)).toEqual(after)
 	})
@@ -38,6 +39,7 @@ describe('release-checklist', () => {
 			versions: after,
 			changelog: '## v1.3.0 (12-01-2027)\n',
 			releasesPage: 'releaseVersion: \'v1.3.0\'',
+			componentInfo: '{ "version": "1.3.0" }',
 			hasDocsBranch: true,
 		})
 

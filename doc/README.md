@@ -54,6 +54,12 @@ Documentation des scripts utilitaires (`scripts/`).
 
 ---
 
+### 🚀 [Publier une version](./Release/README.md)
+
+Étapes d'une release, de la PR à l'annonce.
+
+---
+
 ### 📚 [Versions de la documentation](./VersionsDocumentation/README.md)
 
 Sélecteur de version de Storybook : fonctionnement et étapes à suivre à chaque release.
