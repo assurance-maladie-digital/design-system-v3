@@ -1,9 +1,12 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import { mergeConfig } from 'vite'
+import packageJson from '../package.json' with { type: 'json' }
 
 const config: StorybookConfig = {
 	stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
 	staticDirs: ['./public'],
+	// Le manager est bundlé à part : la version lui passe par le <head>.
+	managerHead: head => `${head}<meta name="synapse-doc-version" content="${packageJson.version}">`,
 	addons: [
         '@storybook/addon-links',
         '@jls-digital/storybook-addon-code',
