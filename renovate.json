@@ -2,5 +2,56 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "vulnerabilityAlerts": {
+    "addLabels": ["Sécurité"]
+  },
+  "packageRules": [
+    {
+      "description": "Par défaut : outils de développement, sans effet pour les projets",
+      "matchPackageNames": ["*"],
+      "labels": ["dependencies", "Outillage"]
+    },
+    {
+      "description": "Dépendances reçues ou demandées aux projets qui installent Synapse",
+      "matchFileNames": ["package.json"],
+      "matchDepTypes": ["dependencies", "peerDependencies"],
+      "labels": ["dependencies", "Impact projets"]
+    },
+    {
+      "description": "Aussi présentes dans devDependencies, mais partagées avec les projets",
+      "matchPackageNames": ["vue", "vue-router", "vuetify", "@mdi/js"],
+      "labels": ["dependencies", "Impact projets"]
+    },
+    {
+      "description": "Versions de Node et pnpm, actions GitHub",
+      "matchDepTypes": ["packageManager", "engines", "action", "github-runner"],
+      "labels": ["dependencies", "CI"]
+    },
+    {
+      "description": "Version de Node de .nvmrc",
+      "matchManagers": ["nvm"],
+      "labels": ["dependencies", "CI"]
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "addLabels": ["Correctif"]
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "addLabels": ["Mineure"]
+    },
+    {
+      "description": "Versions majeures : PR créée seulement après validation dans le Dependency Dashboard",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["Majeure"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Les overrides de pnpm-workspace.yaml sont bornés volontairement : pas de version majeure",
+      "matchDepTypes": ["pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
   ]
 }
