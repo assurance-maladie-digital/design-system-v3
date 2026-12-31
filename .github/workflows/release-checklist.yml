@@ -1,0 +1,50 @@
+# Commente les PR de release (changement de version dans package.json) avec les étapes à ne pas oublier.
+# Simple rappel : ne bloque jamais la PR (continue-on-error).
+name: Rappel de release
+
+on:
+  pull_request:
+    branches: [ dev ]
+    paths: [ 'package.json' ]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: release-checklist-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  release-checklist:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    # Depuis un fork, le jeton est en lecture seule : le commentaire ne pourrait pas être publié.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - name: Préparer le rappel
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          PREVIOUS=$(git show "$BASE_SHA:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
+          node scripts/release-checklist.mjs "$PREVIOUS" > checklist.md
+      - name: Publier ou mettre à jour le commentaire
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ ! -s checklist.md ]; then echo "Pas de changement de version : aucun rappel."; exit 0; fi
+          ID=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- release-checklist -->"))) | .id' | head -n 1)
+          if [ -n "$ID" ]; then
+            gh api --silent --method PATCH "repos/$REPO/issues/comments/$ID" -F body=@checklist.md
+          else
+            gh api --silent --method POST "repos/$REPO/issues/$PR/comments" -F body=@checklist.md
+          fi
