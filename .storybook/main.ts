@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import { mergeConfig } from 'vite'
 import remarkGfm from 'remark-gfm'
+import packageJson from '../package.json' with { type: 'json' }
 
 const isDev = process.env.NODE_ENV === 'development'
 // Contenus internes de l'équipe : affichés en local et sur les environnements qui définissent
@@ -45,10 +46,11 @@ const config: StorybookConfig = {
 		sidebarOnboardingChecklist: false,
 		// Needed by '@storybook/addon-mcp'
 		componentsManifest: true,
-		experimentalDocgenServer: true,
+		// Coupé sur Netlify (NETLIFY=true), dont il sature la mémoire
+		experimentalDocgenServer: process.env.NETLIFY !== 'true',
 	},
 	// Le manager est bundlé à part : la décision lui passe par le <head>.
-	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}">`,
+	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}"><meta name="synapse-doc-version" content="${packageJson.version}">`,
 	addons: [
 		'@storybook/addon-links',
 		'@jls-digital/storybook-addon-code',

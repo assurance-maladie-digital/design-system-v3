@@ -4,3 +4,20 @@
   # Version de Node lue depuis .nvmrc.
   # NODE_OPTIONS (mémoire du build) est fixé par le script "build-storybook" de package.json :
   # son cross-env écraserait toute valeur déclarée dans [build.environment].
+
+# Lus par la documentation des autres versions, publiées à d'autres adresses
+[[headers]]
+  for = "/versions.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/index.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+# Version archivée : seule la dernière doit apparaître dans les moteurs de recherche
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
