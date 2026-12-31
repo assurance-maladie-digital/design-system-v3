@@ -40,7 +40,9 @@ Exemple pour la sortie de la 1.3.0, quand la dernière version est la 1.2.3 :
    ]
    ```
 
-Jusqu'à la 1.2.3 incluse, le code publié ne contient pas le sélecteur. Il a été ajouté à la main dans `docs-1.2.2` et `docs-1.2.3` : ne pas recréer ces branches.
+De la 1.1.2 à la 1.2.3, le code publié ne contient pas le sélecteur. Il a été ajouté à la main dans les branches `docs-X.Y.Z` : ne pas les recréer.
+
+Les versions antérieures à la 1.1.2 ne sont pas proposées : elles utilisent Storybook 8, que le sélecteur ne prend pas en charge.
 
 Un test vérifie le format des adresses.
 
