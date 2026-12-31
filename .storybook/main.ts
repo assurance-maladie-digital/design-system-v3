@@ -20,6 +20,9 @@ const enableDocgenServer = process.env.NETLIFY !== 'true'
 // Version affichée par le sélecteur (addons/versions). Vide sur le site de développement :
 // son contenu ne correspond à aucune version publiée.
 const docVersion = showInternal ? '' : packageJson.version
+// Anciennes versions (site Netlify synapse-versions) : seule la dernière doit apparaître
+// dans les moteurs de recherche.
+const robotsMeta = process.env.SITE_NAME === 'synapse-versions' ? '<meta name="robots" content="noindex">' : ''
 
 // Composants internes (matrice de conformité) et documentation de l'équipe (doc/).
 const internalComponents = ['ComponentStatusTable']
@@ -56,7 +59,7 @@ const config: StorybookConfig = {
 		docgenServer: enableDocgenServer,
 	},
 	// Le manager est bundlé à part : la décision lui passe par le <head>.
-	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}"><meta name="synapse-doc-version" content="${docVersion}">`,
+	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}"><meta name="synapse-doc-version" content="${docVersion}">${robotsMeta}`,
 	addons: [
 		'@storybook/addon-links',
 		'@jls-digital/storybook-addon-code',

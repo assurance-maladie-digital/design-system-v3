@@ -18,6 +18,8 @@ Chaque version publiée de Synapse peut garder sa propre documentation en ligne.
 
 ## À chaque release
 
+Un commentaire automatique rappelle ces étapes dans la PR de release, avec la commande et le contenu à copier (`.github/workflows/release-checklist.yml`).
+
 Ces deux étapes ne bloquent pas la release. En cas d'oubli, la documentation principale s'affiche normalement ; il manque seulement la version précédente dans le sélecteur.
 
 Exemple pour la sortie de la 1.3.0, quand la dernière version est la 1.2.3 :
@@ -37,7 +39,7 @@ Exemple pour la sortie de la 1.3.0, quand la dernière version est la 1.2.3 :
    ]
    ```
 
-Jusqu'à la 1.2.3 incluse, le code publié ne contient pas le sélecteur : il faut l'ajouter à la branche `docs-X.Y.Z` (`git cherry-pick` du commit qui l'a introduit) avant de la publier.
+Jusqu'à la 1.2.3 incluse, le code publié ne contient pas le sélecteur. Il a été ajouté à la main dans `docs-1.2.2` et `docs-1.2.3` : ne pas recréer ces branches depuis leur tag.
 
 Un test vérifie le format des adresses.
 
@@ -47,6 +49,7 @@ Les anciennes versions ont leur propre site, `synapse-versions`, pour ne toucher
 
 - Seules les branches `docs-*` y sont publiées. Il ne doit pas définir `SYNAPSE_INTERNAL`, qui affiche les pages internes.
 - Un déploiement de branche ne consomme pas de crédit Netlify. Les visites et les builds simultanés sont partagés avec les autres sites de l'équipe.
+- Les anciennes versions ne sont pas indexées par les moteurs de recherche.
 - Netlify conserve le dernier déploiement réussi de chaque branche, sans limite de durée.
 
 ## Retirer une version
