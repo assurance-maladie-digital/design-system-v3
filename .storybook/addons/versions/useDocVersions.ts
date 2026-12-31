@@ -1,5 +1,5 @@
 import React from 'react'
-import { compareVersions, getLatestVersion, loadVersions } from './docVersions'
+import { compareVersions, getLatestVersion, loadVersions, withCurrentVersion } from './docVersions'
 import type { DocVersion } from './types'
 
 // Le manager est bundlé à part : main.ts lui passe la version par le <head>.
@@ -15,7 +15,7 @@ export const useDocVersions = () => {
 
 	React.useEffect(() => {
 		versionsPromise ??= loadVersions(new URL('versions.json', document.baseURI).href)
-		versionsPromise.then(setVersions)
+		versionsPromise.then(loaded => setVersions(withCurrentVersion(loaded, currentVersion)))
 	}, [])
 
 	const latest = getLatestVersion(versions)

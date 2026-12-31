@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import packageJson from '../../../../package.json'
 import publishedVersions from '../../../public/versions.json'
 import {
 	MAIN_DOC_URL,
@@ -9,22 +8,36 @@ import {
 	loadVersions,
 	parseVersions,
 	resolveVersionUrl,
+	withCurrentVersion,
 } from '../docVersions'
 
-const OLD_URL = 'https://docs-1-2-2--cnam-design-system.netlify.app/'
+const OLD_URL = 'https://docs-1-2-2--synapse-versions.netlify.app/'
 const json = (data: unknown) => new Response(JSON.stringify(data))
 
 afterEach(() => vi.unstubAllGlobals())
 
 describe('versions.json', () => {
-	it('contient la version du package.json, à l\'adresse principale', () => {
-		expect(publishedVersions[0]).toEqual({ version: packageJson.version, url: MAIN_DOC_URL })
+	it('donne l\'adresse principale à la première version, et une adresse propre aux autres', () => {
+		const [latest, ...older] = publishedVersions
+
+		expect(latest.url).toBe(MAIN_DOC_URL)
+		for (const { version, url } of older) {
+			expect(url).toBe(`https://docs-${version.replaceAll('.', '-')}--synapse-versions.netlify.app/`)
+		}
+	})
+})
+
+describe('version affichée absente de la liste', () => {
+	const versions = [{ version: '1.2.3', url: MAIN_DOC_URL }, { version: '1.2.2', url: OLD_URL }]
+
+	it('prend la place de la dernière version si elle est plus récente', () => {
+		expect(withCurrentVersion(versions, '1.3.0')).toEqual([{ version: '1.3.0', url: MAIN_DOC_URL }, versions[1]])
 	})
 
-	it('publie chaque ancienne version à sa propre adresse', () => {
-		for (const { version, url } of publishedVersions.slice(1)) {
-			expect(url).toBe(`https://docs-${version.replaceAll('.', '-')}--cnam-design-system.netlify.app/`)
-		}
+	it('laisse la liste intacte sinon', () => {
+		expect(withCurrentVersion(versions, '1.2.2')).toBe(versions)
+		expect(withCurrentVersion(versions, '')).toBe(versions)
+		expect(withCurrentVersion([], '1.3.0')).toEqual([])
 	})
 })
 

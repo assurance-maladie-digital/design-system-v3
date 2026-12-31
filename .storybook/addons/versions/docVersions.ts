@@ -26,6 +26,20 @@ export const getLatestVersion = (versions: DocVersion[]): DocVersion | undefined
 	[...versions].sort((a, b) => compareVersions(b.version, a.version))[0]
 
 /**
+ * Le site principal publie toujours la dernière version. Si versions.json n'a pas été mis à jour
+ * à la release, on remplace son entrée par la version affichée plutôt que d'annoncer l'ancienne.
+ */
+export const withCurrentVersion = (versions: DocVersion[], currentVersion: string): DocVersion[] => {
+	const latest = getLatestVersion(versions)
+	if (!currentVersion || !latest || compareVersions(currentVersion, latest.version) <= 0) return versions
+
+	return [
+		{ version: currentVersion, url: MAIN_DOC_URL },
+		...versions.filter(({ url }) => url !== MAIN_DOC_URL),
+	]
+}
+
+/**
  * Même page et même thème dans une autre version.
  * Le thème passe par l'URL : celui mémorisé par le navigateur ne suit pas d'une adresse à l'autre.
  */
