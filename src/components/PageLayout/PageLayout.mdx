@@ -118,6 +118,14 @@ Sans `serviceName`, le bandeau n'est pas affiché : le titre de niveau 1 doit al
 
 <Canvas of={PageLayoutStories.WithoutServiceName} />
 
+# Contenu principal
+
+Le contenu de la page est fourni dans le slot par défaut et rendu dans l'élément `<main>`.
+
+Les utilisateurs du composant doivent gérer eux-mêmes les espacements à l'intérieur du `<main>`.
+
+<Canvas of={PageLayoutStories.WithContent} />
+
 # Menu utilisateur
 
 - Fermé, le bouton affiche le nom et les informations de `userInformationSummaryInfos`. Sur mobile, il passe automatiquement en mode icône.

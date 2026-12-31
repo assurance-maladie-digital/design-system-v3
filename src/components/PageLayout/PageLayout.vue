@@ -245,7 +245,7 @@
 			tabindex="-1"
 			:color="contentColor"
 			:style="{ scrollMarginTop: `${headerHeight}px` }"
-			class="sy-page-layout__main py-10 px-4 px-md-14"
+			class="sy-page-layout__main"
 		>
 			<slot />
 		</VSheet>
@@ -278,6 +278,10 @@
 
 .sy-page-layout__brand {
 	color: rgb(var(--v-theme-secondary));
+}
+
+.sy-page-layout > .header {
+	margin-bottom: 0;
 }
 
 @media #{bp.$down-xs} {
