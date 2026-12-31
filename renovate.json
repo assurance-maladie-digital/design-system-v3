@@ -24,6 +24,11 @@
       "labels": ["dependencies", "Impact projets"]
     },
     {
+      "description": "Outils qui génèrent les types livrés (.d.ts) : une mise à jour peut changer ce que reçoivent les projets",
+      "matchPackageNames": ["vite-plugin-dts", "vue-component-meta"],
+      "labels": ["dependencies", "Impact projets"]
+    },
+    {
       "description": "Versions de Node et pnpm, actions GitHub",
       "matchDepTypes": ["packageManager", "engines", "action", "github-runner"],
       "labels": ["dependencies", "CI"]
