@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import { mergeConfig } from 'vite'
 import remarkGfm from 'remark-gfm'
+import packageJson from '../package.json' with { type: 'json' }
 
 const isDev = process.env.NODE_ENV === 'development'
 // Contenus internes de l'équipe : affichés en local et sur les environnements qui définissent
@@ -16,6 +17,9 @@ const showFigmaPanel = showInternal
 // (~11 Go contre ~6 Go mesurés en local), ce qui sature les builds Netlify. Coupé sur Netlify,
 // qui définit NETLIFY=true ; conservé en local et sur les autres environnements.
 const enableDocgenServer = process.env.NETLIFY !== 'true'
+// Version affichée par le sélecteur (addons/versions). Vide sur le site de développement :
+// son contenu ne correspond à aucune version publiée.
+const docVersion = showInternal ? '' : packageJson.version
 
 // Composants internes (matrice de conformité) et documentation de l'équipe (doc/).
 const internalComponents = ['ComponentStatusTable']
@@ -52,7 +56,7 @@ const config: StorybookConfig = {
 		docgenServer: enableDocgenServer,
 	},
 	// Le manager est bundlé à part : la décision lui passe par le <head>.
-	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}">`,
+	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-figma" content="${showFigmaPanel}"><meta name="synapse-doc-version" content="${docVersion}">`,
 	addons: [
 		'@storybook/addon-links',
 		'@jls-digital/storybook-addon-code',

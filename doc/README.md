@@ -54,6 +54,12 @@ Documentation des scripts utilitaires (`scripts/`).
 
 ---
 
+### 📚 [Versions de la documentation](./VersionsDocumentation/README.md)
+
+Sélecteur de version de Storybook : fonctionnement et étapes à suivre à chaque release.
+
+---
+
 ### 🔌 [Directives Vue](./Directives/README.md)
 
 Directives Vue disponibles dans le Design System.
