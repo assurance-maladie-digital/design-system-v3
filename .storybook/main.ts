@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import { mergeConfig } from 'vite'
 import remarkGfm from 'remark-gfm'
+import packageJson from '../package.json' with { type: 'json' }
 
 const isDev = process.env.NODE_ENV === 'development'
 // Outil de travail local : aucun Storybook déployé ne doit le porter, et
@@ -28,7 +29,7 @@ const config: StorybookConfig = {
 	stories,
 	staticDirs: ['./public'],
 	// Le manager est bundlé à part : la décision lui passe par le <head>.
-	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}">`,
+	managerHead: head => `${head}<meta name="synapse-conformite" content="${showConformitePanel}"><meta name="synapse-doc-version" content="${packageJson.version}">`,
 	addons: [
 		'@storybook/addon-links',
 		'@jls-digital/storybook-addon-code',
