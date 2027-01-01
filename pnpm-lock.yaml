@@ -165,7 +165,7 @@ importers:
         version: 2.6.3(eslint@10.17.0(jiti@2.7.0))(globals@14.0.0)
       glob:
         specifier: '>=15.0.14 <16'
-        version: 15.0.20
+        version: 15.0.21
       happy-dom:
         specifier: '>=21.0.4'
         version: 21.0.4
@@ -674,6 +674,9 @@ packages:
 
   '@isaacs/nonrecursive-glob-match@1.1.14':
     resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@jls-digital/storybook-addon-code@2.4.0':
     resolution: {integrity: sha512-tQC+luIQunanFJ67EDXuCydf6QfzKDID05vV7sG2cQA/MCz4pjY590cQLlhnkKjiHad8BLC08ucGtf75YwkDEw==}
@@ -3038,8 +3041,8 @@ packages:
   glob-to-regexp@0.4.1:
     resolution: {integrity: sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==}
 
-  glob@15.0.20:
-    resolution: {integrity: sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==}
+  glob@15.0.21:
+    resolution: {integrity: sha512-UMX6Kc86y1UWPutrMn4XqfqDsCQMwvZN58FhO9SKYQ4F4Ygj/u6E66XkbGSc2Fgkk8ePiGGqcxHSUhA8GBJceQ==}
     engines: {node: 20 || >=22}
 
   global-dirs@3.0.1:
@@ -3762,8 +3765,8 @@ packages:
     resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
     engines: {node: 20 || >=22}
 
-  minimatch@11.0.31:
-    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+  minimatch@11.0.33:
+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -5522,6 +5525,8 @@ snapshots:
 
   '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
+
   '@jls-digital/storybook-addon-code@2.4.0(react@19.3.1)(storybook@11.1.2(@types/react@19.3.4)(react@19.3.1))':
     dependencies:
       react: 19.3.1
@@ -5599,7 +5604,7 @@ snapshots:
       '@rushstack/terminal': 0.24.8(@types/node@22.20.8)
       '@rushstack/ts-command-line': 5.3.18(@types/node@22.20.8)
       diff: 8.0.4
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       resolve: 1.22.14
       semver: 7.8.6
       source-map: 0.6.1
@@ -6495,7 +6500,7 @@ snapshots:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.1(typescript@5.9.3)
@@ -6510,7 +6515,7 @@ snapshots:
       '@typescript-eslint/types': 8.79.0
       '@typescript-eslint/visitor-keys': 8.79.0
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.1(typescript@5.9.3)
@@ -6701,7 +6706,7 @@ snapshots:
       '@vue/compiler-vue2': 2.7.16
       '@vue/shared': 3.5.44
       alien-signals: 1.0.13
-      minimatch: 11.0.30
+      minimatch: 11.0.33
       muggle-string: 0.4.1
       path-browserify: 1.0.1
     optionalDependencies:
@@ -7297,14 +7302,14 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.1.1
       commander: 10.0.1
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       semver: 7.8.6
 
   editorconfig@3.0.2:
     dependencies:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
-      minimatch: 11.0.30
+      minimatch: 11.0.33
       semver: 7.8.6
 
   emoji-regex@10.6.0: {}
@@ -7699,9 +7704,9 @@ snapshots:
 
   glob-to-regexp@0.4.1: {}
 
-  glob@15.0.20:
+  glob@15.0.21:
     dependencies:
-      minimatch: 11.0.30
+      minimatch: 11.0.33
       path-scurry: 4.1.8
 
   global-dirs@3.0.1:
@@ -7993,7 +7998,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 1.0.7
-      glob: 15.0.20
+      glob: 15.0.21
       js-cookie: 3.0.8
       nopt: 7.2.1
 
@@ -8001,7 +8006,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 3.0.2
-      glob: 15.0.20
+      glob: 15.0.21
       js-cookie: 3.0.8
       nopt: 10.0.1
 
@@ -8573,9 +8578,9 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6
 
-  minimatch@11.0.31:
+  minimatch@11.0.33:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.14
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
